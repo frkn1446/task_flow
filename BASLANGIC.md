@@ -1,9 +1,11 @@
 # task_flow — Başlangıç
 
-Kurulum ve çalışma döngüsünün tamamı bir üst klasördeki **`KURULUM_REHBERI.md`** dosyasında (`C:\dev\KURULUM_REHBERI.md`).
+Kurulum ve çalışma döngüsünün tamamı bir üst klasördeki **`..\KURULUM_REHBERI.md`** dosyasındadır. Betikler `..\kurulum\` altındadır; araçlar `..\araclar\` altına, sisteme dokunmadan kurulur. Paket klasörü diskte nerede olursa olsun bu göreli yollar geçerlidir.
 
-Kısaca:
-1. `C:\dev\kurulum\1_KURULUM.cmd` → kurulum (araçlar `C:\dev\araclar` altına, sisteme dokunmadan)
-2. Çıkan raporu claude.ai'deki task_flow sohbetine yapıştır
-3. `C:\dev\kurulum\4_CLAUDE_BASLAT.cmd` → Claude Code açılınca Ctrl+V → Enter
-4. Claude Code'un RAPOR bloğunu denetçiye yapıştır, gelen komutu Claude Code'a yapıştır — tekrar et
+İlk kurulum: `..\kurulum\1_KURULUM.cmd` → çıkan raporu claude.ai'deki task_flow sohbetine (denetçi) yapıştır.
+
+Çalışma döngüsü:
+1. `..\kurulum\4_CLAUDE_BASLAT.cmd` ile Claude Code'u aç.
+2. Claude Code alt fazı bitirip **RAPOR** bloğunu yazar ve durur.
+3. RAPOR'u denetçiye yapıştır; denetçi bir sonraki komutu verir.
+4. Claude Code'da `/clear` yaz, denetçinin komutunu yapıştır → 2. adıma dön.

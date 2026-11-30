@@ -12,7 +12,7 @@
 | Zaman damgası | `INTEGER`, Unix epoch **milisaniye, UTC**. |
 | Mantıksal tarih | `TEXT 'YYYY-MM-DD'` — gün başlangıç saatine (varsayılan 04:00, yerel saat) göre hesaplanmış gün (bkz. ENGINES §1). |
 | Saat (gün içi) | `INTEGER` gece yarısından itibaren dakika (ör. 07:30 = 450). |
-| Sıralama | `sort_key TEXT` — kesirli sıra anahtarı (fractional index, base62). Yeniden sıralamada sadece taşınan kaydın anahtarı değişir. |
+| Sıralama | `sort_key TEXT` — kesirli sıra anahtarı (fractional index, base62). Yeniden sıralamada sadece taşınan kaydın anahtarı değişir (istisna: ENGINES §12 / DNT-4). Sıralama her zaman `(sort_key, id)`. |
 | Boolean | `INTEGER 0/1` (Drift `BoolColumn`). |
 | Enum | `TEXT` (okunaklı, migration dostu). |
 | JSON | `TEXT` (tekrar kuralı, ayar değerleri vb.); Dart tarafında freezed modele çevrilir. |

@@ -132,8 +132,9 @@ Girdi: `availableMin`, `energy?`, cihaz bağlamı (telefon → 📱, masaüstü 
 
 ## 12. Kesirli sıra anahtarı (`fractional_index`)
 - Base62 alfabe; `between(a, b)` ikisi arasında anahtar üretir; `a = null` baş, `b = null` son.
-- Toplu yeniden dengeleme gerekmez; anahtar uzunluğu 50'yi aşarsa liste yeniden anahtarlanır (nadir).
-- **Testler:** 10.000 rastgele ekleme sonrası sıranın korunması; uç durumlar.
+- Toplu yeniden dengeleme gerekmez; anahtar uzunluğu 50'yi aşarsa **yalnız o liste** yeniden anahtarlanır (nadir; kabul edilen tek istisna — DNT-4).
+- **Sıralama her zaman `(sort_key, id)`** (DNT-4): eşit anahtar (ör. iki cihazda aynı aralığa ekleme, içe aktarma) oluşursa `id` ikincil anahtar olarak kararlı ve deterministik sıra verir. Karşılaştırıcı motorda tek yerde tanımlanır; sorgular `ORDER BY sort_key, id` kullanır.
+- **Testler:** 10.000 rastgele ekleme sonrası sıranın korunması; uç durumlar; **eşit `sort_key`'li kayıtların `id`'ye göre sıralanması ve girdi sırasından bağımsız aynı sonucu vermesi**.
 
 ## 13. İçe aktarma ayrıştırıcısı (`plan_import`) — M2 + T1
 **Biçim** (girinti = 2 boşluk veya tab; her satır bir öğe):
