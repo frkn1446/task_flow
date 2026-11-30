@@ -4,10 +4,10 @@
 
 ## Şu an
 - **Faz:** 0 — Temel
-- **Alt faz:** 0.1 — Proje iskeleti
-- **Sıradaki adım:** 0.1.3
-- **Genel ilerleme:** —
-- **Son güncelleme:** 2026-11-30 (0.1 sürüyor)
+- **Alt faz:** 0.1 — Proje iskeleti **tamam**, denetçi onayı bekleniyor
+- **Sıradaki adım:** 0.2.1 (onaydan sonra)
+- **Genel ilerleme:** %3,5 (8/230 adım)
+- **Son güncelleme:** 2026-11-30
 
 ## Ortam (2026-11-30 ölçüldü)
 | Bileşen | Sürüm |
@@ -47,4 +47,14 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
-_(henüz rapor yok)_
+
+### 2026-11-30 — 0.1 Proje iskeleti — TAMAM
+- 0.1.1–0.1.8 bitti; her adım ayrı yerel commit (`0.1.x: ...`).
+- `tool/check.ps1` yeşil: format · analyze (0 sorun) · testler (birim 100/100, widget 6/6, golden 0/0) · motor kapsamı (henüz motor yok) · motor import yalıtımı · ağ yalıtımı. `-Full` ile birleştirilmiş release manifesti de denetlendi: `INTERNET` yok.
+- `flutter build apk --debug` ve `flutter build windows` başarılı; APK emülatörde (`task_flow_telefon`, API 36) açıldı. `aapt2 badging`: minSdk 31, targetSdk 36, compileSdk 36, etiket `task_flow`.
+- Teknik notlar:
+  - Flutter 3.50'de Material `material_ui` paketinde. Türkçe Material metinleri için `material_ui`'nin `GlobalMaterialLocalizations.delegates`'i kullanılıyor; gen-l10n'un ürettiği `flutter_localizations` delegeleri `material_ui` widget'larınca bulunmuyor (testle yakalandı).
+  - Dart 3.14 + very_good_analysis 11: kurucularda yeni `new(...)` sözdizimi zorunlu (`unnecessary_type_name_in_constructor`).
+  - Fontlar `google/fonts` deposundan değişken (variable) TTF olarak alındı. Flutter `FontWeight`'i `wght` eksenine otomatik uyguluyor (testle ölçüldü: w700 = açık `wght=700`). Ailede tek dosya, ~3,4 MB. İtalik dosyalar gömülmedi (gerekirse Flutter eğik sentezler).
+  - `check.ps1 -Full` Gradle'ı `--no-daemon` çalıştırır: arka planda kalan daemon, betiğin çıktısını borulayan çağıranı kilitliyordu (teşhis edildi, düzeltildi).
+  - Debug APK'da `INTERNET` var (Flutter debug manifesti, hot reload için) — beklenen; release'te yok.
