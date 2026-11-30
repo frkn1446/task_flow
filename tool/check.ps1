@@ -11,6 +11,11 @@
   -Full also generates the merged release AndroidManifest with Gradle so the
   network check covers every plugin's permissions.
 
+  Token discipline (CLAUDE.md 7.1): the full output of every step goes to
+  logs/check-<timestamp>.log (the last 10 logs are kept). The console only
+  shows one line per step, the guard "OK"/"Tests:" lines, the summary and
+  the first 30 error lines of failed steps.
+
   This file is ASCII only on purpose: Windows PowerShell 5.1 misreads
   UTF-8 files without BOM.
 #>
@@ -21,28 +26,49 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 $results = New-Object System.Collections.Specialized.OrderedDictionary
+$errorLines = New-Object System.Collections.Generic.List[string]
 $started = Get-Date
+
+$logDir = Join-Path $root 'logs'
+New-Item -ItemType Directory -Force $logDir | Out-Null
+$logFile = Join-Path $logDir ('check-{0}.log' -f $started.ToString('yyyyMMdd-HHmmss'))
+Get-ChildItem $logDir -Filter 'check-*.log' | Sort-Object Name -Descending |
+    Select-Object -Skip 9 | Remove-Item -Force -ErrorAction SilentlyContinue
+"task_flow check $($started.ToString('s'))" | Out-File -FilePath $logFile -Encoding utf8
+
+# Lines worth showing from a failed step. [char]0x2022 is the bullet that
+# "flutter analyze" puts between severity, message and location.
+$bullet = [string][char]0x2022
+$errorPattern = '(?i)(error|fail|exception|expected|actual|which:|warning|missing|not found|' +
+    [regex]::Escape($bullet) + ')'
 
 function Invoke-Step {
     param([string]$Name, [scriptblock]$Body)
-    Write-Host ''
-    Write-Host "==> $Name" -ForegroundColor Cyan
     $global:LASTEXITCODE = 0
     $stepStart = Get-Date
+    $lines = @()
     try {
-        & $Body
+        $lines = @(& $Body *>&1 | ForEach-Object { "$_" })
         $ok = ($LASTEXITCODE -eq 0)
     } catch {
-        Write-Host "ERROR: $_" -ForegroundColor Red
+        $lines += "ERROR: $_"
         $ok = $false
     }
     $seconds = [int]((Get-Date) - $stepStart).TotalSeconds
     $results[$Name] = @{ Ok = $ok; Seconds = $seconds }
-    if ($ok) {
-        Write-Host "<== $Name OK (${seconds}s)" -ForegroundColor Green
-    } else {
-        Write-Host "<== $Name FAILED (${seconds}s)" -ForegroundColor Red
+    @('', "==> $Name") + $lines + "<== $Name ok=$ok (${seconds}s)" |
+        Out-File -FilePath $logFile -Append -Encoding utf8
+    foreach ($l in $lines) {
+        if ($l -match '^(OK |Tests: )') { Write-Host "    $l" }
     }
+    if ($ok) {
+        Write-Host ('[OK]   {0} ({1}s)' -f $Name, $seconds) -ForegroundColor Green
+        return
+    }
+    Write-Host ('[FAIL] {0} ({1}s)' -f $Name, $seconds) -ForegroundColor Red
+    $hits = @($lines | Where-Object { $_.Trim() -and $_ -match $errorPattern })
+    if ($hits.Count -eq 0) { $hits = @($lines | Select-Object -Last 30) }
+    foreach ($h in $hits) { $errorLines.Add("[$Name] $($h.Trim())") }
 }
 
 foreach ($tool in @('flutter', 'dart')) {
@@ -69,7 +95,7 @@ Invoke-Step 'tests' {
     New-Item -ItemType Directory -Force 'build/reports' | Out-Null
     if (Test-Path 'coverage/lcov.info') { Remove-Item 'coverage/lcov.info' -Force }
     if (Test-Path $testReport) { Remove-Item $testReport -Force }
-    & flutter test --coverage --reporter compact --file-reporter "json:$testReport"
+    & flutter test --coverage --reporter failures-only --file-reporter "json:$testReport"
     $testExit = $LASTEXITCODE
     & dart run tool/guard.dart test-summary $testReport
     if ($testExit -ne 0) { $global:LASTEXITCODE = $testExit }
@@ -114,7 +140,14 @@ foreach ($key in $results.Keys) {
     }
 }
 Write-Host "  total ${total}s"
+Write-Host "  full log: logs\$(Split-Path -Leaf $logFile)"
 if ($failed -gt 0) {
+    Write-Host ''
+    Write-Host ('First {0} of {1} error line(s):' -f [Math]::Min(30, $errorLines.Count), $errorLines.Count)
+    foreach ($e in ($errorLines | Select-Object -First 30)) {
+        if ($e.Length -gt 240) { $e = $e.Substring(0, 240) + ' ...' }
+        Write-Host "  $e"
+    }
     Write-Host "CHECK FAILED ($failed step(s))" -ForegroundColor Red
     exit 1
 }
