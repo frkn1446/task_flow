@@ -234,6 +234,10 @@ Akıllı saat (Wear OS), web PWA, Türkçe doğal dil girişi, sesle ekleme, uyg
 | Golden test + gömülü font | — | — |
 | Release'te INTERNET izni yok | — | — |
 
+**Paket sürümleri (ROADMAP 0.1.2):** seçilen sürümler ve gerekçeleri `docs/PROGRESS.md` → "Paket gerekçeleri" tablosunda tutulur (tek yer; CLAUDE.md kural 8). — 2026-11-30
+
 ## 9. Değişiklik geçmişi
 - 2026-11-30 — v1 (A–K) cevapları işlendi.
 - 2026-11-30 — v2 (X, L–U) cevapları işlendi; belge tamamlandı; tasarım ve yol haritası bu sürüme göre üretildi.
+- 2026-11-30 — **C1 — Claude Code önerisi, denetçi onayı bekliyor.** ROADMAP 0.1.2'deki "D §1.3 paket seti" yalnızca çekirdek paketlerle uygulandı (Riverpod, Drift, go_router, freezed/json, uuid, intl, path_provider, kod üreticiler, lint, mocktail). Özellik paketleri (bildirim, ek dosya, grafik, konfeti, arşiv, dinamik renk, widget, paylaşım, Windows, patrol) **ilk kullanıldıkları ROADMAP adımında** gerekçesiyle eklenir. Neden: kullanılmayan bağımlılık ve yerel yapılandırma yükü (ör. `flutter_local_notifications` desugaring) erken gelmesin; CLAUDE.md kural 8 (paket başına gerekçe) adım adım uygulanabilsin. Sürümler PROGRESS "Paket gerekçeleri" tablosunda (K §8 notu).
+- 2026-11-30 — **C2 — Claude Code önerisi, denetçi onayı bekliyor.** Motorlarda yasaklı importlar CLAUDE.md'deki sıkı listeye göre denetlenir: `package:flutter`, `package:drift`, `dart:io`, `dart:ui` (DESIGN §1.2 yalnız ilk ikisini sayıyordu).
