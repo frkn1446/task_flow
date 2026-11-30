@@ -16,7 +16,7 @@ Ref: D §1, K §2
 - [x] 0.1.2 `pubspec.yaml`: D §1.3 paket seti (en güncel kararlı sürümler; sürümleri K §8'e yaz); `very_good_analysis`; `analysis_options.yaml`
 - [x] 0.1.3 Klasör yapısı (D §1.1) + her klasörde boş `README` yerine iskelet dosyaları
 - [x] 0.1.4 l10n kurulumu (`l10n.yaml`, `app_tr.arb`, `app_en.arb` iskelet), `intl` `tr_TR`
-- [ ] 0.1.5 Gömülü fontlar (`assets/fonts/`: Inter, Nunito, Roboto, Source Serif, JetBrains Mono, Caveat + OFL lisans dosyaları)
+- [x] 0.1.5 Gömülü fontlar (`assets/fonts/`: Inter, Nunito, Roboto, Source Serif, JetBrains Mono, Caveat + OFL lisans dosyaları)
 - [ ] 0.1.6 `tool/check.ps1`: `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` (birim+widget+golden), motor kapsam kontrolü (`lib/core/engines` %100), ağ yalıtım kontrolü (release manifestinde `INTERNET` yok + `lib/` içinde `http`/`HttpClient` araması), motorlarda yasaklı import kontrolü
 - [ ] 0.1.7 `tool/progress.dart`: ROADMAP'teki `- [x]` / toplam adım sayısını ve faz bazlı yüzdeleri yazdırır (+ birim testi)
 - [ ] 0.1.8 Android: `minSdk 31`, `targetSdk`/`compileSdk` en güncel (≥ 36), uygulama adı "task_flow", ikon yer tutucu
