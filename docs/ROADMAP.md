@@ -18,7 +18,7 @@ Ref: D §1, K §2
 - [x] 0.1.4 l10n kurulumu (`l10n.yaml`, `app_tr.arb`, `app_en.arb` iskelet), `intl` `tr_TR`
 - [x] 0.1.5 Gömülü fontlar (`assets/fonts/`: Inter, Nunito, Roboto, Source Serif, JetBrains Mono, Caveat + OFL lisans dosyaları)
 - [x] 0.1.6 `tool/check.ps1`: `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` (birim+widget+golden), motor kapsam kontrolü (`lib/core/engines` %100), ağ yalıtım kontrolü (release manifestinde `INTERNET` yok + `lib/` içinde `http`/`HttpClient` araması), motorlarda yasaklı import kontrolü
-- [ ] 0.1.7 `tool/progress.dart`: ROADMAP'teki `- [x]` / toplam adım sayısını ve faz bazlı yüzdeleri yazdırır (+ birim testi)
+- [x] 0.1.7 `tool/progress.dart`: ROADMAP'teki `- [x]` / toplam adım sayısını ve faz bazlı yüzdeleri yazdırır (+ birim testi)
 - [ ] 0.1.8 Android: `minSdk 31`, `targetSdk`/`compileSdk` en güncel (≥ 36), uygulama adı "task_flow", ikon yer tutucu
 **Kabul:** `tool/check.ps1` yeşil · `flutter build apk --debug` ve `flutter build windows` başarılı · progress betiği doğru sayıyor.
 
