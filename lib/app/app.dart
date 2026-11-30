@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/locale.dart';
+import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Root widget: MaterialApp, theme and localization wiring (DESIGN §1.1).
 ///
@@ -9,9 +11,33 @@ class TaskFlowApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(),
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      locale: appLocale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      // material_ui ships its own Material/Cupertino/Widgets localizations;
+      // the flutter_localizations delegates in
+      // AppLocalizations.localizationsDelegates target package:flutter's
+      // MaterialLocalizations type and are not found by material_ui widgets.
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      home: const _SkeletonHome(),
+    );
+  }
+}
+
+class _SkeletonHome extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Text(AppLocalizations.of(context).skeletonHomeMessage),
+      ),
     );
   }
 }

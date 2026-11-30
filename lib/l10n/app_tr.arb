@@ -1,0 +1,11 @@
+{
+  "@@locale": "tr",
+  "appTitle": "task_flow",
+  "@appTitle": {
+    "description": "Application name shown in the task switcher and window title."
+  },
+  "skeletonHomeMessage": "task_flow hazırlanıyor…",
+  "@skeletonHomeMessage": {
+    "description": "Temporary home screen text until the navigation shell (ROADMAP 0.3.8) exists."
+  }
+}
