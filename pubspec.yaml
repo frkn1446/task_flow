@@ -35,8 +35,16 @@ dev_dependencies:
   freezed: ^4.0.3
   json_serializable: ^6.15.2
   mocktail: ^1.0.5
+  patrol: ^4.12.0
   riverpod_generator: ^4.0.10
   very_good_analysis: ^11.0.0
+
+# Patrol end-to-end tests (CLAUDE.md §5): tests live in integration_test/.
+patrol:
+  app_name: task_flow
+  test_directory: integration_test
+  android:
+    package_name: com.furkan.task_flow
 
 flutter:
   generate: true

@@ -54,3 +54,6 @@ app.*.map.json
 
 # Local logs (CLAUDE.md 7.1)
 /logs/
+
+# Patrol generated bundle
+/integration_test/test_bundle.dart
