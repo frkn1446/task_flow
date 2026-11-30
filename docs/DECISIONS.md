@@ -1,0 +1,239 @@
+# task_flow — Karar Günlüğü (DECISIONS)
+
+> Bu belge projenin **tek doğruluk kaynağıdır**. Tasarım (DESIGN.md), motorlar (ENGINES.md), veri modeli (DATA_MODEL.md) ve yol haritası (ROADMAP.md) bu kararlardan türetilmiştir. Çelişki olursa bu belge geçerlidir; değişiklik ancak denetçi (claude.ai) + Furkan onayıyla ve §9'a kayıt düşülerek yapılır.
+> Kaynak: Planlama soru listeleri v1 (A–K) ve v2 (X, L–U) — 30 Kasım 2026.
+> Kaynak kısaltmaları: **F** = Furkan'ın cevabı · **Ö** = boş bırakıldı, öneri uygulandı · **C** = denetçi kararı (öneri yoktu / cevap yoruma açıktı / başka bir kararla çelişiyordu)
+
+---
+
+## 1. Vizyon ve temel ilkeler
+
+**Amaç:** Projelerimi adım adım takip eden, rutinlerimi her gün otomatik önüme getiren, boş anımda tek dokunuşla "şimdi şunu yap" diyen, zamanımı ve projelerimin ilerleyişini ölçen kişisel planlayıcı.
+
+**Kullanıcı:** Sadece Furkan. Mağaza yayını yok.
+
+**Temel ilkeler (her kararda uygulanır):**
+1. **Çevrimdışı ve yerel öncelikli.** Uygulama internete ihtiyaç duymaz; bulut servisi, analitik, uzak API, uzaktan font/görsel indirme **yok**. Git deposu yerel. ("Mümkün mertebe internet istemiyorum, zorunda kalmadıkça globale açılmak istemiyorum" — S1, S2, T1.)
+2. **Her şey isteğe bağlı.** Zorunlu alan minimum (proje: ad; görev: başlık). Boş alanlar arayüzde görünmez. Metin/karakter sınırı yok.
+3. **Her şey ayarlanabilir, varsayılan akıllı.** Furkan'ın birden fazla seçeneği beğendiği her konuda hepsi yapılır, ayarlardan seçilir, makul varsayılan atanır; seçim yapmak hiçbir zaman zorunlu değildir.
+4. **Elle test yok.** Her davranış otomatik testle doğrulanır. Furkan'dan sadece büyük faz sonlarında adım adım verilen kısa kullanım kontrolleri istenir.
+5. **Kesintisiz ilerleme.** MVP'de durulmaz; yol haritasının tamamı fazlar hâlinde, emin adımlarla bitirilir.
+
+## 2. Süreç
+
+| Konu | Karar | Kaynak |
+|---|---|---|
+| Roller | Claude Code = uygulayıcı. claude.ai'deki Claude = üst akıl / denetçi. Furkan = köprü ve son karar. | F (A7) |
+| Akış | Claude Code alt faz biter → standart rapor → Furkan denetçiye yapıştırır → denetçi kontrol eder → hazır "devam" veya "düzelt" komutu verir. | F + Ö (X11) |
+| Rapor sıklığı | Her **alt faz** sonunda (alt faz içindeki adımlar testlerle doğrulanarak ilerler). | Ö (X11) |
+| Devamlılık | ROADMAP onay kutulu; Claude Code biten adımı işaretler, oturum kapanıp açılınca kaldığı yerden devam eder; ilerleme % raporlanır. | F (A7) |
+| Bilgi tabanı | Depoda `CLAUDE.md` + `docs/` (DECISIONS, DESIGN, ENGINES, DATA_MODEL, ROADMAP, PROGRESS, IDEAS). Denetçi, güncel kopyaları claude.ai projesinde tutar ve takibi kendisi yapar. | F + Ö (S3) |
+| Furkan'ın takip yükü | Yok. "Bu vardı, bu yapılacaktı" takibi tamamen denetçide. | F (faz yorumu) |
+| Test | Birim + widget + golden + Patrol uçtan uca, **emülatörde**. Gerçek cihaz bağlama zorunlu değil. Furkan'a gereken elle adımlar adım adım verilir; Furkan yorum yazar. | F (X10) |
+| Git | **Yerel git**, GitHub yok. Faz başına dal kullanılabilir (yerel). | F (S1) |
+| CI | **Bulut CI yok.** Yerine yerel kontrol betiği (`tool/check.ps1`). | F (S2) |
+| Kod dili | Kod/yorum/commit İngilizce; dokümanlar ve arayüz Türkçe. | Ö (S5) |
+| Linter | `very_good_analysis` | Ö (S6) |
+| Claude Code kuralları | S4 listesi aynen (CLAUDE.md'ye işlendi). | Ö (S4) |
+
+## 3. Platformlar
+
+| Konu | Karar | Kaynak |
+|---|---|---|
+| Telefon | Samsung, Android 16+ | F (B1, S8) |
+| Tablet | Samsung, Android 16, One UI 8.5 | F (B2) |
+| iOS / macOS | Yok, planlanmıyor | F (B3) |
+| Masaüstü | Windows | F (B4) |
+| Web | Son faz; çevrimdışı PWA. Kullanım senaryosu belirtilmedi → düşük öncelik. | F + Ö (B4, X12) |
+| Sıra | Android telefon → tablet → Windows → senkron → web | F (B5) |
+| Yön | Telefon sadece dikey; tablet dikey + yatay | F (B7) |
+| Saat | Sonraki faz (Mi Band var; saat alınabilir). Mi Band telefon bildirimlerini zaten yansıtır. | F (B8) |
+| minSdk | 31 (Android 12); Android 16'ya özel özellikler koşullu | Ö (R11) |
+| Geliştirme ortamı | Flutter **Windows'a** kurulur; Claude Code **Windows PowerShell**'de çalışır. | Ö (R2) + F (R3) |
+| Pil optimizasyonu | Samsung'a özel "pil optimizasyonunu kapat / uyutulmayan uygulamalar" rehberi ayarlarda | C (S8) |
+
+## 4. Ürün kararları
+
+### 4.1 Veri ve hiyerarşi (C)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| C1 | Proje → Görev → Alt adım + notlar. Alan katmanı yok; projede isteğe bağlı "kategori". Esnek şema, sınırsız metin. | F + C |
+| C2 | Inbox | F |
+| C3 | Görev alanlarının tamamı isteğe bağlı: başlık*, süre, not, alt adımlar, öncelik, son tarih, planlanan tarih, etiket, enerji, bağlam, renk/emoji, URL, dosya/foto eki | F |
+| C4 | Süre boşsa varsayılan (25 dk, ayarlanabilir) | F |
+| C5 | Süre çipleri + özel giriş | F |
+| C6/X13 | Öncelik sistemi ayarlardan: 3 seviye (**varsayılan**) / 4 seviye / Eisenhower; geçişte otomatik dönüşüm | F + Ö |
+| C7 | Proje alanları hepsi; sadece ad zorunlu; boşlar varsayılanla dolar; basılı tutunca hepsi düzenlenir | F |
+| C8 | Tekrarlı görevler; spor gibi adımlı rutinler, madde ekle/sil/sırala, görsel | F |
+| C9 | Tamamlananlar projede bulanık/en altta + Geçmiş | F |
+| C10 | Çöp kutusu 30 gün + Geri al | Ö |
+| X7 | Ekler: kamera + galeri + dosya seçici; boyut sınırı yok; fotoğraflar otomatik küçültülür (ayardan kapatılır); ekler cihazda kalır, yedek zip'ine dahil | Ö |
+| X8-ek | **Cihaz kapsamı:** her öğede "hangi cihazlarda görünsün" (telefon/tablet/masaüstü/web; varsayılan hepsi) ve "sadece bu cihaz (senkron edilmez)" seçeneği. Ör. spor PC'de görünmez. | F |
+
+### 4.2 Sıralı akış (D)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| D1 | Proje tipi: Sıralı / Serbest | F |
+| D2 | Sıradakilerin görünümü ayarlardan (3 mod); varsayılan: aktif net, sonraki 2-3 soluk, gerisi "+N" | F |
+| D3 | Animasyon: ✓ → titreşim → üstü çizili + bulanık (300 ms) → Tamamlananlar'a kayma (400 ms) → sıradaki yukarı + vurgu → 4 sn Geri al | F→C |
+| D4 | Tamamlananlar varsayılan kapalı satır | F |
+| D5 | Atla + Beklemede | F |
+| D6 | Başlık: dokun = aç/kapa, basılı tut = düzenleme modu; sürükleme sadece düzenleme modunda ☰ ile | C |
+| D7 | Aç/kapa durumu hatırlanır | Ö |
+| D8 | Sağa kaydır = tamamla, sola = ertele (ayarlanabilir) | Ö |
+| D9 | Satıra dokun = detay, ▶ = zamanlayıcı; ayarda "dokununca başlat" modu | Ö + C |
+
+### 4.3 Rutinler (E) ve kontrol maddeleri (X5)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| E1 | Rutin türleri: tekil tekrarlı iş + adım zinciri + **kontrol maddesi** | Ö + F |
+| E2 | Tüm tekrar kuralları (her gün, hafta içi/sonu, belirli günler, N günde bir, ayın günü, haftada X kez) | Ö |
+| E3 | Gün dilimi veya kesin saat | F |
+| E4 | Yapılmayan rutin gün sonunda "kaçırıldı"; rutin başına "devretsin" | Ö |
+| E5 | Affedici seri (haftada 1 kaçırma serbest, ayarlanabilir) | Ö |
+| E6 | Zincir geçişi rutin başına; varsayılan "ben tamam deyince" | Ö |
+| E7 | 3-5 Türkçe şablon + kendi şablonunu kaydet | Ö |
+| E8 | Duraklatma ileri ve geriye dönük (≤ 7 gün); seri bozulmaz; kilitli günlerle birleşik | F + C |
+| X5 | Kontrol maddesi: Bugün'de satır; **✓ Yaptım / — Gerek yok**. Zamanlayıcı yok. Tahmini süresi günlük bütçede planlanan sayılır; iki butondan biri seçilince kalan işten düşer. İki buton arasında işlem farkı yok; sonuç yine de kaydedilir (ileride "ne sıklıkla gerekiyor" istatistiği için). | F |
+| X6 | Genel adımlar: ad + görsel + süre. **Spor şablonu**: set/tekrar/ağırlık, setler arası dinlenme zamanlayıcısı, günlere göre program, ilerleme kaydı | Ö |
+
+### 4.4 Bugün ekranı ve planlama (F, X2, X3, X4)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| F1 | Üst şerit (tarih, bütçe özeti, "Şimdi ne yapsam?") → çalışan zamanlayıcı → rutinler/kontroller → projeler → Inbox → bugün tamamlananlar | Ö |
+| F2/J1 | Her aktif projenin sıradaki işi otomatik + elle "bugün" işaretlenenler | Ö + F |
+| F3 | Proje durumu: Aktif / Beklemede / Bir gün / Arşiv | Ö |
+| F4 | Liste + zaman çizelgesi baştan; haftalık takvim de yapılacak; telefonda ayrı sayfa, tablette bölünmüş | F |
+| F5/X2 | Günlük süre bütçesi: haftanın her günü için kullanılabilir süre + o güne özel değiştirme; isteğe bağlı "uyanık saat aralığı" modu; aşımda kırmızı uyarı | Ö |
+| F6 | Sabah "dünden kalanlar" ekranı (devret / ertele / bırak / hepsini devret) | Ö |
+| F7 | Akşam "yarını planla" bildirimi; planlanmadıysa sabah "günü planla" tekrar | F |
+| F8 | Gün başlangıcı ayarlanabilir, varsayılan 04:00 | Ö |
+| X3 | Tempo hedefi projede ve görevde; birim hazır liste + serbest; ilerleme girişi zamanlayıcı sonrası soru + elle; geride kalınca uyarı + öneri motorunda öne çıkma (bildirim yok); birim başına süre geçmişten öğrenilir | Ö |
+| X4 | Kilitli gün: tam gün + kısmi gün (o güne özel süre azaltma); rutinler durur, rutin başına "kilitli günde de devam"; bitiş tarihi kilitli güne denk gelirse uyarı; geriye dönük ≤ 7 gün | Ö |
+
+### 4.5 "Şimdi ne yapsam?" (G)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| G1 | Süre → (ops.) enerji → bağlam otomatik → tek öneri: Başla / Başka öner / Bugün değil | Ö |
+| G2 | Kural tabanlı puanlama + "neden bu?" satırı; tempo gerisindeki projeler öne çıkar | Ö + C |
+| G3 | Sığmayanı önerme; "alt adımlara böl" öner | Ö |
+| G4 | Ana ekran butonu + widget + bildirim + hızlı ayarlar kutucuğu. İkon kısayolu yok. | F |
+| G5 | Sabit günlük bildirimler: planlama + "kalan süre" özeti (saatleri ayarlanabilir, varsayılanlı). Boşta dürtmesi opsiyonel, varsayılan kapalı. | F |
+
+### 4.6 Zamanlayıcı ve bildirim (H, I, O3)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| H1 | Geri sayım → aşım ileri sayımı | Ö |
+| H2 | Tek aktif zamanlayıcı | Ö |
+| H3/O3 | Silinemeyen bildirim: görev + proje + canlı süre + Duraklat/Bitir/+5 dk; Android 16'da Live Update (kilit ekranı + durum çubuğu çipi) | Ö |
+| H4 | Süre dolunca ses + titreşim. TTS yok, tam ekran alarm yok. | F |
+| H5 | Hatırlatma çanı varsayılan **açık** (10 dk), kapatılabilir | F |
+| H6 | İş bitince "Sıradaki: … Başlat?" | Ö |
+| H7 | Opsiyonel Pomodoro (25/5) | Ö |
+| H8 | Oturum kaydı + elle süre düzenleme | Ö |
+| H9 | Başlangıç zamanı tabanlı, kapanma/yeniden başlatmaya dayanıklı | Ö |
+| H10 | Rahatsız Etme varsayılan kapalı, opsiyonel | F |
+| H11 | Ortam sesleri: belki sonra | Ö |
+| I1 | Tüm hatırlatıcı türleri; hiçbiri alarm tarzı değil | F |
+| I2 | Sessiz saatler (zamanlayıcı hariç) | F |
+| I3 | İzinler ilk ihtiyaçta, açıklamalı | Ö |
+
+### 4.7 Navigasyon ve ekranlar (J, X1, X9)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| X1 | 5 sekme: **Bugün · Takvim · Projeler · İstatistik · Ayarlar** + sağ altta yüzen "+" | Ö |
+| J2 | Projeler ekranında üst geçiş: Projeler \| Rutinler \| Inbox | Ö + C |
+| J3 | Tanıtım + örnek veri (tek tuşla silinir) | Ö |
+| J4 | Tüm içerikte arama | Ö |
+| J5 | Metin araması + hızlı filtreler; etiket alanı var ama öne çıkarılmaz | F + C |
+| X9 | Ayarlar gruplu + ayar araması + açıklamalar + "varsayılana dön" | Ö |
+
+### 4.8 Tasarım (K, X8)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| K1/X8 | **Bol ön ayar**: 12 arayüz ön ayarı (renk/font/köşe/yoğunluk + yerleşim farkları); markalar kopyalanmaz, "hissi" verilir | F |
+| K2 | Açık / koyu / sistem / AMOLED | F |
+| K3 | Dinamik renk seçilebilir | F |
+| K4 | Titreşim + küçük animasyon + proje bitince konfeti; kapatılabilir | Ö |
+| K5/X8c | Tema galerisi ekranı + her ön ayarın otomatik ekran görüntüleri (golden) | F + Ö |
+| K6 | Yazı tipi seçilebilir; **fontlar uygulamaya gömülü** (internetten indirilmez) | F + C |
+
+### 4.9 İstatistik ve oyunlaştırma (L)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| L1 | İlk paket: tamamlanan sayısı, proje süresi, tahmin vs gerçek, rutin serileri, tempo, bütçe kullanımı. Sonra: ısı haritası, haftalık rapor, erteleme sayısı, kontrol sıklığı. | Ö |
+| L2 | Otomatik tahmin düzeltme önerisi **yok** | F |
+| L3 | Oyunlaştırma seviyesi ayarlardan: Kapalı / Hafif (seri, rozet) / Orta (XP, seviye) / Ağır (puan + kendi tanımladığın gerçek ödüller + karakter seviyesi). Varsayılan: Hafif. | F + C |
+| L4 | Haftalık değerlendirme (pazar akşamı "haftayı planla"), opsiyonel | Ö |
+| L5 | Gün/hafta/ay/tümü + proje filtresi | Ö |
+
+### 4.10 Giriş, takvim, widget (M, N, O)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| M1 | Tek satır + çipler; Türkçe doğal dil sonraki faz | Ö |
+| M2 | Toplu yapıştırma (satır = adım, girinti = alt adım) | Ö |
+| M3 | Sesle ekleme sonraki faz (yalnızca cihaz içi tanıma) | Ö + C |
+| M4 | Paylaş ile Inbox'a ekleme | Ö |
+| T1 | Bulut AI yok. Furkan dilediği AI'a planı yazdırıp uygulamaya yapıştırır → **içe aktarma formatı + "AI için istem kopyala" butonu**. Yerel AI belki sonra. | F + C |
+| N1 | Google Takvim entegrasyonu **yok** | F |
+| O1 | Widget'lar: Şimdi ne yapsam, çalışan zamanlayıcı, süre bütçesi, Bugün listesi, tempo kartı, rutin ilerlemesi (bu sırayla) | Ö |
+| O2 | İki hızlı ayarlar kutucuğu: "Şimdi ne yapsam?" ve zamanlayıcı | Ö |
+
+### 4.11 Veri, yedek, senkron (P, Q)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| P1 | Veriler cihazda (SQLite), hesap yok | Ö |
+| P2 | Elle dışa/içe aktarma + otomatik günlük yedek (son 14). **Google Drive yedeği iptal** (çevrimdışı ilkesi). Yedek konumu Furkan'ın seçtiği klasör olabilir. | Ö + C |
+| P3 | JSON/zip + CSV | Ö |
+| P4 | Uygulama kilidi sonraki faz | Ö |
+| P5 | Yerel hata günlüğü (dış servis yok) | Ö |
+| Q1 | Veri modeli baştan senkrona hazır | Ö |
+| Q2 | Senkron yöntemi **Faz 6 başında** kararlaştırılacak; kısıt: bulut istenmiyor → **yerel ağ / kendi cihazlar** öncelikli | F + C |
+| Q3 | Alan bazında son yazan kazanır | Ö |
+| Q4 | Çalışan zamanlayıcı cihazlar arası | Ö |
+
+### 4.12 Teknik yığın (R)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| R4 | Riverpod 3 + riverpod_generator | Ö |
+| R5 | Drift (SQLite) | Ö |
+| R6 | go_router (StatefulShellRoute) | Ö |
+| R7 | freezed | Ö |
+| R8 | flutter_local_notifications + Android 16 Live Update için Kotlin köprüsü + home_widget; ön plan servisi sadece gerekirse | Ö |
+| R9 | Feature-first; hesaplama motorları saf Dart, %100 birim testli | Ö |
+| R10 | Türkçe arayüz, ARB altyapısı | Ö |
+| R12 | Windows: tepsi, global kısayol, bildirim, başlangıçta açılma — ayarlanabilir | Ö |
+
+### 4.13 Diğer (T, U)
+| Kod | Karar | Kaynak |
+|---|---|---|
+| T2 | **İptal:** ekip/paylaşım, konum hatırlatması, e-posta/Slack, uygulama engelleme. **Belki sonra:** Kanban, Gantt, doküman editörü, OKR. | F |
+| U1 | Sistem yazı boyutu + ekran okuyucu etiketleri | Ö |
+| U2 | Hafta pazartesi başlar | Ö |
+| U3 | 24 saat | Ö |
+| U4 | Titreşim geri bildirimleri (kapatılabilir) | Ö |
+
+## 5. Kapsam dışı (kesin)
+iOS, macOS, mağaza yayını, bulut servisleri (Firebase/Supabase Cloud/Google Drive/Sentry), GitHub ve bulut CI, Google Takvim, TTS, tam ekran alarm, ikon kısayolu, otomatik tahmin düzeltme önerisi, ekip/paylaşım, konum hatırlatması, e-posta/Slack entegrasyonu, uygulama engelleme.
+
+## 6. Gelecek / belki (IDEAS.md'de takip edilir)
+Akıllı saat (Wear OS), web PWA, Türkçe doğal dil girişi, sesle ekleme, uygulama kilidi, yerel AI, Kanban, Gantt, doküman editörü, OKR, ortam sesleri.
+
+## 7. Açık konular
+- Senkron yöntemi (Faz 6.0'da).
+- Web sürümünün kullanım senaryosu (Faz 7'den önce sorulacak).
+- 12 ön ayardan Furkan'ın favorisi (Faz 4.2'de ekran görüntüleriyle).
+
+## 8. Teknik doğrulama sonuçları (Faz 0.2'de doldurulur)
+| Konu | Sonuç | Tarih |
+|---|---|---|
+| Bildirim eyleminden arka planda DB yazma | — | — |
+| Geri sayan chronometer + eylem butonları | — | — |
+| Android 16 Live Update köprüsü | — | — |
+| Patrol emülatörde | — | — |
+| Golden test + gömülü font | — | — |
+| Release'te INTERNET izni yok | — | — |
+
+## 9. Değişiklik geçmişi
+- 2026-11-30 — v1 (A–K) cevapları işlendi.
+- 2026-11-30 — v2 (X, L–U) cevapları işlendi; belge tamamlandı; tasarım ve yol haritası bu sürüme göre üretildi.

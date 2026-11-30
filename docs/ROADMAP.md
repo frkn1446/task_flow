@@ -1,0 +1,411 @@
+# task_flow — Yol Haritası (ROADMAP)
+
+> **İş listesi budur.** Claude Code adımları sırayla yapar, bitince `- [ ]` → `- [x]` işaretler.
+> İlerleme % = işaretli adım / toplam adım (`dart run tool/progress.dart`).
+> Her **alt faz** sonunda RAPOR + DUR (CLAUDE.md §4, §6). Her **faz** sonunda `docs/manual_checks/faz-N.md`.
+> Bir adım "bitti" = kod + testleri + `tool/check.ps1` yeşil + commit.
+> Referanslar: D = DESIGN, E = ENGINES, M = DATA_MODEL, K = DECISIONS.
+
+---
+
+## Faz 0 — Temel
+
+### 0.1 Proje iskeleti
+Ref: D §1, K §2
+- [x] 0.1.1 `flutter create --org com.furkan --project-name task_flow --platforms android,windows,web .` (mevcut `CLAUDE.md` ve `docs/` korunur); `git init`, `.gitignore`, ilk commit
+- [ ] 0.1.2 `pubspec.yaml`: D §1.3 paket seti (en güncel kararlı sürümler; sürümleri K §8'e yaz); `very_good_analysis`; `analysis_options.yaml`
+- [ ] 0.1.3 Klasör yapısı (D §1.1) + her klasörde boş `README` yerine iskelet dosyaları
+- [ ] 0.1.4 l10n kurulumu (`l10n.yaml`, `app_tr.arb`, `app_en.arb` iskelet), `intl` `tr_TR`
+- [ ] 0.1.5 Gömülü fontlar (`assets/fonts/`: Inter, Nunito, Roboto, Source Serif, JetBrains Mono, Caveat + OFL lisans dosyaları)
+- [ ] 0.1.6 `tool/check.ps1`: `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` (birim+widget+golden), motor kapsam kontrolü (`lib/core/engines` %100), ağ yalıtım kontrolü (release manifestinde `INTERNET` yok + `lib/` içinde `http`/`HttpClient` araması), motorlarda yasaklı import kontrolü
+- [ ] 0.1.7 `tool/progress.dart`: ROADMAP'teki `- [x]` / toplam adım sayısını ve faz bazlı yüzdeleri yazdırır (+ birim testi)
+- [ ] 0.1.8 Android: `minSdk 31`, `targetSdk`/`compileSdk` en güncel (≥ 36), uygulama adı "task_flow", ikon yer tutucu
+**Kabul:** `tool/check.ps1` yeşil · `flutter build apk --debug` ve `flutter build windows` başarılı · progress betiği doğru sayıyor.
+
+### 0.2 Teknik doğrulama (spike) — riskli konuları önce kanıtla
+Ref: K §8. Her madde için `spikes/` altında küçük kanıt kodu + K §8 tablosuna sonuç. Spike kodu sonra silinir ya da gerçek koda taşınır.
+- [ ] 0.2.1 Projeye `patrol` paketinin eklenmesi ve yapılandırması (emülatör `task_flow_telefon` ve Patrol CLI kurulum betiğiyle hazır); örnek Patrol testi (izin penceresi onaylama + bildirim paneline bakma) emülatörde geçiyor
+- [ ] 0.2.2 `flutter_local_notifications`: geri sayan chronometer'lı sürekli bildirim + 3 eylem butonu; eylem uygulama **kapalıyken** arka plan işleyicisinde çalışıyor
+- [ ] 0.2.3 Arka plan işleyiciden Drift veritabanına güvenli yazma (izolatlar arası paylaşım; `drift_flutter` paylaşım seçeneği veya eşdeğeri) — ana uygulama açıkken ve kapalıyken
+- [ ] 0.2.4 Android 16 ilerleme odaklı bildirim (Live Update) için Kotlin MethodChannel köprüsü; `POST_PROMOTED_NOTIFICATIONS`; desteklenmeyen sürümde normal bildirime düşme
+- [ ] 0.2.5 `USE_EXACT_ALARM` ile kesin zamanlı bildirim + `BOOT_COMPLETED` sonrası yeniden kurma
+- [ ] 0.2.6 Golden test altyapısı gömülü fontlarla, Windows'ta deterministik
+- [ ] 0.2.7 Release APK manifestinde `INTERNET` izninin olmadığının otomatik doğrulanması
+**Kabul:** K §8 tablosu dolu; her maddenin sonucu "çalışıyor" ya da "alternatif seçildi: …". Engel varsa RAPOR'da çözüm seçenekleri.
+
+### 0.3 Çekirdek altyapı
+Ref: D §1, M §1–2, §7, E §0–1, §12
+- [ ] 0.3.1 `Clock`, `FixedClock`, `LogicalDate`, süre formatlayıcı (`1 sa 40 dk`) + testler
+- [ ] 0.3.2 Mantıksal gün motoru (E §1) + testler
+- [ ] 0.3.3 UUID v7 üretici, kesirli sıra anahtarı (E §12) + testler
+- [ ] 0.3.4 Drift veritabanı: `SyncColumns` mixin, `app_meta`, `settings`, `ui_state` tabloları; cihaz kimliği ve cihaz sınıfı tespiti (telefon/tablet: en kısa kenar ≥ 600 dp → tablet)
+- [ ] 0.3.5 Migration altyapısı + şema dışa aktarma (`drift_dev schema dump`) + migration test iskeleti
+- [ ] 0.3.6 Ayar kayıt defteri (anahtar, tip, varsayılan, kapsam, grup, ARB anahtarı) + ayar deposu (varsayılandan farklıysa yaz) + Riverpod sağlayıcıları + testler
+- [ ] 0.3.7 Yerel günlük (dosyaya, 7 gün döner) + global hata yakalama
+- [ ] 0.3.8 go_router + StatefulShellRoute: 5 sekme (Bugün, Takvim, Projeler, İstatistik, Ayarlar) boş ekranlarla; yüzen "+"; tablet/masaüstünde NavigationRail; derin bağlantı şeması (`taskflow://`)
+- [ ] 0.3.9 Tema motoru iskeleti: token sınıfı, Material ön ayarı (açık/koyu), sistem/elle tema seçimi; diğer ön ayarlar için boş kayıtlar
+- [ ] 0.3.10 Ayarlar ekranı iskeleti: kayıt defterinden otomatik gruplu liste + arama + "varsayılana dön" (ilk ayarlar: tema, gün başlangıcı, varsayılan süre)
+- [ ] 0.3.11 Ortak bileşenler: boş durum, onay diyaloğu, "Geri al" snackbar servisi, alttan sayfa iskeleti
+- [ ] 0.3.12 Kabuk golden testleri (telefon dikey, tablet yatay; açık/koyu)
+**Kabul:** Uygulama açılıyor, 5 sekme gezilebiliyor, tema değişiyor ve kalıcı, ayar araması çalışıyor, testler yeşil.
+
+**→ Faz 0 sonu:** `docs/manual_checks/faz-0.md` (emülatörde açılış ve sekme gezinme).
+
+---
+
+## Faz 1 — Çekirdek
+
+### 1.1 Projeler
+Ref: M §3, E §3, D §3.8, K 4.1–4.2
+- [ ] 1.1.1 `projects` tablosu + DAO + repository + freezed model
+- [ ] 1.1.2 Proje oluşturma (sadece ad zorunlu; boş alanlara varsayılan: paletten renk, tip sıralı, durum aktif)
+- [ ] 1.1.3 Proje düzenleme sayfası (tüm alanlar: ad, açıklama, kategori, renk, emoji, tip, durum, son tarih, tempo hedefi alanları — tempo hesabı Faz 2'de)
+- [ ] 1.1.4 Projeler sekmesi: durum grupları, kart (ilerleme, kalan süre, son tarih + kalan gün), sıralama (☰, düzenleme modu)
+- [ ] 1.1.5 Proje durumları ve arşiv; arşivden geri alma
+- [ ] 1.1.6 Proje silme → çöp kutusu (yumuşak silme; görevleriyle birlikte)
+- [ ] 1.1.7 Testler: CRUD, varsayılanlar, durum geçişleri, sıralama kalıcılığı, widget + golden
+**Kabul:** Proje oluşturma/düzenleme/sıralama/arşiv/silme çalışıyor; sadece ad girilerek proje oluşturulabiliyor.
+
+### 1.2 Görevler, alt adımlar, sıralı akış
+Ref: M §3, E §3, D §3.1, §3.9, K 4.1–4.2
+- [ ] 1.2.1 `tasks`, `checklist_items`, `tags`, `task_tags` tabloları + DAO + repository
+- [ ] 1.2.2 Sıralı proje motoru (E §3): aktif/soluk/+N/beklemede/atla + %100 test
+- [ ] 1.2.3 Proje detay ekranı: görev listesi, sıralı/serbest görünüm, D2 görünüm modları (ayar), "Beklemede" grubu, "✓ N tamamlandı" satırı
+- [ ] 1.2.4 Görev detay/düzenleme: başlık + "Alan ekle" çipleri; yalnız dolu alanlar görünür; not (URL otomatik bağlantı), alt adımlar (ekle/işaretle/sırala), öncelik (3/4/Eisenhower gösterimi, E §9), son tarih, planlanan gün, etiket, enerji, bağlam, renk/emoji, URL, cihaz görünürlüğü + "sadece bu cihaz"
+- [ ] 1.2.5 Tamamlama animasyonu (D3) + "Geri al" (4 sn) + titreşim (ayar)
+- [ ] 1.2.6 Kaydırma hareketleri (sağ = tamamla, sol = ertele menüsü; yönler ayarlanabilir); `postpone_count`
+- [ ] 1.2.7 Atla / Beklemede eylemleri
+- [ ] 1.2.8 Proje başlığı etkileşimleri: dokun = aç/kapa (ui_state'te kalıcı), basılı tut = düzenleme modu (☰ sürükle, çoklu seçim, toplu süre, toplu sil)
+- [ ] 1.2.9 Satıra dokunma davranışı ayarı (detay / doğrudan başlat) — ▶ butonu yer tutucu (zamanlayıcı 1.8'de bağlanır)
+- [ ] 1.2.10 Testler: motor %100, ekran widget testleri (animasyon sonu, geri al, kaydırma, düzenleme modu), golden
+**Kabul:** Sıralı projede bir iş bitince bulanıklaşıp aşağı iniyor, sıradaki yukarı çıkıyor; geri al sırayı aynen geri getiriyor; atla/beklemede doğru çalışıyor.
+
+### 1.3 Ekler (dosya/fotoğraf)
+Ref: M §3 `attachments`, K X7
+- [ ] 1.3.1 `attachments` tablosu + dosya deposu (`attachments/<id>.<ext>`), sha256
+- [ ] 1.3.2 Kamera, galeri, dosya seçici; fotoğraf otomatik küçültme (ayar); boyut sınırı yok
+- [ ] 1.3.3 Küçük resim ızgarası, tam ekran görüntüleme, harici uygulamada açma, silme (çöp kutusuyla tutarlı)
+- [ ] 1.3.4 Görev, proje, rutin ve rutin adımına ek bağlama
+- [ ] 1.3.5 Testler (depo, küçültme, silme/geri yükleme bütünlüğü)
+**Kabul:** Bir göreve kameradan ve dosyadan ek eklenip görüntülenebiliyor; görev silinip geri yüklenince ek de geri geliyor.
+
+### 1.4 Inbox, hızlı ekleme, toplu içe aktarma
+Ref: D §3.10, E §13, K M1–M2, T1
+- [ ] 1.4.1 Inbox listesi (Projeler sekmesinde üçüncü geçiş) + projeye taşıma
+- [ ] 1.4.2 Hızlı ekleme sayfası: tek satır + çipler (süre çipleri, proje, tarih, öncelik, daha fazla); hedef Inbox/proje
+- [ ] 1.4.3 Plan içe aktarma ayrıştırıcısı (E §13) + %100 test
+- [ ] 1.4.4 Toplu yapıştırma ekranı + önizleme + onay; proje içinde "toplu ekle" girişi
+- [ ] 1.4.5 "AI için istem kopyala" butonu (biçimi anlatan Türkçe istem şablonu, ARB'de)
+- [ ] 1.4.6 Testler (widget + golden)
+**Kabul:** Bir AI'dan alınmış girintili liste yapıştırılınca proje + görevler + alt adımlar + süreler doğru oluşuyor.
+
+### 1.5 Tekrar motoru ve rutinler
+Ref: E §2, §7, M §4, D §3.6, §3.8, K 4.3
+- [ ] 1.5.1 Tekrar motoru (E §2) + %100 test
+- [ ] 1.5.2 `routines`, `routine_steps`, `routine_logs`, `routine_pauses`, `templates` tabloları + repository
+- [ ] 1.5.3 Rutin oluşturma/düzenleme: tür (tekil / zincir / kontrol / spor), kural seçici (tüm tipler), gün dilimi veya kesin saat, süre, proje bağı, devretme, kilitli günde devam, hatırlatma, görsel/ek
+- [ ] 1.5.4 Rutinler listesi (tür ve gün dilimine göre), etkin/pasif
+- [ ] 1.5.5 Rutin yürütücü (zincir): adım adım ekran, elle/otomatik geçiş, atla, süre değiştir, adım ekle (o seferlik)
+- [ ] 1.5.6 Kontrol maddesi davranışı (K X5): ✓ Yaptım / — Gerek yok, ikisi de kapatır, sonuç loglanır
+- [ ] 1.5.7 Duraklatma: ileriye ve geriye dönük (≤ 7 gün sınırı), tek rutin veya tümü
+- [ ] 1.5.8 Seri motoru (E §7) + %100 test; rutin kartında seri rozeti
+- [ ] 1.5.9 Şablonlar: 5 hazır Türkçe şablon (Sabah rutini, Akşam rutini, Haftalık temizlik, Çalışma bloğu, Spor — tam vücut) + "şablon olarak kaydet" (rutin ve proje için)
+- [ ] 1.5.10 Tekrarlı proje işleri (rutin `single` + `project_id`; ör. "her ayın 1'i kira") proje detayında da görünür
+- [ ] 1.5.11 Testler (widget + golden + yürütücü akışı)
+**Kabul:** Tüm tekrar tipleri doğru günlerde görünüyor; zincir yürütücü çalışıyor; geriye dönük duraklatma seriyi bozmuyor.
+
+### 1.6 Spor şablonu
+Ref: K X6, M §4, D §3.6
+- [ ] 1.6.1 Spor rutini türü: adım = hareket; hedef set/tekrar/ağırlık/dinlenme; hareket görseli
+- [ ] 1.6.2 Günlere göre program (`weekday_mask`): "Pazartesi göğüs, Salı sırt…" düzenleyici
+- [ ] 1.6.3 Yürütücüde set girişi + set arası dinlenme sayacı + geçen seferin değerleri
+- [ ] 1.6.4 `workout_set_logs` + hareket başına ilerleme geçmişi (basit liste; grafik Faz 3'te)
+- [ ] 1.6.5 Testler
+**Kabul:** Bugünün programındaki hareketler sırayla setleriyle yürütülüyor ve kaydediliyor.
+
+### 1.7 Bugün ekranı (liste görünümü)
+Ref: E §4, §11, D §3.1–3.2, K 4.4
+- [ ] 1.7.1 Bugün derleyici (E §4) + %100 test
+- [ ] 1.7.2 Bugün ekranı bölümleri (rutinler gün dilimine göre, kontroller, projeler katlanır başlık + girintili işler, Inbox, bugün tamamlananlar); boş bölüm gizli
+- [ ] 1.7.3 Projelerin sıradaki işi otomatik + "Bugün'e ekle" (planned_date) akışı
+- [ ] 1.7.4 Cihaz görünürlüğü filtresi (`visible_on`)
+- [ ] 1.7.5 Gün kapanışı + dünden kalanlar motoru (E §11) + %100 test
+- [ ] 1.7.6 Dünden kalanlar ekranı (Devret / Ertele / Bırak / Hepsini devret)
+- [ ] 1.7.7 Üst şerit iskeleti (tarih, basit "planlanan toplam süre"; tam bütçe Faz 2.1'de; "Şimdi ne yapsam?" butonu yer tutucu → Faz 3.1)
+- [ ] 1.7.8 Testler (widget + golden; 03:59/04:00 gün sınırı senaryoları)
+**Kabul:** Ana ekranda rutinler, kontroller ve her projenin sıradaki işi görünüyor; gün değişince kalanlar ekranı çıkıyor.
+
+### 1.8 Zamanlayıcı ve bildirimi
+Ref: E §8, §15, D §3.5, §4, K 4.6
+- [ ] 1.8.1 Zamanlayıcı motoru (E §8) + %100 test
+- [ ] 1.8.2 `timer_sessions` + tek aktif oturum kuralı (yeni başlatınca öncekini duraklat)
+- [ ] 1.8.3 Zamanlayıcı ekranı + Bugün'deki yapışkan kart + ▶ butonlarının bağlanması (görev, rutin, rutin adımı)
+- [ ] 1.8.4 Sürekli bildirim: geri sayan chronometer, aşımda ileri; Duraklat/Devam · Bitir · +5 dk eylemleri (arka plan işleyici → DB)
+- [ ] 1.8.5 Android 16 Live Update köprüsünün gerçek bildirime bağlanması (0.2.4); eski sürümde düşme
+- [ ] 1.8.6 Süre doldu bildirimi (ses + titreşim, tam ekran değil); hatırlatma çanı (varsayılan açık, 10 dk; ayar)
+- [ ] 1.8.7 Bitir akışı: görevi tamamla? → sıradaki öneri ("Sıradaki: … Başlat?") ; tempo sorusu kancası (Faz 2.3'te etkinleşir)
+- [ ] 1.8.8 Pomodoro modu (ayar; 25/5; tur sayısı)
+- [ ] 1.8.9 Oturum geçmişi ve elle süre ekleme/düzenleme (görev detayında)
+- [ ] 1.8.10 Dayanıklılık: uygulama açılışında ve `BOOT_COMPLETED`'da açık oturumun bildirim/zamanlanmış uyarılarının yeniden kurulması
+- [ ] 1.8.11 Rahatsız Etme seçeneği (varsayılan kapalı; izin akışı)
+- [ ] 1.8.12 Bildirim izin akışı (ilk zamanlayıcıda, açıklamalı ekran); izin reddinde uygulama içi uyarı şeridi
+- [ ] 1.8.13 Patrol testleri: başlat → uygulamayı kapat → bildirimden duraklat → aç → süre doğru; aşım; +5; yeniden başlatma simülasyonu
+**Kabul:** Zamanlayıcı bildirimde canlı akıyor, eylemler uygulama kapalıyken çalışıyor, uygulama/telefon yeniden açılınca süre doğru.
+
+### 1.9 Çöp kutusu, arama, geçmiş
+Ref: D §3.13, K J4–J5, C10
+- [ ] 1.9.1 Çöp kutusu ekranı (geri yükle / kalıcı sil / boşalt) + 30 gün otomatik temizlik işi
+- [ ] 1.9.2 Global "Geri al" kapsamı: silme, tamamlama, taşıma, erteleme
+- [ ] 1.9.3 Arama: tüm görev/proje/rutin/not metinleri (Türkçe büyük-küçük harf ve İ/ı duyarlı eşleme)
+- [ ] 1.9.4 Hızlı filtreler (durum, süre ≤ X, bağlam, öncelik, son tarih)
+- [ ] 1.9.5 Geçmiş (Logbook): tarih gruplu tamamlananlar
+- [ ] 1.9.6 Testler
+**Kabul:** "istanbul" araması "İstanbul"u buluyor; silinen her şey 30 gün geri yüklenebiliyor.
+
+### 1.10 İlk açılış, örnek veri, Samsung rehberi
+Ref: D §3.13, K J3, §3
+- [ ] 1.10.1 3 ekranlık tanıtım
+- [ ] 1.10.2 Örnek veri (2 proje — biri sıralı biri serbest, 3 rutin — biri kontrol biri spor, Inbox işleri) + "örnek verileri sil" (tek tuş, `app_meta.sample_data_ids`)
+- [ ] 1.10.3 Samsung pil optimizasyonu rehberi ekranı (adım adım, ayarları açan kısayollarla)
+- [ ] 1.10.4 Testler
+**Kabul:** Temiz kurulumda tanıtım → örnek verilerle dolu Bugün ekranı; örnekler tek tuşla siliniyor.
+
+### 1.11 Yedekleme ve dışa aktarma
+Ref: M §10, K P2–P5
+- [ ] 1.11.1 Tam yedek zip (manifest + tablolar + ekler) dışa aktarma
+- [ ] 1.11.2 İçe aktarma: doğrulama, eski şema dönüştürme, "tam değiştir" / "birleştir" seçenekleri
+- [ ] 1.11.3 Otomatik günlük yedek (son 14), yedek klasörü seçimi
+- [ ] 1.11.4 CSV dışa aktarma (görevler, oturumlar, rutin logları)
+- [ ] 1.11.5 Hata günlüğü görüntüleyici ve dışa aktarma
+- [ ] 1.11.6 Migration öncesi otomatik yedek
+- [ ] 1.11.7 Testler: yedek → sil → geri yükle → tüm tablolar ve ekler birebir aynı (gidiş-dönüş testi)
+**Kabul:** Gidiş-dönüş testi geçiyor; telefondan alınan yedek tablete aktarılabiliyor.
+
+**→ Faz 1 sonu:** `flutter build apk --release` + `docs/manual_checks/faz-1.md`.
+
+---
+
+## Faz 2 — Planlama
+
+### 2.1 Günlük süre bütçesi
+Ref: E §5, D §3.1, K X2
+- [ ] 2.1.1 Bütçe motoru (E §5) + %100 test
+- [ ] 2.1.2 Ayarlar: haftanın her günü kullanılabilir süre; uyanık aralığı modu (isteğe bağlı)
+- [ ] 2.1.3 `day_plans` + "bugün sadece X saatim var" tek seferlik değiştirme
+- [ ] 2.1.4 Bugün üst şeridi: Kullanılabilir · Rutinler · İşler · Boşta; Kalan zaman · Kalan iş; aşırı planlama uyarısı; ayrıntı sayfası
+- [ ] 2.1.5 Testler (kontrol maddesinin iki butonunun eşit etkisi dahil)
+**Kabul:** Rutin ve iş süreleri toplanıyor, bitirdikçe kalan düşüyor, aşımda kırmızı uyarı.
+
+### 2.2 Kilitli günler
+Ref: K X4, E §2, §6, M §5
+- [ ] 2.2.1 `locked_days` + motor entegrasyonları (tekrar, tempo, bütçe, seri, bildirim)
+- [ ] 2.2.2 Kilitleme arayüzü (takvimden uzun basma ve ayarlardan): tam/kısmi gün, aralık, not, geriye dönük ≤ 7 gün
+- [ ] 2.2.3 Rutin başına "kilitli günde de devam"
+- [ ] 2.2.4 Proje bitiş tarihi kilitli güne denk gelirse uyarı
+- [ ] 2.2.5 Testler
+**Kabul:** 3 günlük tatil kilitlenince o günlerde rutinler yok, seri bozulmuyor, tempo kalan günlere dağılıyor.
+
+### 2.3 Tempo hedefleri
+Ref: E §6, K X3
+- [ ] 2.3.1 Tempo motoru (E §6) + %100 test
+- [ ] 2.3.2 `progress_logs`; proje ve görevde hedef girişi (birim: hazır liste — sayfa, soru, bölüm, video, ünite, km, adet — + serbest)
+- [ ] 2.3.3 İlerleme girişi: zamanlayıcı bitince "Kaç [birim]?" + elle giriş
+- [ ] 2.3.4 Bugün'de proje başlığı altında "Bugün: 3 sayfa (1/3)"; durum rozetleri (önde/yolunda/geride/gecikmiş)
+- [ ] 2.3.5 Birim başına süre öğrenme → bütçe ve öneri motoruna süre tahmini
+- [ ] 2.3.6 Testler
+**Kabul:** "30 sayfa, 10 gün" → günde 3 sayfa; 2 gün kilitlenince günde 4; ilerleme girince kota güncelleniyor.
+
+### 2.4 Takvim sekmesi
+Ref: D §3.7
+- [ ] 2.4.1 Ay görünümü: bitiş noktaları, kilitli gün deseni, hatırlatma işaretleri, bütçe doluluk mini çubuğu
+- [ ] 2.4.2 Hafta görünümü
+- [ ] 2.4.3 Seçili gün paneli (bitişler + kalan gün + günlük kota, planlanan görevler, rutin özeti)
+- [ ] 2.4.4 Takvimden görev planlama (göreve gün atama) ve hatırlatma ekleme
+- [ ] 2.4.5 Tablet bölünmüş görünüm
+- [ ] 2.4.6 Testler (widget + golden)
+**Kabul:** Takvimde her projenin bitişi ve kalan günü görünüyor; günler kilitlenebiliyor.
+
+### 2.5 Zaman çizelgesi görünümü
+Ref: D §3.1
+- [ ] 2.5.1 Zaman çizelgesi yerleşim hesaplayıcısı (saf Dart: sabit saatli bloklar + "şimdi"den akan diğerleri + bitiş saati tahmini) + %100 test
+- [ ] 2.5.2 Bugün'de Liste | Zaman çizelgesi geçişi (seçim hatırlanır); tablette yan yana
+- [ ] 2.5.3 Testler (golden)
+**Kabul:** Zaman çizelgesi kesin saatli rutinleri doğru saatte, diğer işleri sırayla gösteriyor ve "tüm işler ~HH:MM'de biter" yazıyor.
+
+### 2.6 Planlama akışı ve bildirimler
+Ref: E §15, D §3.3, §4, K F7, G5, I1–I3
+- [ ] 2.6.1 Bildirim planlayıcı motoru (E §15) + %100 test
+- [ ] 2.6.2 Bildirim katmanı: planı mevcut zamanlanmışlarla karşılaştırıp fark kadar kurma/silme; kanallar
+- [ ] 2.6.3 Günü planla ekranı (D §3.3) + `planned_at`
+- [ ] 2.6.4 Akşam planlama (21:00) ve koşullu sabah planlama (08:00) bildirimleri
+- [ ] 2.6.5 Kalan süre özeti bildirimi (17:00)
+- [ ] 2.6.6 Hatırlatıcılar: görev saati, son tarihten X önce, rutin başlangıcı
+- [ ] 2.6.7 Sessiz saatler
+- [ ] 2.6.8 Bildirim ayarları grubu (saatler, aç/kapa)
+- [ ] 2.6.9 Patrol: planlama bildirimine dokununca planlama ekranı açılıyor; akşam planlanınca sabah bildirimi gelmiyor
+**Kabul:** Günde varsayılan 2 bildirim (planlama + kalan süre), saatler ayarlanabilir, sessiz saatlere uyuluyor.
+
+### 2.7 Haftalık değerlendirme
+Ref: K L4
+- [ ] 2.7.1 Haftalık değerlendirme ekranı (geçen hafta özeti + gelecek hafta bitişleri + not)
+- [ ] 2.7.2 Pazar 20:00 bildirimi (ayar)
+- [ ] 2.7.3 Testler
+
+**→ Faz 2 sonu:** release APK + `docs/manual_checks/faz-2.md`.
+
+---
+
+## Faz 3 — Akıl ve ölçüm
+
+### 3.1 "Şimdi ne yapsam?"
+Ref: E §10, D §3.4, K 4.5
+- [ ] 3.1.1 Öneri motoru (E §10) + %100 test
+- [ ] 3.1.2 `suggestion_snoozes`
+- [ ] 3.1.3 Öneri sayfası akışı (süre → enerji → kart; Başla / Başka öner / Bugün değil; "neden" etiketleri)
+- [ ] 3.1.4 Sığmayan iş için "alt adımlara böl" yönlendirmesi
+- [ ] 3.1.5 Bugün üst şeridindeki butonun bağlanması; derin bağlantı `taskflow://suggest`
+- [ ] 3.1.6 Testler
+**Kabul:** 15 dk seçilince 15 dk'yı aşan iş hiç önerilmiyor; tempo gerisindeki proje öne çıkıyor; "neden" etiketleri doğru.
+
+### 3.2 Boşta dürtmesi
+- [ ] 3.2.1 Opsiyonel dürtme bildirimi (varsayılan kapalı; eşik 2 sa; sessiz saat ve kilitli gün uyumlu) + test
+
+### 3.3 İstatistik — ilk paket
+Ref: D §3.11, K L1, L5
+- [ ] 3.3.1 İstatistik toplama katmanı (saf Dart sorgu sonuçları üzerinde hesap) + %100 test
+- [ ] 3.3.2 Genel: tamamlanan sayısı, odak süresi, bütçe kullanımı (planlanan vs kullanılan)
+- [ ] 3.3.3 Projeler: proje başına süre, tempo grafiği (beklenen vs gerçek)
+- [ ] 3.3.4 Zaman: tahmin vs gerçek (doğruluk %)
+- [ ] 3.3.5 Rutinler: tamamlanma oranı, seriler
+- [ ] 3.3.6 Aralık (gün/hafta/ay/tümü) ve proje filtresi
+- [ ] 3.3.7 Spor: hareket başına ilerleme grafiği
+- [ ] 3.3.8 Testler (golden)
+
+### 3.4 İstatistik — ek paket
+- [ ] 3.4.1 Saat ısı haritası
+- [ ] 3.4.2 Haftalık özet raporu
+- [ ] 3.4.3 Erteleme sayısı
+- [ ] 3.4.4 Kontrol maddesi sıklığı ("3 günde bir")
+- [ ] 3.4.5 CSV'ye istatistik dışa aktarma
+- [ ] 3.4.6 Testler
+
+### 3.5 Oyunlaştırma ve kutlamalar
+Ref: E §14, K L3, K4
+- [ ] 3.5.1 Oyunlaştırma motoru (E §14) + %100 test; geri alınan işlemin puanı geri alma
+- [ ] 3.5.2 Seviye ayarı (Kapalı / Hafif / Orta / Ağır; varsayılan Hafif)
+- [ ] 3.5.3 Hafif: seri rozetleri, rozet ekranı
+- [ ] 3.5.4 Orta: XP çubuğu, seviye
+- [ ] 3.5.5 Ağır: puan bakiyesi, ödül dükkânı (kendi ödüllerini tanımla/satın al), karakter seviyesi göstergesi
+- [ ] 3.5.6 Konfeti (proje bitince) ve küçük kutlama animasyonları (ayar)
+- [ ] 3.5.7 Testler
+
+### 3.6 Hızlı ayarlar kutucukları
+Ref: D §4, K O2
+- [ ] 3.6.1 Kotlin `TileService`: "Şimdi ne yapsam?" kutucuğu (derin bağlantı)
+- [ ] 3.6.2 Zamanlayıcı kutucuğu (durum gösterir, duraklat/devam; çalışmıyorsa son görevi öner)
+- [ ] 3.6.3 Patrol testleri
+
+**→ Faz 3 sonu:** release APK + `docs/manual_checks/faz-3.md`.
+
+---
+
+## Faz 4 — Görünüm, widget, tablet
+
+### 4.1 Tema motoru — 12 ön ayar
+Ref: D §6, K 4.8
+- [ ] 4.1.1 Token sisteminin tamamlanması (renk, font, ölçek, köşe, yoğunluk, kenarlık, gölge, liste stili, ikon stili, palet, animasyon eğrisi)
+- [ ] 4.1.2 12 ön ayarın açık + koyu tanımları
+- [ ] 4.1.3 Yerleşim varyantları (düz liste / kart / kapsül; ikon stili) bileşenlere bağlanması
+- [ ] 4.1.4 AMOLED siyah, dinamik renk, vurgu rengi, font ve yoğunluk geçersiz kılmaları
+- [ ] 4.1.5 Testler (her ön ayar için golden)
+
+### 4.2 Tema galerisi ve ekran görüntüleri
+- [ ] 4.2.1 Tema galerisi ekranı (örnek verilerle canlı önizleme, dokun → uygula)
+- [ ] 4.2.2 Golden'lardan `docs/screenshots/presets/<ön ayar>_<ekran>_<açık|koyu>.png` üretimi (`tool/export_screenshots.ps1`)
+- [ ] 4.2.3 RAPOR'da: ekran görüntülerinin yolu + Furkan'ın seçimi için not (denetçi seçimi K §7'ye işler)
+
+### 4.3 Ayarlar ekranının tamamlanması
+Ref: D §5, K X9
+- [ ] 4.3.1 Tüm ayar gruplarının kayıt defterinde eksiksiz olduğunun testi (D §5 tablosuyla karşılaştırma)
+- [ ] 4.3.2 Açıklamalar, arama iyileştirme (eş anlamlılar), "tüm ayarları varsayılana dön"
+- [ ] 4.3.3 Ayarları ayrıca dışa/içe aktarma (yedekten bağımsız)
+
+### 4.4 Ana ekran widget'ları
+Ref: D §4, K O1
+- [ ] 4.4.1 `home_widget` altyapısı + Kotlin sağlayıcılar + tema renk uyumu
+- [ ] 4.4.2 Şimdi ne yapsam? widget'ı
+- [ ] 4.4.3 Çalışan zamanlayıcı widget'ı (canlı süre; duraklat/bitir)
+- [ ] 4.4.4 Süre bütçesi widget'ı
+- [ ] 4.4.5 Bugün listesi widget'ı (kaydırılabilir; ✓ ile tamamlama arka planda)
+- [ ] 4.4.6 Tempo kartı widget'ı
+- [ ] 4.4.7 Rutin ilerlemesi widget'ı
+- [ ] 4.4.8 Veri değişince widget güncelleme; Patrol testleri (derin bağlantılar)
+
+### 4.5 Tablet düzeni
+Ref: D §2.2
+- [ ] 4.5.1 Kırılım noktaları (600/840 dp), NavigationRail, iki panel liste/detay
+- [ ] 4.5.2 Yatay mod; Bugün liste + zaman çizelgesi yan yana; takvim bölünmüş
+- [ ] 4.5.3 Golden testleri (tablet dikey/yatay)
+
+### 4.6 Paylaş ile Inbox'a ekleme
+- [ ] 4.6.1 Android paylaşım hedefi (metin, URL, görsel → Inbox görevi + ek)
+- [ ] 4.6.2 Testler
+
+### 4.7 Erişilebilirlik
+Ref: D §9
+- [ ] 4.7.1 Semantik etiket denetimi (otomatik test: tüm dokunulabilirlerde etiket)
+- [ ] 4.7.2 Metin ölçeği 1.0/1.5/2.0 golden'ları; taşma olmaması
+- [ ] 4.7.3 Dokunma alanı ≥ 48 dp testi
+
+**→ Faz 4 sonu:** release APK + `docs/manual_checks/faz-4.md` (tema seçimi dahil).
+
+---
+
+## Faz 5 — Windows
+
+### 5.1 Masaüstü temel
+- [ ] 5.1.1 Windows derlemesi; pencere boyutu/konumu hatırlama; minimum boyut
+- [ ] 5.1.2 Masaüstü yerleşimi (geniş iki/üç panel), fare üzerine gelme durumları, sağ tık menüleri
+- [ ] 5.1.3 Cihaz sınıfı = masaüstü; `visible_on` filtresi (spor gizli)
+- [ ] 5.1.4 Windows'ta veritabanı ve ek klasörü konumları; yedekten içe aktarma ile telefondan veri taşıma
+- [ ] 5.1.5 Golden testleri (masaüstü)
+
+### 5.2 Klavye
+- [ ] 5.2.1 Kısayollar (D §7) + kısayol yardım penceresi
+- [ ] 5.2.2 Komut çubuğu (Ctrl+K): ara, git, başlat, ekle
+- [ ] 5.2.3 Testler
+
+### 5.3 Sistem entegrasyonu
+- [ ] 5.3.1 Sistem tepsisi (zamanlayıcı süresi, menü)
+- [ ] 5.3.2 Global kısayol ile hızlı ekleme penceresi
+- [ ] 5.3.3 Windows bildirimleri (hatırlatıcılar, süre doldu, planlama, kalan süre)
+- [ ] 5.3.4 Başlangıçta açılma (ayar)
+- [ ] 5.3.5 Testler
+
+**→ Faz 5 sonu:** Windows kurulum paketi/çalıştırılabilir + `docs/manual_checks/faz-5.md`.
+
+---
+
+## Faz 6 — Senkron
+> Ön koşul: K §7'deki açık konu. Kısıt: bulut istenmiyor → yerel ağ / kendi cihazlar öncelikli.
+
+### 6.0 Karar
+- [ ] 6.0.1 Seçenek analizi belgesi (`docs/SYNC_OPTIONS.md`): ör. (a) ev ağında PC'nin merkez olduğu senkron, (b) cihazlar arası doğrudan yerel ağ eşleşmesi, (c) Syncthing ile dosya tabanlı senkron, (d) kendi sunucunda barındırılan bir sync motoru — her biri için güvenlik, çevrimdışı davranış, karmaşıklık
+- [ ] 6.0.2 RAPOR → denetçi + Furkan kararı → K'ye işlenir; 6.1+ adımları karara göre bu belgeye yazılır
+
+### 6.1+ Uygulama (karar sonrası detaylandırılır)
+- [ ] 6.1.1 Senkron protokolü + alan bazlı LWW (M §9) + `local_only`/`ui_state`/cihaz ayarlarının dışlanması
+- [ ] 6.1.2 Ek dosyaların hash ile eşitlenmesi
+- [ ] 6.1.3 Cihazlar arası çalışan zamanlayıcı
+- [ ] 6.1.4 Eşleştirme/güvenlik (yalnız kendi cihazların)
+- [ ] 6.1.5 Çakışma ve kesinti testleri (iki cihaz simülasyonu)
+
+---
+
+## Faz 7 — Genişleme
+- [ ] 7.1 Web: kullanım senaryosunu sor (K §7) → çevrimdışı PWA (Drift WASM, service worker), yedekten veri alma
+- [ ] 7.2 Türkçe doğal dil girişi ("yarın 15:00 tez literatür 30dk") — ayrıştırıcı %100 testli
+- [ ] 7.3 Sesle ekleme — yalnız cihaz içi tanıma; çevrimdışı kullanılamıyorsa özellik kapalı kalır
+- [ ] 7.4 Uygulama kilidi (PIN / biyometrik)
+- [ ] 7.5 Akıllı saat (Wear OS) değerlendirmesi ve uygulaması
+- [ ] 7.6 IDEAS.md'den Furkan'ın seçtikleri (Kanban, Gantt, doküman editörü, OKR, ortam sesleri, yerel AI)
