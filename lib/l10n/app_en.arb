@@ -1,7 +1,6 @@
 {
   "@@locale": "en",
   "appTitle": "task_flow",
-  "skeletonHomeMessage": "task_flow is getting ready…",
   "settingsGroupAppearance": "Appearance",
   "settingsGroupToday": "Today screen",
   "settingsGroupTasks": "Tasks",
@@ -28,5 +27,15 @@
   "settingTimeDayStartTitle": "Day start",
   "settingTimeDayStartDescription": "The new day starts at this time; earlier hours still belong to the previous day",
   "settingTasksDefaultDurationTitle": "Default duration",
-  "settingTasksDefaultDurationDescription": "Used for tasks without a duration"
+  "settingTasksDefaultDurationDescription": "Used for tasks without a duration",
+  "tabToday": "Today",
+  "tabCalendar": "Calendar",
+  "tabProjects": "Projects",
+  "tabStats": "Statistics",
+  "tabSettings": "Settings",
+  "placeholderComingSoon": "This screen arrives in a later step.",
+  "screenTimerTitle": "Timer",
+  "screenSuggestTitle": "What now?",
+  "screenTaskTitle": "Task",
+  "addButtonLabel": "Add"
 }

@@ -4,10 +4,6 @@
   "@appTitle": {
     "description": "Application name shown in the task switcher and window title."
   },
-  "skeletonHomeMessage": "task_flow hazırlanıyor…",
-  "@skeletonHomeMessage": {
-    "description": "Temporary home screen text until the navigation shell (ROADMAP 0.3.8) exists."
-  },
   "settingsGroupAppearance": "Görünüm",
   "@settingsGroupAppearance": {
     "description": "Settings group title."
@@ -115,5 +111,45 @@
   "settingTasksDefaultDurationDescription": "Süresi girilmeyen görevlerde kullanılır",
   "@settingTasksDefaultDurationDescription": {
     "description": "Setting description."
+  },
+  "tabToday": "Bugün",
+  "@tabToday": {
+    "description": "Bottom tab / navigation rail label."
+  },
+  "tabCalendar": "Takvim",
+  "@tabCalendar": {
+    "description": "Bottom tab / navigation rail label."
+  },
+  "tabProjects": "Projeler",
+  "@tabProjects": {
+    "description": "Bottom tab / navigation rail label."
+  },
+  "tabStats": "İstatistik",
+  "@tabStats": {
+    "description": "Bottom tab / navigation rail label."
+  },
+  "tabSettings": "Ayarlar",
+  "@tabSettings": {
+    "description": "Bottom tab / navigation rail label."
+  },
+  "placeholderComingSoon": "Bu ekran sonraki aşamalarda gelecek.",
+  "@placeholderComingSoon": {
+    "description": "Text on screens that are not built yet."
+  },
+  "screenTimerTitle": "Zamanlayıcı",
+  "@screenTimerTitle": {
+    "description": "Title of the timer screen."
+  },
+  "screenSuggestTitle": "Şimdi ne yapsam?",
+  "@screenSuggestTitle": {
+    "description": "Title of the suggestion screen."
+  },
+  "screenTaskTitle": "Görev",
+  "@screenTaskTitle": {
+    "description": "Title of the task detail screen."
+  },
+  "addButtonLabel": "Ekle",
+  "@addButtonLabel": {
+    "description": "Accessibility label of the floating add button."
   }
 }

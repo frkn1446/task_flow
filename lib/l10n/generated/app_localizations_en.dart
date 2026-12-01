@@ -13,9 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'task_flow';
 
   @override
-  String get skeletonHomeMessage => 'task_flow is getting ready…';
-
-  @override
   String get settingsGroupAppearance => 'Appearance';
 
   @override
@@ -98,4 +95,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingTasksDefaultDurationDescription =>
       'Used for tasks without a duration';
+
+  @override
+  String get tabToday => 'Today';
+
+  @override
+  String get tabCalendar => 'Calendar';
+
+  @override
+  String get tabProjects => 'Projects';
+
+  @override
+  String get tabStats => 'Statistics';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get placeholderComingSoon => 'This screen arrives in a later step.';
+
+  @override
+  String get screenTimerTitle => 'Timer';
+
+  @override
+  String get screenSuggestTitle => 'What now?';
+
+  @override
+  String get screenTaskTitle => 'Task';
+
+  @override
+  String get addButtonLabel => 'Add';
 }

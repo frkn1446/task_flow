@@ -1,3 +1,89 @@
-/// go_router configuration with a StatefulShellRoute for the five tabs and
-/// the `taskflow://` deep-link scheme (DESIGN §2). Implemented in ROADMAP 0.3.8.
-library;
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:task_flow/app/shell/app_tab.dart';
+import 'package:task_flow/app/shell/shell.dart';
+import 'package:task_flow/core/logging/logging.dart';
+import 'package:task_flow/core/widgets/placeholder_screen.dart';
+import 'package:task_flow/l10n/generated/app_localizations.dart';
+
+part 'router.g.dart';
+
+/// Custom URL scheme of the app (DESIGN §2.1): `taskflow://timer`,
+/// `taskflow://suggest`, `taskflow://task/<id>`.
+const deepLinkScheme = 'taskflow';
+
+/// Maps an incoming `taskflow://…` link to an in-app location, or `null`
+/// for ordinary locations that need no change. `taskflow://timer` and
+/// `taskflow:///timer` both become `/timer`.
+String? deepLinkLocation(Uri uri) {
+  if (uri.scheme != deepLinkScheme) return null;
+  final segments = [
+    if (uri.host.isNotEmpty) uri.host,
+    ...uri.pathSegments.where((s) => s.isNotEmpty),
+  ];
+  final path = '/${segments.join('/')}';
+  return uri.hasQuery ? '$path?${uri.query}' : path;
+}
+
+/// Builds the app router: five tabs inside a [StatefulShellRoute] (each tab
+/// keeps its own navigation stack) plus the deep-link destinations.
+GoRouter buildRouter({
+  String initialLocation = '/today',
+  VoidCallback? onAdd,
+  AppLogger? logger,
+}) {
+  return GoRouter(
+    initialLocation: initialLocation,
+    redirect: (context, state) => deepLinkLocation(state.uri),
+    onException: (context, state, router) {
+      logger?.warning('router', 'Unknown location ${state.uri}; going home');
+      router.go(AppTab.today.path);
+    },
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) =>
+            AppShell(navigationShell: shell, onAdd: onAdd),
+        branches: [
+          for (final tab in AppTab.values)
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: tab.path,
+                  builder: (context, state) => PlaceholderScreen(
+                    title: tab.label(AppLocalizations.of(context)),
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+      GoRoute(
+        path: '/timer',
+        builder: (context, state) =>
+            _detailScreen(AppLocalizations.of(context).screenTimerTitle),
+      ),
+      GoRoute(
+        path: '/suggest',
+        builder: (context, state) =>
+            _detailScreen(AppLocalizations.of(context).screenSuggestTitle),
+      ),
+      GoRoute(
+        path: '/task/:id',
+        builder: (context, state) =>
+            _detailScreen(AppLocalizations.of(context).screenTaskTitle),
+      ),
+    ],
+  );
+}
+
+Widget _detailScreen(String title) =>
+    Scaffold(body: PlaceholderScreen(title: title));
+
+/// The app router. `keepAlive` so tab stacks survive rebuilds of the app.
+@Riverpod(keepAlive: true)
+GoRouter appRouter(Ref ref) {
+  final router = buildRouter(logger: ref.watch(appLoggerProvider));
+  ref.onDispose(router.dispose);
+  return router;
+}

@@ -8,9 +8,7 @@ import 'package:task_flow/core/theme/theme.dart';
 import '../support/harness.dart';
 
 void main() {
-  testWidgets('app starts in Turkish and shows the skeleton home', (
-    tester,
-  ) async {
+  testWidgets('app starts in Turkish on the Bugün tab', (tester) async {
     final harness = AppHarness(tester);
     await tester.pumpWidget(
       ProviderScope(overrides: harness.overrides(), child: const TaskFlowApp()),
@@ -18,7 +16,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(Scaffold), findsOneWidget);
-    expect(find.text('task_flow hazırlanıyor…'), findsOneWidget);
+    expect(find.text('Bugün'), findsWidgets);
 
     final context = tester.element(find.byType(Scaffold));
     expect(Localizations.localeOf(context), const Locale('tr'));

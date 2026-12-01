@@ -1,22 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
+import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
-/// Root widget: MaterialApp, theme and localization wiring (DESIGN §1.1).
-///
-/// The theme (chosen theme, light/dark/system) comes from the settings
-/// through the theme providers. The router (ROADMAP 0.3.8) replaces the
-/// placeholder home.
+/// Root widget: MaterialApp.router, theme and localization wiring
+/// (DESIGN §1.1). The theme (chosen theme, light/dark/system) comes from the
+/// settings through the theme providers.
 class TaskFlowApp extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      routerConfig: ref.watch(appRouterProvider),
       theme: ref.watch(lightThemeDataProvider),
       darkTheme: ref.watch(darkThemeDataProvider),
       themeMode: ref.watch(selectedThemeModeProvider),
@@ -30,20 +30,6 @@ class TaskFlowApp extends ConsumerWidget {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      home: const _SkeletonHome(),
-    );
-  }
-}
-
-class _SkeletonHome extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(AppLocalizations.of(context).skeletonHomeMessage),
-      ),
     );
   }
 }

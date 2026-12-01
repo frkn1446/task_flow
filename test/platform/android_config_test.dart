@@ -14,6 +14,12 @@ void main() {
     return int.parse(match![1]!);
   }
 
+  test('the taskflow:// deep link scheme is registered (DESIGN 2.1)', () {
+    expect(manifest, contains('android:scheme="taskflow"'));
+    expect(manifest, contains('android.intent.action.VIEW'));
+    expect(manifest, contains('android.intent.category.BROWSABLE'));
+  });
+
   test('minSdk is 31 (Android 12)', () {
     expect(sdk('minSdk'), 31);
   });

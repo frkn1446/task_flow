@@ -13,9 +13,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTitle => 'task_flow';
 
   @override
-  String get skeletonHomeMessage => 'task_flow hazırlanıyor…';
-
-  @override
   String get settingsGroupAppearance => 'Görünüm';
 
   @override
@@ -97,4 +94,34 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingTasksDefaultDurationDescription =>
       'Süresi girilmeyen görevlerde kullanılır';
+
+  @override
+  String get tabToday => 'Bugün';
+
+  @override
+  String get tabCalendar => 'Takvim';
+
+  @override
+  String get tabProjects => 'Projeler';
+
+  @override
+  String get tabStats => 'İstatistik';
+
+  @override
+  String get tabSettings => 'Ayarlar';
+
+  @override
+  String get placeholderComingSoon => 'Bu ekran sonraki aşamalarda gelecek.';
+
+  @override
+  String get screenTimerTitle => 'Zamanlayıcı';
+
+  @override
+  String get screenSuggestTitle => 'Şimdi ne yapsam?';
+
+  @override
+  String get screenTaskTitle => 'Görev';
+
+  @override
+  String get addButtonLabel => 'Ekle';
 }

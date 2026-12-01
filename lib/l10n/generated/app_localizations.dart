@@ -104,12 +104,6 @@ abstract class AppLocalizations {
   /// **'task_flow'**
   String get appTitle;
 
-  /// Temporary home screen text until the navigation shell (ROADMAP 0.3.8) exists.
-  ///
-  /// In tr, this message translates to:
-  /// **'task_flow hazırlanıyor…'**
-  String get skeletonHomeMessage;
-
   /// Settings group title.
   ///
   /// In tr, this message translates to:
@@ -271,6 +265,66 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Süresi girilmeyen görevlerde kullanılır'**
   String get settingTasksDefaultDurationDescription;
+
+  /// Bottom tab / navigation rail label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get tabToday;
+
+  /// Bottom tab / navigation rail label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim'**
+  String get tabCalendar;
+
+  /// Bottom tab / navigation rail label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projeler'**
+  String get tabProjects;
+
+  /// Bottom tab / navigation rail label.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstatistik'**
+  String get tabStats;
+
+  /// Bottom tab / navigation rail label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get tabSettings;
+
+  /// Text on screens that are not built yet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ekran sonraki aşamalarda gelecek.'**
+  String get placeholderComingSoon;
+
+  /// Title of the timer screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcı'**
+  String get screenTimerTitle;
+
+  /// Title of the suggestion screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi ne yapsam?'**
+  String get screenSuggestTitle;
+
+  /// Title of the task detail screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev'**
+  String get screenTaskTitle;
+
+  /// Accessibility label of the floating add button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get addButtonLabel;
 }
 
 class _AppLocalizationsDelegate
