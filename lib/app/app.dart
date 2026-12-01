@@ -1,19 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
+import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Root widget: MaterialApp, theme and localization wiring (DESIGN §1.1).
 ///
-/// The router (ROADMAP 0.3.8) and theme engine (0.3.9) replace the
-/// placeholder home later.
-class TaskFlowApp extends StatelessWidget {
+/// The theme (chosen theme, light/dark/system) comes from the settings
+/// through the theme providers. The router (ROADMAP 0.3.8) replaces the
+/// placeholder home.
+class TaskFlowApp extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      theme: ref.watch(lightThemeDataProvider),
+      darkTheme: ref.watch(darkThemeDataProvider),
+      themeMode: ref.watch(selectedThemeModeProvider),
       locale: appLocale,
       supportedLocales: AppLocalizations.supportedLocales,
       // material_ui ships its own Material/Cupertino/Widgets localizations;

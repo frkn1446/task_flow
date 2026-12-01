@@ -1,20 +1,28 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:task_flow/app/app.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/core/clock/clock.dart';
+import 'package:task_flow/core/db/db.dart';
+import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/core/logging/logging.dart';
+import 'package:task_flow/core/platform/platform.dart';
+import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/fonts.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  const clock = SystemClock();
+
   final support = await getApplicationSupportDirectory();
   final logger = FileLogger(
     directory: Directory('${support.path}${Platform.pathSeparator}logs'),
-    clock: const SystemClock(),
+    clock: clock,
   );
   await logger.init();
   installGlobalErrorHandlers(logger);
@@ -22,10 +30,43 @@ Future<void> main() async {
 
   await initializeAppLocale();
   registerFontLicenses();
+
+  final db = openAppDatabase();
+  final identity = await ensureDeviceIdentity(
+    store: AppMetaStore(db),
+    ids: UuidV7Generator(clock),
+    deviceClass: _detectDeviceClass(),
+  );
+  logger.info(
+    'app',
+    'Device ${identity.id} (${identity.deviceClass.storageName})',
+  );
+  // Read stored settings before the first frame so the chosen theme is
+  // applied from the start.
+  final initialSettings = await SettingsStore(db, clock, logger).loadRaw();
+
   runApp(
     ProviderScope(
-      overrides: [appLoggerProvider.overrideWithValue(logger)],
+      overrides: [
+        appLoggerProvider.overrideWithValue(logger),
+        appDatabaseProvider.overrideWithValue(db),
+        initialSettingsProvider.overrideWithValue(initialSettings),
+      ],
       child: const TaskFlowApp(),
     ),
+  );
+}
+
+DeviceClass _detectDeviceClass() {
+  final view = PlatformDispatcher.instance.views.first;
+  final logicalSize = view.physicalSize / view.devicePixelRatio;
+  return detectDeviceClass(
+    shortestSideDp: logicalSize.shortestSide,
+    isDesktopPlatform: switch (defaultTargetPlatform) {
+      TargetPlatform.windows ||
+      TargetPlatform.linux ||
+      TargetPlatform.macOS => true,
+      _ => false,
+    },
   );
 }
