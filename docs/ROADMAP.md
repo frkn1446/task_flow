@@ -39,7 +39,7 @@ Ref: D §1, M §1–2, §7, E §0–1, §12
 - [x] 0.3.1 `Clock`, `FixedClock`, `LogicalDate`, süre formatlayıcı (`1 sa 40 dk`) + testler
 - [x] 0.3.2 Mantıksal gün motoru (E §1) + testler
 - [x] 0.3.3 UUID v7 üretici, kesirli sıra anahtarı (E §12) + testler
-- [ ] 0.3.4 Drift veritabanı: `SyncColumns` mixin, `app_meta`, `settings`, `ui_state` tabloları; cihaz kimliği ve cihaz sınıfı tespiti (telefon/tablet: en kısa kenar ≥ 600 dp → tablet)
+- [x] 0.3.4 Drift veritabanı: `SyncColumns` mixin, `app_meta`, `settings`, `ui_state` tabloları; cihaz kimliği ve cihaz sınıfı tespiti (telefon/tablet: en kısa kenar ≥ 600 dp → tablet)
 - [ ] 0.3.5 Migration altyapısı + şema dışa aktarma (`drift_dev schema dump`) + migration test iskeleti
 - [ ] 0.3.6 Ayar kayıt defteri (anahtar, tip, varsayılan, kapsam, grup, ARB anahtarı) + ayar deposu (varsayılandan farklıysa yaz) + Riverpod sağlayıcıları + testler
 - [ ] 0.3.7 Yerel günlük (dosyaya, 7 gün döner) + global hata yakalama
