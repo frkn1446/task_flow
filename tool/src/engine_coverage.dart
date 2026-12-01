@@ -51,7 +51,7 @@ final _nonCode = RegExp(r'^\s*((library|import|export|part)\b[^;]*;)?\s*$');
 bool hasExecutableCode(String source) =>
     stripDartComments(source).split('\n').any((l) => !_nonCode.hasMatch(l));
 
-/// Problems that break the 100% engine coverage rule (CLAUDE.md §5).
+/// Problems that break the 100% engine coverage rule (working guide §5).
 ///
 /// [engineSources] maps every file under `lib/core/engines/` to its content.
 /// Files that never appear in the report count as untested, unless they hold

@@ -9,7 +9,8 @@ import 'package:task_flow/core/settings/setting_scope.dart';
 part 'app_database.g.dart';
 
 /// The single local database (DATA_MODEL). Every schema change bumps
-/// [schemaVersion], adds a migration step and a migration test (CLAUDE.md §5).
+/// [schemaVersion], adds a migration step and a migration test
+/// (working guide §5).
 @DriftDatabase(tables: [AppMeta, Settings, UiState, Projects])
 class AppDatabase extends _$AppDatabase {
   new(super.e);

@@ -3,7 +3,7 @@
 > Uygulamanın "beyni". Her motor **saf Dart** (Flutter'a, veritabanına, saate doğrudan bağımlı değil), girdi → çıktı fonksiyonları olarak yazılır ve **%100 birim test** kapsamına alınır.
 > Konum: `lib/core/engines/<motor>/`. Testler: `test/core/engines/<motor>/`.
 > Zaman her zaman enjekte edilen `Clock` arayüzünden alınır (testlerde sabit saat).
-> Her bölümün sonundaki "Zorunlu test senaryoları" asgari listedir; Claude Code sınır durumlarını ekler.
+> Her bölümün sonundaki "Zorunlu test senaryoları" asgari listedir; uygulayıcı sınır durumlarını ekler.
 
 ---
 

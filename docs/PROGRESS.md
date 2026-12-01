@@ -1,10 +1,10 @@
 # task_flow — İlerleme (PROGRESS)
 
-> Claude Code her alt faz sonunda günceller. En yeni rapor en üstte.
+> Uygulayıcı her alt faz sonunda günceller. En yeni rapor en üstte.
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 1.1 — Projeler **tamam**, denetçi onayı bekliyor (push edilmedi)
+- **Alt faz:** 0.5.7 (DNT-18) depo adı temizliği; ardından 1.2 — Görevler (1.1 onaylı, DNT-19)
 - **Sıradaki adım:** 1.2.1 (onaydan sonra)
 - **Genel ilerleme:** %19,5 (49/251 adım)
 - **Son güncelleme:** 2026-12-01
@@ -52,11 +52,14 @@
 | build_runner | 2.17.1 | Kod üretimi | Hayır (yalnız geliştirme) | 0.1.2 |
 | mocktail | 1.0.5 | Testlerde sahte nesneler | Hayır (yalnız test) | 0.1.2 |
 | very_good_analysis | 11.0.0 | Lint (K S6). `public_member_api_docs` kapalı: uygulama, yayımlanan paket değil | Hayır (yalnız geliştirme) | 0.1.2 |
-| patrol (dev) | 4.12.0 | Uçtan uca testler: izin pencereleri, bildirim paneli, arka plan (CLAUDE.md §5). CLI 4.10.0 ile uyumlu. Not: KGP uyguluyor (Flutter Built-in Kotlin uyarısı). Alternatif: yalnız `integration_test` — native pencereleri süremez. Bakım: aktif (LeanCode, aylık sürüm). | Hayır (yalnız test) | 0.2.1 |
+| patrol (dev) | 4.12.0 | Uçtan uca testler: izin pencereleri, bildirim paneli, arka plan (çalışma yönergesi §5). CLI 4.10.0 ile uyumlu. Not: KGP uyguluyor (Flutter Built-in Kotlin uyarısı). Alternatif: yalnız `integration_test` — native pencereleri süremez. Bakım: aktif (LeanCode, aylık sürüm). | Hayır (yalnız test) | 0.2.1 |
 
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-02 — 0.5.7 Depo adı temizliği (DNT-18)
+- Takip edilen dosyalardaki geliştirme aracı adı nötrleştirildi (README EN: implementer, TR: uygulayıcı; belgelerde "uygulayıcı" / "çalışma yönergesi"; kod yorumları "working guide"). Çalışma yönergesi ve araç ayar klasörü `.git/info/exclude` ile yerel; indeksten çıkarıldı (`git rm --cached`). Araç ayarlarına `attribution` boş. DECISIONS §9: DNT-18, DNT-19, C14 onaylı; ROADMAP 0.5.7, 1.2.1 ve 1.2.11 devirleri; TOKENS Sade textGhost türetilmiş değeri.
 
 ### 2026-12-01 — 1.1 Projeler — TAMAM
 - Şema v2: `projects` tablosu (+ `projects_status_order` dizini), migration 1→2 testli. `Project` freezed modeli, `ProjectRepository` (oluştur/güncelle/durum/arşivden çıkar/sırala/yumuşak sil-geri al), Projeler sekmesi, oluşturma sayfası, düzenleme sayfası, tarih seçici, havuz (pool) tipi ve ayrı "Vakit kalırsa" grubu.
@@ -89,7 +92,7 @@
   - Gelişmiş bileşen testleri gerçek taşmaları yakaladı (boş durum, bütçe başlığı 1.5×); düzeltildi.
   - Tema geçişinde `ThemeTokens.lerp` orta noktada değiştiği için testlerde `pump(1 sn)` gerekiyor.
   - Bash araç çağrısındaki heredoc içinde `'` + özel karakter bazen ayrıştırmayı bozuyor; uzun dosyalar Write ile yazıldı.
-- Genel bakış görselleri: `docs/screenshots/kit/genel_<tema>.png` (açık | koyu, 1560 px); Claude Code açıp incelemedi (denetçi talimatı).
+- Genel bakış görselleri: `docs/screenshots/kit/genel_<tema>.png` (açık | koyu, 1560 px); uygulayıcı açıp incelemedi (denetçi talimatı).
 
 ### 2026-12-01 — 0.3 Çekirdek altyapı — TAMAM
 - Önce denetçi güncellemesi birleştirildi (commit `docs: auditor update 2026-12-01 (themes, design foundation, 0.2 decisions)`). Sonra her adım ayrı commit: `0.3.1: add Clock, FixedClock, LogicalDate and duration formatter`, `0.3.2: add logical day engine`, `0.3.3: add UUID v7 generator and fractional index engine`, `0.3.4: add Drift database with SyncColumns, app_meta, settings, ui_state and device identity`, `0.3.5: add migration infrastructure, schema dump and migration test skeleton`, `0.3.6: add settings registry, store and Riverpod providers`, `0.3.7: add rotating file logger and global error capture`, `0.3.8: add go_router shell with five tabs, rail on tablets, FAB and taskflow:// deep links`, `0.3.9: add theme engine skeleton with 5-theme token system (Sade filled)`, `0.3.10: add registry-driven settings screen with search, editors and reset to default`, `0.3.11: add empty state, confirm dialog, undo snackbar service and bottom sheet scaffold`, `0.3.12: add shell golden tests (phone portrait, tablet landscape, light/dark, 1.0x/1.5x)`. (Geçmiş ilk push öncesi yeniden yazıldığı için eski hash'ler geçersizdi; DNT-17.)

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-/// Test categories reported in the RAPOR block (CLAUDE.md §6).
+/// Test categories reported in the RAPOR block (working guide §6).
 enum TestKind { unit, widget, golden }
 
 /// Classifies a test file: `test/goldens/**` is golden, files using

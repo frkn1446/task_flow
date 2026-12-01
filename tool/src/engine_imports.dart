@@ -1,7 +1,7 @@
 import 'dart_source.dart';
 
 /// Import prefixes that engines (`lib/core/engines/`) must never reach,
-/// directly or through other files of this package (CLAUDE.md rule 6,
+/// directly or through other files of this package (working guide rule 6,
 /// DECISIONS §9 C2).
 const forbiddenEngineImports = [
   'package:flutter/',

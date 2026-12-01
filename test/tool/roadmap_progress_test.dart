@@ -6,7 +6,7 @@ import '../../tool/src/roadmap_progress.dart';
 
 const _sample = '''
 # Yol Haritası
-> Claude Code `- [ ]` → `- [x]` işaretler (this line is not a step).
+> The implementer turns `- [ ]` into `- [x]` (this line is not a step).
 
 ## Faz 0 — Temel
 

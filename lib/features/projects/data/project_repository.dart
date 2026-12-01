@@ -7,7 +7,7 @@ import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 
 /// Reads and writes projects (ROADMAP 1.1). Drift rows never leave this
-/// class: everything outside sees the freezed [Project] (CLAUDE.md §8).
+/// class: everything outside sees the freezed [Project] (working guide §8).
 ///
 /// Deleting is soft (`deleted_at`, DATA_MODEL §1); the tasks of a deleted
 /// project move to the trash with it from ROADMAP 1.2 on.

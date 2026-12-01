@@ -9,7 +9,7 @@ void enableBlurredShadows() {
   addTearDown(() => debugDisableShadows = true);
 }
 
-/// Text scales every golden is rendered at (CLAUDE.md §5).
+/// Text scales every golden is rendered at (working guide §5).
 const goldenTextScales = [1.0, 1.5];
 
 /// Renders [build] in light and dark at every [goldenTextScales] value and

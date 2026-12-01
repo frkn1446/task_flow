@@ -14,7 +14,7 @@
   -Full also builds the release APK and checks its permissions with aapt2
   (no android.permission.INTERNET, ROADMAP 0.2.7).
 
-  Token discipline (CLAUDE.md 7.1): the full output of every step goes to
+  Token discipline (working guide 7.1): the full output of every step goes to
   logs/check-<timestamp>.log (the last 10 logs are kept). The console only
   shows one line per step, the guard "OK"/"Tests:" lines, the summary and
   the first 30 error lines of failed steps.
@@ -76,7 +76,7 @@ function Invoke-Step {
 
 foreach ($tool in @('flutter', 'dart')) {
     if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
-        Write-Host "$tool not found on PATH. Open the session with ..\kurulum\4_CLAUDE_BASLAT.cmd" -ForegroundColor Red
+        Write-Host "$tool not found on PATH. Open the session with ..\kurulum\4_*.cmd" -ForegroundColor Red
         exit 2
     }
 }

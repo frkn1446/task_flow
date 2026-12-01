@@ -48,11 +48,10 @@ app.*.map.json
 .widget_preview/
 
 # task_flow
-.claude/settings.local.json
 *.iml
 /spikes/**/build/
 
-# Local logs (CLAUDE.md 7.1)
+# Local logs (working guide 7.1)
 /logs/
 
 # Patrol generated bundle

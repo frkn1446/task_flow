@@ -1,6 +1,6 @@
 # task_flow — Tema token'ları (taslaklardan çıkarılmış, AÇIK sürümler)
 
-> Kaynak: `docs/design/ref/*.dc.html` — claude.ai'de onaylanan "task_flow — 5 tema taslağı" (Furkan onayı: 2026-12-01).
+> Kaynak: `docs/design/ref/*.dc.html` — denetçi sohbetinde onaylanan "task_flow — 5 tema taslağı" (Furkan onayı: 2026-12-01).
 > Bu dosyalar **görsel referanstır**, uygulama kodu değildir. Taslaklardaki Google Fonts bağlantısı sadece önizleme içindir; uygulamada fontlar `assets/fonts/` altında gömülü olur.
 > Koyu sürümleri 0.4.1'de bu değerlerden türet: D §6 kural 5 (koyu tema, açığın basit tersi değil, kendi ayarlanmış yüzey tonları). Gece temasının **açık** sürümü de 0.4.1'de türetilir.
 > Ölçüler dp/px (390 genişlikli telefon çerçevesi).
@@ -17,7 +17,7 @@
 |---|---|
 | Font | Inter · başlık 30/700 (-0.02em) · gövde 15/400–600 · meta 12–13/500 · bölüm etiketi 11/600 BÜYÜK HARF, 0.08em |
 | Zemin / yüzey | #FFFFFF / #F3F4F6 (çip) |
-| Metin / ikincil / soluk | #111318 / #6B7280 / #9AA0A9 (bitmiş), #B3B8C0 (sıradaki) |
+| Metin / ikincil / soluk | #111318 / #6B7280 / #9AA0A9 (bitmiş), ≈#8E95A1 (sıradaki; taslakta #B3B8C0, ≥3:1 için türetildi, DNT-16/DNT-19) |
 | Çizgi | #ECEDF0 (bölüm), #F1F2F4 (satır), kontrol kenarı #E3E5E8, boş onay kutusu #C9CDD3 |
 | Vurgu (varsayılan + seçenekler) | **#3B6FF5** · #0F766E · #7C3AED · #C2410C |
 | Zamanlayıcı kartı | koyu: zemin #111318, metin #FFFFFF, ikincil #A7ABB4, köşe 16 |

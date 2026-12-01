@@ -1,6 +1,6 @@
 # Denetçi güncellemesi — 2026-12-01 (0.2 raporu sonrası)
 
-> Claude Code: Bu dosyadaki değişiklikleri belgelere **birleştirerek** uygula (mevcut içeriği silme; sadece belirtilen yerleri değiştir/ekle). Bittiğinde bu dosyayı silme; `docs/design/` altında arşiv olarak kalsın. Tek commit: `docs: auditor update 2026-12-01 (themes, design foundation, 0.2 decisions)`.
+> Uygulayıcı: Bu dosyadaki değişiklikleri belgelere **birleştirerek** uygula (mevcut içeriği silme; sadece belirtilen yerleri değiştir/ekle). Bittiğinde bu dosyayı silme; `docs/design/` altında arşiv olarak kalsın. Tek commit: `docs: auditor update 2026-12-01 (themes, design foundation, 0.2 decisions)`.
 
 ## 1. DECISIONS.md
 

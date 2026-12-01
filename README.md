@@ -29,7 +29,7 @@ Feature-first layers. All calculation engines (recurrence, project flow, today b
 The app never talks to the network: no analytics, no crash reporting, no remote fonts. The Android release manifest has no `INTERNET` permission, and a check in the test suite enforces it. Fonts are bundled.
 
 ### How it is built
-Development is a loop between **Claude Code** (implements one sub-phase at a time, with tests) and a human **auditor** who reviews each sub-phase report and approves the next. Decisions are recorded in `docs/DECISIONS.md`; the work list is `docs/ROADMAP.md`.
+Development is a loop between **implementer** (implements one sub-phase at a time, with tests) and a human **auditor** who reviews each sub-phase report and approves the next. Decisions are recorded in `docs/DECISIONS.md`; the work list is `docs/ROADMAP.md`.
 
 ### License
 MIT — see [LICENSE](LICENSE).
@@ -60,7 +60,7 @@ Flutter · Riverpod 3 · Drift (SQLite) · freezed · go_router · fl_chart · P
 Uygulama çalışırken ağa hiç bağlanmaz: analitik, crash reporting, uzak font yok. Android release manifestinde `INTERNET` izni yoktur; testler bunu doğrular. Fontlar pakete gömülüdür.
 
 ### Geliştirme süreci
-Geliştirme, her seferinde bir alt fazı testleriyle uygulayan **Claude Code** ile her alt faz raporunu inceleyip sonrakini onaylayan bir **denetçi** arasındaki döngüyle yürür. Kararlar `docs/DECISIONS.md`'de, iş listesi `docs/ROADMAP.md`'dedir.
+Geliştirme, her seferinde bir alt fazı testleriyle uygulayan **uygulayıcı** ile her alt faz raporunu inceleyip sonrakini onaylayan bir **denetçi** arasındaki döngüyle yürür. Kararlar `docs/DECISIONS.md`'de, iş listesi `docs/ROADMAP.md`'dedir.
 
 ### Lisans
 MIT — bkz. [LICENSE](LICENSE).

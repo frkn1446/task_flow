@@ -15,4 +15,4 @@
 Ekip/paylaşım · konum hatırlatması · e-posta/Slack entegrasyonu · uygulama engelleme · Google Takvim · TTS · tam ekran alarm · otomatik tahmin düzeltme önerisi · iOS/macOS
 
 ## Geliştirme sırasında çıkan fikirler
-_(Claude Code buraya ekler: tarih — fikir — kaynak adım)_
+_(uygulayıcı buraya ekler: tarih — fikir — kaynak adım)_

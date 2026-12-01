@@ -1,8 +1,8 @@
 # task_flow — Yol Haritası (ROADMAP)
 
-> **İş listesi budur.** Claude Code adımları sırayla yapar, bitince `- [ ]` → `- [x]` işaretler.
+> **İş listesi budur.** uygulayıcı adımları sırayla yapar, bitince `- [ ]` → `- [x]` işaretler.
 > İlerleme % = işaretli adım / toplam adım (`dart run tool/progress.dart`).
-> Her **alt faz** sonunda RAPOR + DUR (CLAUDE.md §4, §6). Her **faz** sonunda `docs/manual_checks/faz-N.md`.
+> Her **alt faz** sonunda RAPOR + DUR (çalışma yönergesi §4, §6). Her **faz** sonunda `docs/manual_checks/faz-N.md`.
 > Bir adım "bitti" = kod + testleri + `tool/check.ps1` yeşil + commit.
 > Referanslar: D = DESIGN, E = ENGINES, M = DATA_MODEL, K = DECISIONS.
 
@@ -12,7 +12,7 @@
 
 ### 0.1 Proje iskeleti
 Ref: D §1, K §2
-- [x] 0.1.1 `flutter create --org com.furkan --project-name task_flow --platforms android,windows,web .` (mevcut `CLAUDE.md` ve `docs/` korunur); `git init`, `.gitignore`, ilk commit
+- [x] 0.1.1 `flutter create --org com.furkan --project-name task_flow --platforms android,windows,web .` (mevcut çalışma yönergesi ve `docs/` korunur); `git init`, `.gitignore`, ilk commit
 - [x] 0.1.2 `pubspec.yaml`: D §1.3 paket seti (en güncel kararlı sürümler; sürümleri K §8'e yaz); `very_good_analysis`; `analysis_options.yaml`
 - [x] 0.1.3 Klasör yapısı (D §1.1) + her klasörde boş `README` yerine iskelet dosyaları
 - [x] 0.1.4 l10n kurulumu (`l10n.yaml`, `app_tr.arb`, `app_en.arb` iskelet), `intl` `tr_TR`
@@ -64,10 +64,11 @@ Ref: D §6, "task_flow — 5 tema taslağı" tuvali
 ### 0.5 GitHub yayını (DNT-15)
 - [x] 0.5.1 Gizlilik taraması: belgelerden ve koddan mutlak yerel yollar (C:\Users\...), kullanıcı adı, makineye özel bilgiler temizlenir; logs/, tmp/, build/, .dart_tool/ git dışında; sır/anahtar yok (taramayla doğrula; geçmiş commit'lerde de kontrol et, varsa RAPOR'a yaz)
 - [x] 0.5.2 git user.name / user.email: e-posta olarak Furkan'ın GitHub noreply adresi (Furkan'a sor)
-- [x] 0.5.3 README.md (önce İngilizce, sonra Türkçe bölüm): ne olduğu, özellikler, 5 temanın ekran görüntüleri (docs/screenshots/kit/genel_*.png), teknoloji yığını, mimari özet, çevrimdışı ilkesi, geliştirme süreci (Claude Code + denetçi döngüsü), lisans
+- [x] 0.5.3 README.md (önce İngilizce, sonra Türkçe bölüm): ne olduğu, özellikler, 5 temanın ekran görüntüleri (docs/screenshots/kit/genel_*.png), teknoloji yığını, mimari özet, çevrimdışı ilkesi, geliştirme süreci (uygulayıcı + denetçi döngüsü), lisans
 - [x] 0.5.4 LICENSE (MIT, telif sahibi: Furkan)
 - [x] 0.5.5 origin = https://github.com/frkn1446/task_flow.git, ilk push (main); kimlik doğrulama Git Credential Manager ile tarayıcıdan (Furkan'a "tarayıcıda açılan GitHub penceresinde onayla" de)
-- [x] 0.5.6 Push kuralının CLAUDE.md'ye işlendiğini doğrula
+- [x] 0.5.6 Push kuralının çalışma yönergesine işlendiğini doğrula
+- [x] 0.5.7 Depo adı temizliği (DNT-18)
 **Kabul:** Depo GitHub'da, README ekran görüntüleriyle düzgün, gizlilik taraması temiz.
 
 **→ Faz 0 sonu:** `docs/manual_checks/faz-0.md` (emülatörde açılış, sekme gezinme, tema değiştirme).
@@ -90,7 +91,7 @@ Ref: M §3, E §3, D §3.8, K 4.1–4.2
 
 ### 1.2 Görevler, alt adımlar, sıralı akış
 Ref: M §3, E §3, D §3.1, §3.9, K 4.1–4.2
-- [ ] 1.2.1 `tasks`, `checklist_items`, `tags`, `task_tags` tabloları + DAO + repository (+ `tasks.repeatable` DNT-14; proje silinince/geri alınınca görevleri de çöpe/geri: 1.1.6'dan devir)
+- [ ] 1.2.1 `tasks`, `checklist_items`, `tags`, `task_tags` tabloları + DAO + repository (+ `tasks.repeatable` DNT-14; proje silinince/geri alınınca görevleri de çöpe/geri: 1.1.6'dan devir) · 1.1'den devir (DNT-19): havuz öğelerinde repeatable; proje yumuşak silinince görevleri de çöpe gider, Geri al ile birlikte döner (testli)
 - [ ] 1.2.2 Sıralı proje motoru (E §3): aktif/soluk/+N/beklemede/atla + %100 test
 - [ ] 1.2.3 Proje detay ekranı: görev listesi, sıralı/serbest görünüm, D2 görünüm modları (ayar), "Beklemede" grubu, "✓ N tamamlandı" satırı
 - [ ] 1.2.4 Görev detay/düzenleme: başlık + "Alan ekle" çipleri; yalnız dolu alanlar görünür; not (URL otomatik bağlantı), alt adımlar (ekle/işaretle/sırala), öncelik (3/4/Eisenhower gösterimi, E §9), son tarih, planlanan gün, etiket, enerji, bağlam, renk/emoji, URL, cihaz görünürlüğü + "sadece bu cihaz"
@@ -100,7 +101,7 @@ Ref: M §3, E §3, D §3.1, §3.9, K 4.1–4.2
 - [ ] 1.2.8 Proje başlığı etkileşimleri: dokun = aç/kapa (ui_state'te kalıcı), basılı tut = düzenleme modu (☰ sürükle, çoklu seçim, toplu süre, toplu sil)
 - [ ] 1.2.9 Satıra dokunma davranışı ayarı (detay / doğrudan başlat) — ▶ butonu yer tutucu (zamanlayıcı 1.8'de bağlanır)
 - [ ] 1.2.10 Testler: motor %100, ekran widget testleri (animasyon sonu, geri al, kaydırma, düzenleme modu), golden
-- [ ] 1.2.11 Görsel denetim: proje detay ve görev detay ekranlarının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.2/` (RAPOR'da yol)
+- [ ] 1.2.11 Görsel denetim: proje detay ve görev detay ekranlarının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.2/` (RAPOR'da yol) — 1.1'in Projeler sekmesi ve proje düzenleme ekranı da dahil
 **Kabul:** Sıralı projede bir iş bitince bulanıklaşıp aşağı iniyor, sıradaki yukarı çıkıyor; geri al sırayı aynen geri getiriyor; atla/beklemede doğru çalışıyor.
 
 ### 1.3 Ekler (dosya/fotoğraf)

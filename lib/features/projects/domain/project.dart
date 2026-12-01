@@ -66,7 +66,7 @@ enum PoolPick {
 /// `Project.color` is an index below this.
 const projectPaletteSize = 8;
 
-/// A project or pool as the UI sees it (never a Drift row, CLAUDE.md §8).
+/// A project or pool as the UI sees it (never a Drift row, working guide §8).
 @freezed
 abstract class Project with _$Project {
   const factory({

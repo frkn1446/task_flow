@@ -5,7 +5,7 @@ import 'package:task_flow/core/db/db.dart';
 
 import 'generated/schema.dart';
 
-/// Migration test skeleton (ROADMAP 0.3.5, CLAUDE.md §5).
+/// Migration test skeleton (ROADMAP 0.3.5, working guide §5).
 ///
 /// When the schema changes (DATA_MODEL first):
 ///  1. bump `schemaVersion` in `app_database.dart`,

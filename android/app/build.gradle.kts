@@ -27,7 +27,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // Patrol end-to-end tests (ROADMAP 0.2.1, CLAUDE.md §5).
+        // Patrol end-to-end tests (ROADMAP 0.2.1, working guide §5).
         testInstrumentationRunner = "pl.leancode.patrol.PatrolJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }

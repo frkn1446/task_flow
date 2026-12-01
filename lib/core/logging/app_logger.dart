@@ -12,7 +12,7 @@ enum LogLevel {
 }
 
 /// Application log sink (DESIGN §1.2). Every `catch` in the app logs through
-/// this interface; nothing is swallowed silently (CLAUDE.md §8).
+/// this interface; nothing is swallowed silently (working guide §8).
 abstract class AppLogger {
   const new();
 

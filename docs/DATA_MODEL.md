@@ -1,7 +1,7 @@
 # task_flow — Veri Modeli (DATA_MODEL)
 
 > Drift (SQLite). Tablo/sütun adları İngilizce `snake_case` (Dart tarafında `camelCase`).
-> Bu belge şemanın **tasarımıdır**; Claude Code uygularken sapma gerekirse önce burayı günceller, sonra kodu değiştirir ve DECISIONS §9'a not düşer.
+> Bu belge şemanın **tasarımıdır**; uygulayıcı uygularken sapma gerekirse önce burayı günceller, sonra kodu değiştirir ve DECISIONS §9'a not düşer.
 > Her şema değişikliği = Drift `schemaVersion` artışı + migration + migration testi.
 
 ## 1. Genel kurallar
