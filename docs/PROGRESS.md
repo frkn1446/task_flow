@@ -3,10 +3,10 @@
 > Claude Code her alt faz sonunda günceller. En yeni rapor en üstte.
 
 ## Şu an
-- **Faz:** 0 — Temel **tamam**
-- **Alt faz:** 0.4 — Tasarım temeli **tamam**, denetçi onayı bekliyor (görsel inceleme: `docs/screenshots/kit/genel_*.png`)
-- **Sıradaki adım:** 1.1.1 (onaydan sonra)
-- **Genel ilerleme:** %14,2 (34/240 adım)
+- **Faz:** 1 — Çekirdek (başladı)
+- **Alt faz:** 1.1 — Projeler **tamam**, denetçi onayı bekliyor (push edilmedi)
+- **Sıradaki adım:** 1.2.1 (onaydan sonra)
+- **Genel ilerleme:** %19,5 (49/251 adım)
 - **Son güncelleme:** 2026-12-01
 
 ## İzlenecek riskler
@@ -57,6 +57,17 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-01 — 1.1 Projeler — TAMAM
+- Şema v2: `projects` tablosu (+ `projects_status_order` dizini), migration 1→2 testli. `Project` freezed modeli, `ProjectRepository` (oluştur/güncelle/durum/arşivden çıkar/sırala/yumuşak sil-geri al), Projeler sekmesi, oluşturma sayfası, düzenleme sayfası, tarih seçici, havuz (pool) tipi ve ayrı "Vakit kalırsa" grubu.
+- 1.1.8 kısmen bağımlı: havuz oluşturma, seçim modu (sıradaki/rastgele) ve ayrı grup tamam; **öğe başına tekrarlanabilir** `tasks` tablosu gerektirir (1.2.1). Aynı şekilde proje silince görevlerin de çöpe gitmesi 1.2.1'de bağlanır (ROADMAP'a not düşüldü).
+- Teşhis notları:
+  - Bu araç ortamında `python3` Windows mağaza kısayoludur, `python` çalışır; heredoc içinde `'` bazı komutları bozuyor, dosyalar Write ile yazıldı. Çalışma ağacında dosyalar CRLF, git LF: düzenleme betikleri satır sonunu korur.
+  - Drift: `@DriftDatabase(tables: …)` içine eklenen tablonun import'u yoksa dump boş (`entities: []`) çıkıyor ve hata vermiyor; schema.ps1 sonrası `drift_schema_v2.json` boyutuna bak.
+  - `testWidgets` içinde `ensureSemantics()` tear-down'da kapanmıyor (test sonu doğrulaması önce çalışır); etiket aramak için `Semantics` widget'ı doğrudan bulundu.
+  - ListView tembel olduğundan düzenleme sayfası testlerinde alt alanlara kaydırılıyor veya yüksek yüzey kullanılıyor.
+  - `package:flutter/material.dart` import'u yasak değil ama gereksiz: `material_ui` `ReorderableListView` dahil her şeyi veriyor.
+- Hata bulundu ve düzeltildi: büyük harfli başlıklarda Türkçe `İ` (C14-3).
 
 ### 2026-12-01 — 0.4.7 Görsel denetim düzeltmeleri (DNT-16) — TAMAM
 - (1) Gri blok: neden flutter_test'in gölgeleri sert bloğa çevirmesi (`debugDisableShadows`), uygulama kodu doğruydu; kit/genel golden'ları artık `enableBlurredShadows()` ile gerçek bulanık gölgeyle üretiliyor. (2) Dolu düğme etiketleri kodda zaten ≥4.5:1'di (ink/beyaz seçimi `AccentSet`'te); 10 set × 4 vurgu × yüksek kontrast için test eklendi. (3) Gallery'deki "Vazgeç" `small` idi → kaldırıldı; her `ButtonKind` aynı yükseklik testli. (4) Pastel zamanlayıcı rakamları `onTimerButton` ile boyanıyordu (koyuda kartla aynı ton) → `timerCaption`. (5) Galeri satırları saat sırasında; sıradaki Akış kapsülü soluk. (6) Galeride açıklamasız "12" kaldırıldı. (7) `textGhost` her sette zemin ve kartta ≥3:1'e türetilir (onaylı #B3B8C0 referansı bu yüzden değişti).

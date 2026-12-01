@@ -55,6 +55,11 @@ class AppChip extends StatelessWidget {
       ),
     );
     if (onTap == null) return chip;
-    return Tappable(onTap: onTap, semanticLabel: label, child: chip);
+    return Tappable(
+      onTap: onTap,
+      semanticLabel: label,
+      selected: accent,
+      child: chip,
+    );
   }
 }

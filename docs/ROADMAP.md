@@ -78,19 +78,19 @@ Ref: D §6, "task_flow — 5 tema taslağı" tuvali
 
 ### 1.1 Projeler
 Ref: M §3, E §3, D §3.8, K 4.1–4.2
-- [ ] 1.1.1 `projects` tablosu + DAO + repository + freezed model
-- [ ] 1.1.2 Proje oluşturma (sadece ad zorunlu; boş alanlara varsayılan: paletten renk, tip sıralı, durum aktif)
-- [ ] 1.1.3 Proje düzenleme sayfası (tüm alanlar: ad, açıklama, kategori, renk, emoji, tip, durum, son tarih, tempo hedefi alanları — tempo hesabı Faz 2'de)
-- [ ] 1.1.4 Projeler sekmesi: durum grupları, kart (ilerleme, kalan süre, son tarih + kalan gün), sıralama (☰, düzenleme modu)
-- [ ] 1.1.5 Proje durumları ve arşiv; arşivden geri alma
-- [ ] 1.1.6 Proje silme → çöp kutusu (yumuşak silme; görevleriyle birlikte)
-- [ ] 1.1.7 Testler: CRUD, varsayılanlar, durum geçişleri, sıralama kalıcılığı, widget + golden
-- [ ] 1.1.8 "Vakit kalırsa" havuzları (DNT-14): proje tipi pool; havuz oluşturma (ör. Gereklilik, Hobi); öğe başına tekrarlanabilir; havuz başına seçim modu; Projeler sekmesinde ayrı grup
+- [x] 1.1.1 `projects` tablosu + DAO + repository + freezed model
+- [x] 1.1.2 Proje oluşturma (sadece ad zorunlu; boş alanlara varsayılan: paletten renk, tip sıralı, durum aktif)
+- [x] 1.1.3 Proje düzenleme sayfası (tüm alanlar: ad, açıklama, kategori, renk, emoji, tip, durum, son tarih, tempo hedefi alanları — tempo hesabı Faz 2'de)
+- [x] 1.1.4 Projeler sekmesi: durum grupları, kart (ilerleme, kalan süre, son tarih + kalan gün), sıralama (☰, düzenleme modu)
+- [x] 1.1.5 Proje durumları ve arşiv; arşivden geri alma
+- [x] 1.1.6 Proje silme → çöp kutusu (yumuşak silme; görevleriyle birlikte — görevler 1.2.1'de gelince onlar da çöpe gider)
+- [x] 1.1.7 Testler: CRUD, varsayılanlar, durum geçişleri, sıralama kalıcılığı, widget + golden
+- [x] 1.1.8 "Vakit kalırsa" havuzları (DNT-14): proje tipi pool; havuz oluşturma (ör. Gereklilik, Hobi); öğe başına tekrarlanabilir (alan `tasks.repeatable` ile 1.2.1'de); havuz başına seçim modu; Projeler sekmesinde ayrı grup
 **Kabul:** Proje oluşturma/düzenleme/sıralama/arşiv/silme çalışıyor; sadece ad girilerek proje oluşturulabiliyor.
 
 ### 1.2 Görevler, alt adımlar, sıralı akış
 Ref: M §3, E §3, D §3.1, §3.9, K 4.1–4.2
-- [ ] 1.2.1 `tasks`, `checklist_items`, `tags`, `task_tags` tabloları + DAO + repository
+- [ ] 1.2.1 `tasks`, `checklist_items`, `tags`, `task_tags` tabloları + DAO + repository (+ `tasks.repeatable` DNT-14; proje silinince/geri alınınca görevleri de çöpe/geri: 1.1.6'dan devir)
 - [ ] 1.2.2 Sıralı proje motoru (E §3): aktif/soluk/+N/beklemede/atla + %100 test
 - [ ] 1.2.3 Proje detay ekranı: görev listesi, sıralı/serbest görünüm, D2 görünüm modları (ayar), "Beklemede" grubu, "✓ N tamamlandı" satırı
 - [ ] 1.2.4 Görev detay/düzenleme: başlık + "Alan ekle" çipleri; yalnız dolu alanlar görünür; not (URL otomatik bağlantı), alt adımlar (ekle/işaretle/sırala), öncelik (3/4/Eisenhower gösterimi, E §9), son tarih, planlanan gün, etiket, enerji, bağlam, renk/emoji, URL, cihaz görünürlüğü + "sadece bu cihaz"

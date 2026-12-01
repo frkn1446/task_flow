@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/format/turkish_case.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/theme/tokens/token_shape.dart';
 import 'package:task_flow/core/widgets/icons/app_icon.dart';
@@ -25,7 +26,7 @@ class SectionHeader extends StatelessWidget {
     final type = tokens.typography;
     final layout = tokens.structure.sectionLayout;
     final text = switch (layout) {
-      SectionLayout.uppercase => Text(label.toUpperCase(), style: type.label),
+      SectionLayout.uppercase => Text(upperTr(label), style: type.label),
       SectionLayout.heading => Text(label, style: type.heading),
       SectionLayout.compact => Text(
         label,

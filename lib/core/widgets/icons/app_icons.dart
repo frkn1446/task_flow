@@ -93,6 +93,10 @@ abstract final class AppIcons {
     PathShape('M9 6l6 6-6 6'),
   ]);
 
+  static const chevronLeft = AppIconData('chevronLeft', [
+    PathShape('M15 6l-6 6 6 6'),
+  ]);
+
   static const chevronDown = AppIconData('chevronDown', [
     PathShape('M6 9l6 6 6-6'),
   ]);
@@ -134,6 +138,11 @@ abstract final class AppIcons {
     CircleShape(19, 12, 1.4),
   ]);
 
+  /// Three bars: the handle for drag-to-reorder.
+  static const dragHandle = AppIconData('dragHandle', [
+    PathShape('M5 8h14M5 12h14M5 16h14'),
+  ]);
+
   static const flag = AppIconData('flag', [
     PathShape('M5 21V4M5 5h12l-2 4 2 4H5'),
   ]);
@@ -149,6 +158,7 @@ abstract final class AppIcons {
     remove,
     check,
     close,
+    chevronLeft,
     chevronRight,
     chevronDown,
     play,
@@ -159,6 +169,7 @@ abstract final class AppIcons {
     bolt,
     document,
     more,
+    dragHandle,
     flag,
   ];
 }

@@ -23,6 +23,7 @@ void main() {
     required Size size,
     required String location,
   }) async {
+    enableBlurredShadows();
     for (final brightness in Brightness.values) {
       for (final scale in goldenTextScales) {
         tester.view

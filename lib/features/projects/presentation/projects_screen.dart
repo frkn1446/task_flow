@@ -1,0 +1,210 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/clock/logical_date.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/logging/logging.dart';
+import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/projects/domain/project.dart';
+import 'package:task_flow/features/projects/domain/project_groups.dart';
+import 'package:task_flow/features/projects/presentation/project_card.dart';
+import 'package:task_flow/features/projects/presentation/project_create_sheet.dart';
+import 'package:task_flow/features/projects/presentation/project_labels.dart';
+import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/l10n/generated/app_localizations.dart';
+
+/// Location of the edit page of project [id].
+String projectEditLocation(String id) => '/projects/$id/edit';
+
+/// The Projeler tab (DESIGN §3.8): projects in status groups (Aktif,
+/// Beklemede, Bir gün, Vakit kalırsa pools, a collapsed Arşiv), a way to
+/// create one, and a reorder mode with drag handles.
+class ProjectsScreen extends ConsumerStatefulWidget {
+  const new({super.key});
+
+  @override
+  ConsumerState<ProjectsScreen> createState() => _ProjectsScreenState();
+}
+
+class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
+  bool _reordering = false;
+  bool _archiveOpen = false;
+
+  Future<void> _guard(String what, Future<void> Function() action) async {
+    try {
+      await action();
+    } on Object catch (error, stack) {
+      ref
+          .read(appLoggerProvider)
+          .error('projects', what, error: error, stackTrace: stack);
+    }
+  }
+
+  /// [target] is the index the item has after the move.
+  Future<void> _reorder(List<Project> items, int oldIndex, int target) {
+    if (target == oldIndex) return Future.value();
+    final moved = items[oldIndex];
+    final rest = [...items]..removeAt(oldIndex);
+    return _guard(
+      'Reordering project ${moved.id} failed',
+      () => ref
+          .read(projectRepositoryProvider)
+          .move(
+            moved.id,
+            afterId: target > 0 ? rest[target - 1].id : null,
+            beforeId: target < rest.length ? rest[target].id : null,
+          ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
+    final projects = ref.watch(projectsProvider).value;
+    final today = ref.watch(todayProvider);
+
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              tokens.space.pageGutter,
+              tokens.space.xl,
+              tokens.space.pageGutter,
+              tokens.space.sm,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.tabProjects,
+                    style: tokens.typography.display,
+                  ),
+                ),
+                if (projects != null && projects.length > 1) ...[
+                  AppButton(
+                    label: _reordering
+                        ? l10n.projectsSortDone
+                        : l10n.projectsSort,
+                    kind: ButtonKind.soft,
+                    small: true,
+                    onPressed: () => setState(() => _reordering = !_reordering),
+                  ),
+                  SizedBox(width: tokens.space.xs),
+                ],
+                AppButton(
+                  label: l10n.projectsNew,
+                  small: true,
+                  icon: AppIcons.add,
+                  onPressed: () => showProjectCreateSheet(context),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: projects == null
+                ? const SizedBox.shrink()
+                : projects.isEmpty
+                ? EmptyState(
+                    title: l10n.projectsEmptyTitle,
+                    message: l10n.projectsEmptyMessage,
+                    action: AppButton(
+                      label: l10n.projectsNew,
+                      icon: AppIcons.add,
+                      onPressed: () => showProjectCreateSheet(context),
+                    ),
+                  )
+                : _buildGroups(context, groupProjects(projects), today),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGroups(
+    BuildContext context,
+    Map<ProjectGroup, List<Project>> groups,
+    LogicalDate today,
+  ) {
+    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
+    final repo = ref.read(projectRepositoryProvider);
+
+    return ListView(
+      padding: EdgeInsets.fromLTRB(
+        tokens.space.pageGutter,
+        0,
+        tokens.space.pageGutter,
+        tokens.space.xxl * 3,
+      ),
+      children: [
+        for (final MapEntry(key: group, value: items) in groups.entries) ...[
+          if (group == ProjectGroup.archived)
+            SectionHeader(
+              l10n.groupTitle(group),
+              count: '${items.length}',
+              trailing: Tappable(
+                onTap: () => setState(() => _archiveOpen = !_archiveOpen),
+                semanticLabel: _archiveOpen
+                    ? l10n.projectCollapse
+                    : l10n.projectExpand,
+                child: AppIcon(
+                  _archiveOpen ? AppIcons.chevronDown : AppIcons.chevronRight,
+                  size: 16,
+                  color: tokens.colors.textSecondary,
+                ),
+              ),
+            )
+          else
+            SectionHeader(l10n.groupTitle(group), count: '${items.length}'),
+          if (group != ProjectGroup.archived)
+            if (_reordering)
+              ReorderableListView(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                buildDefaultDragHandles: false,
+                onReorderItem: (from, to) => _reorder(items, from, to),
+                children: [
+                  for (final (i, project) in items.indexed)
+                    KeyedSubtree(
+                      key: ValueKey(project.id),
+                      child: ProjectCard(
+                        project: project,
+                        today: today,
+                        reorderIndex: i,
+                        onOpen: () =>
+                            context.push(projectEditLocation(project.id)),
+                      ),
+                    ),
+                ],
+              )
+            else
+              for (final project in items)
+                ProjectCard(
+                  key: ValueKey(project.id),
+                  project: project,
+                  today: today,
+                  onOpen: () => context.push(projectEditLocation(project.id)),
+                )
+          else if (_archiveOpen)
+            for (final project in items)
+              ProjectCard(
+                key: ValueKey(project.id),
+                project: project,
+                today: today,
+                onOpen: () => context.push(projectEditLocation(project.id)),
+                onRestore: () => _guard(
+                  'Restoring project ${project.id} failed',
+                  () => repo.unarchive(project.id),
+                ),
+              ),
+          SizedBox(height: tokens.space.sectionGap),
+        ],
+      ],
+    );
+  }
+}

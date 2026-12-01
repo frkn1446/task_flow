@@ -502,5 +502,262 @@
   "galleryDarkLabel": "Koyu",
   "@galleryDarkLabel": {
     "description": "Label of the dark switch in the gallery."
+  },
+  "projectsNew": "Yeni proje",
+  "@projectsNew": {
+    "description": "Button that creates a project."
+  },
+  "projectsSort": "Sırala",
+  "@projectsSort": {
+    "description": "Button that turns on reorder mode."
+  },
+  "projectsSortDone": "Bitti",
+  "@projectsSortDone": {
+    "description": "Button that leaves reorder mode."
+  },
+  "projectsEmptyTitle": "Henüz proje yok",
+  "@projectsEmptyTitle": {
+    "description": "Empty Projeler tab title."
+  },
+  "projectsEmptyMessage": "Bir proje ekle; adımlarını sonra eklersin.",
+  "@projectsEmptyMessage": {
+    "description": "Empty Projeler tab message."
+  },
+  "projectGroupActive": "Aktif",
+  "@projectGroupActive": {
+    "description": "Projeler group: active projects."
+  },
+  "projectGroupOnHold": "Beklemede",
+  "@projectGroupOnHold": {
+    "description": "Projeler group: projects on hold."
+  },
+  "projectGroupSomeday": "Bir gün",
+  "@projectGroupSomeday": {
+    "description": "Projeler group: someday projects."
+  },
+  "projectGroupPool": "Vakit kalırsa",
+  "@projectGroupPool": {
+    "description": "Projeler group: pools of things to do when there is time."
+  },
+  "projectGroupArchived": "Arşiv",
+  "@projectGroupArchived": {
+    "description": "Projeler group: archived projects."
+  },
+  "projectDueToday": "Bugün bitiyor",
+  "@projectDueToday": {
+    "description": "Deadline is today."
+  },
+  "projectDueIn": "{count} gün kaldı",
+  "@projectDueIn": {
+    "description": "Days left until the deadline.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectOverdue": "{count} gün gecikti",
+  "@projectOverdue": {
+    "description": "Days past the deadline.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectDateShort": "{day} {month}",
+  "@projectDateShort": {
+    "description": "Short date, e.g. 15 Aralık.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "projectPickNext": "Sıradaki",
+  "@projectPickNext": {
+    "description": "Pool pick mode: the next item in order."
+  },
+  "projectPickRandom": "Rastgele",
+  "@projectPickRandom": {
+    "description": "Pool pick mode: a random item."
+  },
+  "projectTypeSequential": "Sıralı",
+  "@projectTypeSequential": {
+    "description": "Project type: steps are done one after another."
+  },
+  "projectTypeParallel": "Serbest",
+  "@projectTypeParallel": {
+    "description": "Project type: steps can be done in any order."
+  },
+  "projectTypePool": "Havuz",
+  "@projectTypePool": {
+    "description": "Project type: a pool of things to do some day."
+  },
+  "projectRestoreFromArchive": "Arşivden çıkar",
+  "@projectRestoreFromArchive": {
+    "description": "Button that brings an archived project back."
+  },
+  "projectDragHandle": "Sürükleyerek sırala",
+  "@projectDragHandle": {
+    "description": "Accessibility label of the reorder handle."
+  },
+  "projectCreateTitle": "Yeni proje",
+  "@projectCreateTitle": {
+    "description": "Title of the create-project sheet."
+  },
+  "projectNameLabel": "Ad",
+  "@projectNameLabel": {
+    "description": "Label of the project name field."
+  },
+  "projectNameHint": "Proje adı",
+  "@projectNameHint": {
+    "description": "Hint of the project name field."
+  },
+  "projectNameRequired": "Bir ad yazman gerekiyor",
+  "@projectNameRequired": {
+    "description": "Error shown when the project name is empty."
+  },
+  "projectCreateAction": "Oluştur",
+  "@projectCreateAction": {
+    "description": "Button that creates the project."
+  },
+  "projectTypeLabel": "Tür",
+  "@projectTypeLabel": {
+    "description": "Label of the project type selector."
+  },
+  "projectEditTitle": "Projeyi düzenle",
+  "@projectEditTitle": {
+    "description": "Title of the edit-project screen."
+  },
+  "projectDescriptionLabel": "Açıklama",
+  "@projectDescriptionLabel": {
+    "description": "Label of the description field."
+  },
+  "projectCategoryLabel": "Kategori",
+  "@projectCategoryLabel": {
+    "description": "Label of the category field."
+  },
+  "projectColorLabel": "Renk",
+  "@projectColorLabel": {
+    "description": "Label of the colour selector."
+  },
+  "projectColorOption": "Renk {number}",
+  "@projectColorOption": {
+    "description": "Accessibility name of a colour.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "projectEmojiLabel": "Emoji",
+  "@projectEmojiLabel": {
+    "description": "Label of the emoji field."
+  },
+  "projectStatusLabel": "Durum",
+  "@projectStatusLabel": {
+    "description": "Label of the status selector."
+  },
+  "projectDeadlineLabel": "Son tarih",
+  "@projectDeadlineLabel": {
+    "description": "Label of the deadline row."
+  },
+  "projectDeadlineNone": "Yok",
+  "@projectDeadlineNone": {
+    "description": "Shown when a project has no deadline."
+  },
+  "projectTargetTitle": "Tempo hedefi",
+  "@projectTargetTitle": {
+    "description": "Title of the pace target section."
+  },
+  "projectTargetUnitLabel": "Birim (sayfa, soru…)",
+  "@projectTargetUnitLabel": {
+    "description": "Label of the target unit field."
+  },
+  "projectTargetTotalLabel": "Toplam miktar",
+  "@projectTargetTotalLabel": {
+    "description": "Label of the target amount field."
+  },
+  "projectTargetInvalid": "Geçerli bir sayı yaz",
+  "@projectTargetInvalid": {
+    "description": "Error shown for an invalid target amount."
+  },
+  "projectPoolPickLabel": "Seçim",
+  "@projectPoolPickLabel": {
+    "description": "Label of the pool pick-mode selector."
+  },
+  "projectSave": "Kaydet",
+  "@projectSave": {
+    "description": "Button that saves the project."
+  },
+  "projectDelete": "Projeyi sil",
+  "@projectDelete": {
+    "description": "Button that deletes the project."
+  },
+  "projectDeleteConfirmTitle": "Proje silinsin mi?",
+  "@projectDeleteConfirmTitle": {
+    "description": "Title of the delete confirmation."
+  },
+  "projectDeleteConfirmMessage": "Çöp kutusuna taşınır; 30 gün içinde geri alabilirsin.",
+  "@projectDeleteConfirmMessage": {
+    "description": "Message of the delete confirmation."
+  },
+  "projectDeleted": "Proje silindi",
+  "@projectDeleted": {
+    "description": "Shown after a project was deleted."
+  },
+  "projectNotFound": "Bu proje artık yok",
+  "@projectNotFound": {
+    "description": "Shown when a project is gone."
+  },
+  "datePickerTitle": "Tarih seç",
+  "@datePickerTitle": {
+    "description": "Title of the date picker."
+  },
+  "datePickerClear": "Temizle",
+  "@datePickerClear": {
+    "description": "Button that clears the chosen date."
+  },
+  "datePickerToday": "Bugün",
+  "@datePickerToday": {
+    "description": "Button that picks today."
+  },
+  "datePickerPrevMonth": "Önceki ay",
+  "@datePickerPrevMonth": {
+    "description": "Accessibility label: previous month."
+  },
+  "datePickerNextMonth": "Sonraki ay",
+  "@datePickerNextMonth": {
+    "description": "Accessibility label: next month."
+  },
+  "monthName": "{month, select, 1{Ocak} 2{Şubat} 3{Mart} 4{Nisan} 5{Mayıs} 6{Haziran} 7{Temmuz} 8{Ağustos} 9{Eylül} 10{Ekim} 11{Kasım} 12{Aralık} other{}}",
+  "@monthName": {
+    "description": "Month name (1 = Ocak).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "weekdayShort": "{day, select, 1{Pzt} 2{Sal} 3{Çar} 4{Per} 5{Cum} 6{Cmt} 7{Paz} other{}}",
+  "@weekdayShort": {
+    "description": "Short weekday name (1 = Pzt).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "actionBack": "Geri",
+  "@actionBack": {
+    "description": "Accessibility label of a back button."
+  },
+  "gallerySectionForm": "Form alanları",
+  "@gallerySectionForm": {
+    "description": "Gallery section title."
   }
 }

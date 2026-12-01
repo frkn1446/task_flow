@@ -367,4 +367,211 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryDarkLabel => 'Dark';
+
+  @override
+  String get projectsNew => 'New project';
+
+  @override
+  String get projectsSort => 'Reorder';
+
+  @override
+  String get projectsSortDone => 'Done';
+
+  @override
+  String get projectsEmptyTitle => 'No projects yet';
+
+  @override
+  String get projectsEmptyMessage =>
+      'Add a project; you can add its steps later.';
+
+  @override
+  String get projectGroupActive => 'Active';
+
+  @override
+  String get projectGroupOnHold => 'On hold';
+
+  @override
+  String get projectGroupSomeday => 'Someday';
+
+  @override
+  String get projectGroupPool => 'If there is time';
+
+  @override
+  String get projectGroupArchived => 'Archive';
+
+  @override
+  String get projectDueToday => 'Due today';
+
+  @override
+  String projectDueIn(int count) {
+    return '$count days left';
+  }
+
+  @override
+  String projectOverdue(int count) {
+    return '$count days overdue';
+  }
+
+  @override
+  String projectDateShort(int day, String month) {
+    return '$month $day';
+  }
+
+  @override
+  String get projectPickNext => 'Next in line';
+
+  @override
+  String get projectPickRandom => 'Random';
+
+  @override
+  String get projectTypeSequential => 'In order';
+
+  @override
+  String get projectTypeParallel => 'Any order';
+
+  @override
+  String get projectTypePool => 'Pool';
+
+  @override
+  String get projectRestoreFromArchive => 'Restore';
+
+  @override
+  String get projectDragHandle => 'Drag to reorder';
+
+  @override
+  String get projectCreateTitle => 'New project';
+
+  @override
+  String get projectNameLabel => 'Name';
+
+  @override
+  String get projectNameHint => 'Project name';
+
+  @override
+  String get projectNameRequired => 'A name is required';
+
+  @override
+  String get projectCreateAction => 'Create';
+
+  @override
+  String get projectTypeLabel => 'Type';
+
+  @override
+  String get projectEditTitle => 'Edit project';
+
+  @override
+  String get projectDescriptionLabel => 'Description';
+
+  @override
+  String get projectCategoryLabel => 'Category';
+
+  @override
+  String get projectColorLabel => 'Colour';
+
+  @override
+  String projectColorOption(int number) {
+    return 'Colour $number';
+  }
+
+  @override
+  String get projectEmojiLabel => 'Emoji';
+
+  @override
+  String get projectStatusLabel => 'Status';
+
+  @override
+  String get projectDeadlineLabel => 'Deadline';
+
+  @override
+  String get projectDeadlineNone => 'None';
+
+  @override
+  String get projectTargetTitle => 'Pace target';
+
+  @override
+  String get projectTargetUnitLabel => 'Unit (pages, questions…)';
+
+  @override
+  String get projectTargetTotalLabel => 'Total amount';
+
+  @override
+  String get projectTargetInvalid => 'Enter a valid number';
+
+  @override
+  String get projectPoolPickLabel => 'Pick';
+
+  @override
+  String get projectSave => 'Save';
+
+  @override
+  String get projectDelete => 'Delete project';
+
+  @override
+  String get projectDeleteConfirmTitle => 'Delete this project?';
+
+  @override
+  String get projectDeleteConfirmMessage =>
+      'It moves to the trash; you can restore it within 30 days.';
+
+  @override
+  String get projectDeleted => 'Project deleted';
+
+  @override
+  String get projectNotFound => 'This project no longer exists';
+
+  @override
+  String get datePickerTitle => 'Pick a date';
+
+  @override
+  String get datePickerClear => 'Clear';
+
+  @override
+  String get datePickerToday => 'Today';
+
+  @override
+  String get datePickerPrevMonth => 'Previous month';
+
+  @override
+  String get datePickerNextMonth => 'Next month';
+
+  @override
+  String monthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'January',
+      '2': 'February',
+      '3': 'March',
+      '4': 'April',
+      '5': 'May',
+      '6': 'June',
+      '7': 'July',
+      '8': 'August',
+      '9': 'September',
+      '10': 'October',
+      '11': 'November',
+      '12': 'December',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekdayShort(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '1': 'Mon',
+      '2': 'Tue',
+      '3': 'Wed',
+      '4': 'Thu',
+      '5': 'Fri',
+      '6': 'Sat',
+      '7': 'Sun',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get actionBack => 'Back';
+
+  @override
+  String get gallerySectionForm => 'Form fields';
 }

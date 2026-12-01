@@ -505,7 +505,7 @@ void main() {
   group('headers', () {
     testWidgets('SectionHeader in each layout', (tester) async {
       for (final (tokens, expected) in [
-        (sadeLight, 'RUTINLER'),
+        (sadeLight, 'RUTİNLER'),
         (belgeLight, 'Rutinler'),
         (geceDark, 'Rutinler'),
         (akisLight, 'Rutinler'),

@@ -193,6 +193,7 @@ class KitSheet extends StatelessWidget {
                 ],
               ),
             ]),
+            section(l10n.gallerySectionForm, const [_FormSamples()]),
             section(l10n.gallerySectionIcons, [
               Wrap(
                 spacing: tokens.space.md,
@@ -247,3 +248,58 @@ class _TabBarSample extends StatelessWidget {
     );
   }
 }
+
+/// Sample form fields: a text box, a single-choice row and the colour row.
+class _FormSamples extends StatefulWidget {
+  const new();
+
+  @override
+  State<_FormSamples> createState() => _FormSamplesState();
+}
+
+class _FormSamplesState extends State<_FormSamples> {
+  final _controller = TextEditingController(text: 'Tez');
+  int _color = 2;
+  _SampleKind _kind = _SampleKind.sequential;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
+    final gap = SizedBox(height: tokens.space.sm);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppTextField(controller: _controller, label: l10n.projectNameLabel),
+        gap,
+        ChoiceRow<_SampleKind>(
+          label: l10n.projectTypeLabel,
+          choices: [
+            Choice(_SampleKind.sequential, l10n.projectTypeSequential),
+            Choice(_SampleKind.parallel, l10n.projectTypeParallel),
+            Choice(_SampleKind.pool, l10n.projectTypePool),
+          ],
+          selected: _kind,
+          onChanged: (kind) => setState(() => _kind = kind),
+        ),
+        gap,
+        ColorSwatchRow(
+          label: l10n.projectColorLabel,
+          selected: _color,
+          colorLabel: l10n.projectColorOption,
+          onChanged: (index) => setState(() => _color = index),
+        ),
+      ],
+    );
+  }
+}
+
+/// Sample choices for the gallery (the real type enum lives in the projects
+/// feature, which the kit must not depend on).
+enum _SampleKind { sequential, parallel, pool }

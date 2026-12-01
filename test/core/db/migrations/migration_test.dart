@@ -41,4 +41,38 @@ void main() {
     addTearDown(db.close);
     expect(db.schemaVersion, newest);
   });
+
+  test('1 → 2 adds projects and keeps existing data', () async {
+    final schema = await verifier.schemaAt(1);
+    schema.rawDatabase.execute(
+      'INSERT INTO settings (key, value, updated_at, scope) '
+      "VALUES ('time.dayStart', '300', 1000, 'device')",
+    );
+    schema.rawDatabase.execute(
+      "INSERT INTO app_meta (key, value) VALUES ('device_id', 'abc')",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 2);
+
+    expect((await db.select(db.settings).get()).single.value, '300');
+    expect((await db.select(db.appMeta).get()).single.value, 'abc');
+    expect(await db.select(db.projects).get(), isEmpty);
+    await db
+        .into(db.projects)
+        .insert(
+          ProjectsCompanion.insert(
+            id: 'p1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            name: 'Tez',
+            sortKey: 'a0',
+          ),
+        );
+    final row = (await db.select(db.projects).get()).single;
+    expect(row.type, 'sequential');
+    expect(row.status, 'active');
+    expect(row.visibleOn, 15);
+  });
 }

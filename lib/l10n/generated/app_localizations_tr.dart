@@ -366,4 +366,211 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get galleryDarkLabel => 'Koyu';
+
+  @override
+  String get projectsNew => 'Yeni proje';
+
+  @override
+  String get projectsSort => 'Sırala';
+
+  @override
+  String get projectsSortDone => 'Bitti';
+
+  @override
+  String get projectsEmptyTitle => 'Henüz proje yok';
+
+  @override
+  String get projectsEmptyMessage =>
+      'Bir proje ekle; adımlarını sonra eklersin.';
+
+  @override
+  String get projectGroupActive => 'Aktif';
+
+  @override
+  String get projectGroupOnHold => 'Beklemede';
+
+  @override
+  String get projectGroupSomeday => 'Bir gün';
+
+  @override
+  String get projectGroupPool => 'Vakit kalırsa';
+
+  @override
+  String get projectGroupArchived => 'Arşiv';
+
+  @override
+  String get projectDueToday => 'Bugün bitiyor';
+
+  @override
+  String projectDueIn(int count) {
+    return '$count gün kaldı';
+  }
+
+  @override
+  String projectOverdue(int count) {
+    return '$count gün gecikti';
+  }
+
+  @override
+  String projectDateShort(int day, String month) {
+    return '$day $month';
+  }
+
+  @override
+  String get projectPickNext => 'Sıradaki';
+
+  @override
+  String get projectPickRandom => 'Rastgele';
+
+  @override
+  String get projectTypeSequential => 'Sıralı';
+
+  @override
+  String get projectTypeParallel => 'Serbest';
+
+  @override
+  String get projectTypePool => 'Havuz';
+
+  @override
+  String get projectRestoreFromArchive => 'Arşivden çıkar';
+
+  @override
+  String get projectDragHandle => 'Sürükleyerek sırala';
+
+  @override
+  String get projectCreateTitle => 'Yeni proje';
+
+  @override
+  String get projectNameLabel => 'Ad';
+
+  @override
+  String get projectNameHint => 'Proje adı';
+
+  @override
+  String get projectNameRequired => 'Bir ad yazman gerekiyor';
+
+  @override
+  String get projectCreateAction => 'Oluştur';
+
+  @override
+  String get projectTypeLabel => 'Tür';
+
+  @override
+  String get projectEditTitle => 'Projeyi düzenle';
+
+  @override
+  String get projectDescriptionLabel => 'Açıklama';
+
+  @override
+  String get projectCategoryLabel => 'Kategori';
+
+  @override
+  String get projectColorLabel => 'Renk';
+
+  @override
+  String projectColorOption(int number) {
+    return 'Renk $number';
+  }
+
+  @override
+  String get projectEmojiLabel => 'Emoji';
+
+  @override
+  String get projectStatusLabel => 'Durum';
+
+  @override
+  String get projectDeadlineLabel => 'Son tarih';
+
+  @override
+  String get projectDeadlineNone => 'Yok';
+
+  @override
+  String get projectTargetTitle => 'Tempo hedefi';
+
+  @override
+  String get projectTargetUnitLabel => 'Birim (sayfa, soru…)';
+
+  @override
+  String get projectTargetTotalLabel => 'Toplam miktar';
+
+  @override
+  String get projectTargetInvalid => 'Geçerli bir sayı yaz';
+
+  @override
+  String get projectPoolPickLabel => 'Seçim';
+
+  @override
+  String get projectSave => 'Kaydet';
+
+  @override
+  String get projectDelete => 'Projeyi sil';
+
+  @override
+  String get projectDeleteConfirmTitle => 'Proje silinsin mi?';
+
+  @override
+  String get projectDeleteConfirmMessage =>
+      'Çöp kutusuna taşınır; 30 gün içinde geri alabilirsin.';
+
+  @override
+  String get projectDeleted => 'Proje silindi';
+
+  @override
+  String get projectNotFound => 'Bu proje artık yok';
+
+  @override
+  String get datePickerTitle => 'Tarih seç';
+
+  @override
+  String get datePickerClear => 'Temizle';
+
+  @override
+  String get datePickerToday => 'Bugün';
+
+  @override
+  String get datePickerPrevMonth => 'Önceki ay';
+
+  @override
+  String get datePickerNextMonth => 'Sonraki ay';
+
+  @override
+  String monthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Ocak',
+      '2': 'Şubat',
+      '3': 'Mart',
+      '4': 'Nisan',
+      '5': 'Mayıs',
+      '6': 'Haziran',
+      '7': 'Temmuz',
+      '8': 'Ağustos',
+      '9': 'Eylül',
+      '10': 'Ekim',
+      '11': 'Kasım',
+      '12': 'Aralık',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekdayShort(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '1': 'Pzt',
+      '2': 'Sal',
+      '3': 'Çar',
+      '4': 'Per',
+      '5': 'Cum',
+      '6': 'Cmt',
+      '7': 'Paz',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get actionBack => 'Geri';
+
+  @override
+  String get gallerySectionForm => 'Form alanları';
 }

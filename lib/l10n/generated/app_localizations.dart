@@ -763,6 +763,342 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Koyu'**
   String get galleryDarkLabel;
+
+  /// Button that creates a project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni proje'**
+  String get projectsNew;
+
+  /// Button that turns on reorder mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırala'**
+  String get projectsSort;
+
+  /// Button that leaves reorder mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get projectsSortDone;
+
+  /// Empty Projeler tab title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz proje yok'**
+  String get projectsEmptyTitle;
+
+  /// Empty Projeler tab message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir proje ekle; adımlarını sonra eklersin.'**
+  String get projectsEmptyMessage;
+
+  /// Projeler group: active projects.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aktif'**
+  String get projectGroupActive;
+
+  /// Projeler group: projects on hold.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklemede'**
+  String get projectGroupOnHold;
+
+  /// Projeler group: someday projects.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir gün'**
+  String get projectGroupSomeday;
+
+  /// Projeler group: pools of things to do when there is time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit kalırsa'**
+  String get projectGroupPool;
+
+  /// Projeler group: archived projects.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arşiv'**
+  String get projectGroupArchived;
+
+  /// Deadline is today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün bitiyor'**
+  String get projectDueToday;
+
+  /// Days left until the deadline.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün kaldı'**
+  String projectDueIn(int count);
+
+  /// Days past the deadline.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün gecikti'**
+  String projectOverdue(int count);
+
+  /// Short date, e.g. 15 Aralık.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day} {month}'**
+  String projectDateShort(int day, String month);
+
+  /// Pool pick mode: the next item in order.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki'**
+  String get projectPickNext;
+
+  /// Pool pick mode: a random item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rastgele'**
+  String get projectPickRandom;
+
+  /// Project type: steps are done one after another.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralı'**
+  String get projectTypeSequential;
+
+  /// Project type: steps can be done in any order.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest'**
+  String get projectTypeParallel;
+
+  /// Project type: a pool of things to do some day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Havuz'**
+  String get projectTypePool;
+
+  /// Button that brings an archived project back.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arşivden çıkar'**
+  String get projectRestoreFromArchive;
+
+  /// Accessibility label of the reorder handle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürükleyerek sırala'**
+  String get projectDragHandle;
+
+  /// Title of the create-project sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni proje'**
+  String get projectCreateTitle;
+
+  /// Label of the project name field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad'**
+  String get projectNameLabel;
+
+  /// Hint of the project name field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje adı'**
+  String get projectNameHint;
+
+  /// Error shown when the project name is empty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ad yazman gerekiyor'**
+  String get projectNameRequired;
+
+  /// Button that creates the project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oluştur'**
+  String get projectCreateAction;
+
+  /// Label of the project type selector.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tür'**
+  String get projectTypeLabel;
+
+  /// Title of the edit-project screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projeyi düzenle'**
+  String get projectEditTitle;
+
+  /// Label of the description field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama'**
+  String get projectDescriptionLabel;
+
+  /// Label of the category field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori'**
+  String get projectCategoryLabel;
+
+  /// Label of the colour selector.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renk'**
+  String get projectColorLabel;
+
+  /// Accessibility name of a colour.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renk {number}'**
+  String projectColorOption(int number);
+
+  /// Label of the emoji field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Emoji'**
+  String get projectEmojiLabel;
+
+  /// Label of the status selector.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durum'**
+  String get projectStatusLabel;
+
+  /// Label of the deadline row.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarih'**
+  String get projectDeadlineLabel;
+
+  /// Shown when a project has no deadline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get projectDeadlineNone;
+
+  /// Title of the pace target section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tempo hedefi'**
+  String get projectTargetTitle;
+
+  /// Label of the target unit field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birim (sayfa, soru…)'**
+  String get projectTargetUnitLabel;
+
+  /// Label of the target amount field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam miktar'**
+  String get projectTargetTotalLabel;
+
+  /// Error shown for an invalid target amount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir sayı yaz'**
+  String get projectTargetInvalid;
+
+  /// Label of the pool pick-mode selector.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçim'**
+  String get projectPoolPickLabel;
+
+  /// Button that saves the project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get projectSave;
+
+  /// Button that deletes the project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projeyi sil'**
+  String get projectDelete;
+
+  /// Title of the delete confirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje silinsin mi?'**
+  String get projectDeleteConfirmTitle;
+
+  /// Message of the delete confirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çöp kutusuna taşınır; 30 gün içinde geri alabilirsin.'**
+  String get projectDeleteConfirmMessage;
+
+  /// Shown after a project was deleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje silindi'**
+  String get projectDeleted;
+
+  /// Shown when a project is gone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu proje artık yok'**
+  String get projectNotFound;
+
+  /// Title of the date picker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih seç'**
+  String get datePickerTitle;
+
+  /// Button that clears the chosen date.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get datePickerClear;
+
+  /// Button that picks today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get datePickerToday;
+
+  /// Accessibility label: previous month.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki ay'**
+  String get datePickerPrevMonth;
+
+  /// Accessibility label: next month.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki ay'**
+  String get datePickerNextMonth;
+
+  /// Month name (1 = Ocak).
+  ///
+  /// In tr, this message translates to:
+  /// **'{month, select, 1{Ocak} 2{Şubat} 3{Mart} 4{Nisan} 5{Mayıs} 6{Haziran} 7{Temmuz} 8{Ağustos} 9{Eylül} 10{Ekim} 11{Kasım} 12{Aralık} other{}}'**
+  String monthName(String month);
+
+  /// Short weekday name (1 = Pzt).
+  ///
+  /// In tr, this message translates to:
+  /// **'{day, select, 1{Pzt} 2{Sal} 3{Çar} 4{Per} 5{Cum} 6{Cmt} 7{Paz} other{}}'**
+  String weekdayShort(String day);
+
+  /// Accessibility label of a back button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri'**
+  String get actionBack;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Form alanları'**
+  String get gallerySectionForm;
 }
 
 class _AppLocalizationsDelegate

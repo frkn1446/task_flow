@@ -38,7 +38,7 @@
 | `name` | TEXT | Tek zorunlu alan |
 | `description` | TEXT? | Sınırsız |
 | `category` | TEXT? | İsteğe bağlı gruplama |
-| `color` | INT? | ARGB; boşsa ön ayar paletinden otomatik atanır |
+| `color` | INT? | Proje paleti **dizini** (0–7; C14): renk tema ve açık/koyu ile uyumlu kalsın diye ARGB değil dizin saklanır. Oluşturmada boşsa en az kullanılan palet dizini atanır. |
 | `emoji` | TEXT? | |
 | `type` | TEXT = 'sequential' | `sequential` \| `parallel` \| `pool` (DNT-14) |
 | `pool_pick` | TEXT? | `next` \| `random`; sadece `pool` tipinde |
@@ -197,6 +197,7 @@
 `key TEXT PK` · `value TEXT` — `device_id`, `device_class`, `last_backup_at`, `last_purge_at`, `onboarding_done`, `sample_data_ids`.
 
 ## 8. İndeksler (en az)
+- `projects(deleted_at, status, sort_key)`
 - `tasks(project_id, status, sort_key)`, `tasks(planned_date)`, `tasks(deadline)`, `tasks(deleted_at)`
 - `routines(active, deleted_at)`, `routine_logs(routine_id, date)` UNIQUE, `routine_logs(date)`
 - `timer_sessions(state)`, `timer_sessions(date)`, `timer_sessions(target_type, target_id)`

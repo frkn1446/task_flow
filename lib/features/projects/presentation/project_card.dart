@@ -1,0 +1,88 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/clock/logical_date.dart';
+import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/projects/domain/project.dart';
+import 'package:task_flow/features/projects/domain/project_groups.dart';
+import 'package:task_flow/features/projects/presentation/project_labels.dart';
+import 'package:task_flow/l10n/generated/app_localizations.dart';
+
+/// One project in the Projeler tab: the theme's project header with the
+/// quiet facts, and the actions of the mode it is shown in (open, drag to
+/// reorder, bring back from the archive).
+///
+/// Progress and remaining time need tasks (ROADMAP 1.2) and appear then.
+class ProjectCard extends StatelessWidget {
+  const new({
+    required this.project,
+    required this.today,
+    required this.onOpen,
+    this.reorderIndex,
+    this.onRestore,
+    super.key,
+  });
+
+  final Project project;
+  final LogicalDate today;
+  final VoidCallback onOpen;
+
+  /// Set in reorder mode: shows the drag handle for the list item at this
+  /// index.
+  final int? reorderIndex;
+
+  /// Set for archived projects: shows "Arşivden çıkar".
+  final VoidCallback? onRestore;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
+    final facts = l10n.projectFacts(project, today);
+    final overdue = (daysUntilDeadline(project, today) ?? 0) < 0;
+    final emoji = project.emoji;
+
+    final header = ProjectHeader(
+      name: emoji == null ? project.name : '$emoji ${project.name}',
+      colorIndex: project.color ?? 0,
+      meta: facts.isEmpty ? null : facts.join(' · '),
+      tags: [
+        for (final fact in facts)
+          // Tonal family 3 is the warm one: overdue deadlines stand out.
+          ProjectTag(fact, overdue && fact == facts.first ? 3 : 0),
+      ],
+      onTap: onOpen,
+    );
+
+    final handle = reorderIndex;
+    if (handle == null && onRestore == null) return header;
+    return Row(
+      children: [
+        if (handle != null)
+          ReorderableDragStartListener(
+            index: handle,
+            child: Semantics(
+              label: l10n.projectDragHandle,
+              child: SizedBox(
+                width: tokens.space.minTouch,
+                height: tokens.space.minTouch,
+                child: Center(
+                  child: AppIcon(
+                    AppIcons.dragHandle,
+                    color: tokens.colors.textSecondary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        Expanded(child: header),
+        if (onRestore != null)
+          AppButton(
+            label: l10n.projectRestoreFromArchive,
+            kind: ButtonKind.soft,
+            small: true,
+            onPressed: onRestore,
+          ),
+      ],
+    );
+  }
+}
