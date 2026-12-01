@@ -151,7 +151,7 @@
 ### 4.8 Tasarım (K, X8)
 | Kod | Karar | Kaynak |
 |---|---|---|
-| K1/X8 | **Bol ön ayar**: 12 arayüz ön ayarı (renk/font/köşe/yoğunluk + yerleşim farkları); markalar kopyalanmaz, "hissi" verilir | F |
+| K1/X8 | **5 özenli arayüz teması** (DNT-6): Sade, Belge, Gece, Akış, Pastel. Markalar kopyalanmaz, "hissi" verilir | F |
 | K2 | Açık / koyu / sistem / AMOLED | F |
 | K3 | Dinamik renk seçilebilir | F |
 | K4 | Titreşim + küçük animasyon + proje bitince konfeti; kapatılabilir | Ö |
@@ -222,7 +222,7 @@ Akıllı saat (Wear OS), web PWA, Türkçe doğal dil girişi, sesle ekleme, uyg
 ## 7. Açık konular
 - Senkron yöntemi (Faz 6.0'da).
 - Web sürümünün kullanım senaryosu (Faz 7'den önce sorulacak).
-- 12 ön ayardan Furkan'ın favorisi (Faz 4.2'de ekran görüntüleriyle).
+- 5 tema Furkan tarafından onaylandı (2026-12-01); koyu sürümler ve Gece'nin açık sürümü 0.4.1'de türetilip denetçiye sunulacak.
 
 ## 8. Teknik doğrulama sonuçları (Faz 0.2'de doldurulur)
 | Konu | Sonuç | Tarih |
@@ -251,3 +251,8 @@ Akıllı saat (Wear OS), web PWA, Türkçe doğal dil girişi, sesle ekleme, uyg
 - 2026-11-30 — **DNT-3** — Live Update API 36.1'de geldi. Makinede kurulu 36.1 sistem imajıyla (`sdkmanager --list_installed`) `avdmanager` kullanılarak `task_flow_telefon_36_1` AVD'si oluşturulabilir; yeni indirme gerekiyorsa RAPOR'da "KURULUM GEREKİYOR". Ana emülatör `task_flow_telefon` kalır; Live Update testleri 36.1'de koşar.
 - 2026-11-30 — **DNT-4** — Kesirli sıra anahtarında sıralama her zaman `(sort_key, id)`. 50 karakter sınırında yalnız o listenin yeniden anahtarlanması kabul edilen nadir istisnadır (ENGINES §12).
 - 2026-11-30 — **DNT-5** — İtalik fontlar gömülmez. `BASLANGIC.md` klasör yolundan bağımsız yazılır.
+- **DNT-6** (2026-12-01, Furkan ile) — 12 ön ayar yerine **5 özenli tema**: **Sade** (Things hissi, varsayılan), **Belge** (Notion hissi), **Gece** (Linear/Akiflow hissi, koyu), **Akış** (Structured hissi, zaman çizelgesi odaklı), **Pastel** (modern pastel). Her temanın açık + koyu sürümü ve kendi paletinden 4 vurgu rengi. Kesin ayarlar: **tema, açık/koyu/sistem, metin boyutu**. Yüksek kontrast ayrı tema değil, her temada açılan erişilebilirlik ayarı. His birebir yakalanır; başka ürünün logo/ikon/ekranı kopyalanmaz. Görsel referans: `docs/design/ref/*.dc.html`, token'lar: `docs/design/TOKENS.md`. Furkan onayladı.
+- **DNT-7** (2026-12-01) — Varsayılan Flutter Material görünümü **yasak**. Faz 1'den önce **0.4 Tasarım temeli** (token'lar, ikonlar, bileşen kiti, tema ayarları, galeri + golden). 1.2, 1.7, 1.8 sonlarında ekran görüntüleriyle görsel denetim.
+- **DNT-8** (0.2 raporu) — **C3 onaylandı** (`android.builder.sdkDownload=false`): derleme araçları paylaşılan SDK'ya kendiliğinden bir şey indiremez; eksik bileşen olursa derleme açık hatayla durur ve "KURULUM GEREKİYOR" yazılır. 0.2.8'deki istem dışı indirmeyi fark edip geri alman doğru davranıştı.
+- **DNT-9** (0.2 raporu) — `flutter_local_notifications` **22.3.x'e sabitlenir** (Android tarafı yeterli; Live Update kendi Kotlin köprümüzde). Android SDK Platform 37 ve VS "C++ ATL (v143)" kurulumları **Faz 5 öncesine toplu** bırakılır: denetçi kurulum betiğini günceller, Furkan tek seferde çalıştırır. Bir paket daha önce Platform 37 isterse "KURULUM GEREKİYOR" yaz.
+- **DNT-10** (0.2 raporu) — `spikes/` klasörü `analysis_options.yaml`'da analiz dışına alınır (check.ps1 süresi); spike kodu 1.8'de gerçek koda taşınınca silinir. KGP uygulayan paketler (patrol, home_widget, flutter_image_compress_common) sürüm yükseltmelerinde izlenir (IDEAS.md değil, PROGRESS "İzlenecek riskler" listesine). fl_chart'ta renkler her zaman tema token'larından açıkça verilir.

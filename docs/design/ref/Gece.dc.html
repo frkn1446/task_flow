@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Gece — Bugün</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+a{color:#8B8F99}a:hover{color:#E8E9ED}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0D0E11; font-family: Inter, system-ui, sans-serif; color: #E8E9ED; font-feature-settings: 'tnum' 1">
+<div style="padding: 26px 18px 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Bugün</h1>
+<span style="font-size: 13px; color: #8B8F99">Sal 1 Ara</span>
+</div>
+<button style="border: 1px solid #2A2D35; background: #16181D; color: #E8E9ED; height: 32px; padding: 0 10px; border-radius: 8px; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 6px">
+<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+Şimdi ne yapsam?
+</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #23262D; border-radius: 10px; background: #121418">
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid #23262D"><span style="font-size: 11px; color: #8B8F99">Planlanan</span><span style="font-size: 16px; font-weight: 600">4:40</span></div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid #23262D"><span style="font-size: 11px; color: #8B8F99">Kullanılabilir</span><span style="font-size: 16px; font-weight: 600">6:00</span></div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #8B8F99">Boşta</span><span style="font-size: 16px; font-weight: 600; color: {{accent}}">1:20</span></div>
+</div>
+
+<div style="border: 1px solid #2A2D35; background: #16181D; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#2A2D35" stroke-width="3"/><circle cx="18" cy="18" r="15" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="24" transform="rotate(-90 18 18)"/></svg>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500">Literatür tablosunu doldur</span>
+<span style="font-size: 12px; color: #8B8F99"><span style="font-family: 'JetBrains Mono', monospace">TEZ-12</span> · 18:42 kaldı</span>
+</div>
+<button aria-label="Duraklat" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid #2A2D35; background: #1C1F25; color: #E8E9ED; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 2px 6px; font-size: 12px; color: #8B8F99"><span style="font-weight: 600; color: #C9CBD1">Rutinler</span><span>2 / 3</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid #1C1F25; font-size: 14px">
+<span style="width: 16px; height: 16px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0D0E11" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+<span style="flex: 1; color: #6B6F79; text-decoration: line-through">Sabah rutini</span><span style="font-size: 12px; color: #6B6F79">20m</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid #1C1F25; font-size: 14px">
+<span style="width: 16px; height: 16px; border-radius: 8px; border: 1.5px solid #4A4E58; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1">Spor — Göğüs günü</span><span style="font-size: 12px; color: #8B8F99">45m</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-top: 1px solid #1C1F25; border-bottom: 1px solid #1C1F25; font-size: 14px">
+<span style="width: 16px; height: 16px; border-radius: 4px; border: 1.5px dashed #4A4E58; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1">Tıraş</span>
+<button style="border: 1px solid #2A2D35; background: #16181D; color: #E8E9ED; height: 26px; padding: 0 9px; border-radius: 6px; font-size: 12px">Yaptım</button>
+<button style="border: 0; background: transparent; color: #8B8F99; height: 26px; padding: 0 6px; border-radius: 6px; font-size: 12px">Gerek yok</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 2px 6px; font-size: 12px; color: #8B8F99"><span style="font-weight: 600; color: #C9CBD1">Tez</span><span>sıralı · 3/10 sayfa</span><span style="flex: 1"></span><span>12 gün</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid #1C1F25; font-size: 14px">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="#E8E9ED"><rect x="1" y="8" width="3" height="5" rx="0.6"/><rect x="5.5" y="5" width="3" height="8" rx="0.6"/><rect x="10" y="2" width="3" height="11" rx="0.6"/></svg>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B8F99">TEZ-12</span>
+<span style="flex: 1">Literatür tablosunu doldur</span><span style="font-size: 12px; color: #8B8F99">25m</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid #1C1F25; font-size: 14px; color: #5E626C">
+<span style="width: 14px"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">TEZ-13</span><span style="flex: 1">Yöntem bölümü taslağı</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid #1C1F25; border-bottom: 1px solid #1C1F25; font-size: 12px; color: #5E626C">
+<span style="width: 14px"></span><span>+5 adım sırada</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 2px 6px; font-size: 12px; color: #8B8F99"><span style="font-weight: 600; color: #C9CBD1">Gold AI</span><span>%62</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid #1C1F25; border-bottom: 1px solid #1C1F25; font-size: 14px">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="#E8E9ED"><rect x="1" y="8" width="3" height="5" rx="0.6"/><rect x="5.5" y="5" width="3" height="8" rx="0.6"/><rect x="10" y="2" width="3" height="11" rx="0.6" fill="#3A3E47"/></svg>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B8F99">GLD-31</span>
+<span style="flex: 1">Sınıflandırmayı doğrula</span><span style="font-size: 12px; color: #8B8F99">45m</span>
+</div>
+</div>
+</div>
+
+<button aria-label="Hızlı ekle" style="position: absolute; right: 18px; bottom: 94px; width: 52px; height: 52px; border-radius: 14px; border: 0; background: {{accent}}; color: #0D0E11; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: #0D0E11; border-top: 1px solid #1C1F25; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 10px 6px 0; box-sizing: border-box; font-size: 10px; font-weight: 500">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #E8E9ED"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Bugün</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #8B8F99"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Takvim</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #8B8F99"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Projeler</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #8B8F99"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>İstatistik</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #8B8F99"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ayarlar</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8A8FFF","options":["#8A8FFF","#4CC38A","#F2A65A","#E5E7EB"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#8A8FFF' };
+  }
+}
+</script>
+</body>
+</html>

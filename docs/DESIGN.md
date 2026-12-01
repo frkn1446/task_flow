@@ -183,23 +183,27 @@ Gruplar ve arama (X9). Her satır: ad, kısa açıklama, değer, "varsayılana d
 | **Veri** | Otomatik yedek → açık, günlük, 14 adet · Yedek klasörü → uygulama klasörü (değiştirilebilir) · Dışa aktar (zip/CSV) · İçe aktar · Örnek verileri sil · Hata günlüğü |
 | **Masaüstü** (Faz 5) | Sistem tepsisi → açık · Global kısayol → Ctrl+Alt+Boşluk · Başlangıçta aç → kapalı · Windows bildirimleri → açık |
 
-## 6. Tema sistemi ve 12 ön ayar
-**Token'lar:** renk şeması (açık/koyu), vurgu, yüzey tonları, font ailesi + ölçek, köşe yarıçapı, boşluk/yoğunluk, kenarlık kalınlığı, gölge, liste stili (düz liste / kart / kapsül), ikon stili (çizgi/dolu/emoji ağırlıklı), proje renk paleti, animasyon eğrisi.
-**Ön ayarlar** (marka kopyası yok; "his" esinli özgün tasarımlar):
-1. **Material** — Android standardı, dengeli (varsayılan)
-2. **Minimal** — bol boşluk, ince çizgiler, sakin gri-mavi (Things hissi)
-3. **Belge** — tipografi ağırlıklı, sade bloklar, emoji ikonlar (Notion hissi)
-4. **Renkli** — canlı kartlar, büyük emojiler, çok yuvarlak köşe (Tiimo/Llama Life hissi)
-5. **Zaman akışı** — timeline öncelikli, renkli kapsüller (Structured hissi)
-6. **Pro Koyu** — koyu, yoğun, keskin; masaüstü dostu (Linear/Akiflow hissi)
-7. **Defter** — kâğıt dokusu, el yazısına yakın font, bullet journal
-8. **Yüksek kontrast** — erişilebilirlik, büyük yazı, kalın sınırlar
-9. **Pastel** — yumuşak pastel tonlar, yuvarlak hatlar
-10. **Terminal** — monospace font, koyu yeşil/amber, retro konsol
-11. **Doğa** — toprak ve yeşil tonları, organik yumuşak şekiller
-12. **Cam** — yarı saydam yüzeyler, bulanık arka plan, modern gradyan
-Her ön ayar açık + koyu sürümüyle gelir; kullanıcı vurgu rengi/font/yoğunluğu ön ayarın üstüne yazabilir. **Tema galerisi** ekranında her ön ayar örnek verilerle canlı önizlenir. Golden testleri her ön ayarın Bugün, Proje ve Zamanlayıcı ekranlarını (açık+koyu) `docs/screenshots/presets/` altına PNG olarak üretir.
-**Gömülü fontlar (öneri):** Inter, Nunito, Roboto, Source Serif, JetBrains Mono, Caveat (el yazısı) — hepsi Türkçe karakter destekli, OFL lisanslı.
+## 6. Tema sistemi — 5 tema (DNT-6) ve görsel kalite kuralları
+**Token'lar:** renk şeması (açık/koyu), vurgu (temanın paletinden), yüzey tonları, font ailesi + ölçek, köşe yarıçapı, boşluk/yoğunluk, kenarlık, gölge, liste stili, ikon çizgi kalınlığı, proje renk paleti, animasyon eğrisi.
+**Temalar** (referans: "task_flow — 5 tema taslağı" tuvali; her biri açık + koyu):
+| Tema | His | Font | Karakter |
+|---|---|---|---|
+| **Sade** (varsayılan) | Things | Inter | Beyaz zemin, ince çizgiler, tek vurgu, koyu zamanlayıcı kartı, bol boşluk |
+| **Belge** | Notion | Inter | Sıcak nötr griler, belge başlığı + özellik satırları, açılır başlıklar, kare onay kutuları, yumuşak renkli etiketler |
+| **Gece** | Linear / Akiflow | Inter + JetBrains Mono (kimlikler) | Koyu, yoğun, ince kenarlıklar, öncelik çubukları, görev kimlikleri (TEZ-12), masaüstü dostu |
+| **Akış** | Structured | Manrope | Hafta şeridi, dikey zaman çizelgesi, süreye göre uzayan renkli kapsüller, "şimdi" çizgisi, yüzen sekme çubuğu |
+| **Pastel** | modern pastel | Plus Jakarta Sans | Lavanta zemin, yuvarlak beyaz kartlar, pastel rutin kartları, günlük halka göstergesi |
+**Kesin ayarlar:** tema · açık/koyu/sistem (Gece'de AMOLED) · metin boyutu (sistem + uygulama içi çarpan) · vurgu rengi (temanın 4 seçeneği) · yüksek kontrast (erişilebilirlik) · dinamik renk (isteğe bağlı).
+**Görsel kalite kuralları (her ekran için zorunlu):**
+1. Varsayılan Material bileşen görünümü kullanılmaz; tüm bileşenler tasarım kitinden gelir.
+2. 4/8 px boşluk ızgarası; tutarlı köşe yarıçapları; ekranda en fazla **bir** vurgu rengi (proje renkleri hariç).
+3. Tipografi hiyerarşisi: en fazla 3 boyut + 2 ağırlık bir ekranda; sayılar tabular.
+4. Emoji arayüz ikonu olarak kullanılmaz (kullanıcının görev/proje emojisi hariç); ikonlar tek bir çizgi ikon setinden, gömülü.
+5. Koyu tema, açık temanın basit tersi değil; ayrı ayarlanmış yüzey tonları.
+6. Metin kontrastı ≥ 4.5:1 (küçük gri etiketler dahil); dokunma alanı ≥ 44 dp.
+7. Hareketler 150–400 ms, tutarlı eğri; 60 fps; "azaltılmış hareket" sistem ayarına uyum.
+8. Boş durumlar sade metin + ince çizgi illüstrasyon; çizgi film/çocuksu görsel yok.
+**Gömülü fontlar:** Inter, Manrope, Plus Jakarta Sans, JetBrains Mono (OFL). Önceden gömülen Nunito, Roboto, Source Serif, Caveat 0.4'te değerlendirilip kullanılmayanlar kaldırılır.
 
 ## 7. Masaüstü (Windows) özel davranışlar (Faz 5)
 - Pencere boyutu/konumu hatırlanır; minimum 800×600.

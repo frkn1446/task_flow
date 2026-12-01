@@ -9,6 +9,15 @@
 - **Genel ilerleme:** %6,9 (16/231 adım)
 - **Son güncelleme:** 2026-12-01
 
+## İzlenecek riskler
+- KGP uygulayan paketler (patrol, home_widget, flutter_image_compress_common): sürüm yükseltmelerinde izlenir (DNT-10).
+- `material_ui` ↔ üçüncü taraf temaları: `package:flutter/material` kullanan paketler temamızı göremez; fl_chart'ta renkler her zaman tema token'larından açıkça verilir.
+- UiAutomator'ün kronometre sırasında dokunamaması: PendingIntent + adb betiğiyle doğrulanıyor.
+
+## Faz 5 öncesi toplu kurulum
+- Android SDK Platform 37 (isteğe bağlı, FLN 23 için)
+- VS Build Tools "C++ ATL for latest v143 build tools (x86 & x64)"
+
 ## Ortam (2026-11-30 ölçüldü)
 | Bileşen | Sürüm |
 |---|---|

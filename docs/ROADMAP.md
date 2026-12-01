@@ -44,13 +44,23 @@ Ref: D §1, M §1–2, §7, E §0–1, §12
 - [ ] 0.3.6 Ayar kayıt defteri (anahtar, tip, varsayılan, kapsam, grup, ARB anahtarı) + ayar deposu (varsayılandan farklıysa yaz) + Riverpod sağlayıcıları + testler
 - [ ] 0.3.7 Yerel günlük (dosyaya, 7 gün döner) + global hata yakalama
 - [ ] 0.3.8 go_router + StatefulShellRoute: 5 sekme (Bugün, Takvim, Projeler, İstatistik, Ayarlar) boş ekranlarla; yüzen "+"; tablet/masaüstünde NavigationRail; derin bağlantı şeması (`taskflow://`)
-- [ ] 0.3.9 Tema motoru iskeleti: token sınıfı, Material ön ayarı (açık/koyu), sistem/elle tema seçimi; diğer ön ayarlar için boş kayıtlar
+- [ ] 0.3.9 Tema motoru iskeleti: 5 temalı token sistemine uygun token sınıfı (`docs/design/TOKENS.md`), Sade açık/koyu dolu, diğer 4 tema kayıtlı ama boş; sistem/elle tema seçimi
 - [ ] 0.3.10 Ayarlar ekranı iskeleti: kayıt defterinden otomatik gruplu liste + arama + "varsayılana dön" (ilk ayarlar: tema, gün başlangıcı, varsayılan süre)
 - [ ] 0.3.11 Ortak bileşenler: boş durum, onay diyaloğu, "Geri al" snackbar servisi, alttan sayfa iskeleti
 - [ ] 0.3.12 Kabuk golden testleri (telefon dikey, tablet yatay; açık/koyu)
 **Kabul:** Uygulama açılıyor, 5 sekme gezilebiliyor, tema değişiyor ve kalıcı, ayar araması çalışıyor, testler yeşil.
 
-**→ Faz 0 sonu:** `docs/manual_checks/faz-0.md` (emülatörde açılış ve sekme gezinme).
+### 0.4 Tasarım temeli (DNT-6, DNT-7)
+Ref: D §6, "task_flow — 5 tema taslağı" tuvali
+- [ ] 0.4.1 Token sistemi (renk, tipografi, boşluk, köşe, gölge, kenarlık, hareket) + 5 temanın açık/koyu token setleri; fontlar (Inter, Manrope, Plus Jakarta Sans, JetBrains Mono) gömülü, kullanılmayanlar çıkarılır
+- [ ] 0.4.2 İkon seti (tek çizgi ikon ailesi, gömülü, ağsız) + ikon bileşeni
+- [ ] 0.4.3 Bileşen kiti: görev satırı (tüm durumlar), proje başlığı, bölüm başlığı, çip, düğme türleri, kontrol maddesi satırı, zamanlayıcı kartı/halkası, bütçe göstergesi, alt sayfa, sekme çubuğu (tema bazlı varyant), yüzen ekleme düğmesi, boş durum
+- [ ] 0.4.4 Tema seçici + açık/koyu/sistem + metin boyutu + vurgu rengi + yüksek kontrast ayarları (ayar kayıt defterine)
+- [ ] 0.4.5 Bileşen galerisi ekranı (geliştirici menüsü) + her bileşen × 5 tema × açık/koyu golden testleri; `docs/screenshots/kit/` PNG dışa aktarımı
+- [ ] 0.4.6 Görsel kalite kurallarının (D §6) otomatik denetlenebilen kısımları için test: kontrast oranı, dokunma alanı, varsayılan Material bileşeni kullanımının taranması
+**Kabul:** Bileşen galerisi 5 temada açık/koyu doğru görünüyor; ekran görüntüleri denetçiye sunuldu ve onaylandı.
+
+**→ Faz 0 sonu:** `docs/manual_checks/faz-0.md` (emülatörde açılış, sekme gezinme, tema değiştirme).
 
 ---
 
@@ -79,6 +89,7 @@ Ref: M §3, E §3, D §3.1, §3.9, K 4.1–4.2
 - [ ] 1.2.8 Proje başlığı etkileşimleri: dokun = aç/kapa (ui_state'te kalıcı), basılı tut = düzenleme modu (☰ sürükle, çoklu seçim, toplu süre, toplu sil)
 - [ ] 1.2.9 Satıra dokunma davranışı ayarı (detay / doğrudan başlat) — ▶ butonu yer tutucu (zamanlayıcı 1.8'de bağlanır)
 - [ ] 1.2.10 Testler: motor %100, ekran widget testleri (animasyon sonu, geri al, kaydırma, düzenleme modu), golden
+- [ ] 1.2.11 Görsel denetim: proje detay ve görev detay ekranlarının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.2/` (RAPOR'da yol)
 **Kabul:** Sıralı projede bir iş bitince bulanıklaşıp aşağı iniyor, sıradaki yukarı çıkıyor; geri al sırayı aynen geri getiriyor; atla/beklemede doğru çalışıyor.
 
 ### 1.3 Ekler (dosya/fotoğraf)
@@ -134,6 +145,7 @@ Ref: E §4, §11, D §3.1–3.2, K 4.4
 - [ ] 1.7.6 Dünden kalanlar ekranı (Devret / Ertele / Bırak / Hepsini devret)
 - [ ] 1.7.7 Üst şerit iskeleti (tarih, basit "planlanan toplam süre"; tam bütçe Faz 2.1'de; "Şimdi ne yapsam?" butonu yer tutucu → Faz 3.1)
 - [ ] 1.7.8 Testler (widget + golden; 03:59/04:00 gün sınırı senaryoları)
+- [ ] 1.7.9 Görsel denetim: Bugün ekranının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.7/`; `docs/design/ref` taslaklarıyla karşılaştırma notu
 **Kabul:** Ana ekranda rutinler, kontroller ve her projenin sıradaki işi görünüyor; gün değişince kalanlar ekranı çıkıyor.
 
 ### 1.8 Zamanlayıcı ve bildirimi
@@ -151,6 +163,7 @@ Ref: E §8, §15, D §3.5, §4, K 4.6
 - [ ] 1.8.11 Rahatsız Etme seçeneği (varsayılan kapalı; izin akışı)
 - [ ] 1.8.12 Bildirim izin akışı (ilk zamanlayıcıda, açıklamalı ekran); izin reddinde uygulama içi uyarı şeridi
 - [ ] 1.8.13 Patrol testleri: başlat → uygulamayı kapat → bildirimden duraklat → aç → süre doğru; aşım; +5; yeniden başlatma simülasyonu
+- [ ] 1.8.14 Görsel denetim: zamanlayıcı ekranı + bildirim (emülatör ekran görüntüsü) `docs/screenshots/1.8/`
 **Kabul:** Zamanlayıcı bildirimde canlı akıyor, eylemler uygulama kapalıyken çalışıyor, uygulama/telefon yeniden açılınca süre doğru.
 
 ### 1.9 Çöp kutusu, arama, geçmiş
@@ -312,17 +325,17 @@ Ref: D §4, K O2
 
 ## Faz 4 — Görünüm, widget, tablet
 
-### 4.1 Tema motoru — 12 ön ayar
+### 4.1 Tema cilası — 5 tema
 Ref: D §6, K 4.8
-- [ ] 4.1.1 Token sisteminin tamamlanması (renk, font, ölçek, köşe, yoğunluk, kenarlık, gölge, liste stili, ikon stili, palet, animasyon eğrisi)
-- [ ] 4.1.2 12 ön ayarın açık + koyu tanımları
-- [ ] 4.1.3 Yerleşim varyantları (düz liste / kart / kapsül; ikon stili) bileşenlere bağlanması
-- [ ] 4.1.4 AMOLED siyah, dinamik renk, vurgu rengi, font ve yoğunluk geçersiz kılmaları
-- [ ] 4.1.5 Testler (her ön ayar için golden)
+- [ ] 4.1.1 Tüm ekranların 5 temada tutarlılık taraması ve düzeltmeleri (Faz 1–3'te eklenen ekranlar)
+- [ ] 4.1.2 Tema özel yerleşimler: Akış temasında Bugün varsayılanı zaman çizelgesi, Belge temasında açılır başlıklar, Gece temasında görev kimlikleri
+- [ ] 4.1.3 AMOLED siyah (Gece) ve dinamik renk seçeneği
+- [ ] 4.1.4 Mikro etkileşimler ve geçiş animasyonlarının cilası (azaltılmış hareket uyumlu)
+- [ ] 4.1.5 Testler (her tema için golden)
 
 ### 4.2 Tema galerisi ve ekran görüntüleri
 - [ ] 4.2.1 Tema galerisi ekranı (örnek verilerle canlı önizleme, dokun → uygula)
-- [ ] 4.2.2 Golden'lardan `docs/screenshots/presets/<ön ayar>_<ekran>_<açık|koyu>.png` üretimi (`tool/export_screenshots.ps1`)
+- [ ] 4.2.2 Golden'lardan `docs/screenshots/themes/<tema>_<ekran>_<açık|koyu>.png` üretimi (`tool/export_screenshots.ps1`)
 - [ ] 4.2.3 RAPOR'da: ekran görüntülerinin yolu + Furkan'ın seçimi için not (denetçi seçimi K §7'ye işler)
 
 ### 4.3 Ayarlar ekranının tamamlanması
