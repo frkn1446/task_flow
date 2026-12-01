@@ -58,6 +58,7 @@ Ref: D §6, "task_flow — 5 tema taslağı" tuvali
 - [x] 0.4.4 Tema seçici + açık/koyu/sistem + metin boyutu + vurgu rengi + yüksek kontrast ayarları (ayar kayıt defterine)
 - [x] 0.4.5 Bileşen galerisi ekranı (geliştirici menüsü) + her bileşen × 5 tema × açık/koyu golden testleri; `docs/screenshots/kit/` PNG dışa aktarımı
 - [x] 0.4.6 Görsel kalite kurallarının (D §6) otomatik denetlenebilen kısımları için test: kontrast oranı, dokunma alanı, varsayılan Material bileşeni kullanımının taranması
+- [ ] 0.4.7 Görsel denetim düzeltmeleri (DNT-16) + genel bakış görsellerinin yeniden üretimi
 **Kabul:** Bileşen galerisi 5 temada açık/koyu doğru görünüyor; ekran görüntüleri denetçiye sunuldu ve onaylandı.
 
 ### 0.5 GitHub yayını (DNT-15)

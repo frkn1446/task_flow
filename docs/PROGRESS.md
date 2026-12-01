@@ -77,7 +77,7 @@
 - Genel bakış görselleri: `docs/screenshots/kit/genel_<tema>.png` (açık | koyu, 1560 px); Claude Code açıp incelemedi (denetçi talimatı).
 
 ### 2026-12-01 — 0.3 Çekirdek altyapı — TAMAM
-- Önce denetçi güncellemesi birleştirildi (`5172a6e`). Sonra 0.3.1 `6ad02d2`, 0.3.2 `a40bc55`, 0.3.3 `c29c7a1`, 0.3.4 `74ad9cb`, 0.3.5 `2522360`, 0.3.7 `527c01b`, 0.3.6 `2911f5d`, 0.3.9 `3177b47`, 0.3.8 `1c91ab5`, 0.3.11 `96a9373`, 0.3.10 `1fd4677`, 0.3.12 `80377cc`.
+- Önce denetçi güncellemesi birleştirildi (commit `docs: auditor update 2026-12-01 (themes, design foundation, 0.2 decisions)`). Sonra her adım ayrı commit: `0.3.1: add Clock, FixedClock, LogicalDate and duration formatter`, `0.3.2: add logical day engine`, `0.3.3: add UUID v7 generator and fractional index engine`, `0.3.4: add Drift database with SyncColumns, app_meta, settings, ui_state and device identity`, `0.3.5: add migration infrastructure, schema dump and migration test skeleton`, `0.3.6: add settings registry, store and Riverpod providers`, `0.3.7: add rotating file logger and global error capture`, `0.3.8: add go_router shell with five tabs, rail on tablets, FAB and taskflow:// deep links`, `0.3.9: add theme engine skeleton with 5-theme token system (Sade filled)`, `0.3.10: add registry-driven settings screen with search, editors and reset to default`, `0.3.11: add empty state, confirm dialog, undo snackbar service and bottom sheet scaffold`, `0.3.12: add shell golden tests (phone portrait, tablet landscape, light/dark, 1.0x/1.5x)`. (Geçmiş ilk push öncesi yeniden yazıldığı için eski hash'ler geçersizdi; DNT-17.)
 - Sıra bağımlılığa göre değişti (günlük → ayarlar, tema → yönlendirme, ortak bileşenler → ayar ekranı); adımların hepsi ayrı commit.
 - `check.ps1` yeşil: birim 210, widget 72, golden 4 (12 görsel), motor kapsamı 142/142. Patrol (emülatör-5554, 36.0): açılış, 5 sekme, koyu tema, arka plana alıp dönme geçti.
 - Teşhis notları:
@@ -89,8 +89,8 @@
 - Bilinen sınırlar: derin bağlantı (`taskflow://`) yönlendirme birim/widget testli, gerçek Android intent doğrulaması 1.8 Patrol'ünde; geçici Material kabuk bileşenleri (C6).
 
 ### 2026-12-01 — 0.2 Teknik doğrulama (spike) — TAMAM
-- Önce denetçi kararları: token disiplini (`49c488d`), DNT-1–5 + ENGINES/DATA_MODEL/ROADMAP/BASLANGIC (`72cbf95`).
-- 0.2.1–0.2.5 tek spike projesinde (`spikes/timer_notification`, `8c769a9`): adımlar aynı uygulamayı paylaştığı için tek commit. 0.2.6 `c5b0348`, 0.2.7 `17e9122`, 0.2.8 `ac2ebce`.
+- Önce denetçi kararları: token disiplini (commit `chore: token discipline rules`), DNT-1–5 + ENGINES/DATA_MODEL/ROADMAP/BASLANGIC (commit `docs: auditor decisions after 0.1`).
+- 0.2.1–0.2.5 tek spike projesinde (`spikes/timer_notification`, commit `0.2.1-0.2.5: timer notification spike with patrol, background DB, live update, exact alarm`): adımlar aynı uygulamayı paylaştığı için tek commit. 0.2.6 `0.2.6: golden test harness with embedded fonts`, 0.2.7 `0.2.7: verify release APK permissions with aapt2`, 0.2.8 `0.2.8: package compatibility scan on Flutter 3.50 material_ui`.
 - Sonuçların tamamı DECISIONS §8'de; hepsi "çalışıyor" (FLN için sürüm sabitleme ve Windows'ta ATL kurulumu notuyla).
 - Patrol: ana proje 1/1 (36.0); spike 4/4 (36.0) ve 4/4 (36.1, `EXPECT_PROMOTED=true`). adb betikleri: süreç ölüyken eylem → DB GEÇTİ; yeniden başlatma → bildirim + alarm GEÇTİ.
 - `check.ps1` yeşil: birim 104/104, widget 12/12, golden 1/1 (4 görsel); `-Full` ile release APK aapt2 denetimi yeşil.
