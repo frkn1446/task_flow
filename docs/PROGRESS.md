@@ -46,7 +46,7 @@
 | go_router | 18.1.4 | Yönlendirme, StatefulShellRoute, derin bağlantı (K R6) | Hayır | 0.1.2 |
 | freezed / freezed_annotation | 4.0.3 / 3.1.0 | Değişmez modeller (K R7) | Hayır | 0.1.2 |
 | json_serializable / json_annotation | 6.15.2 / 4.12.0 | JSON alanları (tekrar kuralı, ayarlar, yedek) | Hayır | 0.1.2 |
-| uuid | 4.6.0 | UUID v7 kimlikler (M §1) | Hayır | 0.1.2 |
+| ~~uuid~~ | — | DNT-12: kaldırıldı; UUID v7 kendi üretecimizle (`lib/core/ids`) | — | 0.1.2 → kaldırıldı 0.4 |
 | intl / flutter_localizations | 0.20.3 / SDK | Türkçe tarih/sayı biçimi, ARB (K R10) | Hayır | 0.1.2 |
 | path_provider / path | 2.1.6 / 1.9.1 | DB, ekler, günlük ve yedek klasörleri | Hayır | 0.1.2 |
 | build_runner | 2.17.1 | Kod üretimi | Hayır (yalnız geliştirme) | 0.1.2 |
