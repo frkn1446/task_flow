@@ -1,6 +1,9 @@
 import 'package:task_flow/core/clock/logical_date.dart';
+import 'package:task_flow/core/format/duration_format.dart';
+import 'package:task_flow/core/format/minutes.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_groups.dart';
+import 'package:task_flow/features/projects/domain/project_stats.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Turkish texts for the projects domain enums and derived values.
@@ -51,5 +54,27 @@ extension ProjectLabels on AppLocalizations {
       if (project.isPool && project.poolPick != null)
         pickTitle(project.poolPick!),
     ];
+  }
+
+  /// "3/10 görev · 2 sa kalan", or `null` for a project without tasks.
+  String? projectFlowLine(ProjectStats stats) => stats.isEmpty
+      ? null
+      : stats.remainingMinutes == 0
+      ? projectFlowFacts(stats.done, stats.total)
+      : projectFlowFactsLeft(
+          stats.done,
+          stats.total,
+          formatMinutes(Minutes(stats.remainingMinutes)),
+        );
+
+  /// The one-line meta of a project header: deadline, pick mode and the
+  /// task numbers, or `null` when there is nothing to say.
+  String? projectMetaLine(
+    Project project,
+    ProjectStats stats,
+    LogicalDate today,
+  ) {
+    final facts = [...projectFacts(project, today), ?projectFlowLine(stats)];
+    return facts.isEmpty ? null : facts.join(' · ');
   }
 }

@@ -16,3 +16,5 @@ Ekip/paylaşım · konum hatırlatması · e-posta/Slack entegrasyonu · uygulam
 
 ## Geliştirme sırasında çıkan fikirler
 _(uygulayıcı buraya ekler: tarih — fikir — kaynak adım)_
+- 2026-12-02 — Not/Bağlantı alanındaki adresi tarayıcıda aç (şimdi panoya kopyalanıyor) — niyet açan paket (`url_launcher` ya da Android intent) 1.3.3'teki "harici uygulamada açma" ile birlikte seçilmeli; ağ kullanmaz, `<queries>` bildirimi gerekir — 1.2.4
+- 2026-12-02 — Proje sayfasında satırı basılı tutunca tek dokunuşla "başa taşı / sona taşı" — sürükleme dışında hızlı sıralama — 1.2.8

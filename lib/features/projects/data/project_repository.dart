@@ -10,7 +10,7 @@ import 'package:task_flow/features/projects/domain/project.dart';
 /// class: everything outside sees the freezed [Project] (working guide §8).
 ///
 /// Deleting is soft (`deleted_at`, DATA_MODEL §1); the tasks of a deleted
-/// project move to the trash with it from ROADMAP 1.2 on.
+/// project move to the trash with it and come back with it (ROADMAP 1.2.1).
 class ProjectRepository {
   new(this._db, this._clock, this._ids, this._deviceId);
 
@@ -150,16 +150,41 @@ class ProjectRepository {
     });
   }
 
-  /// Moves the project to the trash.
-  Future<void> softDelete(String id) =>
-      _write(id, ProjectsCompanion(deletedAt: Value(_nowMs)));
+  /// Moves the project to the trash together with its tasks: every task
+  /// that is still live gets the same deletion time as the project, so
+  /// [restore] can tell them from tasks deleted earlier.
+  Future<void> softDelete(String id) => _db.transaction(() async {
+    final now = _nowMs;
+    await _write(id, ProjectsCompanion(deletedAt: Value(now)));
+    await (_db.update(_db.tasks)
+          ..where((t) => t.projectId.equals(id) & t.deletedAt.isNull()))
+        .write(TasksCompanion(deletedAt: Value(now), updatedAt: Value(now)));
+  });
 
-  /// Takes the project back out of the trash.
-  Future<void> restore(String id) => _write(
-    id,
-    const ProjectsCompanion(deletedAt: Value(null)),
-    onlyLive: false,
-  );
+  /// Takes the project back out of the trash, with the tasks that went
+  /// with it. Tasks the user deleted before that stay in the trash.
+  Future<void> restore(String id) => _db.transaction(() async {
+    final row = await (_db.select(
+      _db.projects,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (row == null) throw StateError('Project $id does not exist');
+    final deletedAt = row.deletedAt;
+    await _write(
+      id,
+      const ProjectsCompanion(deletedAt: Value(null)),
+      onlyLive: false,
+    );
+    if (deletedAt == null) return;
+    await (_db.update(
+          _db.tasks,
+        )..where((t) => t.projectId.equals(id) & t.deletedAt.equals(deletedAt)))
+        .write(
+          TasksCompanion(
+            deletedAt: const Value(null),
+            updatedAt: Value(_nowMs),
+          ),
+        );
+  });
 
   Future<void> _write(
     String id,

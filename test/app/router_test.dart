@@ -129,6 +129,10 @@ void main() {
       await tester.pumpAndSettle();
       unawaited(router.push<void>('/projects/detail-x'));
       await tester.pumpAndSettle();
+      expect(find.text('Bu proje artık yok'), findsOneWidget);
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(_location(router), '/projects');
       await tester.tap(find.text('Takvim').last);
       await tester.pumpAndSettle();
       expect(_location(router), '/calendar');

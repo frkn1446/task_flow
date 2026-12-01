@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/format/turkish_case.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/theme/tokens/token_shape.dart';
+import 'package:task_flow/core/theme/tokens/token_typography.dart';
 import 'package:task_flow/core/widgets/icons/app_icon.dart';
 import 'package:task_flow/core/widgets/icons/app_icons.dart';
 import 'package:task_flow/core/widgets/kit/app_chip.dart';
@@ -83,6 +84,7 @@ class ProjectHeader extends StatelessWidget {
     this.progress,
     this.collapsed = false,
     this.onTap,
+    this.onLongPress,
     super.key,
   });
 
@@ -109,6 +111,23 @@ class ProjectHeader extends StatelessWidget {
   /// Open/close or open the project.
   final VoidCallback? onTap;
 
+  /// Basılı tut: the edit mode of the project (DECISIONS D6).
+  final VoidCallback? onLongPress;
+
+  /// Quiet text at the right end of a header row: up to [maxWidth] wide, it
+  /// wraps to a second line and then cuts instead of overflowing.
+  static Widget _quiet(String text, double maxWidth, TokenTypography type) =>
+      ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxWidth),
+        child: Text(
+          text,
+          style: type.caption,
+          textAlign: TextAlign.end,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
@@ -121,54 +140,93 @@ class ProjectHeader extends StatelessWidget {
     final Widget body;
     switch (tokens.structure.headerLayout) {
       case HeaderLayout.dot:
-        body = Row(
-          children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: projectColor,
-                borderRadius: BorderRadius.circular(4),
+        body = LayoutBuilder(
+          builder: (context, box) => Row(
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: projectColor,
+                  borderRadius: BorderRadius.circular(4),
+                ),
               ),
-            ),
-            SizedBox(width: tokens.space.xs),
-            Expanded(child: Text(name, style: type.bodyStrong)),
-            if (meta != null) Text(meta!, style: type.caption),
-          ],
+              SizedBox(width: tokens.space.xs),
+              Expanded(
+                child: Text(
+                  name,
+                  style: type.bodyStrong,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (meta != null) _quiet(meta!, box.maxWidth * 0.5, type),
+            ],
+          ),
         );
       case HeaderLayout.collapsible:
-        body = Row(
-          children: [
-            AppIcon(
-              collapsed ? AppIcons.chevronRight : AppIcons.chevronDown,
-              size: 14,
-              color: colors.textSecondary,
-              semanticLabel: collapsed
-                  ? l10n.projectExpand
-                  : l10n.projectCollapse,
-            ),
-            SizedBox(width: tokens.space.xs),
-            Expanded(child: Text(name, style: type.heading)),
-            for (final tag in tags) ...[
-              SizedBox(width: tokens.space.xxs + 2),
-              AppChip(tag.label, tonalIndex: tag.tonalIndex),
+        body = LayoutBuilder(
+          builder: (context, box) => Row(
+            children: [
+              AppIcon(
+                collapsed ? AppIcons.chevronRight : AppIcons.chevronDown,
+                size: 14,
+                color: colors.textSecondary,
+                semanticLabel: collapsed
+                    ? l10n.projectExpand
+                    : l10n.projectCollapse,
+              ),
+              SizedBox(width: tokens.space.xs),
+              Expanded(
+                child: Text(
+                  name,
+                  style: type.heading,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (tags.isNotEmpty)
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: box.maxWidth * 0.6),
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: tokens.space.xxs + 2,
+                    runSpacing: tokens.space.xxs,
+                    children: [
+                      for (final tag in tags)
+                        AppChip(tag.label, tonalIndex: tag.tonalIndex),
+                    ],
+                  ),
+                ),
+              if (tags.isEmpty && meta != null)
+                _quiet(meta!, box.maxWidth * 0.5, type),
             ],
-            if (tags.isEmpty && meta != null) Text(meta!, style: type.caption),
-          ],
+          ),
         );
       case HeaderLayout.compact:
         body = Row(
           children: [
-            Text(
-              name,
-              style: type.caption.copyWith(
-                color: colors.text,
-                fontWeight: FontWeight.w600,
+            Flexible(
+              child: Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: type.caption.copyWith(
+                  color: colors.text,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             if (meta != null) ...[
               SizedBox(width: tokens.space.xs),
-              Text(meta!, style: type.caption),
+              Flexible(
+                child: Text(
+                  meta!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: type.caption,
+                ),
+              ),
             ],
             const Spacer(),
             if (trailing != null) Text(trailing!, style: type.caption),
@@ -239,9 +297,10 @@ class ProjectHeader extends StatelessWidget {
         ),
       ),
     };
-    if (onTap == null) return padded;
+    if (onTap == null && onLongPress == null) return padded;
     return Tappable(
       onTap: onTap,
+      onLongPress: onLongPress,
       semanticLabel: name,
       minSize: 1,
       child: padded,

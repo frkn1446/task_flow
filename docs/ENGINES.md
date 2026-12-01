@@ -50,6 +50,7 @@ Girdi: projenin görevleri (sort_key sırasıyla), proje tipi, görünüm modu (
 - **İlerleme:** `done / (done + open + waiting)`; kalan süre = açık görevlerin tahmin toplamı (boşlara varsayılan süre).
 - **Bugün'e katkı:** sıralı projede yalnızca `active`; serbest projede `planned_date = bugün` olanlar + (ayar: "serbest projelerden de ilk işi göster", varsayılan açık) ilk açık görev.
 - **Testler:** boş proje; hepsi bitti; hepsi beklemede; ardışık atla; tamamla → geri al sırasını koruma; sıralı ↔ serbest tip değişimi.
+- **Uygulama notu (1.2.2):** `lib/core/engines/project_flow/`. D2'nin 3 modu `UpcomingMode.faded | activeOnly | all` (ayar değerleri `faded | compact | all`). Havuz ve serbest proje aynı (`FlowMode.free`). Atla: araya giren beklemede/biten görevler yerinde kalır; sonraki açık görevle onu izleyen görev arasında anahtar eşitse (`lower >= upper`) anahtar sona konur. **Bugün'e katkı** burada değil, Bugün derleyicisinde (§4, Faz 2) uygulanır.
 
 ## 4. Bugün derleyici (`today_builder`)
 Girdi: logical date, projeler, görevler, rutinler, loglar, kilitler, cihaz sınıfı, ayarlar. Çıktı: bölümlenmiş `TodayView`:

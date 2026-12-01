@@ -573,4 +573,359 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gallerySectionForm => 'Form alanları';
+
+  @override
+  String get settingTodayUpcomingModeTitle => 'Sıradakilerin görünümü';
+
+  @override
+  String get settingTodayUpcomingModeDescription =>
+      'Sıralı projede aktif işten sonrakiler';
+
+  @override
+  String get settingTodayUpcomingModeOptionFaded => 'Aktif + soluk + N';
+
+  @override
+  String get settingTodayUpcomingModeOptionCompact => 'Yalnız aktif + N';
+
+  @override
+  String get settingTodayUpcomingModeOptionAll => 'Hepsi soluk';
+
+  @override
+  String get settingTodayDimmedCountTitle => 'Soluk iş sayısı';
+
+  @override
+  String get settingTodayDimmedCountDescription =>
+      'Aktif işten sonra kaç iş soluk görünür';
+
+  @override
+  String get settingTodayRowTapTitle => 'Satıra dokunma';
+
+  @override
+  String get settingTodayRowTapDescription => 'Bir göreve dokununca ne olsun';
+
+  @override
+  String get settingTodayRowTapOptionDetail => 'Ayrıntıyı aç';
+
+  @override
+  String get settingTodayRowTapOptionStart => 'Doğrudan başlat';
+
+  @override
+  String get settingTodaySwipeRightTitle => 'Sağa kaydır';
+
+  @override
+  String get settingTodaySwipeRightDescription => 'Bir görevi sağa kaydırınca';
+
+  @override
+  String get settingTodaySwipeRightOptionComplete => 'Tamamla';
+
+  @override
+  String get settingTodaySwipeRightOptionPostpone => 'Ertele';
+
+  @override
+  String get settingTodaySwipeRightOptionNone => 'Hiçbir şey';
+
+  @override
+  String get settingTodaySwipeLeftTitle => 'Sola kaydır';
+
+  @override
+  String get settingTodaySwipeLeftDescription => 'Bir görevi sola kaydırınca';
+
+  @override
+  String get settingTodaySwipeLeftOptionComplete => 'Tamamla';
+
+  @override
+  String get settingTodaySwipeLeftOptionPostpone => 'Ertele';
+
+  @override
+  String get settingTodaySwipeLeftOptionNone => 'Hiçbir şey';
+
+  @override
+  String get settingAppearanceHapticsTitle => 'Titreşim';
+
+  @override
+  String get settingAppearanceHapticsDescription =>
+      'Bir görevi bitirince kısa titreşim';
+
+  @override
+  String get settingTasksPrioritySystemTitle => 'Öncelik sistemi';
+
+  @override
+  String get settingTasksPrioritySystemDescription =>
+      'Önceliğin nasıl gösterileceği';
+
+  @override
+  String get settingTasksPrioritySystemOptionThree => '3 seviye';
+
+  @override
+  String get settingTasksPrioritySystemOptionFour => '4 seviye';
+
+  @override
+  String get settingTasksPrioritySystemOptionEisenhower => 'Eisenhower';
+
+  @override
+  String get projectMenu => 'Proje menüsü';
+
+  @override
+  String get projectMenuEdit => 'Projeyi düzenle';
+
+  @override
+  String get projectMenuEditTasks => 'Görevleri düzenle';
+
+  @override
+  String projectFlowFacts(int done, int total) {
+    return '$done/$total görev';
+  }
+
+  @override
+  String projectFlowFactsLeft(int done, int total, String remaining) {
+    return '$done/$total görev · $remaining kalan';
+  }
+
+  @override
+  String flowMoreCount(int count) {
+    return '+$count daha';
+  }
+
+  @override
+  String get flowWaitingTitle => 'Beklemede';
+
+  @override
+  String flowCompletedCount(int count) {
+    return '$count tamamlandı';
+  }
+
+  @override
+  String get taskListEmpty => 'Henüz görev yok';
+
+  @override
+  String get taskAddLabel => 'Yeni görev';
+
+  @override
+  String get taskAddHint => 'Görev adı yaz, Enter\'a bas';
+
+  @override
+  String get taskAddAction => 'Ekle';
+
+  @override
+  String get taskCompleted => 'Görev tamamlandı';
+
+  @override
+  String get taskSkipped => 'Görev atlandı';
+
+  @override
+  String taskPostponed(String date) {
+    return 'Ertelendi: $date';
+  }
+
+  @override
+  String get taskDeleted => 'Görev silindi';
+
+  @override
+  String tasksDeleted(int count) {
+    return '$count görev silindi';
+  }
+
+  @override
+  String get taskStartSoon => 'Zamanlayıcı yakında bağlanacak';
+
+  @override
+  String get taskActionOpen => 'Ayrıntıyı aç';
+
+  @override
+  String get taskActionSkip => 'Atla';
+
+  @override
+  String get taskActionWait => 'Beklemeye al';
+
+  @override
+  String get taskActionResume => 'Devam ettir';
+
+  @override
+  String get taskActionPostpone => 'Ertele…';
+
+  @override
+  String get taskActionDelete => 'Sil';
+
+  @override
+  String get actionComplete => 'Tamamla';
+
+  @override
+  String get actionPostpone => 'Ertele';
+
+  @override
+  String get postponeTitle => 'Ne zamana ertelensin?';
+
+  @override
+  String get postponeTomorrow => 'Yarın';
+
+  @override
+  String get postponeWeekend => 'Hafta sonu';
+
+  @override
+  String get postponeNextWeek => 'Haftaya (Pazartesi)';
+
+  @override
+  String get postponePick => 'Tarih seç…';
+
+  @override
+  String get durationSheetTitle => 'Süre';
+
+  @override
+  String get durationClear => 'Süreyi kaldır';
+
+  @override
+  String durationDefault(int minutes) {
+    return 'Varsayılan ($minutes dk)';
+  }
+
+  @override
+  String get editDone => 'Bitti';
+
+  @override
+  String editSelectedCount(int count) {
+    return '$count seçili';
+  }
+
+  @override
+  String get editDuration => 'Süre';
+
+  @override
+  String get editDelete => 'Sil';
+
+  @override
+  String get taskNotFound => 'Bu görev artık yok';
+
+  @override
+  String get taskDetailTitle => 'Görev';
+
+  @override
+  String get taskMenu => 'Görev menüsü';
+
+  @override
+  String get taskToggleDone => 'Tamamlandı olarak işaretle';
+
+  @override
+  String get taskTitleLabel => 'Başlık';
+
+  @override
+  String get taskTitleRequired => 'Başlık boş olamaz';
+
+  @override
+  String get taskRepeatable => 'Yapılınca havuzun sonuna git';
+
+  @override
+  String get addFieldTitle => 'Alan ekle';
+
+  @override
+  String get fieldDuration => 'Süre';
+
+  @override
+  String get fieldNotes => 'Not';
+
+  @override
+  String get fieldChecklist => 'Alt adımlar';
+
+  @override
+  String get fieldPriority => 'Öncelik';
+
+  @override
+  String get fieldDeadline => 'Son tarih';
+
+  @override
+  String get fieldPlanned => 'Planlanan gün';
+
+  @override
+  String get fieldTags => 'Etiket';
+
+  @override
+  String get fieldEnergy => 'Enerji';
+
+  @override
+  String get fieldContext => 'Bağlam';
+
+  @override
+  String get fieldAppearance => 'Renk / emoji';
+
+  @override
+  String get fieldUrl => 'Bağlantı';
+
+  @override
+  String get fieldDevices => 'Cihazlar';
+
+  @override
+  String get fieldEmoji => 'Emoji';
+
+  @override
+  String fieldClear(String field) {
+    return '$field alanını kaldır';
+  }
+
+  @override
+  String get notesHint => 'Not yaz…';
+
+  @override
+  String get urlHint => 'https://…';
+
+  @override
+  String get linkCopied => 'Bağlantı kopyalandı';
+
+  @override
+  String get checklistAddHint => 'Alt adım ekle';
+
+  @override
+  String get checklistDeleteStep => 'Alt adımı sil';
+
+  @override
+  String get tagsAddHint => 'Etiket ekle';
+
+  @override
+  String get priorityUrgentImportant => 'Acil + önemli';
+
+  @override
+  String get priorityImportantOnly => 'Önemli, acil değil';
+
+  @override
+  String get priorityUrgentOnly => 'Acil, önemli değil';
+
+  @override
+  String get priorityNeither => 'İkisi de değil';
+
+  @override
+  String get energyLow => 'Düşük';
+
+  @override
+  String get energyMedium => 'Orta';
+
+  @override
+  String get energyHigh => 'Yüksek';
+
+  @override
+  String get contextPhone => 'Telefon';
+
+  @override
+  String get contextComputer => 'Bilgisayar';
+
+  @override
+  String get contextHome => 'Ev';
+
+  @override
+  String get contextOutside => 'Dışarı';
+
+  @override
+  String get devicePhone => 'Telefon';
+
+  @override
+  String get deviceTablet => 'Tablet';
+
+  @override
+  String get deviceDesktop => 'Masaüstü';
+
+  @override
+  String get deviceWeb => 'Web';
+
+  @override
+  String get deviceLocalOnly => 'Sadece bu cihaz';
+
+  @override
+  String get deviceLocalOnlyHint => 'Senkron edilmez; yalnız bu cihazda kalır';
 }

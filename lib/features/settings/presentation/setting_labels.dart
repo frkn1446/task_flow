@@ -61,6 +61,51 @@ class SettingLabels {
         l.settingTasksDefaultDurationTitle,
     'settingTasksDefaultDurationDescription': (l) =>
         l.settingTasksDefaultDurationDescription,
+    'settingTodayUpcomingModeTitle': (l) => l.settingTodayUpcomingModeTitle,
+    'settingTodayUpcomingModeDescription': (l) =>
+        l.settingTodayUpcomingModeDescription,
+    'settingTodayUpcomingModeOptionFaded': (l) =>
+        l.settingTodayUpcomingModeOptionFaded,
+    'settingTodayUpcomingModeOptionCompact': (l) =>
+        l.settingTodayUpcomingModeOptionCompact,
+    'settingTodayUpcomingModeOptionAll': (l) =>
+        l.settingTodayUpcomingModeOptionAll,
+    'settingTodayDimmedCountTitle': (l) => l.settingTodayDimmedCountTitle,
+    'settingTodayDimmedCountDescription': (l) =>
+        l.settingTodayDimmedCountDescription,
+    'settingTodayRowTapTitle': (l) => l.settingTodayRowTapTitle,
+    'settingTodayRowTapDescription': (l) => l.settingTodayRowTapDescription,
+    'settingTodayRowTapOptionDetail': (l) => l.settingTodayRowTapOptionDetail,
+    'settingTodayRowTapOptionStart': (l) => l.settingTodayRowTapOptionStart,
+    'settingTodaySwipeRightTitle': (l) => l.settingTodaySwipeRightTitle,
+    'settingTodaySwipeRightDescription': (l) =>
+        l.settingTodaySwipeRightDescription,
+    'settingTodaySwipeRightOptionComplete': (l) =>
+        l.settingTodaySwipeRightOptionComplete,
+    'settingTodaySwipeRightOptionPostpone': (l) =>
+        l.settingTodaySwipeRightOptionPostpone,
+    'settingTodaySwipeRightOptionNone': (l) =>
+        l.settingTodaySwipeRightOptionNone,
+    'settingTodaySwipeLeftTitle': (l) => l.settingTodaySwipeLeftTitle,
+    'settingTodaySwipeLeftDescription': (l) =>
+        l.settingTodaySwipeLeftDescription,
+    'settingTodaySwipeLeftOptionComplete': (l) =>
+        l.settingTodaySwipeLeftOptionComplete,
+    'settingTodaySwipeLeftOptionPostpone': (l) =>
+        l.settingTodaySwipeLeftOptionPostpone,
+    'settingTodaySwipeLeftOptionNone': (l) => l.settingTodaySwipeLeftOptionNone,
+    'settingAppearanceHapticsTitle': (l) => l.settingAppearanceHapticsTitle,
+    'settingAppearanceHapticsDescription': (l) =>
+        l.settingAppearanceHapticsDescription,
+    'settingTasksPrioritySystemTitle': (l) => l.settingTasksPrioritySystemTitle,
+    'settingTasksPrioritySystemDescription': (l) =>
+        l.settingTasksPrioritySystemDescription,
+    'settingTasksPrioritySystemOptionThree': (l) =>
+        l.settingTasksPrioritySystemOptionThree,
+    'settingTasksPrioritySystemOptionFour': (l) =>
+        l.settingTasksPrioritySystemOptionFour,
+    'settingTasksPrioritySystemOptionEisenhower': (l) =>
+        l.settingTasksPrioritySystemOptionEisenhower,
   };
 
   /// ARB keys that can be resolved (used by tests).

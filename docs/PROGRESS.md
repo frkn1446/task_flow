@@ -4,10 +4,10 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 0.5.7 (DNT-18) depo adı temizliği; ardından 1.2 — Görevler (1.1 onaylı, DNT-19)
-- **Sıradaki adım:** 1.2.1 (onaydan sonra)
-- **Genel ilerleme:** %19,5 (49/251 adım)
-- **Son güncelleme:** 2026-12-01
+- **Alt faz:** 1.2 — Görevler, alt adımlar, sıralı akış **tamam**, denetçi onayı bekliyor (push edilmedi; 0.5.7 yeniden yazımı push edildi)
+- **Sıradaki adım:** 1.3.1 (onaydan sonra)
+- **Genel ilerleme:** %24,2 (61/252 adım)
+- **Son güncelleme:** 2026-12-02
 
 ## İzlenecek riskler
 - KGP uygulayan paketler (patrol, home_widget, flutter_image_compress_common): sürüm yükseltmelerinde izlenir (DNT-10).
@@ -57,6 +57,21 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-02 — 1.2 Görevler, alt adımlar, sıralı akış — TAMAM
+- Şema v3: `tasks`, `checklist_items`, `tags`, `task_tags` (+ 2 dizin), migration 2→3 testli. `Task`/`ChecklistItem`/`Tag` freezed modelleri; `TaskRepository` (oluştur/güncelle/tamamla/yeniden aç/bekle/atla/ertele/geri yükle/sırala/toplu süre/toplu sil), `ChecklistRepository`, `TagRepository`. Proje silinince görevleri aynı `deleted_at` ile çöpe gider, geri alınca yalnız onlar döner (1.1'den devir, testli); `repeatable` yalnız havuz öğesinde, tamamlanınca sona gider.
+- Motor `project_flow` (saf Dart, %100 kapsam): `buildFlow` (aktif / soluk / +N / beklemede / tamamlanan sayısı / ilerleme / kalan süre, D2'nin 3 modu) ve `skipSortKey`.
+- Arayüz: proje sayfası (`/projects/:id`; kart dokunma = sayfa, basılı tut = düzenleme), katlama (ui_state, kalıcı), tamamlama animasyonu (D3) + Geri al, kaydırma, satır eylemleri sayfası (atla / beklemeye al / ertele / sil), düzenleme modu (☰ sürükle, seçme, toplu süre, toplu sil), görev sayfası (`/task/:id`, "Alan ekle" çipleri, 12 alan), ▶ yer tutucu, Projeler kartlarında ilerleme/kalan süre.
+- Yeni ayarlar (C15): sıradakilerin görünümü, soluk sayısı, satıra dokunma, sağa/sola kaydır, öncelik sistemi, titreşim.
+- Teşhis notları:
+  - Test deadlock'u: `tester.runAsync` içinde canlı bir drift stream'i varken yapılan yazma, stream'in yeniden sorgusu sahte saatte beklediği için sonsuza kadar bekliyor. Çözüm: veri, canlı sorgulu sayfa açılmadan önce yazılıyor (`TasksApp.open`, `pumpScreens`); sayfa açıkken yazma sahte zamanda yapılıp pump ile boşaltılıyor (`TasksApp.write`).
+  - `ref` `dispose` içinde kullanılamaz (Riverpod): görev sayfası depoyu ve günlükçüyü `initState`'te alıyor, kapanırken metni yazıyor.
+  - `ProjectHeader` uzun meta metninde taşıyordu (35 px); meta artık genişliğin %50'si ile sınırlı, 2 satıra sarılıyor.
+  - Patrol: metin imleci yanıp söndüğü için metin yazılı sayfada `pumpAndSettle` takılıyor; o adımlarda sabit süre pump ediliyor. `tester.pageBack()` özel geri okumuzu bulamıyor; ilk `AppIcon` (geri oku) dokunuluyor.
+  - Test yazı tipinde emoji ve ✓ karakteri kutu çiziyor; ekran görüntülerinde emoji yok, "tamamlandı" satırı ✓ yerine `AppIcons.check` kullanıyor.
+  - Bash araç ortamında bazı heredoc'lar bozuluyor; dosyalar Write ile, düzenlemeler CRLF'yi koruyan betikle yapıldı (CRLF'li dosyada çok satırlı `replace` sessizce eşleşmiyordu: `settings_registry.dart` ve `router.dart` böyle atlandı, testler yakaladı).
+- Ekran görüntüleri: `docs/screenshots/1.2/genel_<tema>.png` (proje sayfası üstte, görev sayfası altta) ve `proje_<tema>.png` (Projeler sekmesi üstte, proje düzenleme altta; 1.1 devri), her biri açık | koyu, 800 px genişlik.
+- Patrol (emülatör-5554, API 36): `integration_test/project_tasks_test.dart` (proje oluştur, görev ekle, tamamla, Geri al, arka plana alıp dönme, not yaz ve yeniden aç, temizlik) ve `app_smoke_test.dart` geçti. Not: ilk deneme takılınca durdurdum; o koşunun açtığı "Patrol <sayı>" projesi emülatör veritabanında kaldı.
 
 ### 2026-12-02 — 0.5.7 Depo adı temizliği (DNT-18)
 - Takip edilen dosyalardaki geliştirme aracı adı nötrleştirildi (README EN: implementer, TR: uygulayıcı; belgelerde "uygulayıcı" / "çalışma yönergesi"; kod yorumları "working guide"). Çalışma yönergesi ve araç ayar klasörü `.git/info/exclude` ile yerel; indeksten çıkarıldı (`git rm --cached`). Araç ayarlarına `attribution` boş. DECISIONS §9: DNT-18, DNT-19, C14 onaylı; ROADMAP 0.5.7, 1.2.1 ve 1.2.11 devirleri; TOKENS Sade textGhost türetilmiş değeri.

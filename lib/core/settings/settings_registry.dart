@@ -8,6 +8,19 @@ const themeIds = ['sade', 'belge', 'gece', 'akis', 'pastel'];
 /// Brightness choice: follow the system or force light/dark.
 const themeModes = ['system', 'light', 'dark'];
 
+/// How later steps of a sequential project look (DECISIONS D2): faded with
+/// "+N", only the active one with "+N", or all faded.
+const upcomingModes = ['faded', 'compact', 'all'];
+
+/// What tapping a task row does (DECISIONS D9).
+const rowTapActions = ['detail', 'start'];
+
+/// What a swipe on a task row does (DECISIONS D8).
+const swipeActions = ['complete', 'postpone', 'none'];
+
+/// How priority is shown (ENGINES §9): 3 levels, 4 levels, Eisenhower.
+const prioritySystems = ['three', 'four', 'eisenhower'];
+
 /// The settings registry (DESIGN §5). New settings are added here and
 /// appear on the settings screen automatically. Appearance settings are
 /// per device (a tablet and a phone may differ); time and task defaults
@@ -75,6 +88,73 @@ abstract final class AppSettings {
     max: 720,
   );
 
+  static final SettingDef<bool> haptics = SettingDef.toggle(
+    key: 'appearance.haptics',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: true,
+    arbKey: 'settingAppearanceHaptics',
+  );
+
+  /// How the steps after the active one look (DECISIONS D2).
+  static final SettingDef<String> upcomingMode = SettingDef.choice(
+    key: 'today.upcomingMode',
+    group: SettingGroup.today,
+    scope: SettingScope.synced,
+    defaultValue: 'faded',
+    arbKey: 'settingTodayUpcomingMode',
+    choices: upcomingModes,
+  );
+
+  static final SettingDef<int> dimmedCount = SettingDef.integer(
+    key: 'today.dimmedCount',
+    group: SettingGroup.today,
+    scope: SettingScope.synced,
+    defaultValue: 3,
+    arbKey: 'settingTodayDimmedCount',
+    min: 1,
+    max: 6,
+  );
+
+  /// What tapping a task row does (DECISIONS D9).
+  static final SettingDef<String> rowTap = SettingDef.choice(
+    key: 'today.rowTap',
+    group: SettingGroup.today,
+    scope: SettingScope.device,
+    defaultValue: 'detail',
+    arbKey: 'settingTodayRowTap',
+    choices: rowTapActions,
+  );
+
+  /// What swiping a task right does (DECISIONS D8).
+  static final SettingDef<String> swipeRight = SettingDef.choice(
+    key: 'today.swipeRight',
+    group: SettingGroup.today,
+    scope: SettingScope.device,
+    defaultValue: 'complete',
+    arbKey: 'settingTodaySwipeRight',
+    choices: swipeActions,
+  );
+
+  /// What swiping a task left does (DECISIONS D8).
+  static final SettingDef<String> swipeLeft = SettingDef.choice(
+    key: 'today.swipeLeft',
+    group: SettingGroup.today,
+    scope: SettingScope.device,
+    defaultValue: 'postpone',
+    arbKey: 'settingTodaySwipeLeft',
+    choices: swipeActions,
+  );
+
+  static final SettingDef<String> prioritySystem = SettingDef.choice(
+    key: 'tasks.prioritySystem',
+    group: SettingGroup.tasks,
+    scope: SettingScope.synced,
+    defaultValue: 'three',
+    arbKey: 'settingTasksPrioritySystem',
+    choices: prioritySystems,
+  );
+
   /// Every setting, in display order within its group.
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
@@ -82,8 +162,15 @@ abstract final class AppSettings {
     textScale,
     accent,
     highContrast,
+    haptics,
     dayStart,
+    upcomingMode,
+    dimmedCount,
+    rowTap,
+    swipeRight,
+    swipeLeft,
     defaultDuration,
+    prioritySystem,
   ]);
 
   /// The setting stored under [key], or `null` for unknown keys (e.g. left

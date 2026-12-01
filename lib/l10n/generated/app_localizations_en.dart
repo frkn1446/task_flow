@@ -574,4 +574,361 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallerySectionForm => 'Form fields';
+
+  @override
+  String get settingTodayUpcomingModeTitle => 'How later steps look';
+
+  @override
+  String get settingTodayUpcomingModeDescription =>
+      'The steps after the active one in a sequential project';
+
+  @override
+  String get settingTodayUpcomingModeOptionFaded => 'Active + faded + N';
+
+  @override
+  String get settingTodayUpcomingModeOptionCompact => 'Active only + N';
+
+  @override
+  String get settingTodayUpcomingModeOptionAll => 'All faded';
+
+  @override
+  String get settingTodayDimmedCountTitle => 'Number of faded steps';
+
+  @override
+  String get settingTodayDimmedCountDescription =>
+      'How many steps after the active one are shown faded';
+
+  @override
+  String get settingTodayRowTapTitle => 'Tapping a row';
+
+  @override
+  String get settingTodayRowTapDescription =>
+      'What happens when a task is tapped';
+
+  @override
+  String get settingTodayRowTapOptionDetail => 'Open details';
+
+  @override
+  String get settingTodayRowTapOptionStart => 'Start right away';
+
+  @override
+  String get settingTodaySwipeRightTitle => 'Swipe right';
+
+  @override
+  String get settingTodaySwipeRightDescription =>
+      'When a task is swiped to the right';
+
+  @override
+  String get settingTodaySwipeRightOptionComplete => 'Complete';
+
+  @override
+  String get settingTodaySwipeRightOptionPostpone => 'Postpone';
+
+  @override
+  String get settingTodaySwipeRightOptionNone => 'Nothing';
+
+  @override
+  String get settingTodaySwipeLeftTitle => 'Swipe left';
+
+  @override
+  String get settingTodaySwipeLeftDescription =>
+      'When a task is swiped to the left';
+
+  @override
+  String get settingTodaySwipeLeftOptionComplete => 'Complete';
+
+  @override
+  String get settingTodaySwipeLeftOptionPostpone => 'Postpone';
+
+  @override
+  String get settingTodaySwipeLeftOptionNone => 'Nothing';
+
+  @override
+  String get settingAppearanceHapticsTitle => 'Vibration';
+
+  @override
+  String get settingAppearanceHapticsDescription =>
+      'A short vibration when a task is done';
+
+  @override
+  String get settingTasksPrioritySystemTitle => 'Priority system';
+
+  @override
+  String get settingTasksPrioritySystemDescription => 'How priority is shown';
+
+  @override
+  String get settingTasksPrioritySystemOptionThree => '3 levels';
+
+  @override
+  String get settingTasksPrioritySystemOptionFour => '4 levels';
+
+  @override
+  String get settingTasksPrioritySystemOptionEisenhower => 'Eisenhower';
+
+  @override
+  String get projectMenu => 'Project menu';
+
+  @override
+  String get projectMenuEdit => 'Edit project';
+
+  @override
+  String get projectMenuEditTasks => 'Edit tasks';
+
+  @override
+  String projectFlowFacts(int done, int total) {
+    return '$done/$total tasks';
+  }
+
+  @override
+  String projectFlowFactsLeft(int done, int total, String remaining) {
+    return '$done/$total tasks · $remaining left';
+  }
+
+  @override
+  String flowMoreCount(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get flowWaitingTitle => 'On hold';
+
+  @override
+  String flowCompletedCount(int count) {
+    return '$count done';
+  }
+
+  @override
+  String get taskListEmpty => 'No tasks yet';
+
+  @override
+  String get taskAddLabel => 'New task';
+
+  @override
+  String get taskAddHint => 'Type a task name and press Enter';
+
+  @override
+  String get taskAddAction => 'Add';
+
+  @override
+  String get taskCompleted => 'Task done';
+
+  @override
+  String get taskSkipped => 'Task skipped';
+
+  @override
+  String taskPostponed(String date) {
+    return 'Postponed to $date';
+  }
+
+  @override
+  String get taskDeleted => 'Task deleted';
+
+  @override
+  String tasksDeleted(int count) {
+    return '$count tasks deleted';
+  }
+
+  @override
+  String get taskStartSoon => 'The timer is coming soon';
+
+  @override
+  String get taskActionOpen => 'Open details';
+
+  @override
+  String get taskActionSkip => 'Skip';
+
+  @override
+  String get taskActionWait => 'Put on hold';
+
+  @override
+  String get taskActionResume => 'Resume';
+
+  @override
+  String get taskActionPostpone => 'Postpone…';
+
+  @override
+  String get taskActionDelete => 'Delete';
+
+  @override
+  String get actionComplete => 'Complete';
+
+  @override
+  String get actionPostpone => 'Postpone';
+
+  @override
+  String get postponeTitle => 'Postpone to when?';
+
+  @override
+  String get postponeTomorrow => 'Tomorrow';
+
+  @override
+  String get postponeWeekend => 'This weekend';
+
+  @override
+  String get postponeNextWeek => 'Next week (Monday)';
+
+  @override
+  String get postponePick => 'Pick a date…';
+
+  @override
+  String get durationSheetTitle => 'Duration';
+
+  @override
+  String get durationClear => 'Remove duration';
+
+  @override
+  String durationDefault(int minutes) {
+    return 'Default ($minutes min)';
+  }
+
+  @override
+  String get editDone => 'Done';
+
+  @override
+  String editSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get editDuration => 'Duration';
+
+  @override
+  String get editDelete => 'Delete';
+
+  @override
+  String get taskNotFound => 'This task no longer exists';
+
+  @override
+  String get taskDetailTitle => 'Task';
+
+  @override
+  String get taskMenu => 'Task menu';
+
+  @override
+  String get taskToggleDone => 'Mark as done';
+
+  @override
+  String get taskTitleLabel => 'Title';
+
+  @override
+  String get taskTitleRequired => 'The title cannot be empty';
+
+  @override
+  String get taskRepeatable => 'After doing it, go to the end of the pool';
+
+  @override
+  String get addFieldTitle => 'Add field';
+
+  @override
+  String get fieldDuration => 'Duration';
+
+  @override
+  String get fieldNotes => 'Note';
+
+  @override
+  String get fieldChecklist => 'Sub-steps';
+
+  @override
+  String get fieldPriority => 'Priority';
+
+  @override
+  String get fieldDeadline => 'Deadline';
+
+  @override
+  String get fieldPlanned => 'Planned day';
+
+  @override
+  String get fieldTags => 'Tags';
+
+  @override
+  String get fieldEnergy => 'Energy';
+
+  @override
+  String get fieldContext => 'Context';
+
+  @override
+  String get fieldAppearance => 'Colour / emoji';
+
+  @override
+  String get fieldUrl => 'Link';
+
+  @override
+  String get fieldDevices => 'Devices';
+
+  @override
+  String get fieldEmoji => 'Emoji';
+
+  @override
+  String fieldClear(String field) {
+    return 'Remove the $field field';
+  }
+
+  @override
+  String get notesHint => 'Write a note…';
+
+  @override
+  String get urlHint => 'https://…';
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String get checklistAddHint => 'Add a sub-step';
+
+  @override
+  String get checklistDeleteStep => 'Delete sub-step';
+
+  @override
+  String get tagsAddHint => 'Add a tag';
+
+  @override
+  String get priorityUrgentImportant => 'Urgent + important';
+
+  @override
+  String get priorityImportantOnly => 'Important, not urgent';
+
+  @override
+  String get priorityUrgentOnly => 'Urgent, not important';
+
+  @override
+  String get priorityNeither => 'Neither';
+
+  @override
+  String get energyLow => 'Low';
+
+  @override
+  String get energyMedium => 'Medium';
+
+  @override
+  String get energyHigh => 'High';
+
+  @override
+  String get contextPhone => 'Phone';
+
+  @override
+  String get contextComputer => 'Computer';
+
+  @override
+  String get contextHome => 'Home';
+
+  @override
+  String get contextOutside => 'Outside';
+
+  @override
+  String get devicePhone => 'Phone';
+
+  @override
+  String get deviceTablet => 'Tablet';
+
+  @override
+  String get deviceDesktop => 'Desktop';
+
+  @override
+  String get deviceWeb => 'Web';
+
+  @override
+  String get deviceLocalOnly => 'Only this device';
+
+  @override
+  String get deviceLocalOnlyHint => 'Not synced; stays on this device only';
 }

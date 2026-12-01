@@ -95,7 +95,7 @@ void main() {
             dark: dark,
             scale: scale,
             before: (app) async {
-              await tester.tap(find.text('Tez'));
+              await tester.longPress(find.text('Tez'));
               await tester.pumpAndSettle();
             },
           );

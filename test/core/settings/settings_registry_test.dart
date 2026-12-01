@@ -105,8 +105,27 @@ void main() {
         AppSettings.textScale,
         AppSettings.accent,
         AppSettings.highContrast,
+        AppSettings.haptics,
+      ]);
+      expect(AppSettings.inGroup(SettingGroup.today), [
+        AppSettings.upcomingMode,
+        AppSettings.dimmedCount,
+        AppSettings.rowTap,
+        AppSettings.swipeRight,
+        AppSettings.swipeLeft,
       ]);
       expect(AppSettings.inGroup(SettingGroup.desktop), isEmpty);
+    });
+
+    test('task list settings match DESIGN §5 defaults', () {
+      expect(AppSettings.upcomingMode.defaultValue, 'faded');
+      expect(AppSettings.dimmedCount.defaultValue, 3);
+      expect(AppSettings.rowTap.defaultValue, 'detail');
+      expect(AppSettings.swipeRight.defaultValue, 'complete');
+      expect(AppSettings.swipeLeft.defaultValue, 'postpone');
+      expect(AppSettings.prioritySystem.defaultValue, 'three');
+      expect(AppSettings.haptics.defaultValue, isTrue);
+      expect(AppSettings.upcomingMode.choices, upcomingModes);
     });
 
     test('first settings match DESIGN §5 defaults', () {

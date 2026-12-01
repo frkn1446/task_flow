@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,5 +75,72 @@ void main() {
     expect(row.type, 'sequential');
     expect(row.status, 'active');
     expect(row.visibleOn, 15);
+  });
+  test('2 → 3 adds tasks, sub-steps and tags and keeps projects', () async {
+    final schema = await verifier.schemaAt(2);
+    schema.rawDatabase.execute(
+      'INSERT INTO projects (id, created_at, updated_at, device_id, name, '
+      "sort_key) VALUES ('p1', 1, 1, 'abc', 'Tez', 'a0')",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 3);
+
+    expect((await db.select(db.projects).get()).single.name, 'Tez');
+    expect(await db.select(db.tasks).get(), isEmpty);
+    await db
+        .into(db.tasks)
+        .insert(
+          TasksCompanion.insert(
+            id: 't1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            title: 'Kaynak tara',
+            sortKey: 'a0',
+            projectId: const Value('p1'),
+          ),
+        );
+    final task = (await db.select(db.tasks).get()).single;
+    expect(task.status, 'open');
+    expect(task.postponeCount, 0);
+    expect(task.repeatable, isFalse);
+    expect(task.visibleOn, 15);
+    await db
+        .into(db.checklistItems)
+        .insert(
+          ChecklistItemsCompanion.insert(
+            id: 'c1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            taskId: 't1',
+            title: 'adım',
+            sortKey: 'a0',
+          ),
+        );
+    await db
+        .into(db.tags)
+        .insert(
+          TagsCompanion.insert(
+            id: 'g1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            name: 'okul',
+          ),
+        );
+    await db
+        .into(db.taskTags)
+        .insert(
+          TaskTagsCompanion.insert(
+            taskId: 't1',
+            tagId: 'g1',
+            createdAt: 1,
+            updatedAt: 1,
+          ),
+        );
+    expect((await db.select(db.checklistItems).get()).single.done, isFalse);
+    expect(await db.select(db.taskTags).get(), hasLength(1));
   });
 }

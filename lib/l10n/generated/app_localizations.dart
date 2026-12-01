@@ -1099,6 +1099,672 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Form alanları'**
   String get gallerySectionForm;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradakilerin görünümü'**
+  String get settingTodayUpcomingModeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralı projede aktif işten sonrakiler'**
+  String get settingTodayUpcomingModeDescription;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aktif + soluk + N'**
+  String get settingTodayUpcomingModeOptionFaded;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız aktif + N'**
+  String get settingTodayUpcomingModeOptionCompact;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi soluk'**
+  String get settingTodayUpcomingModeOptionAll;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soluk iş sayısı'**
+  String get settingTodayDimmedCountTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aktif işten sonra kaç iş soluk görünür'**
+  String get settingTodayDimmedCountDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satıra dokunma'**
+  String get settingTodayRowTapTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir göreve dokununca ne olsun'**
+  String get settingTodayRowTapDescription;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıntıyı aç'**
+  String get settingTodayRowTapOptionDetail;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğrudan başlat'**
+  String get settingTodayRowTapOptionStart;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağa kaydır'**
+  String get settingTodaySwipeRightTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir görevi sağa kaydırınca'**
+  String get settingTodaySwipeRightDescription;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamla'**
+  String get settingTodaySwipeRightOptionComplete;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ertele'**
+  String get settingTodaySwipeRightOptionPostpone;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiçbir şey'**
+  String get settingTodaySwipeRightOptionNone;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sola kaydır'**
+  String get settingTodaySwipeLeftTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir görevi sola kaydırınca'**
+  String get settingTodaySwipeLeftDescription;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamla'**
+  String get settingTodaySwipeLeftOptionComplete;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ertele'**
+  String get settingTodaySwipeLeftOptionPostpone;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiçbir şey'**
+  String get settingTodaySwipeLeftOptionNone;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Titreşim'**
+  String get settingAppearanceHapticsTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir görevi bitirince kısa titreşim'**
+  String get settingAppearanceHapticsDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelik sistemi'**
+  String get settingTasksPrioritySystemTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceliğin nasıl gösterileceği'**
+  String get settingTasksPrioritySystemDescription;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'3 seviye'**
+  String get settingTasksPrioritySystemOptionThree;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'4 seviye'**
+  String get settingTasksPrioritySystemOptionFour;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eisenhower'**
+  String get settingTasksPrioritySystemOptionEisenhower;
+
+  /// Accessibility label of the project page menu button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje menüsü'**
+  String get projectMenu;
+
+  /// Menu entry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projeyi düzenle'**
+  String get projectMenuEdit;
+
+  /// Menu entry that turns on the task edit mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevleri düzenle'**
+  String get projectMenuEditTasks;
+
+  /// Progress of a project: finished and total tasks.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} görev'**
+  String projectFlowFacts(int done, int total);
+
+  /// Progress of a project with the time that is left.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} görev · {remaining} kalan'**
+  String projectFlowFactsLeft(int done, int total, String remaining);
+
+  /// Number of later steps that are not shown.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{count} daha'**
+  String flowMoreCount(int count);
+
+  /// Group of tasks put on hold.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklemede'**
+  String get flowWaitingTitle;
+
+  /// Folded row of finished tasks.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} tamamlandı'**
+  String flowCompletedCount(int count);
+
+  /// Empty project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz görev yok'**
+  String get taskListEmpty;
+
+  /// Label of the add-task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni görev'**
+  String get taskAddLabel;
+
+  /// Hint of the add-task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev adı yaz, Enter\'a bas'**
+  String get taskAddHint;
+
+  /// Button that adds the typed task.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get taskAddAction;
+
+  /// Undo bar message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev tamamlandı'**
+  String get taskCompleted;
+
+  /// Undo bar message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev atlandı'**
+  String get taskSkipped;
+
+  /// Undo bar message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ertelendi: {date}'**
+  String taskPostponed(String date);
+
+  /// Undo bar message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev silindi'**
+  String get taskDeleted;
+
+  /// Undo bar message.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} görev silindi'**
+  String tasksDeleted(int count);
+
+  /// Message of the placeholder start button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcı yakında bağlanacak'**
+  String get taskStartSoon;
+
+  /// Task action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıntıyı aç'**
+  String get taskActionOpen;
+
+  /// Task action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get taskActionSkip;
+
+  /// Task action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklemeye al'**
+  String get taskActionWait;
+
+  /// Task action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam ettir'**
+  String get taskActionResume;
+
+  /// Task action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ertele…'**
+  String get taskActionPostpone;
+
+  /// Task action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get taskActionDelete;
+
+  /// Swipe action label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamla'**
+  String get actionComplete;
+
+  /// Swipe action label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ertele'**
+  String get actionPostpone;
+
+  /// Postpone sheet title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zamana ertelensin?'**
+  String get postponeTitle;
+
+  /// Postpone choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get postponeTomorrow;
+
+  /// Postpone choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta sonu'**
+  String get postponeWeekend;
+
+  /// Postpone choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftaya (Pazartesi)'**
+  String get postponeNextWeek;
+
+  /// Postpone choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih seç…'**
+  String get postponePick;
+
+  /// Duration sheet title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get durationSheetTitle;
+
+  /// Button in the duration sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreyi kaldır'**
+  String get durationClear;
+
+  /// Shown for a task without its own duration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan ({minutes} dk)'**
+  String durationDefault(int minutes);
+
+  /// Button that leaves the edit mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get editDone;
+
+  /// Number of selected tasks in the edit mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} seçili'**
+  String editSelectedCount(int count);
+
+  /// Bulk action in the edit mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get editDuration;
+
+  /// Bulk action in the edit mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get editDelete;
+
+  /// Shown when the task was deleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu görev artık yok'**
+  String get taskNotFound;
+
+  /// Title of the task page.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev'**
+  String get taskDetailTitle;
+
+  /// Accessibility label of the task page menu button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev menüsü'**
+  String get taskMenu;
+
+  /// Accessibility label of the check on the task page.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandı olarak işaretle'**
+  String get taskToggleDone;
+
+  /// Label of the task title field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlık'**
+  String get taskTitleLabel;
+
+  /// Error under the task title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlık boş olamaz'**
+  String get taskTitleRequired;
+
+  /// Switch for repeatable pool items.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapılınca havuzun sonuna git'**
+  String get taskRepeatable;
+
+  /// Caption of the row of field chips.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alan ekle'**
+  String get addFieldTitle;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get fieldDuration;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not'**
+  String get fieldNotes;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alt adımlar'**
+  String get fieldChecklist;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelik'**
+  String get fieldPriority;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarih'**
+  String get fieldDeadline;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan gün'**
+  String get fieldPlanned;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etiket'**
+  String get fieldTags;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Enerji'**
+  String get fieldEnergy;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlam'**
+  String get fieldContext;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renk / emoji'**
+  String get fieldAppearance;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı'**
+  String get fieldUrl;
+
+  /// Task field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazlar'**
+  String get fieldDevices;
+
+  /// Label of the emoji field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Emoji'**
+  String get fieldEmoji;
+
+  /// Accessibility label of the clear button of a field card.
+  ///
+  /// In tr, this message translates to:
+  /// **'{field} alanını kaldır'**
+  String fieldClear(String field);
+
+  /// Label of the notes field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not yaz…'**
+  String get notesHint;
+
+  /// Label of the link field.
+  ///
+  /// In tr, this message translates to:
+  /// **'https://…'**
+  String get urlHint;
+
+  /// Message after tapping a link.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı kopyalandı'**
+  String get linkCopied;
+
+  /// Label of the add sub-step field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alt adım ekle'**
+  String get checklistAddHint;
+
+  /// Accessibility label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alt adımı sil'**
+  String get checklistDeleteStep;
+
+  /// Label of the add tag field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etiket ekle'**
+  String get tagsAddHint;
+
+  /// Eisenhower quadrant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acil + önemli'**
+  String get priorityUrgentImportant;
+
+  /// Eisenhower quadrant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önemli, acil değil'**
+  String get priorityImportantOnly;
+
+  /// Eisenhower quadrant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acil, önemli değil'**
+  String get priorityUrgentOnly;
+
+  /// Eisenhower quadrant.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkisi de değil'**
+  String get priorityNeither;
+
+  /// Energy level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük'**
+  String get energyLow;
+
+  /// Energy level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get energyMedium;
+
+  /// Energy level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek'**
+  String get energyHigh;
+
+  /// Context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get contextPhone;
+
+  /// Context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayar'**
+  String get contextComputer;
+
+  /// Context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ev'**
+  String get contextHome;
+
+  /// Context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışarı'**
+  String get contextOutside;
+
+  /// Device.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get devicePhone;
+
+  /// Device.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tablet'**
+  String get deviceTablet;
+
+  /// Device.
+  ///
+  /// In tr, this message translates to:
+  /// **'Masaüstü'**
+  String get deviceDesktop;
+
+  /// Device.
+  ///
+  /// In tr, this message translates to:
+  /// **'Web'**
+  String get deviceWeb;
+
+  /// Switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sadece bu cihaz'**
+  String get deviceLocalOnly;
+
+  /// Explanation under the switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senkron edilmez; yalnız bu cihazda kalır'**
+  String get deviceLocalOnlyHint;
 }
 
 class _AppLocalizationsDelegate

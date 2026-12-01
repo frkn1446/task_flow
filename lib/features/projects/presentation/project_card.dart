@@ -4,6 +4,7 @@ import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_groups.dart';
+import 'package:task_flow/features/projects/domain/project_stats.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -11,12 +12,14 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 /// quiet facts, and the actions of the mode it is shown in (open, drag to
 /// reorder, bring back from the archive).
 ///
-/// Progress and remaining time need tasks (ROADMAP 1.2) and appear then.
+/// Progress and remaining time come from the project's tasks ([stats]).
 class ProjectCard extends StatelessWidget {
   const new({
     required this.project,
     required this.today,
     required this.onOpen,
+    this.onEdit,
+    this.stats,
     this.reorderIndex,
     this.onRestore,
     super.key,
@@ -25,6 +28,12 @@ class ProjectCard extends StatelessWidget {
   final Project project;
   final LogicalDate today;
   final VoidCallback onOpen;
+
+  /// Long press: the edit page (the tap opens the project's tasks).
+  final VoidCallback? onEdit;
+
+  /// Task numbers; `null` or empty hides the task facts.
+  final ProjectStats? stats;
 
   /// Set in reorder mode: shows the drag handle for the list item at this
   /// index.
@@ -37,7 +46,11 @@ class ProjectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
-    final facts = l10n.projectFacts(project, today);
+    final facts = [
+      ...l10n.projectFacts(project, today),
+      ?(stats == null ? null : l10n.projectFlowLine(stats!)),
+    ];
+    final hasStats = stats != null && !stats!.isEmpty;
     final overdue = (daysUntilDeadline(project, today) ?? 0) < 0;
     final emoji = project.emoji;
 
@@ -45,12 +58,14 @@ class ProjectCard extends StatelessWidget {
       name: emoji == null ? project.name : '$emoji ${project.name}',
       colorIndex: project.color ?? 0,
       meta: facts.isEmpty ? null : facts.join(' · '),
+      progress: hasStats ? stats!.progress : null,
       tags: [
         for (final fact in facts)
           // Tonal family 3 is the warm one: overdue deadlines stand out.
           ProjectTag(fact, overdue && fact == facts.first ? 3 : 0),
       ],
       onTap: onOpen,
+      onLongPress: onEdit,
     );
 
     final handle = reorderIndex;

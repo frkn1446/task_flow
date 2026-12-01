@@ -68,7 +68,9 @@
 | `sort_key` | TEXT | Proje (veya Inbox) içi sıra |
 | `target_unit` / `target_total` | TEXT? / REAL? | Görev düzeyi tempo |
 | `postpone_count` | INT = 0 | Erteleme istatistiği |
-| `repeatable` | BOOL = 0 | Sadece havuz öğeleri: yapılınca havuzun sonuna gider (DNT-14) |
+| `repeatable` | BOOL = 0 | Sadece havuz öğeleri: yapılınca havuzun sonuna gider, açık kalır (DNT-14). Depo, havuz olmayan projede/Inbox'ta değeri 0'a çeker. |
+
+`project_id` düz sütundur (FK yok): proje yalnız yumuşak silinir. **Proje silme:** proje çöpe giderken o anda canlı olan görevleri **aynı `deleted_at` değeriyle** çöpe gider; geri alınca yalnız `deleted_at` projeninkine eşit olan görevler döner (proje silinmeden önce tek tek silinmiş görevler çöpte kalır). Alt adımlar görevin görünürlüğünü izler, ayrıca silinmez. Dizinler: `tasks_project_order (project_id, deleted_at, status, sort_key)`, `checklist_items_task (task_id, sort_key)`.
 
 ### `checklist_items` (alt adımlar)
 `task_id` FK · `title` · `done` BOOL · `done_at` INT? · `sort_key`
@@ -191,7 +193,7 @@
 - Her ayarın anahtarı, tipi, varsayılanı, kapsamı, grubu ve açıklaması kod içindeki **ayar kayıt defterinde** (settings registry) tanımlıdır; tabloda yalnızca varsayılandan farklı değerler tutulur.
 
 ### `ui_state` (her zaman cihaza özel, senkron edilmez, yedeğe girer)
-`key TEXT PK` · `value TEXT` — ör. `project_collapsed:<id>`, son seçilen görünüm.
+`key TEXT PK` · `value TEXT` — ör. `project_collapsed:<id>` (`'1'` = proje katlı; kayıt yoksa açık), son seçilen görünüm.
 
 ### `app_meta`
 `key TEXT PK` · `value TEXT` — `device_id`, `device_class`, `last_backup_at`, `last_purge_at`, `onboarding_done`, `sample_data_ids`.

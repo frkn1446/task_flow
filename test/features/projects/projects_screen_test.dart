@@ -244,9 +244,21 @@ void main() {
   });
 
   group('opening a project', () {
-    testWidgets('tapping a card opens its edit page', (tester) async {
+    testWidgets('tapping a card opens the project and its tasks', (
+      tester,
+    ) async {
       await ProjectsApp.launch(tester, seed: seedAllGroups);
       await tester.tap(find.text('Tez'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yeni görev'), findsOneWidget);
+      expect(find.text('Projeyi düzenle'), findsNothing);
+    });
+
+    testWidgets('pressing and holding a card opens its edit page', (
+      tester,
+    ) async {
+      await ProjectsApp.launch(tester, seed: seedAllGroups);
+      await tester.longPress(find.text('Tez'));
       await tester.pumpAndSettle();
       expect(find.text('Projeyi düzenle'), findsOneWidget);
       expect(find.text('Tez'), findsOneWidget); // the name field

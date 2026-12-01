@@ -30,7 +30,8 @@ class _Screen {
 
 Future<_Screen> _open(WidgetTester tester) async {
   tester.view
-    ..physicalSize = const Size(400, 900)
+    // Tall enough for every row: the list builds only what is on screen.
+    ..physicalSize = const Size(400, 2400)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final harness = AppHarness(tester);

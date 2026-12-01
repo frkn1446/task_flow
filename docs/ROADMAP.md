@@ -91,17 +91,17 @@ Ref: M §3, E §3, D §3.8, K 4.1–4.2
 
 ### 1.2 Görevler, alt adımlar, sıralı akış
 Ref: M §3, E §3, D §3.1, §3.9, K 4.1–4.2
-- [ ] 1.2.1 `tasks`, `checklist_items`, `tags`, `task_tags` tabloları + DAO + repository (+ `tasks.repeatable` DNT-14; proje silinince/geri alınınca görevleri de çöpe/geri: 1.1.6'dan devir) · 1.1'den devir (DNT-19): havuz öğelerinde repeatable; proje yumuşak silinince görevleri de çöpe gider, Geri al ile birlikte döner (testli)
-- [ ] 1.2.2 Sıralı proje motoru (E §3): aktif/soluk/+N/beklemede/atla + %100 test
-- [ ] 1.2.3 Proje detay ekranı: görev listesi, sıralı/serbest görünüm, D2 görünüm modları (ayar), "Beklemede" grubu, "✓ N tamamlandı" satırı
-- [ ] 1.2.4 Görev detay/düzenleme: başlık + "Alan ekle" çipleri; yalnız dolu alanlar görünür; not (URL otomatik bağlantı), alt adımlar (ekle/işaretle/sırala), öncelik (3/4/Eisenhower gösterimi, E §9), son tarih, planlanan gün, etiket, enerji, bağlam, renk/emoji, URL, cihaz görünürlüğü + "sadece bu cihaz"
-- [ ] 1.2.5 Tamamlama animasyonu (D3) + "Geri al" (4 sn) + titreşim (ayar)
-- [ ] 1.2.6 Kaydırma hareketleri (sağ = tamamla, sol = ertele menüsü; yönler ayarlanabilir); `postpone_count`
-- [ ] 1.2.7 Atla / Beklemede eylemleri
-- [ ] 1.2.8 Proje başlığı etkileşimleri: dokun = aç/kapa (ui_state'te kalıcı), basılı tut = düzenleme modu (☰ sürükle, çoklu seçim, toplu süre, toplu sil)
-- [ ] 1.2.9 Satıra dokunma davranışı ayarı (detay / doğrudan başlat) — ▶ butonu yer tutucu (zamanlayıcı 1.8'de bağlanır)
-- [ ] 1.2.10 Testler: motor %100, ekran widget testleri (animasyon sonu, geri al, kaydırma, düzenleme modu), golden
-- [ ] 1.2.11 Görsel denetim: proje detay ve görev detay ekranlarının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.2/` (RAPOR'da yol) — 1.1'in Projeler sekmesi ve proje düzenleme ekranı da dahil
+- [x] 1.2.1 `tasks`, `checklist_items`, `tags`, `task_tags` tabloları + DAO + repository (+ `tasks.repeatable` DNT-14; proje silinince/geri alınınca görevleri de çöpe/geri: 1.1.6'dan devir) · 1.1'den devir (DNT-19): havuz öğelerinde repeatable; proje yumuşak silinince görevleri de çöpe gider, Geri al ile birlikte döner (testli)
+- [x] 1.2.2 Sıralı proje motoru (E §3): aktif/soluk/+N/beklemede/atla + %100 test
+- [x] 1.2.3 Proje detay ekranı: görev listesi, sıralı/serbest görünüm, D2 görünüm modları (ayar), "Beklemede" grubu, "✓ N tamamlandı" satırı
+- [x] 1.2.4 Görev detay/düzenleme: başlık + "Alan ekle" çipleri; yalnız dolu alanlar görünür; not (URL otomatik bağlantı), alt adımlar (ekle/işaretle/sırala), öncelik (3/4/Eisenhower gösterimi, E §9), son tarih, planlanan gün, etiket, enerji, bağlam, renk/emoji, URL, cihaz görünürlüğü + "sadece bu cihaz"
+- [x] 1.2.5 Tamamlama animasyonu (D3) + "Geri al" (4 sn) + titreşim (ayar)
+- [x] 1.2.6 Kaydırma hareketleri (sağ = tamamla, sol = ertele menüsü; yönler ayarlanabilir); `postpone_count`
+- [x] 1.2.7 Atla / Beklemede eylemleri
+- [x] 1.2.8 Proje başlığı etkileşimleri: dokun = aç/kapa (ui_state'te kalıcı), basılı tut = düzenleme modu (☰ sürükle, çoklu seçim, toplu süre, toplu sil)
+- [x] 1.2.9 Satıra dokunma davranışı ayarı (detay / doğrudan başlat) — ▶ butonu yer tutucu (zamanlayıcı 1.8'de bağlanır)
+- [x] 1.2.10 Testler: motor %100, ekran widget testleri (animasyon sonu, geri al, kaydırma, düzenleme modu), golden
+- [x] 1.2.11 Görsel denetim: proje detay ve görev detay ekranlarının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.2/` (RAPOR'da yol) — 1.1'in Projeler sekmesi ve proje düzenleme ekranı da dahil
 **Kabul:** Sıralı projede bir iş bitince bulanıklaşıp aşağı iniyor, sıradaki yukarı çıkıyor; geri al sırayı aynen geri getiriyor; atla/beklemede doğru çalışıyor.
 
 ### 1.3 Ekler (dosya/fotoğraf)

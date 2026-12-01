@@ -1,0 +1,214 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/db/ui_state_store.dart';
+import 'package:task_flow/core/logging/logging.dart';
+import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/projects/domain/project.dart';
+import 'package:task_flow/features/projects/domain/project_stats.dart';
+import 'package:task_flow/features/projects/presentation/detail/project_edit_list.dart';
+import 'package:task_flow/features/projects/presentation/detail/project_task_list.dart';
+import 'package:task_flow/features/projects/presentation/project_labels.dart';
+import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/features/projects/presentation/projects_screen.dart';
+import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
+import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
+import 'package:task_flow/l10n/generated/app_localizations.dart';
+
+/// Location of the detail page of project [id].
+String projectLocation(String id) => '/projects/$id';
+
+/// One project and its tasks (DESIGN §3.8, ROADMAP 1.2.3): the project
+/// header, which folds the list on tap (DECISIONS D6/D7) and turns on the
+/// edit mode on a long press, and the task list.
+class ProjectDetailScreen extends ConsumerStatefulWidget {
+  const new({required this.projectId, super.key});
+
+  final String projectId;
+
+  @override
+  ConsumerState<ProjectDetailScreen> createState() =>
+      _ProjectDetailScreenState();
+}
+
+class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
+  bool _editing = false;
+
+  Future<void> _toggleCollapsed({required bool collapsed}) async {
+    try {
+      await ref
+          .read(uiStateStoreProvider)
+          .setFlag(
+            UiStateStore.projectCollapsedKey(widget.projectId),
+            value: !collapsed,
+          );
+    } on Object catch (error, stack) {
+      ref
+          .read(appLoggerProvider)
+          .error(
+            'projects',
+            'Folding project ${widget.projectId} failed',
+            error: error,
+            stackTrace: stack,
+          );
+    }
+  }
+
+  Future<void> _showMenu() async {
+    final l10n = AppLocalizations.of(context);
+    await showAppBottomSheet<void>(
+      context,
+      builder: (sheet) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SheetRow(
+            label: l10n.projectMenuEdit,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              unawaited(context.push(projectEditLocation(widget.projectId)));
+            },
+          ),
+          SheetRow(
+            label: l10n.projectMenuEditTasks,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              setState(() => _editing = true);
+            },
+          ),
+          SizedBox(height: sheet.tokens.space.md),
+        ],
+      ),
+    );
+  }
+
+  ProjectStats _stats(Project project) {
+    final settings = ref.watch(taskListSettingsProvider);
+    final tasks = ref.watch(projectTasksProvider(project.id)).value ?? [];
+    return ProjectStats.fromTasks(
+      tasks,
+      defaultMinutes: settings.defaultMinutes,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
+    final project = ref.watch(projectByIdProvider(widget.projectId));
+    final value = project.value;
+    final collapsed =
+        ref.watch(projectCollapsedProvider(widget.projectId)).value ?? false;
+    final today = ref.watch(todayProvider);
+    final stats = value == null ? null : _stats(value);
+
+    final Widget body;
+    if (project.isLoading) {
+      body = const SizedBox.shrink();
+    } else if (value == null) {
+      body = EmptyState(title: l10n.projectNotFound);
+    } else if (_editing) {
+      body = ProjectEditList(project: value);
+    } else if (collapsed) {
+      body = const SizedBox.shrink();
+    } else {
+      body = ProjectTaskList(project: value);
+    }
+
+    return Scaffold(
+      backgroundColor: tokens.colors.background,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                tokens.space.xs,
+                tokens.space.xs,
+                tokens.space.pageGutter,
+                tokens.space.xs,
+              ),
+              child: Row(
+                children: [
+                  Tappable(
+                    onTap: context.pop,
+                    semanticLabel: l10n.actionBack,
+                    child: AppIcon(
+                      AppIcons.chevronLeft,
+                      color: tokens.colors.text,
+                    ),
+                  ),
+                  if (value != null && stats != null)
+                    Expanded(
+                      child: ProjectHeader(
+                        name: value.emoji == null
+                            ? value.name
+                            : '${value.emoji} ${value.name}',
+                        colorIndex: value.color ?? 0,
+                        meta: l10n.projectFlowLine(stats),
+                        progress: stats.isEmpty ? null : stats.progress,
+                        collapsed: collapsed,
+                        onTap: _editing
+                            ? null
+                            : () => unawaited(
+                                _toggleCollapsed(collapsed: collapsed),
+                              ),
+                        onLongPress: () => setState(() => _editing = true),
+                      ),
+                    )
+                  else
+                    const Spacer(),
+                  if (_editing)
+                    AppButton(
+                      label: l10n.editDone,
+                      small: true,
+                      onPressed: () => setState(() => _editing = false),
+                    )
+                  else if (value != null)
+                    AppIconButton(
+                      icon: AppIcons.more,
+                      onPressed: () => unawaited(_showMenu()),
+                      semanticLabel: l10n.projectMenu,
+                      size: 40,
+                      style: IconButtonStyle.soft,
+                    ),
+                ],
+              ),
+            ),
+            if (value != null)
+              _FactsLine(facts: l10n.projectFacts(value, today)),
+            Expanded(child: body),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The quiet line under the header: deadline and pick mode of the project.
+class _FactsLine extends StatelessWidget {
+  const new({required this.facts});
+
+  final List<String> facts;
+
+  @override
+  Widget build(BuildContext context) {
+    if (facts.isEmpty) return const SizedBox.shrink();
+    final tokens = context.tokens;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        tokens.space.pageGutter + tokens.space.xs,
+        0,
+        tokens.space.pageGutter,
+        tokens.space.xs,
+      ),
+      child: Text(facts.join(' · '), style: tokens.typography.caption),
+    );
+  }
+}

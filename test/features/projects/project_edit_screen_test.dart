@@ -15,7 +15,7 @@ Finder fieldBelow(String label) => find.descendant(
 
 Future<ProjectsApp> openEdit(WidgetTester tester, String name) async {
   final app = await ProjectsApp.launch(tester, seed: seedAllGroups);
-  await tester.tap(find.text(name));
+  await tester.longPress(find.text(name));
   await tester.pumpAndSettle();
   return app;
 }
@@ -52,7 +52,7 @@ void main() {
           );
         },
       );
-      await tester.tap(find.textContaining('Tez'));
+      await tester.longPress(find.textContaining('Tez'));
       await tester.pumpAndSettle();
       expect(find.text('Projeyi düzenle'), findsOneWidget);
 
@@ -131,7 +131,7 @@ void main() {
       await tester.pumpAndSettle();
       expect((await app.byName('Hobi')).poolPick, PoolPick.random);
 
-      await tester.tap(find.text('Hobi'));
+      await tester.longPress(find.text('Hobi'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Sıralı'));
       await tester.pumpAndSettle();

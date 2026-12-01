@@ -16,6 +16,7 @@ class AppTextField extends StatelessWidget {
     this.textInputAction,
     this.textCapitalization = TextCapitalization.sentences,
     this.autofocus = false,
+    this.focusNode,
     this.onChanged,
     this.onSubmitted,
     super.key,
@@ -32,6 +33,9 @@ class AppTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final TextCapitalization textCapitalization;
   final bool autofocus;
+
+  /// Lets the owner see when the field is left.
+  final FocusNode? focusNode;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
 
@@ -63,6 +67,7 @@ class AppTextField extends StatelessWidget {
           child: TextField(
             controller: controller,
             autofocus: autofocus,
+            focusNode: focusNode,
             minLines: 1,
             maxLines: maxLines,
             keyboardType: maxLines > 1 ? TextInputType.multiline : keyboardType,

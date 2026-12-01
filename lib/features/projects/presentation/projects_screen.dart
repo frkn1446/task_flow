@@ -8,10 +8,12 @@ import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_groups.dart';
+import 'package:task_flow/features/projects/presentation/detail/project_detail_screen.dart';
 import 'package:task_flow/features/projects/presentation/project_card.dart';
 import 'package:task_flow/features/projects/presentation/project_create_sheet.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/features/projects/presentation/project_stats_provider.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the edit page of project [id].
@@ -133,6 +135,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     final repo = ref.read(projectRepositoryProvider);
+    final stats = ref.watch(projectStatsMapProvider);
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -176,6 +179,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                         project: project,
                         today: today,
                         reorderIndex: i,
+                        stats: stats[project.id],
                         onOpen: () =>
                             context.push(projectEditLocation(project.id)),
                       ),
@@ -188,7 +192,9 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   key: ValueKey(project.id),
                   project: project,
                   today: today,
-                  onOpen: () => context.push(projectEditLocation(project.id)),
+                  stats: stats[project.id],
+                  onOpen: () => context.push(projectLocation(project.id)),
+                  onEdit: () => context.push(projectEditLocation(project.id)),
                 )
           else if (_archiveOpen)
             for (final project in items)

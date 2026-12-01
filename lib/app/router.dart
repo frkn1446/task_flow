@@ -5,10 +5,12 @@ import 'package:task_flow/app/shell/app_tab.dart';
 import 'package:task_flow/app/shell/shell.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/widgets/placeholder_screen.dart';
+import 'package:task_flow/features/projects/presentation/detail/project_detail_screen.dart';
 import 'package:task_flow/features/projects/presentation/project_edit_screen.dart';
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
 import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
+import 'package:task_flow/features/tasks/presentation/detail/task_detail_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 part 'router.g.dart';
@@ -71,6 +73,11 @@ GoRouter buildRouter({
         builder: (context, state) => const ComponentGalleryScreen(),
       ),
       GoRoute(
+        path: '/projects/:id',
+        builder: (context, state) =>
+            ProjectDetailScreen(projectId: state.pathParameters['id']!),
+      ),
+      GoRoute(
         path: '/projects/:id/edit',
         builder: (context, state) =>
             ProjectEditScreen(projectId: state.pathParameters['id']!),
@@ -88,7 +95,7 @@ GoRouter buildRouter({
       GoRoute(
         path: '/task/:id',
         builder: (context, state) =>
-            _detailScreen(AppLocalizations.of(context).screenTaskTitle),
+            TaskDetailScreen(taskId: state.pathParameters['id']!),
       ),
     ],
   );

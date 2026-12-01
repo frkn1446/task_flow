@@ -759,5 +759,503 @@
   "gallerySectionForm": "Form alanları",
   "@gallerySectionForm": {
     "description": "Gallery section title."
+  },
+  "settingTodayUpcomingModeTitle": "Sıradakilerin görünümü",
+  "@settingTodayUpcomingModeTitle": {
+    "description": "Setting title."
+  },
+  "settingTodayUpcomingModeDescription": "Sıralı projede aktif işten sonrakiler",
+  "@settingTodayUpcomingModeDescription": {
+    "description": "Setting description."
+  },
+  "settingTodayUpcomingModeOptionFaded": "Aktif + soluk + N",
+  "@settingTodayUpcomingModeOptionFaded": {
+    "description": "Setting option."
+  },
+  "settingTodayUpcomingModeOptionCompact": "Yalnız aktif + N",
+  "@settingTodayUpcomingModeOptionCompact": {
+    "description": "Setting option."
+  },
+  "settingTodayUpcomingModeOptionAll": "Hepsi soluk",
+  "@settingTodayUpcomingModeOptionAll": {
+    "description": "Setting option."
+  },
+  "settingTodayDimmedCountTitle": "Soluk iş sayısı",
+  "@settingTodayDimmedCountTitle": {
+    "description": "Setting title."
+  },
+  "settingTodayDimmedCountDescription": "Aktif işten sonra kaç iş soluk görünür",
+  "@settingTodayDimmedCountDescription": {
+    "description": "Setting description."
+  },
+  "settingTodayRowTapTitle": "Satıra dokunma",
+  "@settingTodayRowTapTitle": {
+    "description": "Setting title."
+  },
+  "settingTodayRowTapDescription": "Bir göreve dokununca ne olsun",
+  "@settingTodayRowTapDescription": {
+    "description": "Setting description."
+  },
+  "settingTodayRowTapOptionDetail": "Ayrıntıyı aç",
+  "@settingTodayRowTapOptionDetail": {
+    "description": "Setting option."
+  },
+  "settingTodayRowTapOptionStart": "Doğrudan başlat",
+  "@settingTodayRowTapOptionStart": {
+    "description": "Setting option."
+  },
+  "settingTodaySwipeRightTitle": "Sağa kaydır",
+  "@settingTodaySwipeRightTitle": {
+    "description": "Setting title."
+  },
+  "settingTodaySwipeRightDescription": "Bir görevi sağa kaydırınca",
+  "@settingTodaySwipeRightDescription": {
+    "description": "Setting description."
+  },
+  "settingTodaySwipeRightOptionComplete": "Tamamla",
+  "@settingTodaySwipeRightOptionComplete": {
+    "description": "Setting option."
+  },
+  "settingTodaySwipeRightOptionPostpone": "Ertele",
+  "@settingTodaySwipeRightOptionPostpone": {
+    "description": "Setting option."
+  },
+  "settingTodaySwipeRightOptionNone": "Hiçbir şey",
+  "@settingTodaySwipeRightOptionNone": {
+    "description": "Setting option."
+  },
+  "settingTodaySwipeLeftTitle": "Sola kaydır",
+  "@settingTodaySwipeLeftTitle": {
+    "description": "Setting title."
+  },
+  "settingTodaySwipeLeftDescription": "Bir görevi sola kaydırınca",
+  "@settingTodaySwipeLeftDescription": {
+    "description": "Setting description."
+  },
+  "settingTodaySwipeLeftOptionComplete": "Tamamla",
+  "@settingTodaySwipeLeftOptionComplete": {
+    "description": "Setting option."
+  },
+  "settingTodaySwipeLeftOptionPostpone": "Ertele",
+  "@settingTodaySwipeLeftOptionPostpone": {
+    "description": "Setting option."
+  },
+  "settingTodaySwipeLeftOptionNone": "Hiçbir şey",
+  "@settingTodaySwipeLeftOptionNone": {
+    "description": "Setting option."
+  },
+  "settingAppearanceHapticsTitle": "Titreşim",
+  "@settingAppearanceHapticsTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceHapticsDescription": "Bir görevi bitirince kısa titreşim",
+  "@settingAppearanceHapticsDescription": {
+    "description": "Setting description."
+  },
+  "settingTasksPrioritySystemTitle": "Öncelik sistemi",
+  "@settingTasksPrioritySystemTitle": {
+    "description": "Setting title."
+  },
+  "settingTasksPrioritySystemDescription": "Önceliğin nasıl gösterileceği",
+  "@settingTasksPrioritySystemDescription": {
+    "description": "Setting description."
+  },
+  "settingTasksPrioritySystemOptionThree": "3 seviye",
+  "@settingTasksPrioritySystemOptionThree": {
+    "description": "Setting option."
+  },
+  "settingTasksPrioritySystemOptionFour": "4 seviye",
+  "@settingTasksPrioritySystemOptionFour": {
+    "description": "Setting option."
+  },
+  "settingTasksPrioritySystemOptionEisenhower": "Eisenhower",
+  "@settingTasksPrioritySystemOptionEisenhower": {
+    "description": "Setting option."
+  },
+  "projectMenu": "Proje menüsü",
+  "@projectMenu": {
+    "description": "Accessibility label of the project page menu button."
+  },
+  "projectMenuEdit": "Projeyi düzenle",
+  "@projectMenuEdit": {
+    "description": "Menu entry."
+  },
+  "projectMenuEditTasks": "Görevleri düzenle",
+  "@projectMenuEditTasks": {
+    "description": "Menu entry that turns on the task edit mode."
+  },
+  "projectFlowFacts": "{done}/{total} görev",
+  "projectFlowFactsLeft": "{done}/{total} görev · {remaining} kalan",
+  "@projectFlowFacts": {
+    "description": "Progress of a project: finished and total tasks.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@projectFlowFactsLeft": {
+    "description": "Progress of a project with the time that is left.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMoreCount": "+{count} daha",
+  "@flowMoreCount": {
+    "description": "Number of later steps that are not shown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowWaitingTitle": "Beklemede",
+  "@flowWaitingTitle": {
+    "description": "Group of tasks put on hold."
+  },
+  "flowCompletedCount": "{count} tamamlandı",
+  "@flowCompletedCount": {
+    "description": "Folded row of finished tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListEmpty": "Henüz görev yok",
+  "@taskListEmpty": {
+    "description": "Empty project."
+  },
+  "taskAddLabel": "Yeni görev",
+  "@taskAddLabel": {
+    "description": "Label of the add-task field."
+  },
+  "taskAddHint": "Görev adı yaz, Enter'a bas",
+  "@taskAddHint": {
+    "description": "Hint of the add-task field."
+  },
+  "taskAddAction": "Ekle",
+  "@taskAddAction": {
+    "description": "Button that adds the typed task."
+  },
+  "taskCompleted": "Görev tamamlandı",
+  "@taskCompleted": {
+    "description": "Undo bar message."
+  },
+  "taskSkipped": "Görev atlandı",
+  "@taskSkipped": {
+    "description": "Undo bar message."
+  },
+  "taskPostponed": "Ertelendi: {date}",
+  "@taskPostponed": {
+    "description": "Undo bar message.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDeleted": "Görev silindi",
+  "@taskDeleted": {
+    "description": "Undo bar message."
+  },
+  "tasksDeleted": "{count} görev silindi",
+  "@tasksDeleted": {
+    "description": "Undo bar message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskStartSoon": "Zamanlayıcı yakında bağlanacak",
+  "@taskStartSoon": {
+    "description": "Message of the placeholder start button."
+  },
+  "taskActionOpen": "Ayrıntıyı aç",
+  "@taskActionOpen": {
+    "description": "Task action."
+  },
+  "taskActionSkip": "Atla",
+  "@taskActionSkip": {
+    "description": "Task action."
+  },
+  "taskActionWait": "Beklemeye al",
+  "@taskActionWait": {
+    "description": "Task action."
+  },
+  "taskActionResume": "Devam ettir",
+  "@taskActionResume": {
+    "description": "Task action."
+  },
+  "taskActionPostpone": "Ertele…",
+  "@taskActionPostpone": {
+    "description": "Task action."
+  },
+  "taskActionDelete": "Sil",
+  "@taskActionDelete": {
+    "description": "Task action."
+  },
+  "actionComplete": "Tamamla",
+  "@actionComplete": {
+    "description": "Swipe action label."
+  },
+  "actionPostpone": "Ertele",
+  "@actionPostpone": {
+    "description": "Swipe action label."
+  },
+  "postponeTitle": "Ne zamana ertelensin?",
+  "@postponeTitle": {
+    "description": "Postpone sheet title."
+  },
+  "postponeTomorrow": "Yarın",
+  "@postponeTomorrow": {
+    "description": "Postpone choice."
+  },
+  "postponeWeekend": "Hafta sonu",
+  "@postponeWeekend": {
+    "description": "Postpone choice."
+  },
+  "postponeNextWeek": "Haftaya (Pazartesi)",
+  "@postponeNextWeek": {
+    "description": "Postpone choice."
+  },
+  "postponePick": "Tarih seç…",
+  "@postponePick": {
+    "description": "Postpone choice."
+  },
+  "durationSheetTitle": "Süre",
+  "@durationSheetTitle": {
+    "description": "Duration sheet title."
+  },
+  "durationClear": "Süreyi kaldır",
+  "@durationClear": {
+    "description": "Button in the duration sheet."
+  },
+  "durationDefault": "Varsayılan ({minutes} dk)",
+  "@durationDefault": {
+    "description": "Shown for a task without its own duration.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "editDone": "Bitti",
+  "@editDone": {
+    "description": "Button that leaves the edit mode."
+  },
+  "editSelectedCount": "{count} seçili",
+  "@editSelectedCount": {
+    "description": "Number of selected tasks in the edit mode.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editDuration": "Süre",
+  "@editDuration": {
+    "description": "Bulk action in the edit mode."
+  },
+  "editDelete": "Sil",
+  "@editDelete": {
+    "description": "Bulk action in the edit mode."
+  },
+  "taskNotFound": "Bu görev artık yok",
+  "@taskNotFound": {
+    "description": "Shown when the task was deleted."
+  },
+  "taskDetailTitle": "Görev",
+  "@taskDetailTitle": {
+    "description": "Title of the task page."
+  },
+  "taskMenu": "Görev menüsü",
+  "@taskMenu": {
+    "description": "Accessibility label of the task page menu button."
+  },
+  "taskToggleDone": "Tamamlandı olarak işaretle",
+  "@taskToggleDone": {
+    "description": "Accessibility label of the check on the task page."
+  },
+  "taskTitleLabel": "Başlık",
+  "@taskTitleLabel": {
+    "description": "Label of the task title field."
+  },
+  "taskTitleRequired": "Başlık boş olamaz",
+  "@taskTitleRequired": {
+    "description": "Error under the task title."
+  },
+  "taskRepeatable": "Yapılınca havuzun sonuna git",
+  "@taskRepeatable": {
+    "description": "Switch for repeatable pool items."
+  },
+  "addFieldTitle": "Alan ekle",
+  "@addFieldTitle": {
+    "description": "Caption of the row of field chips."
+  },
+  "fieldDuration": "Süre",
+  "@fieldDuration": {
+    "description": "Task field."
+  },
+  "fieldNotes": "Not",
+  "@fieldNotes": {
+    "description": "Task field."
+  },
+  "fieldChecklist": "Alt adımlar",
+  "@fieldChecklist": {
+    "description": "Task field."
+  },
+  "fieldPriority": "Öncelik",
+  "@fieldPriority": {
+    "description": "Task field."
+  },
+  "fieldDeadline": "Son tarih",
+  "@fieldDeadline": {
+    "description": "Task field."
+  },
+  "fieldPlanned": "Planlanan gün",
+  "@fieldPlanned": {
+    "description": "Task field."
+  },
+  "fieldTags": "Etiket",
+  "@fieldTags": {
+    "description": "Task field."
+  },
+  "fieldEnergy": "Enerji",
+  "@fieldEnergy": {
+    "description": "Task field."
+  },
+  "fieldContext": "Bağlam",
+  "@fieldContext": {
+    "description": "Task field."
+  },
+  "fieldAppearance": "Renk / emoji",
+  "@fieldAppearance": {
+    "description": "Task field."
+  },
+  "fieldUrl": "Bağlantı",
+  "@fieldUrl": {
+    "description": "Task field."
+  },
+  "fieldDevices": "Cihazlar",
+  "@fieldDevices": {
+    "description": "Task field."
+  },
+  "fieldEmoji": "Emoji",
+  "@fieldEmoji": {
+    "description": "Label of the emoji field."
+  },
+  "fieldClear": "{field} alanını kaldır",
+  "@fieldClear": {
+    "description": "Accessibility label of the clear button of a field card.",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "notesHint": "Not yaz…",
+  "@notesHint": {
+    "description": "Label of the notes field."
+  },
+  "urlHint": "https://…",
+  "@urlHint": {
+    "description": "Label of the link field."
+  },
+  "linkCopied": "Bağlantı kopyalandı",
+  "@linkCopied": {
+    "description": "Message after tapping a link."
+  },
+  "checklistAddHint": "Alt adım ekle",
+  "@checklistAddHint": {
+    "description": "Label of the add sub-step field."
+  },
+  "checklistDeleteStep": "Alt adımı sil",
+  "@checklistDeleteStep": {
+    "description": "Accessibility label."
+  },
+  "tagsAddHint": "Etiket ekle",
+  "@tagsAddHint": {
+    "description": "Label of the add tag field."
+  },
+  "priorityUrgentImportant": "Acil + önemli",
+  "@priorityUrgentImportant": {
+    "description": "Eisenhower quadrant."
+  },
+  "priorityImportantOnly": "Önemli, acil değil",
+  "@priorityImportantOnly": {
+    "description": "Eisenhower quadrant."
+  },
+  "priorityUrgentOnly": "Acil, önemli değil",
+  "@priorityUrgentOnly": {
+    "description": "Eisenhower quadrant."
+  },
+  "priorityNeither": "İkisi de değil",
+  "@priorityNeither": {
+    "description": "Eisenhower quadrant."
+  },
+  "energyLow": "Düşük",
+  "@energyLow": {
+    "description": "Energy level."
+  },
+  "energyMedium": "Orta",
+  "@energyMedium": {
+    "description": "Energy level."
+  },
+  "energyHigh": "Yüksek",
+  "@energyHigh": {
+    "description": "Energy level."
+  },
+  "contextPhone": "Telefon",
+  "@contextPhone": {
+    "description": "Context."
+  },
+  "contextComputer": "Bilgisayar",
+  "@contextComputer": {
+    "description": "Context."
+  },
+  "contextHome": "Ev",
+  "@contextHome": {
+    "description": "Context."
+  },
+  "contextOutside": "Dışarı",
+  "@contextOutside": {
+    "description": "Context."
+  },
+  "devicePhone": "Telefon",
+  "@devicePhone": {
+    "description": "Device."
+  },
+  "deviceTablet": "Tablet",
+  "@deviceTablet": {
+    "description": "Device."
+  },
+  "deviceDesktop": "Masaüstü",
+  "@deviceDesktop": {
+    "description": "Device."
+  },
+  "deviceWeb": "Web",
+  "@deviceWeb": {
+    "description": "Device."
+  },
+  "deviceLocalOnly": "Sadece bu cihaz",
+  "@deviceLocalOnly": {
+    "description": "Switch."
+  },
+  "deviceLocalOnlyHint": "Senkron edilmez; yalnız bu cihazda kalır",
+  "@deviceLocalOnlyHint": {
+    "description": "Explanation under the switch."
   }
 }

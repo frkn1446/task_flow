@@ -11,7 +11,7 @@ void main() {
   setUp(() => db = AppDatabase(NativeDatabase.memory()));
   tearDown(() => db.close());
 
-  test('creates the foundation and project tables', () async {
+  test('creates the foundation, project and task tables', () async {
     final rows = await db
         .customSelect(
           "SELECT name FROM sqlite_master WHERE type = 'table' "
@@ -20,8 +20,12 @@ void main() {
         .get();
     expect(rows.map((r) => r.read<String>('name')), [
       'app_meta',
+      'checklist_items',
       'projects',
       'settings',
+      'tags',
+      'task_tags',
+      'tasks',
       'ui_state',
     ]);
   });

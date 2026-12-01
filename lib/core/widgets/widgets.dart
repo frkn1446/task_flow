@@ -2,6 +2,7 @@
 /// feedback services. Screens use these instead of stock Material widgets.
 library;
 
+export 'animated_entry_list.dart';
 export 'app_bottom_sheet.dart';
 export 'confirm_dialog.dart';
 export 'empty_state.dart';
