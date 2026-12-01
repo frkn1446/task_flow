@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/theme/themes/theme_helpers.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 
 /// Turns design tokens into a `ThemeData`. Stock Material widgets inherit
@@ -38,45 +39,15 @@ ThemeData buildThemeData(ThemeTokens tokens) {
       space: tokens.borders.hairline,
     ),
     splashFactory: NoSplash.splashFactory,
-    highlightColor: const Color(0x00000000),
-    hoverColor: const Color(0x00000000),
+    highlightColor: clear,
+    hoverColor: clear,
     appBarTheme: AppBarTheme(
       backgroundColor: c.background,
       foregroundColor: c.text,
       elevation: 0,
       scrolledUnderElevation: 0,
-      surfaceTintColor: const Color(0x00000000),
+      surfaceTintColor: clear,
       titleTextStyle: tokens.typography.heading,
-    ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: c.background,
-      indicatorColor: c.surfaceMuted,
-      elevation: 0,
-      surfaceTintColor: const Color(0x00000000),
-      iconTheme: WidgetStateProperty.resolveWith(
-        (states) => IconThemeData(
-          size: 24,
-          color: states.contains(WidgetState.selected)
-              ? c.text
-              : c.textSecondary,
-        ),
-      ),
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => tokens.typography.caption.copyWith(
-          color: states.contains(WidgetState.selected)
-              ? c.text
-              : c.textSecondary,
-        ),
-      ),
-    ),
-    navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: c.background,
-      indicatorColor: c.surfaceMuted,
-      elevation: 0,
-      selectedIconTheme: IconThemeData(size: 24, color: c.text),
-      unselectedIconTheme: IconThemeData(size: 24, color: c.textSecondary),
-      selectedLabelTextStyle: tokens.typography.caption.copyWith(color: c.text),
-      unselectedLabelTextStyle: tokens.typography.caption,
     ),
     extensions: [tokens],
   );

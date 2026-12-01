@@ -179,4 +179,192 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSearchClear => 'Clear search';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get taskStatusSkipped => 'Skipped';
+
+  @override
+  String get taskStatusWaiting => 'On hold';
+
+  @override
+  String get actionStart => 'Start';
+
+  @override
+  String get actionPause => 'Pause';
+
+  @override
+  String get actionResume => 'Resume';
+
+  @override
+  String get checklistDone => 'Done';
+
+  @override
+  String get checklistNotNeeded => 'Not needed';
+
+  @override
+  String get nowWhatLabel => 'What now?';
+
+  @override
+  String timerRemaining(String time) {
+    return '$time left';
+  }
+
+  @override
+  String budgetPlanned(String duration) {
+    return '$duration planned';
+  }
+
+  @override
+  String budgetAvailable(String duration) {
+    return '$duration available';
+  }
+
+  @override
+  String budgetRoutines(String duration) {
+    return 'Routines $duration';
+  }
+
+  @override
+  String budgetTasks(String duration) {
+    return 'Tasks $duration';
+  }
+
+  @override
+  String budgetFree(String duration) {
+    return 'Free $duration';
+  }
+
+  @override
+  String get budgetPlannedLabel => 'Planned';
+
+  @override
+  String get budgetAvailableLabel => 'Available';
+
+  @override
+  String get budgetFreeLabel => 'Free';
+
+  @override
+  String budgetPlannedShort(String duration) {
+    return '$duration planned';
+  }
+
+  @override
+  String budgetAvailableFree(String available, String free) {
+    return '$available available · $free free';
+  }
+
+  @override
+  String budgetBarLine(String planned, String available, String free) {
+    return '$planned / $available · $free free';
+  }
+
+  @override
+  String get projectCollapse => 'Collapse';
+
+  @override
+  String get projectExpand => 'Expand';
+
+  @override
+  String get settingAppearanceTextScaleTitle => 'Text size';
+
+  @override
+  String get settingAppearanceTextScaleDescription =>
+      'Applied on top of the system font size';
+
+  @override
+  String get settingAppearanceAccentTitle => 'Accent colour';
+
+  @override
+  String get settingAppearanceAccentDescription =>
+      'Pick one of the four colours of the theme';
+
+  @override
+  String get settingAppearanceHighContrastTitle => 'High contrast';
+
+  @override
+  String get settingAppearanceHighContrastDescription =>
+      'Stronger text and firmer lines';
+
+  @override
+  String get themePickerTitle => 'Choose a theme';
+
+  @override
+  String get settingsGallery => 'Component gallery';
+
+  @override
+  String get galleryTitle => 'Component gallery';
+
+  @override
+  String get gallerySampleTask1 => 'Fill in the literature table';
+
+  @override
+  String get gallerySampleTask2 => 'Workout — chest day';
+
+  @override
+  String get gallerySampleTask3 => 'Draft the method section';
+
+  @override
+  String get gallerySampleTask4 => 'Validate the classification';
+
+  @override
+  String get gallerySampleRoutine => 'Morning routine';
+
+  @override
+  String get gallerySampleChecklist => 'Shave';
+
+  @override
+  String get gallerySampleProject1 => 'Thesis';
+
+  @override
+  String get gallerySampleProject2 => 'Gold AI';
+
+  @override
+  String get gallerySampleProjectMeta => 'Today 3 / 10 pages · 12 days';
+
+  @override
+  String gallerySampleRunning(String project) {
+    return '$project · running';
+  }
+
+  @override
+  String get gallerySectionTasks => 'Task rows';
+
+  @override
+  String get gallerySectionProjects => 'Project headers';
+
+  @override
+  String get gallerySectionChecks => 'Check items';
+
+  @override
+  String get gallerySectionTimer => 'Timer';
+
+  @override
+  String get gallerySectionBudget => 'Day budget';
+
+  @override
+  String get gallerySectionButtons => 'Buttons and chips';
+
+  @override
+  String get gallerySectionNavigation => 'Navigation';
+
+  @override
+  String get gallerySectionIcons => 'Icons';
+
+  @override
+  String get gallerySectionEmpty => 'Empty state';
+
+  @override
+  String get galleryThemeLabel => 'Theme';
+
+  @override
+  String get galleryDarkLabel => 'Dark';
 }

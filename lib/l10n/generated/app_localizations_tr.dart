@@ -178,4 +178,192 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsSearchClear => 'Aramayı temizle';
+
+  @override
+  String get priorityHigh => 'Yüksek';
+
+  @override
+  String get priorityMedium => 'Orta';
+
+  @override
+  String get priorityLow => 'Düşük';
+
+  @override
+  String get taskStatusSkipped => 'Atlandı';
+
+  @override
+  String get taskStatusWaiting => 'Beklemede';
+
+  @override
+  String get actionStart => 'Başlat';
+
+  @override
+  String get actionPause => 'Duraklat';
+
+  @override
+  String get actionResume => 'Devam';
+
+  @override
+  String get checklistDone => 'Yaptım';
+
+  @override
+  String get checklistNotNeeded => 'Gerek yok';
+
+  @override
+  String get nowWhatLabel => 'Şimdi ne yapsam?';
+
+  @override
+  String timerRemaining(String time) {
+    return '$time kaldı';
+  }
+
+  @override
+  String budgetPlanned(String duration) {
+    return '$duration planlandı';
+  }
+
+  @override
+  String budgetAvailable(String duration) {
+    return '$duration kullanılabilir';
+  }
+
+  @override
+  String budgetRoutines(String duration) {
+    return 'Rutinler $duration';
+  }
+
+  @override
+  String budgetTasks(String duration) {
+    return 'İşler $duration';
+  }
+
+  @override
+  String budgetFree(String duration) {
+    return 'Boşta $duration';
+  }
+
+  @override
+  String get budgetPlannedLabel => 'Planlanan';
+
+  @override
+  String get budgetAvailableLabel => 'Kullanılabilir';
+
+  @override
+  String get budgetFreeLabel => 'Boşta';
+
+  @override
+  String budgetPlannedShort(String duration) {
+    return '$duration planlı';
+  }
+
+  @override
+  String budgetAvailableFree(String available, String free) {
+    return '$available kullanılabilir · $free boşta';
+  }
+
+  @override
+  String budgetBarLine(String planned, String available, String free) {
+    return '$planned / $available · $free boşta';
+  }
+
+  @override
+  String get projectCollapse => 'Daralt';
+
+  @override
+  String get projectExpand => 'Aç';
+
+  @override
+  String get settingAppearanceTextScaleTitle => 'Metin boyutu';
+
+  @override
+  String get settingAppearanceTextScaleDescription =>
+      'Sistem yazı boyutunun üstüne uygulanır';
+
+  @override
+  String get settingAppearanceAccentTitle => 'Vurgu rengi';
+
+  @override
+  String get settingAppearanceAccentDescription =>
+      'Temanın dört rengi arasından seç';
+
+  @override
+  String get settingAppearanceHighContrastTitle => 'Yüksek kontrast';
+
+  @override
+  String get settingAppearanceHighContrastDescription =>
+      'Daha koyu metin ve belirgin çizgiler';
+
+  @override
+  String get themePickerTitle => 'Tema seç';
+
+  @override
+  String get settingsGallery => 'Bileşen galerisi';
+
+  @override
+  String get galleryTitle => 'Bileşen galerisi';
+
+  @override
+  String get gallerySampleTask1 => 'Literatür tablosunu doldur';
+
+  @override
+  String get gallerySampleTask2 => 'Spor — Göğüs günü';
+
+  @override
+  String get gallerySampleTask3 => 'Yöntem bölümü taslağı';
+
+  @override
+  String get gallerySampleTask4 => 'Sınıflandırmayı doğrula';
+
+  @override
+  String get gallerySampleRoutine => 'Sabah rutini';
+
+  @override
+  String get gallerySampleChecklist => 'Tıraş';
+
+  @override
+  String get gallerySampleProject1 => 'Tez';
+
+  @override
+  String get gallerySampleProject2 => 'Gold AI';
+
+  @override
+  String get gallerySampleProjectMeta => 'Bugün 3 / 10 sayfa · 12 gün';
+
+  @override
+  String gallerySampleRunning(String project) {
+    return '$project · çalışıyor';
+  }
+
+  @override
+  String get gallerySectionTasks => 'Görev satırları';
+
+  @override
+  String get gallerySectionProjects => 'Proje başlıkları';
+
+  @override
+  String get gallerySectionChecks => 'Kontrol maddeleri';
+
+  @override
+  String get gallerySectionTimer => 'Zamanlayıcı';
+
+  @override
+  String get gallerySectionBudget => 'Günlük bütçe';
+
+  @override
+  String get gallerySectionButtons => 'Düğmeler ve çipler';
+
+  @override
+  String get gallerySectionNavigation => 'Gezinme';
+
+  @override
+  String get gallerySectionIcons => 'İkonlar';
+
+  @override
+  String get gallerySectionEmpty => 'Boş durum';
+
+  @override
+  String get galleryThemeLabel => 'Tema';
+
+  @override
+  String get galleryDarkLabel => 'Koyu';
 }

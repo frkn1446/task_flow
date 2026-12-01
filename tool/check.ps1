@@ -7,7 +7,8 @@
     powershell -NoProfile -ExecutionPolicy Bypass -File tool/check.ps1 -Full
 
   Steps: format, analyze, tests (unit + widget + golden, with coverage),
-  engine coverage (100%), engine imports (pure Dart), network isolation.
+  engine coverage (100%), engine imports (pure Dart), design rules (kit only),
+  network isolation.
   -Full also generates the merged release AndroidManifest with Gradle so the
   network check covers every plugin's permissions.
   -Full also builds the release APK and checks its permissions with aapt2
@@ -115,6 +116,10 @@ Invoke-Step 'engine coverage' {
 
 Invoke-Step 'engine imports' {
     & dart run tool/guard.dart engine-imports
+}
+
+Invoke-Step 'design rules' {
+    & dart run tool/guard.dart design-rules
 }
 
 if ($Full) {

@@ -6,20 +6,16 @@ import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/settings/presentation/setting_labels.dart';
+import 'package:task_flow/features/settings/presentation/theme_picker.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
-/// Step of the +/- editor per setting type (minutes for time and duration).
-int stepFor(SettingDef<Object> def) => switch (def.type) {
-  SettingType.timeOfDay => 15,
-  SettingType.duration => 5,
-  _ => 1,
-};
-
-/// Opens the editor for [def] in a bottom sheet: a list of options for
-/// choices, a +/- stepper for numbers and times. Every change is saved
-/// immediately. Toggles need no sheet; the row flips them.
+/// Opens the editor for [def] in a bottom sheet: the theme picker for the
+/// theme, a list of options for other choices, a +/- stepper for numbers and
+/// times. Every change is saved immediately. Toggles and accent swatches
+/// need no sheet; the row handles them.
 Future<void> showSettingEditor(BuildContext context, SettingDef<Object> def) {
   final labels = SettingLabels(AppLocalizations.of(context));
+  if (def.key == AppSettings.theme.key) return showThemePicker(context);
   return showAppBottomSheet<void>(
     context,
     title: labels.title(def),
@@ -46,29 +42,30 @@ class _ChoiceEditor extends ConsumerWidget {
     return Column(
       children: [
         for (final option in def.choices)
-          Semantics(
-            button: true,
+          Tappable(
+            semanticLabel: labels.option(def, option),
             selected: option == current,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                unawaited(_save(ref, def, option));
-                Navigator.of(context).pop();
-              },
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: tokens.space.minTouch),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        labels.option(def, option),
-                        style: tokens.typography.body,
-                      ),
+            onTap: () {
+              unawaited(_save(ref, def, option));
+              Navigator.of(context).pop();
+            },
+            child: SizedBox(
+              width: double.infinity,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      labels.option(def, option),
+                      style: tokens.typography.body,
                     ),
-                    if (option == current)
-                      Icon(Icons.check, size: 20, color: tokens.colors.accent),
-                  ],
-                ),
+                  ),
+                  if (option == current)
+                    AppIcon(
+                      AppIcons.check,
+                      size: 20,
+                      color: tokens.colors.accentText,
+                    ),
+                ],
               ),
             ),
           ),
@@ -88,7 +85,7 @@ class _StepperEditor extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final labels = SettingLabels(l10n);
     final current = ref.watch(settingProvider<Object>(def)) as int;
-    final step = stepFor(def);
+    final step = def.step;
     final min = def.min!;
     final max = def.max!;
 
@@ -105,7 +102,7 @@ class _StepperEditor extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _StepButton(
-              icon: Icons.remove,
+              icon: AppIcons.remove,
               label: l10n.settingsStepperDecrease,
               enabled: current > min,
               onTap: () => change(-step),
@@ -119,7 +116,7 @@ class _StepperEditor extends ConsumerWidget {
               ),
             ),
             _StepButton(
-              icon: Icons.add,
+              icon: AppIcons.add,
               label: l10n.settingsStepperIncrease,
               enabled: current < max,
               onTap: () => change(step),
@@ -139,7 +136,7 @@ class _StepButton extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String label;
   final bool enabled;
   final VoidCallback onTap;
@@ -147,25 +144,20 @@ class _StepButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: enabled ? onTap : null,
-        child: Container(
-          width: 48,
-          height: 48,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: tokens.colors.surfaceMuted,
-            borderRadius: tokens.radii.pillRadius,
-          ),
-          child: Icon(
-            icon,
-            color: enabled ? tokens.colors.text : tokens.colors.textGhost,
-          ),
+    return Tappable(
+      onTap: enabled ? onTap : null,
+      semanticLabel: label,
+      child: Container(
+        width: 48,
+        height: 48,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: tokens.colors.surfaceMuted,
+          borderRadius: tokens.radii.pillRadius,
+        ),
+        child: AppIcon(
+          icon,
+          color: enabled ? tokens.colors.text : tokens.colors.textGhost,
         ),
       ),
     );

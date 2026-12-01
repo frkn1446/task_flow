@@ -3,10 +3,10 @@
 > Claude Code her alt faz sonunda günceller. En yeni rapor en üstte.
 
 ## Şu an
-- **Faz:** 0 — Temel
-- **Alt faz:** 0.3 — Çekirdek altyapı **tamam**, denetçi onayı bekliyor
-- **Sıradaki adım:** 0.4.1 (onaydan sonra)
-- **Genel ilerleme:** %11,7 (28/240 adım)
+- **Faz:** 0 — Temel **tamam**
+- **Alt faz:** 0.4 — Tasarım temeli **tamam**, denetçi onayı bekliyor (görsel inceleme: `docs/screenshots/kit/genel_*.png`)
+- **Sıradaki adım:** 1.1.1 (onaydan sonra)
+- **Genel ilerleme:** %14,2 (34/240 adım)
 - **Son güncelleme:** 2026-12-01
 
 ## İzlenecek riskler
@@ -57,6 +57,24 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-01 — 0.4 Tasarım temeli — TAMAM
+- Önce denetçi kararları: DNT-11–13 + C4–C7 onayı (`docs: auditor decisions…`), `uuid` kaldırıldı (DNT-12, ayrı commit).
+- Fontlar: Manrope ve Plus Jakarta Sans gömüldü (OFL, ikisi de `google/fonts` deposundan değişken TTF; derleme anı indirmesi, uygulamada ağ yok); Nunito, Roboto, Source Serif 4 ve Caveat çıkarıldı. Gömülü: Inter, Manrope, Plus Jakarta Sans, JetBrains Mono.
+- 5 tema × açık/koyu = 10 token seti (`lib/core/theme/themes/`); açık sürümler `docs/design/TOKENS.md` ve `ref/*.dc.html`'ye birebir, koyu sürümler ve Gece'nin açığı türetildi (C5, C8). Yapısal farklar `TokenStructure` ile bileşenlerde: Belge açılır başlık + kare onay + etiket çipleri, Gece görev kimliği + öncelik çubukları + halkalı zamanlayıcı + istatistik şeridi, Akış kapsül/zaman çizelgesi + yüzen sekme çubuğu, Pastel kart satırları + halka bütçe + yuvarlak üst köşeli sekme çubuğu.
+- Kontrast türetmesi kodda (`contrast.dart`) ve testli; DNT-11 örnekleri birebir.
+- İkon seti, bileşen kiti (görev satırı 6 durum, proje/bölüm başlığı, çip, 4 düğme türü, kontrol maddesi, zamanlayıcı kartı/halkası, bütçe göstergesi, alt sayfa, sekme çubuğu + yan şerit, ekle düğmesi, anahtar, arama alanı, boş durum). C6'daki geçici Material kabuk bileşenlerinin hepsi kitle değiştirildi.
+- Ayarlar: tema seçici (5 önizleme), açık/koyu/sistem, metin boyutu, vurgu rengi, yüksek kontrast (C13). Bileşen galerisi: Ayarlar → "Bileşen galerisi".
+- `check.ps1`'e **design rules** adımı eklendi: stok Material bileşeni, `Icons.*`, renk sabiti ve font adı `lib/` içinde yasak (tema klasörü hariç); bekçi kendi testiyle doğrulanıyor.
+- `check.ps1` yeşil: birim 279, widget 148, golden 19 (10 bileşen + 3×4 kabuk + özgün font görseli + 5 genel bakış); motor kapsamı 142/142.
+- Teşhis notları:
+  - Python `open(..., 'w')` Windows'ta CRLF yazıyor; `pubspec.yaml` `
+` arayan test kırıldı. Dosyalar LF'e çevrildi; yeni betiklerde `newline='
+'`.
+  - Gelişmiş bileşen testleri gerçek taşmaları yakaladı (boş durum, bütçe başlığı 1.5×); düzeltildi.
+  - Tema geçişinde `ThemeTokens.lerp` orta noktada değiştiği için testlerde `pump(1 sn)` gerekiyor.
+  - Bash araç çağrısındaki heredoc içinde `'` + özel karakter bazen ayrıştırmayı bozuyor; uzun dosyalar Write ile yazıldı.
+- Genel bakış görselleri: `docs/screenshots/kit/genel_<tema>.png` (açık | koyu, 1560 px); Claude Code açıp incelemedi (denetçi talimatı).
 
 ### 2026-12-01 — 0.3 Çekirdek altyapı — TAMAM
 - Önce denetçi güncellemesi birleştirildi (`5172a6e`). Sonra 0.3.1 `6ad02d2`, 0.3.2 `a40bc55`, 0.3.3 `c29c7a1`, 0.3.4 `74ad9cb`, 0.3.5 `2522360`, 0.3.7 `527c01b`, 0.3.6 `2911f5d`, 0.3.9 `3177b47`, 0.3.8 `1c91ab5`, 0.3.11 `96a9373`, 0.3.10 `1fd4677`, 0.3.12 `80377cc`.

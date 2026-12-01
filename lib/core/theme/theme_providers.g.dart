@@ -100,6 +100,147 @@ final class SelectedThemeModeProvider
 
 String _$selectedThemeModeHash() => r'2b08e49f025824c6f29be14ef9e8d40eba3fbe24';
 
+/// The text size multiplier chosen in settings (`appearance.textScale`,
+/// percent) as a factor: 100 % → 1.0. It multiplies the system font scale.
+
+@ProviderFor(appTextScale)
+final appTextScaleProvider = AppTextScaleProvider._();
+
+/// The text size multiplier chosen in settings (`appearance.textScale`,
+/// percent) as a factor: 100 % → 1.0. It multiplies the system font scale.
+
+final class AppTextScaleProvider
+    extends $FunctionalProvider<double, double, double>
+    with $Provider<double> {
+  /// The text size multiplier chosen in settings (`appearance.textScale`,
+  /// percent) as a factor: 100 % → 1.0. It multiplies the system font scale.
+  AppTextScaleProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appTextScaleProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appTextScaleHash();
+
+  @$internal
+  @override
+  $ProviderElement<double> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  double create(Ref ref) {
+    return appTextScale(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(double value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<double>(value),
+    );
+  }
+}
+
+String _$appTextScaleHash() => r'96bb3a1cdd6f708c458dbfead9c410cb6a574571';
+
+/// Tokens of the chosen theme in light (with accent and contrast options).
+
+@ProviderFor(lightTokens)
+final lightTokensProvider = LightTokensProvider._();
+
+/// Tokens of the chosen theme in light (with accent and contrast options).
+
+final class LightTokensProvider
+    extends $FunctionalProvider<ThemeTokens, ThemeTokens, ThemeTokens>
+    with $Provider<ThemeTokens> {
+  /// Tokens of the chosen theme in light (with accent and contrast options).
+  LightTokensProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'lightTokensProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$lightTokensHash();
+
+  @$internal
+  @override
+  $ProviderElement<ThemeTokens> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ThemeTokens create(Ref ref) {
+    return lightTokens(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ThemeTokens value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ThemeTokens>(value),
+    );
+  }
+}
+
+String _$lightTokensHash() => r'bab8391c33805005be591784ef682ed5c60317ae';
+
+/// Tokens of the chosen theme in dark.
+
+@ProviderFor(darkTokens)
+final darkTokensProvider = DarkTokensProvider._();
+
+/// Tokens of the chosen theme in dark.
+
+final class DarkTokensProvider
+    extends $FunctionalProvider<ThemeTokens, ThemeTokens, ThemeTokens>
+    with $Provider<ThemeTokens> {
+  /// Tokens of the chosen theme in dark.
+  DarkTokensProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'darkTokensProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$darkTokensHash();
+
+  @$internal
+  @override
+  $ProviderElement<ThemeTokens> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ThemeTokens create(Ref ref) {
+    return darkTokens(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ThemeTokens value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ThemeTokens>(value),
+    );
+  }
+}
+
+String _$darkTokensHash() => r'c4afded61621a53a05c58eb79ee699adf8b8ba2f';
+
 /// `ThemeData` for the chosen theme in light.
 
 @ProviderFor(lightThemeData)
@@ -144,7 +285,7 @@ final class LightThemeDataProvider
   }
 }
 
-String _$lightThemeDataHash() => r'526de1b16759b24c6ccd6ef4000de3b73697a879';
+String _$lightThemeDataHash() => r'de4413cd2b4f89642c8413bb4228e67d047351c9';
 
 /// `ThemeData` for the chosen theme in dark.
 
@@ -190,4 +331,4 @@ final class DarkThemeDataProvider
   }
 }
 
-String _$darkThemeDataHash() => r'7f97ed02db5105e27063da5517d82681a7547bca';
+String _$darkThemeDataHash() => r'0683b9269fb76317db7c98e12045d9a0ca952b15';

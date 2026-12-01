@@ -102,6 +102,9 @@ void main() {
       expect(AppSettings.inGroup(SettingGroup.appearance), [
         AppSettings.theme,
         AppSettings.themeMode,
+        AppSettings.textScale,
+        AppSettings.accent,
+        AppSettings.highContrast,
       ]);
       expect(AppSettings.inGroup(SettingGroup.desktop), isEmpty);
     });

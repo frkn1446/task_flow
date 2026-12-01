@@ -323,7 +323,7 @@ void main() {
       ProviderScope(overrides: harness.overrides(), child: const TaskFlowApp()),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byType(AddFab));
     await tester.pumpAndSettle();
     expect(find.text('Hızlı ekle'), findsOneWidget);
     expect(

@@ -4,6 +4,7 @@ import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/app_theme_id.dart';
 import 'package:task_flow/core/theme/build_theme_data.dart';
 import 'package:task_flow/core/theme/theme_registry.dart';
+import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 
 part 'theme_providers.g.dart';
 
@@ -21,14 +22,33 @@ ThemeMode selectedThemeMode(Ref ref) =>
       _ => ThemeMode.system,
     };
 
+/// The text size multiplier chosen in settings (`appearance.textScale`,
+/// percent) as a factor: 100 % → 1.0. It multiplies the system font scale.
+@riverpod
+double appTextScale(Ref ref) =>
+    ref.watch(settingProvider(AppSettings.textScale)) / 100;
+
+ThemeTokens _tokens(Ref ref, Brightness brightness) => resolveTokens(
+  ref.watch(selectedThemeIdProvider),
+  brightness,
+  accentIndex: ref.watch(settingProvider(AppSettings.accent)),
+  highContrast: ref.watch(settingProvider(AppSettings.highContrast)),
+);
+
+/// Tokens of the chosen theme in light (with accent and contrast options).
+@riverpod
+ThemeTokens lightTokens(Ref ref) => _tokens(ref, Brightness.light);
+
+/// Tokens of the chosen theme in dark.
+@riverpod
+ThemeTokens darkTokens(Ref ref) => _tokens(ref, Brightness.dark);
+
 /// `ThemeData` for the chosen theme in light.
 @riverpod
-ThemeData lightThemeData(Ref ref) => buildThemeData(
-  resolveTokens(ref.watch(selectedThemeIdProvider), Brightness.light),
-);
+ThemeData lightThemeData(Ref ref) =>
+    buildThemeData(ref.watch(lightTokensProvider));
 
 /// `ThemeData` for the chosen theme in dark.
 @riverpod
-ThemeData darkThemeData(Ref ref) => buildThemeData(
-  resolveTokens(ref.watch(selectedThemeIdProvider), Brightness.dark),
-);
+ThemeData darkThemeData(Ref ref) =>
+    buildThemeData(ref.watch(darkTokensProvider));

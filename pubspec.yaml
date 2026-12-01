@@ -52,11 +52,9 @@ flutter:
   # Font licences, shown on the licence page (registerFontLicenses).
   assets:
     - assets/fonts/inter/OFL.txt
-    - assets/fonts/nunito/OFL.txt
-    - assets/fonts/roboto/OFL.txt
-    - assets/fonts/source_serif_4/OFL.txt
+    - assets/fonts/manrope/OFL.txt
+    - assets/fonts/plus_jakarta_sans/OFL.txt
     - assets/fonts/jetbrains_mono/OFL.txt
-    - assets/fonts/caveat/OFL.txt
 
   # Embedded OFL fonts (DECISIONS K6, DESIGN §6); licences next to each file.
   # Variable fonts: one file per family covers all weights.
@@ -64,18 +62,12 @@ flutter:
     - family: Inter
       fonts:
         - asset: assets/fonts/inter/Inter-Variable.ttf
-    - family: Nunito
+    - family: Manrope
       fonts:
-        - asset: assets/fonts/nunito/Nunito-Variable.ttf
-    - family: Roboto
+        - asset: assets/fonts/manrope/Manrope-Variable.ttf
+    - family: Plus Jakarta Sans
       fonts:
-        - asset: assets/fonts/roboto/Roboto-Variable.ttf
-    - family: Source Serif 4
-      fonts:
-        - asset: assets/fonts/source_serif_4/SourceSerif4-Variable.ttf
+        - asset: assets/fonts/plus_jakarta_sans/PlusJakartaSans-Variable.ttf
     - family: JetBrains Mono
       fonts:
         - asset: assets/fonts/jetbrains_mono/JetBrainsMono-Variable.ttf
-    - family: Caveat
-      fonts:
-        - asset: assets/fonts/caveat/Caveat-Variable.ttf

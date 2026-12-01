@@ -41,14 +41,12 @@ void main() {
   });
 
   group('embedded fonts', () {
-    test('the six DESIGN §6 families are registered', () {
+    test('the four DESIGN §6 families are registered', () {
       expect(AppFont.values.map((f) => f.family), [
         'Inter',
-        'Nunito',
-        'Roboto',
-        'Source Serif 4',
+        'Manrope',
+        'Plus Jakarta Sans',
         'JetBrains Mono',
-        'Caveat',
       ]);
     });
 

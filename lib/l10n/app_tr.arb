@@ -223,5 +223,284 @@
   "settingsSearchClear": "Aramayı temizle",
   "@settingsSearchClear": {
     "description": "Accessibility label of the clear button of the search field."
+  },
+  "priorityHigh": "Yüksek",
+  "@priorityHigh": {
+    "description": "Task priority label."
+  },
+  "priorityMedium": "Orta",
+  "@priorityMedium": {
+    "description": "Task priority label."
+  },
+  "priorityLow": "Düşük",
+  "@priorityLow": {
+    "description": "Task priority label."
+  },
+  "taskStatusSkipped": "Atlandı",
+  "@taskStatusSkipped": {
+    "description": "Status of a skipped task."
+  },
+  "taskStatusWaiting": "Beklemede",
+  "@taskStatusWaiting": {
+    "description": "Status of a task that waits."
+  },
+  "actionStart": "Başlat",
+  "@actionStart": {
+    "description": "Start button label."
+  },
+  "actionPause": "Duraklat",
+  "@actionPause": {
+    "description": "Pause button label."
+  },
+  "actionResume": "Devam",
+  "@actionResume": {
+    "description": "Resume button label."
+  },
+  "checklistDone": "Yaptım",
+  "@checklistDone": {
+    "description": "Check item: did it."
+  },
+  "checklistNotNeeded": "Gerek yok",
+  "@checklistNotNeeded": {
+    "description": "Check item: not needed today."
+  },
+  "nowWhatLabel": "Şimdi ne yapsam?",
+  "@nowWhatLabel": {
+    "description": "Button that suggests the next task."
+  },
+  "timerRemaining": "{time} kaldı",
+  "@timerRemaining": {
+    "description": "Remaining time of a timer.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPlanned": "{duration} planlandı",
+  "@budgetPlanned": {
+    "description": "Planned time of the day.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAvailable": "{duration} kullanılabilir",
+  "@budgetAvailable": {
+    "description": "Available time of the day.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetRoutines": "Rutinler {duration}",
+  "@budgetRoutines": {
+    "description": "Routine part of the day budget.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetTasks": "İşler {duration}",
+  "@budgetTasks": {
+    "description": "Task part of the day budget.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetFree": "Boşta {duration}",
+  "@budgetFree": {
+    "description": "Free part of the day budget.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPlannedLabel": "Planlanan",
+  "@budgetPlannedLabel": {
+    "description": "Label of the planned time."
+  },
+  "budgetAvailableLabel": "Kullanılabilir",
+  "@budgetAvailableLabel": {
+    "description": "Label of the available time."
+  },
+  "budgetFreeLabel": "Boşta",
+  "@budgetFreeLabel": {
+    "description": "Label of the free time."
+  },
+  "budgetPlannedShort": "{duration} planlı",
+  "@budgetPlannedShort": {
+    "description": "Short planned time (ring card).",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAvailableFree": "{available} kullanılabilir · {free} boşta",
+  "@budgetAvailableFree": {
+    "description": "Available and free time.",
+    "placeholders": {
+      "available": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetBarLine": "{planned} / {available} · {free} boşta",
+  "@budgetBarLine": {
+    "description": "Compact budget line.",
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "projectCollapse": "Daralt",
+  "@projectCollapse": {
+    "description": "Accessibility label of a project header that is open."
+  },
+  "projectExpand": "Aç",
+  "@projectExpand": {
+    "description": "Accessibility label of a project header that is collapsed."
+  },
+  "settingAppearanceTextScaleTitle": "Metin boyutu",
+  "@settingAppearanceTextScaleTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceTextScaleDescription": "Sistem yazı boyutunun üstüne uygulanır",
+  "@settingAppearanceTextScaleDescription": {
+    "description": "Setting description."
+  },
+  "settingAppearanceAccentTitle": "Vurgu rengi",
+  "@settingAppearanceAccentTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceAccentDescription": "Temanın dört rengi arasından seç",
+  "@settingAppearanceAccentDescription": {
+    "description": "Setting description."
+  },
+  "settingAppearanceHighContrastTitle": "Yüksek kontrast",
+  "@settingAppearanceHighContrastTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceHighContrastDescription": "Daha koyu metin ve belirgin çizgiler",
+  "@settingAppearanceHighContrastDescription": {
+    "description": "Setting description."
+  },
+  "themePickerTitle": "Tema seç",
+  "@themePickerTitle": {
+    "description": "Title of the theme picker sheet."
+  },
+  "settingsGallery": "Bileşen galerisi",
+  "@settingsGallery": {
+    "description": "Developer menu entry that opens the component gallery."
+  },
+  "galleryTitle": "Bileşen galerisi",
+  "@galleryTitle": {
+    "description": "Title of the component gallery screen."
+  },
+  "gallerySampleTask1": "Literatür tablosunu doldur",
+  "@gallerySampleTask1": {
+    "description": "Sample task title in the gallery."
+  },
+  "gallerySampleTask2": "Spor — Göğüs günü",
+  "@gallerySampleTask2": {
+    "description": "Sample task title in the gallery."
+  },
+  "gallerySampleTask3": "Yöntem bölümü taslağı",
+  "@gallerySampleTask3": {
+    "description": "Sample task title in the gallery."
+  },
+  "gallerySampleTask4": "Sınıflandırmayı doğrula",
+  "@gallerySampleTask4": {
+    "description": "Sample task title in the gallery."
+  },
+  "gallerySampleRoutine": "Sabah rutini",
+  "@gallerySampleRoutine": {
+    "description": "Sample routine title in the gallery."
+  },
+  "gallerySampleChecklist": "Tıraş",
+  "@gallerySampleChecklist": {
+    "description": "Sample check item in the gallery."
+  },
+  "gallerySampleProject1": "Tez",
+  "@gallerySampleProject1": {
+    "description": "Sample project name in the gallery."
+  },
+  "gallerySampleProject2": "Gold AI",
+  "@gallerySampleProject2": {
+    "description": "Sample project name in the gallery."
+  },
+  "gallerySampleProjectMeta": "Bugün 3 / 10 sayfa · 12 gün",
+  "@gallerySampleProjectMeta": {
+    "description": "Sample project meta line in the gallery."
+  },
+  "gallerySampleRunning": "{project} · çalışıyor",
+  "@gallerySampleRunning": {
+    "description": "Caption of the running timer in the gallery.",
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "gallerySectionTasks": "Görev satırları",
+  "@gallerySectionTasks": {
+    "description": "Gallery section title."
+  },
+  "gallerySectionProjects": "Proje başlıkları",
+  "@gallerySectionProjects": {
+    "description": "Gallery section title."
+  },
+  "gallerySectionChecks": "Kontrol maddeleri",
+  "@gallerySectionChecks": {
+    "description": "Gallery section title."
+  },
+  "gallerySectionTimer": "Zamanlayıcı",
+  "@gallerySectionTimer": {
+    "description": "Gallery section title."
+  },
+  "gallerySectionBudget": "Günlük bütçe",
+  "@gallerySectionBudget": {
+    "description": "Gallery section title."
+  },
+  "gallerySectionButtons": "Düğmeler ve çipler",
+  "@gallerySectionButtons": {
+    "description": "Gallery section title."
+  },
+  "gallerySectionNavigation": "Gezinme",
+  "@gallerySectionNavigation": {
+    "description": "Gallery section title."
+  },
+  "gallerySectionIcons": "İkonlar",
+  "@gallerySectionIcons": {
+    "description": "Gallery section title."
+  },
+  "gallerySectionEmpty": "Boş durum",
+  "@gallerySectionEmpty": {
+    "description": "Gallery section title."
+  },
+  "galleryThemeLabel": "Tema",
+  "@galleryThemeLabel": {
+    "description": "Label of the theme switch in the gallery."
+  },
+  "galleryDarkLabel": "Koyu",
+  "@galleryDarkLabel": {
+    "description": "Label of the dark switch in the gallery."
   }
 }

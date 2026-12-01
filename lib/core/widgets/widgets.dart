@@ -1,10 +1,24 @@
-/// Shared UI components: empty state, confirm dialog, undo snackbar service,
-/// bottom sheet scaffold (ROADMAP 0.3.11). The themed component kit follows
-/// in ROADMAP 0.4.3.
+/// Shared UI: the component kit (ROADMAP 0.4), icons, dialogs, sheets and
+/// feedback services. Screens use these instead of stock Material widgets.
 library;
 
 export 'app_bottom_sheet.dart';
 export 'confirm_dialog.dart';
 export 'empty_state.dart';
+export 'icons/app_icon.dart';
+export 'icons/app_icons.dart';
+export 'kit/add_fab.dart';
+export 'kit/app_button.dart';
+export 'kit/app_check.dart';
+export 'kit/app_chip.dart';
+export 'kit/app_search_field.dart';
+export 'kit/app_switch.dart';
+export 'kit/app_tab_bar.dart';
+export 'kit/budget_meter.dart';
+export 'kit/checklist_item_row.dart';
+export 'kit/headers.dart';
+export 'kit/tappable.dart';
+export 'kit/task_row.dart';
+export 'kit/timer_card.dart';
 export 'placeholder_screen.dart';
 export 'undo_snackbar.dart';

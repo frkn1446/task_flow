@@ -11,7 +11,7 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// One line of the settings list: name, short description, current value
 /// and, when the value differs from the default, a "varsayılana dön" button.
-/// Tapping edits the value (toggles flip right away).
+/// Tapping edits the value (toggles flip right away, accent swatches pick).
 class SettingRow extends ConsumerWidget {
   const new({required this.def, super.key});
 
@@ -25,12 +25,13 @@ class SettingRow extends ConsumerWidget {
     final value = ref.watch(settingProvider<Object>(def));
     final modified = value != def.defaultValue;
 
+    void write(Object next) =>
+        unawaited(ref.read(settingsStoreProvider).write<Object>(def, next));
+
     void edit() {
       if (def.type == SettingType.toggle) {
-        unawaited(
-          ref.read(settingsStoreProvider).write<Object>(def, !(value as bool)),
-        );
-      } else {
+        write(!(value as bool));
+      } else if (def.type != SettingType.swatch) {
         unawaited(showSettingEditor(context, def));
       }
     }
@@ -48,6 +49,34 @@ class SettingRow extends ConsumerWidget {
       );
     }
 
+    final info = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(labels.title(def), style: tokens.typography.bodyStrong),
+        SizedBox(height: tokens.space.xxs / 2),
+        Text(labels.description(def), style: tokens.typography.caption),
+      ],
+    );
+
+    final valueView = switch (def.type) {
+      SettingType.toggle => AppSwitch(
+        value: value as bool,
+        onChanged: write,
+        semanticLabel: labels.title(def),
+      ),
+      SettingType.swatch => _Swatches(
+        label: labels.title(def),
+        selected: value as int,
+        onSelected: write,
+      ),
+      _ => Text(
+        labels.value(def, value),
+        style: tokens.typography.meta.copyWith(color: tokens.colors.accentText),
+      ),
+    };
+
+    final isSimple =
+        def.type != SettingType.toggle && def.type != SettingType.swatch;
     return Container(
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: tokens.colors.dividerRow)),
@@ -55,10 +84,9 @@ class SettingRow extends ConsumerWidget {
       child: Row(
         children: [
           Expanded(
-            child: Semantics(
-              button: true,
+            child: _RowSemantics(
+              enabled: isSimple,
               label: '${labels.title(def)}, ${labels.value(def, value)}',
-              excludeSemantics: true,
               onTap: edit,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -71,24 +99,9 @@ class SettingRow extends ConsumerWidget {
                     ),
                     child: Row(
                       children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                labels.title(def),
-                                style: tokens.typography.bodyStrong,
-                              ),
-                              SizedBox(height: tokens.space.xxs / 2),
-                              Text(
-                                labels.description(def),
-                                style: tokens.typography.caption,
-                              ),
-                            ],
-                          ),
-                        ),
+                        Expanded(child: info),
                         SizedBox(width: tokens.space.sm),
-                        _ValueView(def: def, value: value),
+                        valueView,
                       ],
                     ),
                   ),
@@ -97,21 +110,13 @@ class SettingRow extends ConsumerWidget {
             ),
           ),
           if (modified)
-            Semantics(
-              button: true,
-              label: l10n.settingsResetToDefault,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => unawaited(reset()),
-                child: SizedBox(
-                  width: tokens.space.minTouch,
-                  height: tokens.space.minTouch,
-                  child: Icon(
-                    Icons.restart_alt,
-                    size: 20,
-                    color: tokens.colors.textSecondary,
-                  ),
-                ),
+            Tappable(
+              onTap: () => unawaited(reset()),
+              semanticLabel: l10n.settingsResetToDefault,
+              child: AppIcon(
+                AppIcons.restore,
+                size: 20,
+                color: tokens.colors.textSecondary,
               ),
             )
           else
@@ -122,30 +127,75 @@ class SettingRow extends ConsumerWidget {
   }
 }
 
-class _ValueView extends StatelessWidget {
-  const new({required this.def, required this.value});
+/// The four accent colours of the active theme.
+class _Swatches extends StatelessWidget {
+  const new({
+    required this.label,
+    required this.selected,
+    required this.onSelected,
+  });
 
-  final SettingDef<Object> def;
-  final Object value;
+  final String label;
+  final int selected;
+  final ValueChanged<int> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final labels = SettingLabels(AppLocalizations.of(context));
-    if (def.type == SettingType.toggle) {
-      return Switch(
-        value: value as bool,
-        onChanged: null,
-        activeThumbColor: tokens.colors.onAccent,
-        activeTrackColor: tokens.colors.accent,
-        inactiveThumbColor: tokens.colors.surface,
-        inactiveTrackColor: tokens.colors.checkboxBorder,
-        trackOutlineColor: const WidgetStatePropertyAll(Color(0x00000000)),
-      );
-    }
-    return Text(
-      labels.value(def, value),
-      style: tokens.typography.meta.copyWith(color: tokens.colors.accent),
+    final options = tokens.colors.accentOptions;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < options.length; i++)
+          Tappable(
+            onTap: () => onSelected(i),
+            semanticLabel: '$label ${i + 1}',
+            selected: i == selected,
+            minSize: 36,
+            child: Container(
+              width: 22,
+              height: 22,
+              decoration: BoxDecoration(
+                color: options[i],
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: i == selected
+                      ? tokens.colors.text
+                      : tokens.colors.divider,
+                  width: i == selected ? 2 : 1,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Reads the whole row as one button for plain values; rows that hold their
+/// own controls (switch, swatches) keep their children's semantics.
+class _RowSemantics extends StatelessWidget {
+  const new({
+    required this.enabled,
+    required this.label,
+    required this.onTap,
+    required this.child,
+  });
+
+  final bool enabled;
+  final String label;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!enabled) return child;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: child,
     );
   }
 }

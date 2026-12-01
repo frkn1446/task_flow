@@ -9,6 +9,7 @@ import 'package:task_flow/app/router.dart';
 import 'package:task_flow/app/shell/app_tab.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/theme.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 import '../support/harness.dart';
@@ -68,10 +69,10 @@ void main() {
       _phone(tester);
       final router = await _pumpApp(tester, AppHarness(tester));
 
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.byType(NavigationRail), findsNothing);
-      final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-      expect(bar.destinations, hasLength(5));
+      expect(find.byType(AppTabBar), findsOneWidget);
+      expect(find.byType(AppNavRail), findsNothing);
+      final bar = tester.widget<AppTabBar>(find.byType(AppTabBar));
+      expect(bar.items, hasLength(5));
       expect(bar.selectedIndex, 0);
       expect(_location(router), '/today');
       for (final label in [
@@ -83,7 +84,7 @@ void main() {
       ]) {
         expect(
           find.descendant(
-            of: find.byType(NavigationBar),
+            of: find.byType(AppTabBar),
             matching: find.text(label),
           ),
           findsOneWidget,
@@ -102,7 +103,7 @@ void main() {
         );
         await tester.tap(
           find.descendant(
-            of: find.byType(NavigationBar),
+            of: find.byType(AppTabBar),
             matching: find.text(label),
           ),
         );
@@ -146,13 +147,13 @@ void main() {
         );
         await tester.tap(
           find.descendant(
-            of: find.byType(NavigationBar),
+            of: find.byType(AppTabBar),
             matching: find.text(label),
           ),
         );
         await tester.pumpAndSettle();
         expect(
-          find.byType(FloatingActionButton),
+          find.byType(AddFab),
           tab.showsAddButton ? findsOneWidget : findsNothing,
           reason: tab.name,
         );
@@ -161,26 +162,26 @@ void main() {
   });
 
   group('tablet shell', () {
-    testWidgets('NavigationRail replaces the bottom bar from 600 dp', (
+    testWidgets('AppNavRail replaces the bottom bar from 600 dp', (
       tester,
     ) async {
       _tablet(tester);
       final router = await _pumpApp(tester, AppHarness(tester));
 
-      expect(find.byType(NavigationRail), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
-      final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
-      expect(rail.destinations, hasLength(5));
+      expect(find.byType(AppNavRail), findsOneWidget);
+      expect(find.byType(AppTabBar), findsNothing);
+      final rail = tester.widget<AppNavRail>(find.byType(AppNavRail));
+      expect(rail.items, hasLength(5));
 
       await tester.tap(
         find.descendant(
-          of: find.byType(NavigationRail),
+          of: find.byType(AppNavRail),
           matching: find.text('İstatistik'),
         ),
       );
       await tester.pumpAndSettle();
       expect(_location(router), '/stats');
-      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(find.byType(AddFab), findsNothing);
     });
 
     testWidgets('exactly 600 dp already uses the rail', (tester) async {
@@ -189,7 +190,7 @@ void main() {
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await _pumpApp(tester, AppHarness(tester));
-      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.byType(AppNavRail), findsOneWidget);
     });
   });
 

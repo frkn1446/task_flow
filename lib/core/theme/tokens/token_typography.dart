@@ -13,46 +13,78 @@ class TokenTypography {
     required this.caption,
     required this.label,
     required this.timerDigits,
+    required this.mono,
     this.monoFamily,
   });
 
-  /// Builds the Sade-style scale: [family] with the sizes and weights of
-  /// `TOKENS.md`, tinted by [text] and [secondary].
-  factory standard({
+  /// Builds a scale in [family] from the sizes and weights of one theme in
+  /// `TOKENS.md`; the defaults are Sade's. Colours: [text] for primary
+  /// lines, [secondary] for meta lines and labels.
+  factory build({
     required String family,
     required Color text,
     required Color secondary,
     String? monoFamily,
+    double displaySize = 30,
+    FontWeight displayWeight = FontWeight.w700,
+    double displaySpacingEm = -0.02,
+    double headingSize = 18,
+    FontWeight headingWeight = FontWeight.w600,
+    double bodySize = 15,
+    FontWeight bodyWeight = FontWeight.w400,
+    FontWeight strongWeight = FontWeight.w600,
+    double metaSize = 13,
+    FontWeight metaWeight = FontWeight.w500,
+    double captionSize = 12,
+    double labelSize = 11,
+    FontWeight labelWeight = FontWeight.w600,
+    double labelSpacingEm = 0.08,
+    Color? labelColor,
+    double timerSize = 26,
+    FontWeight timerWeight = FontWeight.w600,
   }) {
     TextStyle style(
       double size,
       FontWeight weight, {
       Color? color,
-      double letterSpacing = 0,
+      double spacingEm = 0,
       bool tabular = false,
+      String? fontFamily,
     }) => TextStyle(
-      fontFamily: family,
+      fontFamily: fontFamily ?? family,
       fontSize: size,
       fontWeight: weight,
       color: color ?? text,
-      letterSpacing: letterSpacing,
+      letterSpacing: spacingEm * size,
       height: 1.3,
       fontFeatures: tabular ? const [FontFeature.tabularFigures()] : null,
     );
     return TokenTypography(
       family: family,
       monoFamily: monoFamily,
-      display: style(30, FontWeight.w700, letterSpacing: -0.6),
-      heading: style(18, FontWeight.w600, letterSpacing: -0.2),
-      body: style(15, FontWeight.w400),
-      bodyStrong: style(15, FontWeight.w600),
-      meta: style(13, FontWeight.w500, color: secondary, tabular: true),
-      caption: style(12, FontWeight.w500, color: secondary, tabular: true),
-      label: style(11, FontWeight.w600, color: secondary, letterSpacing: 0.88),
+      display: style(displaySize, displayWeight, spacingEm: displaySpacingEm),
+      heading: style(headingSize, headingWeight, spacingEm: -0.01),
+      body: style(bodySize, bodyWeight),
+      bodyStrong: style(bodySize, strongWeight),
+      meta: style(metaSize, metaWeight, color: secondary, tabular: true),
+      caption: style(captionSize, metaWeight, color: secondary, tabular: true),
+      label: style(
+        labelSize,
+        labelWeight,
+        color: labelColor ?? secondary,
+        spacingEm: labelSpacingEm,
+      ),
       timerDigits: style(
-        26,
-        FontWeight.w600,
-        letterSpacing: -0.52,
+        timerSize,
+        timerWeight,
+        spacingEm: -0.02,
+        tabular: true,
+      ),
+      mono: style(
+        11,
+        FontWeight.w500,
+        color: secondary,
+        fontFamily: monoFamily ?? family,
         tabular: true,
       ),
     );
@@ -77,10 +109,13 @@ class TokenTypography {
 
   final TextStyle caption;
 
-  /// Upper-case section labels; callers upper-case the text.
+  /// Section labels.
   final TextStyle label;
 
   final TextStyle timerDigits;
+
+  /// Task ids (`TEZ-12`).
+  final TextStyle mono;
 
   /// The scale as a Material [TextTheme], so stock widgets pick up the same
   /// font and sizes.
@@ -101,4 +136,23 @@ class TokenTypography {
     labelMedium: caption,
     labelSmall: label,
   );
+
+  /// Same styles with another text colour pair (high-contrast variant).
+  TokenTypography recolor({required Color text, required Color secondary}) {
+    TextStyle primary(TextStyle s) => s.copyWith(color: text);
+    TextStyle quiet(TextStyle s) => s.copyWith(color: secondary);
+    return TokenTypography(
+      family: family,
+      monoFamily: monoFamily,
+      display: primary(display),
+      heading: primary(heading),
+      body: primary(body),
+      bodyStrong: primary(bodyStrong),
+      meta: quiet(meta),
+      caption: quiet(caption),
+      label: quiet(label),
+      timerDigits: primary(timerDigits),
+      mono: quiet(mono),
+    );
+  }
 }

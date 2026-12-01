@@ -3,6 +3,7 @@
 //   dart run tool/guard.dart test-summary <tests.json>
 //   dart run tool/guard.dart engine-coverage <lcov.info>
 //   dart run tool/guard.dart engine-imports
+//   dart run tool/guard.dart design-rules
 //   dart run tool/guard.dart network
 //   dart run tool/guard.dart apk-permissions <app-release.apk>
 //
@@ -11,6 +12,7 @@ import 'dart:io';
 
 import 'src/apk_permissions.dart';
 import 'src/dart_source.dart';
+import 'src/design_rules.dart';
 import 'src/engine_coverage.dart';
 import 'src/engine_imports.dart';
 import 'src/network_guard.dart';
@@ -26,6 +28,7 @@ Future<void> main(List<String> args) async {
     'test-summary' when rest.length == 1 => _testSummary(rest.single),
     'engine-coverage' when rest.length == 1 => _engineCoverage(rest.single),
     'engine-imports' => _engineImports(),
+    'design-rules' => _designRules(),
     'network' => _network(),
     'apk-permissions' when rest.length == 1 => _apkPermissions(rest.single),
     _ => _usage(),
@@ -107,6 +110,15 @@ int _engineImports() {
   final problems = engineImportProblems(_dartSources('lib'));
   if (problems.isNotEmpty) return _fail('engine imports', problems);
   stdout.writeln('OK engine imports: engines are pure Dart');
+  return 0;
+}
+
+int _designRules() {
+  final problems = designRuleProblems(_dartSources('lib'));
+  if (problems.isNotEmpty) return _fail('design rules', problems);
+  stdout.writeln(
+    'OK design rules: kit only, no stock widgets or colour literals',
+  );
   return 0;
 }
 

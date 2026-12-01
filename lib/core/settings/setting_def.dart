@@ -1,7 +1,19 @@
 import 'package:task_flow/core/settings/setting_scope.dart';
 
 /// How a setting is edited and validated.
-enum SettingType { toggle, integer, duration, timeOfDay, choice }
+enum SettingType {
+  toggle,
+  integer,
+  duration,
+  timeOfDay,
+  choice,
+
+  /// Whole percent, e.g. text size 100 %.
+  percent,
+
+  /// Index of one of a theme's accent colours.
+  swatch,
+}
 
 /// Groups of the settings screen (DESIGN §5), in display order.
 enum SettingGroup {
@@ -39,6 +51,7 @@ final class SettingDef<T extends Object> {
     required this.arbKey,
     this.min,
     this.max,
+    this.step = 1,
     this.choices = const [],
   });
 
@@ -96,6 +109,7 @@ final class SettingDef<T extends Object> {
     arbKey: arbKey,
     min: min,
     max: max,
+    step: 5,
   );
 
   /// A clock time as minutes after midnight (0–1439), shown as `04:00`.
@@ -114,6 +128,47 @@ final class SettingDef<T extends Object> {
     arbKey: arbKey,
     min: 0,
     max: 1439,
+    step: 15,
+  );
+
+  /// A whole percentage in `[min, max]`, edited in steps of [step].
+  static SettingDef<int> percent({
+    required String key,
+    required SettingGroup group,
+    required SettingScope scope,
+    required int defaultValue,
+    required String arbKey,
+    required int min,
+    required int max,
+    int step = 5,
+  }) => SettingDef<int>._(
+    key: key,
+    type: SettingType.percent,
+    group: group,
+    scope: scope,
+    defaultValue: defaultValue,
+    arbKey: arbKey,
+    min: min,
+    max: max,
+    step: step,
+  );
+
+  /// Index (0-3) of the theme's accent colour.
+  static SettingDef<int> swatch({
+    required String key,
+    required SettingGroup group,
+    required SettingScope scope,
+    required int defaultValue,
+    required String arbKey,
+  }) => SettingDef<int>._(
+    key: key,
+    type: SettingType.swatch,
+    group: group,
+    scope: scope,
+    defaultValue: defaultValue,
+    arbKey: arbKey,
+    min: 0,
+    max: 3,
   );
 
   /// One of a fixed list of named options.
@@ -143,6 +198,9 @@ final class SettingDef<T extends Object> {
   final String arbKey;
   final int? min;
   final int? max;
+
+  /// Edit step of numeric settings (minutes, percent, ...).
+  final int step;
   final List<String> choices;
 
   String get titleArbKey => '${arbKey}Title';
@@ -167,7 +225,9 @@ final class SettingDef<T extends Object> {
       SettingType.toggle => json is bool ? json : null,
       SettingType.integer ||
       SettingType.duration ||
-      SettingType.timeOfDay => json is int ? json : null,
+      SettingType.timeOfDay ||
+      SettingType.percent ||
+      SettingType.swatch => json is int ? json : null,
       SettingType.choice => json is String ? json : null,
     };
     if (candidate is! T) return null;

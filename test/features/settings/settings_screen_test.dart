@@ -5,6 +5,7 @@ import 'package:task_flow/app/app.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/theme.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/settings/domain/settings_search.dart';
 import 'package:task_flow/features/settings/presentation/setting_labels.dart';
 import 'package:task_flow/features/settings/presentation/setting_row.dart';
@@ -307,13 +308,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+    expect(tester.widget<AppSwitch>(find.byType(AppSwitch)).value, isFalse);
     await tester.tap(find.text('Varsayılan süre'));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
     await tester.pumpAndSettle();
-    expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+    expect(tester.widget<AppSwitch>(find.byType(AppSwitch)).value, isTrue);
   });
 
   testWidgets('router still reaches the settings tab from the tab bar', (

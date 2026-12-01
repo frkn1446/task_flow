@@ -31,6 +31,32 @@ abstract final class AppSettings {
     choices: themeModes,
   );
 
+  static final SettingDef<int> textScale = SettingDef.percent(
+    key: 'appearance.textScale',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: 100,
+    arbKey: 'settingAppearanceTextScale',
+    min: 80,
+    max: 150,
+  );
+
+  static final SettingDef<int> accent = SettingDef.swatch(
+    key: 'appearance.accent',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: 0,
+    arbKey: 'settingAppearanceAccent',
+  );
+
+  static final SettingDef<bool> highContrast = SettingDef.toggle(
+    key: 'appearance.highContrast',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: false,
+    arbKey: 'settingAppearanceHighContrast',
+  );
+
   static final SettingDef<int> dayStart = SettingDef.timeOfDay(
     key: 'time.dayStart',
     group: SettingGroup.timeAndBudget,
@@ -53,6 +79,9 @@ abstract final class AppSettings {
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
     themeMode,
+    textScale,
+    accent,
+    highContrast,
     dayStart,
     defaultDuration,
   ]);

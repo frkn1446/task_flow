@@ -47,6 +47,16 @@ class SettingLabels {
     'settingAppearanceModeOptionDark': (l) => l.settingAppearanceModeOptionDark,
     'settingTimeDayStartTitle': (l) => l.settingTimeDayStartTitle,
     'settingTimeDayStartDescription': (l) => l.settingTimeDayStartDescription,
+    'settingAppearanceTextScaleTitle': (l) => l.settingAppearanceTextScaleTitle,
+    'settingAppearanceTextScaleDescription': (l) =>
+        l.settingAppearanceTextScaleDescription,
+    'settingAppearanceAccentTitle': (l) => l.settingAppearanceAccentTitle,
+    'settingAppearanceAccentDescription': (l) =>
+        l.settingAppearanceAccentDescription,
+    'settingAppearanceHighContrastTitle': (l) =>
+        l.settingAppearanceHighContrastTitle,
+    'settingAppearanceHighContrastDescription': (l) =>
+        l.settingAppearanceHighContrastDescription,
     'settingTasksDefaultDurationTitle': (l) =>
         l.settingTasksDefaultDurationTitle,
     'settingTasksDefaultDurationDescription': (l) =>
@@ -81,6 +91,8 @@ class SettingLabels {
     SettingType.duration => formatMinutes(Minutes(value as int)),
     SettingType.timeOfDay => formatTimeOfDay(value as int),
     SettingType.integer => '$value',
+    SettingType.percent => '$value %',
+    SettingType.swatch => '${(value as int) + 1}',
   };
 }
 

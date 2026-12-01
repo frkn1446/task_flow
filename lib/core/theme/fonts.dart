@@ -8,20 +8,18 @@ import 'package:flutter/services.dart';
 /// [family] must match the `family` name declared in `pubspec.yaml`.
 enum AppFont {
   inter(family: 'Inter', dir: 'inter', file: 'Inter-Variable.ttf'),
-  nunito(family: 'Nunito', dir: 'nunito', file: 'Nunito-Variable.ttf'),
-  roboto(family: 'Roboto', dir: 'roboto', file: 'Roboto-Variable.ttf'),
-  sourceSerif4(
-    family: 'Source Serif 4',
-    dir: 'source_serif_4',
-    file: 'SourceSerif4-Variable.ttf',
+  manrope(family: 'Manrope', dir: 'manrope', file: 'Manrope-Variable.ttf'),
+  plusJakartaSans(
+    family: 'Plus Jakarta Sans',
+    dir: 'plus_jakarta_sans',
+    file: 'PlusJakartaSans-Variable.ttf',
   ),
   jetBrainsMono(
     family: 'JetBrains Mono',
     dir: 'jetbrains_mono',
     file: 'JetBrainsMono-Variable.ttf',
     monospace: true,
-  ),
-  caveat(family: 'Caveat', dir: 'caveat', file: 'Caveat-Variable.ttf');
+  );
 
   new({
     required this.family,

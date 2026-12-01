@@ -433,6 +433,336 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Aramayı temizle'**
   String get settingsSearchClear;
+
+  /// Task priority label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek'**
+  String get priorityHigh;
+
+  /// Task priority label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get priorityMedium;
+
+  /// Task priority label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük'**
+  String get priorityLow;
+
+  /// Status of a skipped task.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atlandı'**
+  String get taskStatusSkipped;
+
+  /// Status of a task that waits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklemede'**
+  String get taskStatusWaiting;
+
+  /// Start button label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlat'**
+  String get actionStart;
+
+  /// Pause button label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get actionPause;
+
+  /// Resume button label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get actionResume;
+
+  /// Check item: did it.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptım'**
+  String get checklistDone;
+
+  /// Check item: not needed today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerek yok'**
+  String get checklistNotNeeded;
+
+  /// Button that suggests the next task.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi ne yapsam?'**
+  String get nowWhatLabel;
+
+  /// Remaining time of a timer.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} kaldı'**
+  String timerRemaining(String time);
+
+  /// Planned time of the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'{duration} planlandı'**
+  String budgetPlanned(String duration);
+
+  /// Available time of the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'{duration} kullanılabilir'**
+  String budgetAvailable(String duration);
+
+  /// Routine part of the day budget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler {duration}'**
+  String budgetRoutines(String duration);
+
+  /// Task part of the day budget.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşler {duration}'**
+  String budgetTasks(String duration);
+
+  /// Free part of the day budget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta {duration}'**
+  String budgetFree(String duration);
+
+  /// Label of the planned time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan'**
+  String get budgetPlannedLabel;
+
+  /// Label of the available time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanılabilir'**
+  String get budgetAvailableLabel;
+
+  /// Label of the free time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta'**
+  String get budgetFreeLabel;
+
+  /// Short planned time (ring card).
+  ///
+  /// In tr, this message translates to:
+  /// **'{duration} planlı'**
+  String budgetPlannedShort(String duration);
+
+  /// Available and free time.
+  ///
+  /// In tr, this message translates to:
+  /// **'{available} kullanılabilir · {free} boşta'**
+  String budgetAvailableFree(String available, String free);
+
+  /// Compact budget line.
+  ///
+  /// In tr, this message translates to:
+  /// **'{planned} / {available} · {free} boşta'**
+  String budgetBarLine(String planned, String available, String free);
+
+  /// Accessibility label of a project header that is open.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daralt'**
+  String get projectCollapse;
+
+  /// Accessibility label of a project header that is collapsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aç'**
+  String get projectExpand;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metin boyutu'**
+  String get settingAppearanceTextScaleTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem yazı boyutunun üstüne uygulanır'**
+  String get settingAppearanceTextScaleDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vurgu rengi'**
+  String get settingAppearanceAccentTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temanın dört rengi arasından seç'**
+  String get settingAppearanceAccentDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek kontrast'**
+  String get settingAppearanceHighContrastTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha koyu metin ve belirgin çizgiler'**
+  String get settingAppearanceHighContrastDescription;
+
+  /// Title of the theme picker sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema seç'**
+  String get themePickerTitle;
+
+  /// Developer menu entry that opens the component gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bileşen galerisi'**
+  String get settingsGallery;
+
+  /// Title of the component gallery screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bileşen galerisi'**
+  String get galleryTitle;
+
+  /// Sample task title in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Literatür tablosunu doldur'**
+  String get gallerySampleTask1;
+
+  /// Sample task title in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spor — Göğüs günü'**
+  String get gallerySampleTask2;
+
+  /// Sample task title in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yöntem bölümü taslağı'**
+  String get gallerySampleTask3;
+
+  /// Sample task title in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıflandırmayı doğrula'**
+  String get gallerySampleTask4;
+
+  /// Sample routine title in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah rutini'**
+  String get gallerySampleRoutine;
+
+  /// Sample check item in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tıraş'**
+  String get gallerySampleChecklist;
+
+  /// Sample project name in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tez'**
+  String get gallerySampleProject1;
+
+  /// Sample project name in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gold AI'**
+  String get gallerySampleProject2;
+
+  /// Sample project meta line in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün 3 / 10 sayfa · 12 gün'**
+  String get gallerySampleProjectMeta;
+
+  /// Caption of the running timer in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'{project} · çalışıyor'**
+  String gallerySampleRunning(String project);
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev satırları'**
+  String get gallerySectionTasks;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje başlıkları'**
+  String get gallerySectionProjects;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontrol maddeleri'**
+  String get gallerySectionChecks;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcı'**
+  String get gallerySectionTimer;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük bütçe'**
+  String get gallerySectionBudget;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düğmeler ve çipler'**
+  String get gallerySectionButtons;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gezinme'**
+  String get gallerySectionNavigation;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkonlar'**
+  String get gallerySectionIcons;
+
+  /// Gallery section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş durum'**
+  String get gallerySectionEmpty;
+
+  /// Label of the theme switch in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema'**
+  String get galleryThemeLabel;
+
+  /// Label of the dark switch in the gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu'**
+  String get galleryDarkLabel;
 }
 
 class _AppLocalizationsDelegate

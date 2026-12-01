@@ -19,8 +19,20 @@ class TaskFlowApp extends ConsumerWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       routerConfig: ref.watch(appRouterProvider),
       scaffoldMessengerKey: ref.watch(rootMessengerKeyProvider),
-      builder: (context, child) =>
-          KeyedSubtree(key: ref.watch(rootContextKeyProvider), child: child!),
+      builder: (context, child) {
+        // The in-app text size multiplies the system font scale.
+        final media = MediaQuery.of(context);
+        final factor = ref.watch(appTextScaleProvider);
+        return MediaQuery(
+          data: media.copyWith(
+            textScaler: TextScaler.linear(media.textScaler.scale(1) * factor),
+          ),
+          child: KeyedSubtree(
+            key: ref.watch(rootContextKeyProvider),
+            child: child!,
+          ),
+        );
+      },
       theme: ref.watch(lightThemeDataProvider),
       darkTheme: ref.watch(darkThemeDataProvider),
       themeMode: ref.watch(selectedThemeModeProvider),

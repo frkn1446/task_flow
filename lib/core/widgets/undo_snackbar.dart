@@ -66,7 +66,7 @@ class UndoSnackbarService {
             ? null
             : SnackBarAction(
                 label: l10n.actionUndo,
-                textColor: tokens.colors.accentOptions.first,
+                textColor: tokens.colors.surface,
                 onPressed: () {},
               ),
       ),

@@ -47,10 +47,9 @@ class _ConfirmDialog extends StatelessWidget {
     final tokens = context.tokens;
     final confirmColor = destructive
         ? tokens.colors.danger
-        : tokens.colors.accent;
+        : tokens.colors.accentText;
     return Dialog(
       backgroundColor: tokens.colors.surface,
-      surfaceTintColor: const Color(0x00000000),
       elevation: 0,
       insetPadding: EdgeInsets.all(tokens.space.xl),
       shape: RoundedRectangleBorder(

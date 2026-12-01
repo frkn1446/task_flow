@@ -1,21 +1,21 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/widgets/icons/app_icons.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The five main tabs, in navigation order (DESIGN §2.1).
 enum AppTab {
-  today('/today', Icons.today_outlined, showsAddButton: true),
-  calendar('/calendar', Icons.calendar_month_outlined, showsAddButton: true),
-  projects('/projects', Icons.folder_outlined, showsAddButton: true),
-  stats('/stats', Icons.bar_chart_outlined),
-  settings('/settings', Icons.settings_outlined);
+  today('/today', AppIcons.today, showsAddButton: true),
+  calendar('/calendar', AppIcons.calendar, showsAddButton: true),
+  projects('/projects', AppIcons.projects, showsAddButton: true),
+  stats('/stats', AppIcons.stats),
+  settings('/settings', AppIcons.settings);
 
   new(this.path, this.icon, {this.showsAddButton = false});
 
   /// Location of the tab's root route.
   final String path;
 
-  /// Stand-in glyph until the line icon set arrives (ROADMAP 0.4.2).
-  final IconData icon;
+  /// Glyph from the embedded line icon set.
+  final AppIconData icon;
 
   /// The floating "+" is shown on Bugün, Takvim and Projeler only.
   final bool showsAddButton;

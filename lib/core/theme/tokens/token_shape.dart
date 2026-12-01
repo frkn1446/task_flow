@@ -44,6 +44,8 @@ class TokenRadii {
     required this.sheet,
     required this.control,
     required this.fab,
+    required this.button,
+    this.chip = 999,
     this.pill = 999,
   });
 
@@ -55,7 +57,13 @@ class TokenRadii {
 
   final double fab;
 
-  /// Chips, pill buttons and check circles.
+  /// Buttons (999 = fully round).
+  final double button;
+
+  /// Chips and tags (999 = fully round).
+  final double chip;
+
+  /// Fully round things (check circles, dots).
   final double pill;
 
   BorderRadius get cardRadius => BorderRadius.circular(card);
@@ -88,3 +96,114 @@ class TokenMotion {
 
 /// How list rows are drawn (DESIGN §6 token "liste stili").
 enum ListStyle { flat, card, capsule }
+
+/// Shape of check marks.
+enum CheckShape { circle, square }
+
+/// How a task row is laid out.
+enum RowLayout {
+  /// Divider line under each row (Sade).
+  hairline,
+
+  /// Divider line above each row, dense (Gece).
+  hairlineTop,
+
+  /// No divider, indented under the heading (Belge).
+  plain,
+
+  /// White rounded card per row (Pastel).
+  card,
+
+  /// Timeline entry: time column and a duration capsule (Akış).
+  capsule,
+}
+
+/// How project headers look.
+enum HeaderLayout {
+  /// Colour dot, name, meta on the right (Sade, Akış).
+  dot,
+
+  /// Chevron, heading, tags; collapses (Belge).
+  collapsible,
+
+  /// Small bold name, quiet meta (Gece).
+  compact,
+
+  /// Tinted icon square, name, subtitle and progress bar (Pastel).
+  card,
+}
+
+/// How section labels look.
+enum SectionLayout { uppercase, heading, compact, muted }
+
+/// Tab bar shape.
+enum TabLayout {
+  /// Full-width bar with a hairline on top.
+  flat,
+
+  /// Floating rounded card with a shadow (Akış).
+  floating,
+
+  /// Rounded top corners and a pill behind the active icon (Pastel).
+  roundedTop,
+}
+
+/// How the timer card looks.
+enum TimerLayout { darkCard, note, bordered, card, tonal }
+
+/// How the day budget is drawn.
+enum BudgetLayout { segmentedBar, properties, strip, barLine, ring }
+
+/// Per-theme structural choices that components read (DNT-6, DNT: themes
+/// differ by structure, not only colour).
+class TokenStructure {
+  const new({
+    required this.checkShape,
+    required this.checkSize,
+    required this.checkRadius,
+    required this.rowLayout,
+    required this.headerLayout,
+    required this.sectionLayout,
+    required this.tabLayout,
+    required this.timerLayout,
+    required this.budgetLayout,
+    required this.buttonHeight,
+    required this.buttonSmallHeight,
+    required this.tabBarHeight,
+    required this.fabSize,
+    this.showTaskIds = false,
+    this.showPriorityBars = false,
+    this.tabLabelBold = false,
+    this.rowIndent = 0,
+  });
+
+  final CheckShape checkShape;
+  final double checkSize;
+
+  /// Corner radius of square checks.
+  final double checkRadius;
+
+  final RowLayout rowLayout;
+  final HeaderLayout headerLayout;
+  final SectionLayout sectionLayout;
+  final TabLayout tabLayout;
+  final TimerLayout timerLayout;
+  final BudgetLayout budgetLayout;
+
+  final double buttonHeight;
+  final double buttonSmallHeight;
+  final double tabBarHeight;
+  final double fabSize;
+
+  /// Gece: task ids (`TEZ-12`) in front of titles.
+  final bool showTaskIds;
+
+  /// Gece: priority bars on rows.
+  final bool showPriorityBars;
+
+  /// Belge/Gece: the active tab is told apart by weight/colour, not accent.
+  final bool tabLabelBold;
+
+  /// Extra left padding of rows under a heading (Belge).
+  final double rowIndent;
+}

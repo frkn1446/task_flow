@@ -5,6 +5,7 @@ import 'package:task_flow/app/shell/app_tab.dart';
 import 'package:task_flow/app/shell/shell.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/widgets/placeholder_screen.dart';
+import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -61,6 +62,10 @@ GoRouter buildRouter({
               ],
             ),
         ],
+      ),
+      GoRoute(
+        path: galleryLocation,
+        builder: (context, state) => const ComponentGalleryScreen(),
       ),
       GoRoute(
         path: '/timer',

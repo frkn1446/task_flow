@@ -17,38 +17,51 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(tokens.space.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: CustomPaint(
-                size: const Size(96, 72),
-                painter: _EmptyStatePainter(
-                  line: tokens.colors.checkboxBorder,
-                  accent: tokens.colors.accent,
-                  stroke: tokens.iconStroke,
-                ),
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: constraints.hasBoundedHeight ? constraints.maxHeight : 0,
+          ),
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.all(tokens.space.xl),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(
+                    child: CustomPaint(
+                      size: const Size(96, 72),
+                      painter: _EmptyStatePainter(
+                        line: tokens.colors.checkboxBorder,
+                        accent: tokens.colors.accent,
+                        stroke: tokens.iconStroke,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: tokens.space.md),
+                  Text(
+                    title ??
+                        AppLocalizations.of(context).emptyStateDefaultTitle,
+                    style: tokens.typography.bodyStrong,
+                    textAlign: TextAlign.center,
+                  ),
+                  if (message != null) ...[
+                    SizedBox(height: tokens.space.xxs),
+                    Text(
+                      message!,
+                      style: tokens.typography.meta,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                  if (action != null) ...[
+                    SizedBox(height: tokens.space.md),
+                    action!,
+                  ],
+                ],
               ),
             ),
-            SizedBox(height: tokens.space.md),
-            Text(
-              title ?? AppLocalizations.of(context).emptyStateDefaultTitle,
-              style: tokens.typography.bodyStrong,
-              textAlign: TextAlign.center,
-            ),
-            if (message != null) ...[
-              SizedBox(height: tokens.space.xxs),
-              Text(
-                message!,
-                style: tokens.typography.meta,
-                textAlign: TextAlign.center,
-              ),
-            ],
-            if (action != null) ...[SizedBox(height: tokens.space.md), action!],
-          ],
+          ),
         ),
       ),
     );

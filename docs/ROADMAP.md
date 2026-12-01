@@ -52,12 +52,12 @@ Ref: D §1, M §1–2, §7, E §0–1, §12
 
 ### 0.4 Tasarım temeli (DNT-6, DNT-7)
 Ref: D §6, "task_flow — 5 tema taslağı" tuvali
-- [ ] 0.4.1 Token sistemi (renk, tipografi, boşluk, köşe, gölge, kenarlık, hareket) + 5 temanın açık/koyu token setleri; fontlar (Inter, Manrope, Plus Jakarta Sans, JetBrains Mono) gömülü, kullanılmayanlar çıkarılır
-- [ ] 0.4.2 İkon seti (tek çizgi ikon ailesi, gömülü, ağsız) + ikon bileşeni
-- [ ] 0.4.3 Bileşen kiti: görev satırı (tüm durumlar), proje başlığı, bölüm başlığı, çip, düğme türleri, kontrol maddesi satırı, zamanlayıcı kartı/halkası, bütçe göstergesi, alt sayfa, sekme çubuğu (tema bazlı varyant), yüzen ekleme düğmesi, boş durum
-- [ ] 0.4.4 Tema seçici + açık/koyu/sistem + metin boyutu + vurgu rengi + yüksek kontrast ayarları (ayar kayıt defterine)
-- [ ] 0.4.5 Bileşen galerisi ekranı (geliştirici menüsü) + her bileşen × 5 tema × açık/koyu golden testleri; `docs/screenshots/kit/` PNG dışa aktarımı
-- [ ] 0.4.6 Görsel kalite kurallarının (D §6) otomatik denetlenebilen kısımları için test: kontrast oranı, dokunma alanı, varsayılan Material bileşeni kullanımının taranması
+- [x] 0.4.1 Token sistemi (renk, tipografi, boşluk, köşe, gölge, kenarlık, hareket) + 5 temanın açık/koyu token setleri; fontlar (Inter, Manrope, Plus Jakarta Sans, JetBrains Mono) gömülü, kullanılmayanlar çıkarılır
+- [x] 0.4.2 İkon seti (tek çizgi ikon ailesi, gömülü, ağsız) + ikon bileşeni
+- [x] 0.4.3 Bileşen kiti: görev satırı (tüm durumlar), proje başlığı, bölüm başlığı, çip, düğme türleri, kontrol maddesi satırı, zamanlayıcı kartı/halkası, bütçe göstergesi, alt sayfa, sekme çubuğu (tema bazlı varyant), yüzen ekleme düğmesi, boş durum
+- [x] 0.4.4 Tema seçici + açık/koyu/sistem + metin boyutu + vurgu rengi + yüksek kontrast ayarları (ayar kayıt defterine)
+- [x] 0.4.5 Bileşen galerisi ekranı (geliştirici menüsü) + her bileşen × 5 tema × açık/koyu golden testleri; `docs/screenshots/kit/` PNG dışa aktarımı
+- [x] 0.4.6 Görsel kalite kurallarının (D §6) otomatik denetlenebilen kısımları için test: kontrast oranı, dokunma alanı, varsayılan Material bileşeni kullanımının taranması
 **Kabul:** Bileşen galerisi 5 temada açık/koyu doğru görünüyor; ekran görüntüleri denetçiye sunuldu ve onaylandı.
 
 **→ Faz 0 sonu:** `docs/manual_checks/faz-0.md` (emülatörde açılış, sekme gezinme, tema değiştirme).
