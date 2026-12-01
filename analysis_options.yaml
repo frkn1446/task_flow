@@ -9,6 +9,9 @@ analyzer:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - lib/l10n/generated/**
+    # Scratch files and logs (CLAUDE.md 7.1), never analysed.
+    - tmp/**
+    - logs/**
   errors:
     # freezed + json_serializable place @JsonKey on constructor parameters.
     invalid_annotation_target: ignore

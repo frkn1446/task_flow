@@ -31,7 +31,7 @@ Ref: K §8. Her madde için `spikes/` altında küçük kanıt kodu + K §8 tabl
 - [x] 0.2.5 `USE_EXACT_ALARM` ile kesin zamanlı bildirim + `BOOT_COMPLETED` sonrası yeniden kurma
 - [x] 0.2.6 Golden test altyapısı gömülü fontlarla, Windows'ta deterministik
 - [x] 0.2.7 Release APK manifestinde `INTERNET` izninin olmadığının otomatik doğrulanması
-- [ ] 0.2.8 Flutter 3.50 `material_ui` uyumluluk taraması: DESIGN §1.3'teki üçüncü taraf paketler (`flutter_local_notifications`, `home_widget`, `image_picker`, `file_picker`, `flutter_image_compress`, `fl_chart`, `confetti`, `dynamic_color`, `archive`, `patrol`) ayrı bir dalda eklenip debug APK + Windows derlemesi geçiyor mu doğrula; sorunlu paket için çözüm (köprü / alternatif) DECISIONS §8'e; sonra dalı at (C1: asıl ekleme ilk kullanıldığı adımda)
+- [x] 0.2.8 Flutter 3.50 `material_ui` uyumluluk taraması: DESIGN §1.3'teki üçüncü taraf paketler (`flutter_local_notifications`, `home_widget`, `image_picker`, `file_picker`, `flutter_image_compress`, `fl_chart`, `confetti`, `dynamic_color`, `archive`, `patrol`) ayrı bir dalda eklenip debug APK + Windows derlemesi geçiyor mu doğrula; sorunlu paket için çözüm (köprü / alternatif) DECISIONS §8'e; sonra dalı at (C1: asıl ekleme ilk kullanıldığı adımda)
 **Kabul:** K §8 tablosu dolu; her maddenin sonucu "çalışıyor" ya da "alternatif seçildi: …". Engel varsa RAPOR'da çözüm seçenekleri.
 
 ### 0.3 Çekirdek altyapı
