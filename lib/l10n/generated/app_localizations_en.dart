@@ -14,4 +14,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skeletonHomeMessage => 'task_flow is getting ready…';
+
+  @override
+  String get settingsGroupAppearance => 'Appearance';
+
+  @override
+  String get settingsGroupToday => 'Today screen';
+
+  @override
+  String get settingsGroupTasks => 'Tasks';
+
+  @override
+  String get settingsGroupTimeAndBudget => 'Time and budget';
+
+  @override
+  String get settingsGroupTimer => 'Timer';
+
+  @override
+  String get settingsGroupNotifications => 'Notifications';
+
+  @override
+  String get settingsGroupRoutines => 'Routines';
+
+  @override
+  String get settingsGroupGamification => 'Gamification';
+
+  @override
+  String get settingsGroupDevice => 'Device';
+
+  @override
+  String get settingsGroupData => 'Data';
+
+  @override
+  String get settingsGroupDesktop => 'Desktop';
+
+  @override
+  String get settingAppearanceThemeTitle => 'Theme';
+
+  @override
+  String get settingAppearanceThemeDescription => 'Look and feel of the app';
+
+  @override
+  String get settingAppearanceThemeOptionSade => 'Sade';
+
+  @override
+  String get settingAppearanceThemeOptionBelge => 'Belge';
+
+  @override
+  String get settingAppearanceThemeOptionGece => 'Gece';
+
+  @override
+  String get settingAppearanceThemeOptionAkis => 'Akış';
+
+  @override
+  String get settingAppearanceThemeOptionPastel => 'Pastel';
+
+  @override
+  String get settingAppearanceModeTitle => 'Light / dark';
+
+  @override
+  String get settingAppearanceModeDescription =>
+      'Follow the system or choose manually';
+
+  @override
+  String get settingAppearanceModeOptionSystem => 'System';
+
+  @override
+  String get settingAppearanceModeOptionLight => 'Light';
+
+  @override
+  String get settingAppearanceModeOptionDark => 'Dark';
+
+  @override
+  String get settingTimeDayStartTitle => 'Day start';
+
+  @override
+  String get settingTimeDayStartDescription =>
+      'The new day starts at this time; earlier hours still belong to the previous day';
+
+  @override
+  String get settingTasksDefaultDurationTitle => 'Default duration';
+
+  @override
+  String get settingTasksDefaultDurationDescription =>
+      'Used for tasks without a duration';
 }

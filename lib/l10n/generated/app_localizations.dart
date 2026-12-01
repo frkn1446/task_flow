@@ -109,6 +109,168 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'task_flow hazırlanıyor…'**
   String get skeletonHomeMessage;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm'**
+  String get settingsGroupAppearance;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün ekranı'**
+  String get settingsGroupToday;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevler'**
+  String get settingsGroupTasks;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman ve bütçe'**
+  String get settingsGroupTimeAndBudget;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcı'**
+  String get settingsGroupTimer;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler'**
+  String get settingsGroupNotifications;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler'**
+  String get settingsGroupRoutines;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlaştırma'**
+  String get settingsGroupGamification;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaz'**
+  String get settingsGroupDevice;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri'**
+  String get settingsGroupData;
+
+  /// Settings group title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Masaüstü'**
+  String get settingsGroupDesktop;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema'**
+  String get settingAppearanceThemeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamanın görünüm teması'**
+  String get settingAppearanceThemeDescription;
+
+  /// Theme option name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sade'**
+  String get settingAppearanceThemeOptionSade;
+
+  /// Theme option name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belge'**
+  String get settingAppearanceThemeOptionBelge;
+
+  /// Theme option name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece'**
+  String get settingAppearanceThemeOptionGece;
+
+  /// Theme option name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akış'**
+  String get settingAppearanceThemeOptionAkis;
+
+  /// Theme option name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pastel'**
+  String get settingAppearanceThemeOptionPastel;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık / koyu'**
+  String get settingAppearanceModeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistemi izle ya da elle seç'**
+  String get settingAppearanceModeDescription;
+
+  /// Brightness option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem'**
+  String get settingAppearanceModeOptionSystem;
+
+  /// Brightness option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get settingAppearanceModeOptionLight;
+
+  /// Brightness option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu'**
+  String get settingAppearanceModeOptionDark;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün başlangıcı'**
+  String get settingTimeDayStartTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni gün bu saatte başlar; öncesi önceki günün sayılır'**
+  String get settingTimeDayStartDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan süre'**
+  String get settingTasksDefaultDurationTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresi girilmeyen görevlerde kullanılır'**
+  String get settingTasksDefaultDurationDescription;
 }
 
 class _AppLocalizationsDelegate

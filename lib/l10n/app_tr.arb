@@ -7,5 +7,113 @@
   "skeletonHomeMessage": "task_flow hazırlanıyor…",
   "@skeletonHomeMessage": {
     "description": "Temporary home screen text until the navigation shell (ROADMAP 0.3.8) exists."
+  },
+  "settingsGroupAppearance": "Görünüm",
+  "@settingsGroupAppearance": {
+    "description": "Settings group title."
+  },
+  "settingsGroupToday": "Bugün ekranı",
+  "@settingsGroupToday": {
+    "description": "Settings group title."
+  },
+  "settingsGroupTasks": "Görevler",
+  "@settingsGroupTasks": {
+    "description": "Settings group title."
+  },
+  "settingsGroupTimeAndBudget": "Zaman ve bütçe",
+  "@settingsGroupTimeAndBudget": {
+    "description": "Settings group title."
+  },
+  "settingsGroupTimer": "Zamanlayıcı",
+  "@settingsGroupTimer": {
+    "description": "Settings group title."
+  },
+  "settingsGroupNotifications": "Bildirimler",
+  "@settingsGroupNotifications": {
+    "description": "Settings group title."
+  },
+  "settingsGroupRoutines": "Rutinler",
+  "@settingsGroupRoutines": {
+    "description": "Settings group title."
+  },
+  "settingsGroupGamification": "Oyunlaştırma",
+  "@settingsGroupGamification": {
+    "description": "Settings group title."
+  },
+  "settingsGroupDevice": "Cihaz",
+  "@settingsGroupDevice": {
+    "description": "Settings group title."
+  },
+  "settingsGroupData": "Veri",
+  "@settingsGroupData": {
+    "description": "Settings group title."
+  },
+  "settingsGroupDesktop": "Masaüstü",
+  "@settingsGroupDesktop": {
+    "description": "Settings group title."
+  },
+  "settingAppearanceThemeTitle": "Tema",
+  "@settingAppearanceThemeTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceThemeDescription": "Uygulamanın görünüm teması",
+  "@settingAppearanceThemeDescription": {
+    "description": "Setting description."
+  },
+  "settingAppearanceThemeOptionSade": "Sade",
+  "@settingAppearanceThemeOptionSade": {
+    "description": "Theme option name."
+  },
+  "settingAppearanceThemeOptionBelge": "Belge",
+  "@settingAppearanceThemeOptionBelge": {
+    "description": "Theme option name."
+  },
+  "settingAppearanceThemeOptionGece": "Gece",
+  "@settingAppearanceThemeOptionGece": {
+    "description": "Theme option name."
+  },
+  "settingAppearanceThemeOptionAkis": "Akış",
+  "@settingAppearanceThemeOptionAkis": {
+    "description": "Theme option name."
+  },
+  "settingAppearanceThemeOptionPastel": "Pastel",
+  "@settingAppearanceThemeOptionPastel": {
+    "description": "Theme option name."
+  },
+  "settingAppearanceModeTitle": "Açık / koyu",
+  "@settingAppearanceModeTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceModeDescription": "Sistemi izle ya da elle seç",
+  "@settingAppearanceModeDescription": {
+    "description": "Setting description."
+  },
+  "settingAppearanceModeOptionSystem": "Sistem",
+  "@settingAppearanceModeOptionSystem": {
+    "description": "Brightness option."
+  },
+  "settingAppearanceModeOptionLight": "Açık",
+  "@settingAppearanceModeOptionLight": {
+    "description": "Brightness option."
+  },
+  "settingAppearanceModeOptionDark": "Koyu",
+  "@settingAppearanceModeOptionDark": {
+    "description": "Brightness option."
+  },
+  "settingTimeDayStartTitle": "Gün başlangıcı",
+  "@settingTimeDayStartTitle": {
+    "description": "Setting title."
+  },
+  "settingTimeDayStartDescription": "Yeni gün bu saatte başlar; öncesi önceki günün sayılır",
+  "@settingTimeDayStartDescription": {
+    "description": "Setting description."
+  },
+  "settingTasksDefaultDurationTitle": "Varsayılan süre",
+  "@settingTasksDefaultDurationTitle": {
+    "description": "Setting title."
+  },
+  "settingTasksDefaultDurationDescription": "Süresi girilmeyen görevlerde kullanılır",
+  "@settingTasksDefaultDurationDescription": {
+    "description": "Setting description."
   }
 }

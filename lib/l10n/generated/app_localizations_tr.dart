@@ -14,4 +14,87 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get skeletonHomeMessage => 'task_flow hazırlanıyor…';
+
+  @override
+  String get settingsGroupAppearance => 'Görünüm';
+
+  @override
+  String get settingsGroupToday => 'Bugün ekranı';
+
+  @override
+  String get settingsGroupTasks => 'Görevler';
+
+  @override
+  String get settingsGroupTimeAndBudget => 'Zaman ve bütçe';
+
+  @override
+  String get settingsGroupTimer => 'Zamanlayıcı';
+
+  @override
+  String get settingsGroupNotifications => 'Bildirimler';
+
+  @override
+  String get settingsGroupRoutines => 'Rutinler';
+
+  @override
+  String get settingsGroupGamification => 'Oyunlaştırma';
+
+  @override
+  String get settingsGroupDevice => 'Cihaz';
+
+  @override
+  String get settingsGroupData => 'Veri';
+
+  @override
+  String get settingsGroupDesktop => 'Masaüstü';
+
+  @override
+  String get settingAppearanceThemeTitle => 'Tema';
+
+  @override
+  String get settingAppearanceThemeDescription => 'Uygulamanın görünüm teması';
+
+  @override
+  String get settingAppearanceThemeOptionSade => 'Sade';
+
+  @override
+  String get settingAppearanceThemeOptionBelge => 'Belge';
+
+  @override
+  String get settingAppearanceThemeOptionGece => 'Gece';
+
+  @override
+  String get settingAppearanceThemeOptionAkis => 'Akış';
+
+  @override
+  String get settingAppearanceThemeOptionPastel => 'Pastel';
+
+  @override
+  String get settingAppearanceModeTitle => 'Açık / koyu';
+
+  @override
+  String get settingAppearanceModeDescription => 'Sistemi izle ya da elle seç';
+
+  @override
+  String get settingAppearanceModeOptionSystem => 'Sistem';
+
+  @override
+  String get settingAppearanceModeOptionLight => 'Açık';
+
+  @override
+  String get settingAppearanceModeOptionDark => 'Koyu';
+
+  @override
+  String get settingTimeDayStartTitle => 'Gün başlangıcı';
+
+  @override
+  String get settingTimeDayStartDescription =>
+      'Yeni gün bu saatte başlar; öncesi önceki günün sayılır';
+
+  @override
+  String get settingTasksDefaultDurationTitle => 'Varsayılan süre';
+
+  @override
+  String get settingTasksDefaultDurationDescription =>
+      'Süresi girilmeyen görevlerde kullanılır';
 }
