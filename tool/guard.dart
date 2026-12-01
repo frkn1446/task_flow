@@ -4,10 +4,12 @@
 //   dart run tool/guard.dart engine-coverage <lcov.info>
 //   dart run tool/guard.dart engine-imports
 //   dart run tool/guard.dart network
+//   dart run tool/guard.dart apk-permissions <app-release.apk>
 //
 // Exit code 0 = pass, 1 = problems found, 64 = usage error.
 import 'dart:io';
 
+import 'src/apk_permissions.dart';
 import 'src/dart_source.dart';
 import 'src/engine_coverage.dart';
 import 'src/engine_imports.dart';
@@ -25,6 +27,7 @@ Future<void> main(List<String> args) async {
     'engine-coverage' when rest.length == 1 => _engineCoverage(rest.single),
     'engine-imports' => _engineImports(),
     'network' => _network(),
+    'apk-permissions' when rest.length == 1 => _apkPermissions(rest.single),
     _ => _usage(),
   };
 }
@@ -33,7 +36,7 @@ int _usage() {
   stderr.writeln(
     'usage: dart run tool/guard.dart '
     '(test-summary <json> | engine-coverage <lcov> | engine-imports | '
-    'network)',
+    'network | apk-permissions <apk>)',
   );
   return 64;
 }
@@ -105,6 +108,49 @@ int _engineImports() {
   if (problems.isNotEmpty) return _fail('engine imports', problems);
   stdout.writeln('OK engine imports: engines are pure Dart');
   return 0;
+}
+
+int _apkPermissions(String apkPath) {
+  if (!File(apkPath).existsSync()) {
+    return _fail('apk permissions', ['$apkPath not found']);
+  }
+  final aapt2 = _findAapt2();
+  if (aapt2 == null) {
+    return _fail('apk permissions', [
+      'aapt2 not found under ANDROID_HOME/build-tools',
+    ]);
+  }
+  final result = Process.runSync(aapt2, ['dump', 'permissions', apkPath]);
+  if (result.exitCode != 0) {
+    return _fail('apk permissions', ['aapt2 failed: ${result.stderr}']);
+  }
+  final permissions = usesPermissions(result.stdout as String);
+  if (permissions.contains(internetPermission)) {
+    return _fail('apk permissions', ['$apkPath requests $internetPermission']);
+  }
+  stdout.writeln(
+    'OK apk permissions: no INTERNET in ${posixPath(apkPath)} '
+    '(${permissions.length} permission(s): ${permissions.join(', ')})',
+  );
+  return 0;
+}
+
+String? _findAapt2() {
+  final sdk =
+      Platform.environment['ANDROID_HOME'] ??
+      Platform.environment['ANDROID_SDK_ROOT'];
+  if (sdk == null) return null;
+  final dir = Directory('$sdk/build-tools');
+  if (!dir.existsSync()) return null;
+  final names = dir.listSync().whereType<Directory>().map(
+    (d) => d.uri.pathSegments.where((s) => s.isNotEmpty).last,
+  );
+  final exe = Platform.isWindows ? 'aapt2.exe' : 'aapt2';
+  for (final version in newestVersionsFirst(names)) {
+    final f = File('${dir.path}/$version/$exe');
+    if (f.existsSync()) return f.path;
+  }
+  return null;
 }
 
 int _network() {

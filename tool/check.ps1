@@ -10,6 +10,8 @@
   engine coverage (100%), engine imports (pure Dart), network isolation.
   -Full also generates the merged release AndroidManifest with Gradle so the
   network check covers every plugin's permissions.
+  -Full also builds the release APK and checks its permissions with aapt2
+  (no android.permission.INTERNET, ROADMAP 0.2.7).
 
   Token discipline (CLAUDE.md 7.1): the full output of every step goes to
   logs/check-<timestamp>.log (the last 10 logs are kept). The console only
@@ -125,6 +127,12 @@ if ($Full) {
         } finally {
             Pop-Location
         }
+    }
+    # ROADMAP 0.2.7: the shipped artefact itself, read back with aapt2.
+    Invoke-Step 'release apk' {
+        & flutter build apk --release
+        if ($LASTEXITCODE -ne 0) { return }
+        & dart run tool/guard.dart apk-permissions build/app/outputs/flutter-apk/app-release.apk
     }
 }
 
