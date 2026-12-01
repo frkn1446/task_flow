@@ -287,7 +287,7 @@ class TimerCard extends StatelessWidget {
               ),
               Text(
                 remaining,
-                style: type.timerDigits.copyWith(color: colors.onTimerButton),
+                style: type.timerDigits.copyWith(color: colors.timerCaption),
               ),
               SizedBox(width: tokens.space.sm),
               iconButton(40),

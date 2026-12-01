@@ -4,6 +4,7 @@ import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/features/settings/presentation/gallery/kit_sheet.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
+import '../support/golden.dart' show enableBlurredShadows;
 import '../support/kit_harness.dart';
 
 /// Golden images of the whole component kit — every component, in every one
@@ -33,6 +34,7 @@ void main() {
   group('overview images (docs/screenshots/kit)', () {
     for (final spec in appThemes.values) {
       testWidgets(spec.id.name, (tester) async {
+        enableBlurredShadows();
         const columnWidth = 780.0;
         tester.view
           ..physicalSize = const Size(columnWidth * 2, 2600)

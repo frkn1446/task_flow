@@ -85,6 +85,14 @@ class KitSheet extends StatelessWidget {
                 onStart: noop,
               ),
               TaskRow(
+                title: l10n.gallerySampleChecklist,
+                state: TaskRowState.skipped,
+                taskId: 'RTN-1',
+                timeLabel: '11:30',
+                capsuleMinutes: 10,
+                onToggle: noop,
+              ),
+              TaskRow(
                 title: l10n.gallerySampleTask3,
                 state: TaskRowState.queued,
                 taskId: 'TEZ-13',
@@ -100,20 +108,11 @@ class KitSheet extends StatelessWidget {
                 tonalIndex: 3,
                 onToggle: noop,
               ),
-              TaskRow(
-                title: l10n.gallerySampleChecklist,
-                state: TaskRowState.skipped,
-                taskId: 'RTN-1',
-                timeLabel: '11:30',
-                capsuleMinutes: 10,
-                onToggle: noop,
-              ),
             ]),
             section(l10n.gallerySectionProjects, [
               ProjectHeader(
                 name: l10n.gallerySampleProject1,
                 meta: l10n.gallerySampleProjectMeta,
-                trailing: '12',
                 tags: [ProjectTag(d(45), 0), const ProjectTag('3 / 10', 2)],
                 progress: 0.3,
                 onTap: noop,
@@ -159,7 +158,6 @@ class KitSheet extends StatelessWidget {
                     label: l10n.actionCancel,
                     onPressed: noop,
                     kind: ButtonKind.danger,
-                    small: true,
                   ),
                   AppIconButton(
                     icon: AppIcons.play,

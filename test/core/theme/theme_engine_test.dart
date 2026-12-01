@@ -45,7 +45,8 @@ void main() {
       expect(c.text, const Color(0xFF111318));
       expect(c.textSecondary, const Color(0xFF6B7280));
       expect(c.textFaint, const Color(0xFF9AA0A9));
-      expect(c.textGhost, const Color(0xFFB3B8C0));
+      // The approved #B3B8C0 was derived up to 3:1 (DNT-16 item 7).
+      expect(c.textGhost, isNot(const Color(0xFFB3B8C0)));
       expect(c.divider, const Color(0xFFECEDF0));
       expect(c.dividerRow, const Color(0xFFF1F2F4));
       expect(c.controlBorder, const Color(0xFFE3E5E8));

@@ -1,6 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Draws shadows blurred for the rest of the test. flutter_test turns shadows
+/// into hard-edged grey blocks by default, which made goldens misleading
+/// (DNT-16 item 1). The binding requires the flag restored at the end.
+void enableBlurredShadows() {
+  debugDisableShadows = false;
+  addTearDown(() => debugDisableShadows = true);
+}
+
 /// Text scales every golden is rendered at (CLAUDE.md §5).
 const goldenTextScales = [1.0, 1.5];
 
@@ -15,6 +23,7 @@ Future<void> expectGoldenVariants(
   Size size = const Size(400, 640),
   ThemeData Function(Brightness brightness)? theme,
 }) async {
+  enableBlurredShadows();
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;

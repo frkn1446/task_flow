@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
+import 'golden.dart' show enableBlurredShadows;
+
 /// Every theme × brightness the kit must render in.
 final allVariants = <(String, ThemeTokens)>[
   for (final spec in appThemes.values) ...[
@@ -22,6 +24,7 @@ Future<void> pumpKit(
   double height = 800,
   bool scroll = false,
 }) async {
+  enableBlurredShadows();
   tester.view
     ..physicalSize = Size(width, height)
     ..devicePixelRatio = 1;

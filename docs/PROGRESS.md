@@ -58,6 +58,10 @@
 
 ## Rapor geçmişi
 
+### 2026-12-01 — 0.4.7 Görsel denetim düzeltmeleri (DNT-16) — TAMAM
+- (1) Gri blok: neden flutter_test'in gölgeleri sert bloğa çevirmesi (`debugDisableShadows`), uygulama kodu doğruydu; kit/genel golden'ları artık `enableBlurredShadows()` ile gerçek bulanık gölgeyle üretiliyor. (2) Dolu düğme etiketleri kodda zaten ≥4.5:1'di (ink/beyaz seçimi `AccentSet`'te); 10 set × 4 vurgu × yüksek kontrast için test eklendi. (3) Gallery'deki "Vazgeç" `small` idi → kaldırıldı; her `ButtonKind` aynı yükseklik testli. (4) Pastel zamanlayıcı rakamları `onTimerButton` ile boyanıyordu (koyuda kartla aynı ton) → `timerCaption`. (5) Galeri satırları saat sırasında; sıradaki Akış kapsülü soluk. (6) Galeride açıklamasız "12" kaldırıldı. (7) `textGhost` her sette zemin ve kartta ≥3:1'e türetilir (onaylı #B3B8C0 referansı bu yüzden değişti).
+- Testler: `test/core/widgets/visual_audit_test.dart`; golden'lar bilinçli güncellendi; `docs/screenshots/kit/genel_*.png` yeniden üretildi.
+
 ### 2026-12-01 — 0.4 Tasarım temeli — TAMAM
 - Önce denetçi kararları: DNT-11–13 + C4–C7 onayı (`docs: auditor decisions…`), `uuid` kaldırıldı (DNT-12, ayrı commit).
 - Fontlar: Manrope ve Plus Jakarta Sans gömüldü (OFL, ikisi de `google/fonts` deposundan değişken TTF; derleme anı indirmesi, uygulamada ağ yok); Nunito, Roboto, Source Serif 4 ve Caveat çıkarıldı. Gömülü: Inter, Manrope, Plus Jakarta Sans, JetBrains Mono.

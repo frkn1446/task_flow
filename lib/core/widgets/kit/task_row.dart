@@ -352,6 +352,7 @@ class _TimelineRow extends StatelessWidget {
     final state = row.state;
     final done = state == TaskRowState.done || state == TaskRowState.skipped;
     final running = state == TaskRowState.running;
+    final queued = state == TaskRowState.queued;
     final minutes = row.capsuleMinutes ?? 20;
     final capsuleHeight = (30 + minutes * 0.9).clamp(30, 96).toDouble();
     final timeStyle = tokens.typography.caption.copyWith(
@@ -365,7 +366,11 @@ class _TimelineRow extends StatelessWidget {
       height: capsuleHeight,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: done ? tone.background.withValues(alpha: 0.6) : tone.background,
+        color: done
+            ? tone.background.withValues(alpha: 0.6)
+            : (queued
+                  ? tone.background.withValues(alpha: 0.35)
+                  : tone.background),
         borderRadius: BorderRadius.circular(15),
       ),
       child: done ? AppIcon(AppIcons.check, size: 14, color: tone.text) : null,

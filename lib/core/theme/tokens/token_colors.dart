@@ -136,7 +136,12 @@ class TokenColors {
       text: text,
       textSecondary: textSecondary,
       textFaint: textFaint,
-      textGhost: textGhost,
+      textGhost: ensureContrast(
+        textGhost,
+        [background, surface],
+        darken: background.computeLuminance() >= 0.5,
+        ratio: Contrast.large,
+      ),
       divider: divider,
       dividerRow: dividerRow,
       controlBorder: controlBorder,
