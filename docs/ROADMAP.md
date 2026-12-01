@@ -62,7 +62,7 @@ Ref: D §6, "task_flow — 5 tema taslağı" tuvali
 
 ### 0.5 GitHub yayını (DNT-15)
 - [x] 0.5.1 Gizlilik taraması: belgelerden ve koddan mutlak yerel yollar (C:\Users\...), kullanıcı adı, makineye özel bilgiler temizlenir; logs/, tmp/, build/, .dart_tool/ git dışında; sır/anahtar yok (taramayla doğrula; geçmiş commit'lerde de kontrol et, varsa RAPOR'a yaz)
-- [ ] 0.5.2 git user.name / user.email: e-posta olarak Furkan'ın GitHub noreply adresi (Furkan'a sor)
+- [x] 0.5.2 git user.name / user.email: e-posta olarak Furkan'ın GitHub noreply adresi (Furkan'a sor)
 - [x] 0.5.3 README.md (önce İngilizce, sonra Türkçe bölüm): ne olduğu, özellikler, 5 temanın ekran görüntüleri (docs/screenshots/kit/genel_*.png), teknoloji yığını, mimari özet, çevrimdışı ilkesi, geliştirme süreci (Claude Code + denetçi döngüsü), lisans
 - [x] 0.5.4 LICENSE (MIT, telif sahibi: Furkan)
 - [ ] 0.5.5 origin = https://github.com/frkn1446/task_flow.git, ilk push (main); kimlik doğrulama Git Credential Manager ile tarayıcıdan (Furkan'a "tarayıcıda açılan GitHub penceresinde onayla" de)
