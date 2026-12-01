@@ -56,4 +56,7 @@ app.*.map.json
 /logs/
 
 # Patrol generated bundle
-/integration_test/test_bundle.dart
+**/integration_test/test_bundle.dart
+
+# Local temp files and screenshots (never outside the project)
+/tmp/

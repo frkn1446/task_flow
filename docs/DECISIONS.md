@@ -227,12 +227,13 @@ Akıllı saat (Wear OS), web PWA, Türkçe doğal dil girişi, sesle ekleme, uyg
 ## 8. Teknik doğrulama sonuçları (Faz 0.2'de doldurulur)
 | Konu | Sonuç | Tarih |
 |---|---|---|
-| Bildirim eyleminden arka planda DB yazma | — | — |
-| Geri sayan chronometer + eylem butonları | — | — |
-| Android 16 Live Update köprüsü | — | — |
-| Patrol emülatörde | — | — |
+| Bildirim eyleminden arka planda DB yazma (0.2.3) | **Çalışıyor.** `drift_flutter` `DriftNativeOptions(shareAcrossIsolates: true)`: UI izolatı ve eklentinin arka plan izolatı tek drift sunucu izolatını `IsolateNameServer` ile paylaşır; UI ölüyse ilk açan sunucuyu kurar. Açıkken (Patrol, UI DB'yi açık tutarken) ve süreç `am kill` ile öldürülmüşken (adb betiği, gerçek dokunuş) `action:*@background` yazıldı. Arka plan girişinde `DartPluginRegistrant.ensureInitialized()` şart. | 2026-12-01 |
+| Geri sayan chronometer + eylem butonları (0.2.2) | **Çalışıyor, sürüm notuyla.** `flutter_local_notifications` **22.3.3**: `usesChronometer + chronometerCountDown + when`, `ongoing`, 3 eylem (Duraklat/Devam · Bitir · +5 dk), eylemler arka plan izolatında. **23.x `compileSdk 37` istiyor**; makinede platform 37 yok → 22.3.x'te kalınır (37 kurulunca yükseltme; KURULUM gerektirir). Test notu: kronometre paneli her saniye yeniden çizdiği için UiAutomator "idle" olamıyor → Patrol paneldeki butona dokunamıyor; testte eylemin `PendingIntent`'i köprüden gönderilir (sistemin dokunuşta yaptığıyla aynı yol), gerçek dokunuş adb betiğinde. Bildirim kanalı "Sessiz" bölümünde ama açık (genişletilmiş) görünüyor. | 2026-12-01 |
+| Android 16 Live Update köprüsü (0.2.4) | **Çalışıyor.** Kotlin `MethodChannel`; `Notification.ProgressStyle` + `setShortCriticalText` + kronometre; terfi isteği `android.requestPromotedOngoing` extra'sı ile (setter yalnız 36.1 SDK'sında; compileSdk 36 kalır). `POST_PROMOTED_NOTIFICATIONS` manifestte. **36.1 (`task_flow_telefon_36_1`): `promoted=true`** (`FLAG_PROMOTED_ONGOING`). **36.0: `canPostPromotedNotifications()=false` → normal sürekli ilerleme bildirimine düşüyor** (ayrıca `forceFallback` testi). Karar: köprü `SDK_INT >= 36 && canPostPromotedNotifications()` ile seçer. | 2026-12-01 |
+| Patrol emülatörde (0.2.1) | **Çalışıyor.** patrol 4.12.0 + CLI 4.10.0; testler `integration_test/` (`patrol.test_directory`). İzin penceresi onaylama + bildirim paneli aç/kapa geçti. Notlar: test adlarında `:` kullanma (Patrol aynı önekli adları birleştirip birini atlıyor); patrol KGP uyguluyor (Flutter "Built-in Kotlin" uyarısı, şimdilik derleniyor). | 2026-12-01 |
 | Golden test + gömülü font | — | — |
 | Release'te INTERNET izni yok | — | — |
+| Kesin alarm + yeniden başlatma (0.2.5) | **Çalışıyor.** `USE_EXACT_ALARM` ile `canScheduleExactNotifications()=true`, izin istemeden; `exactAllowWhileIdle` zamanında çaldı. Yeniden başlatma: eklentinin `ScheduledNotificationBootReceiver`'ı planlı bildirimleri yeniden kurar; kendi `BootReceiver`'ımız başsız motorda Dart `bootMain`'i çalıştırıp süreğen zamanlayıcı bildirimini DB'den kurar. Emülatörde BOOT_COMPLETED, `boot_completed=1`'den ~30 sn sonra geliyor. | 2026-12-01 |
 
 **Paket sürümleri (ROADMAP 0.1.2):** seçilen sürümler ve gerekçeleri `docs/PROGRESS.md` → "Paket gerekçeleri" tablosunda tutulur (tek yer; CLAUDE.md kural 8). — 2026-11-30
 

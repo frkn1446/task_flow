@@ -43,6 +43,7 @@
 | build_runner | 2.17.1 | Kod üretimi | Hayır (yalnız geliştirme) | 0.1.2 |
 | mocktail | 1.0.5 | Testlerde sahte nesneler | Hayır (yalnız test) | 0.1.2 |
 | very_good_analysis | 11.0.0 | Lint (K S6). `public_member_api_docs` kapalı: uygulama, yayımlanan paket değil | Hayır (yalnız geliştirme) | 0.1.2 |
+| patrol (dev) | 4.12.0 | Uçtan uca testler: izin pencereleri, bildirim paneli, arka plan (CLAUDE.md §5). CLI 4.10.0 ile uyumlu. Not: KGP uyguluyor (Flutter Built-in Kotlin uyarısı). Alternatif: yalnız `integration_test` — native pencereleri süremez. Bakım: aktif (LeanCode, aylık sürüm). | Hayır (yalnız test) | 0.2.1 |
 
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 

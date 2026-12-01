@@ -78,6 +78,12 @@ foreach ($tool in @('flutter', 'dart')) {
     }
 }
 
+# Patrol regenerates this bundle on every run; it is gitignored and not ours
+# to format.
+if (Test-Path 'integration_test/test_bundle.dart') {
+    Remove-Item 'integration_test/test_bundle.dart' -Force
+}
+
 $formatDirs = @('lib', 'test', 'tool', 'integration_test') | Where-Object {
     (Test-Path $_) -and (Get-ChildItem $_ -Recurse -Filter '*.dart' | Select-Object -First 1)
 }

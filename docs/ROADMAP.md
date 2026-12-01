@@ -24,11 +24,11 @@ Ref: D §1, K §2
 
 ### 0.2 Teknik doğrulama (spike) — riskli konuları önce kanıtla
 Ref: K §8. Her madde için `spikes/` altında küçük kanıt kodu + K §8 tablosuna sonuç. Spike kodu sonra silinir ya da gerçek koda taşınır.
-- [ ] 0.2.1 Projeye `patrol` paketinin eklenmesi ve yapılandırması (emülatör `task_flow_telefon` ve Patrol CLI kurulum betiğiyle hazır); örnek Patrol testi (izin penceresi onaylama + bildirim paneline bakma) emülatörde geçiyor
-- [ ] 0.2.2 `flutter_local_notifications`: geri sayan chronometer'lı sürekli bildirim + 3 eylem butonu; eylem uygulama **kapalıyken** arka plan işleyicisinde çalışıyor
-- [ ] 0.2.3 Arka plan işleyiciden Drift veritabanına güvenli yazma (izolatlar arası paylaşım; `drift_flutter` paylaşım seçeneği veya eşdeğeri) — ana uygulama açıkken ve kapalıyken
-- [ ] 0.2.4 Android 16 ilerleme odaklı bildirim (Live Update) için Kotlin MethodChannel köprüsü; `POST_PROMOTED_NOTIFICATIONS`; desteklenmeyen sürümde normal bildirime düşme; doğrulama `task_flow_telefon_36_1` AVD'sinde (DNT-3)
-- [ ] 0.2.5 `USE_EXACT_ALARM` ile kesin zamanlı bildirim + `BOOT_COMPLETED` sonrası yeniden kurma
+- [x] 0.2.1 Projeye `patrol` paketinin eklenmesi ve yapılandırması (emülatör `task_flow_telefon` ve Patrol CLI kurulum betiğiyle hazır); örnek Patrol testi (izin penceresi onaylama + bildirim paneline bakma) emülatörde geçiyor
+- [x] 0.2.2 `flutter_local_notifications`: geri sayan chronometer'lı sürekli bildirim + 3 eylem butonu; eylem uygulama **kapalıyken** arka plan işleyicisinde çalışıyor
+- [x] 0.2.3 Arka plan işleyiciden Drift veritabanına güvenli yazma (izolatlar arası paylaşım; `drift_flutter` paylaşım seçeneği veya eşdeğeri) — ana uygulama açıkken ve kapalıyken
+- [x] 0.2.4 Android 16 ilerleme odaklı bildirim (Live Update) için Kotlin MethodChannel köprüsü; `POST_PROMOTED_NOTIFICATIONS`; desteklenmeyen sürümde normal bildirime düşme; doğrulama `task_flow_telefon_36_1` AVD'sinde (DNT-3)
+- [x] 0.2.5 `USE_EXACT_ALARM` ile kesin zamanlı bildirim + `BOOT_COMPLETED` sonrası yeniden kurma
 - [ ] 0.2.6 Golden test altyapısı gömülü fontlarla, Windows'ta deterministik
 - [ ] 0.2.7 Release APK manifestinde `INTERNET` izninin olmadığının otomatik doğrulanması
 - [ ] 0.2.8 Flutter 3.50 `material_ui` uyumluluk taraması: DESIGN §1.3'teki üçüncü taraf paketler (`flutter_local_notifications`, `home_widget`, `image_picker`, `file_picker`, `flutter_image_compress`, `fl_chart`, `confetti`, `dynamic_color`, `archive`, `patrol`) ayrı bir dalda eklenip debug APK + Windows derlemesi geçiyor mu doğrula; sorunlu paket için çözüm (köprü / alternatif) DECISIONS §8'e; sonra dalı at (C1: asıl ekleme ilk kullanıldığı adımda)
