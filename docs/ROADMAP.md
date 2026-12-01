@@ -65,8 +65,8 @@ Ref: D §6, "task_flow — 5 tema taslağı" tuvali
 - [x] 0.5.2 git user.name / user.email: e-posta olarak Furkan'ın GitHub noreply adresi (Furkan'a sor)
 - [x] 0.5.3 README.md (önce İngilizce, sonra Türkçe bölüm): ne olduğu, özellikler, 5 temanın ekran görüntüleri (docs/screenshots/kit/genel_*.png), teknoloji yığını, mimari özet, çevrimdışı ilkesi, geliştirme süreci (Claude Code + denetçi döngüsü), lisans
 - [x] 0.5.4 LICENSE (MIT, telif sahibi: Furkan)
-- [ ] 0.5.5 origin = https://github.com/frkn1446/task_flow.git, ilk push (main); kimlik doğrulama Git Credential Manager ile tarayıcıdan (Furkan'a "tarayıcıda açılan GitHub penceresinde onayla" de)
-- [ ] 0.5.6 Push kuralının CLAUDE.md'ye işlendiğini doğrula
+- [x] 0.5.5 origin = https://github.com/frkn1446/task_flow.git, ilk push (main); kimlik doğrulama Git Credential Manager ile tarayıcıdan (Furkan'a "tarayıcıda açılan GitHub penceresinde onayla" de)
+- [x] 0.5.6 Push kuralının CLAUDE.md'ye işlendiğini doğrula
 **Kabul:** Depo GitHub'da, README ekran görüntüleriyle düzgün, gizlilik taraması temiz.
 
 **→ Faz 0 sonu:** `docs/manual_checks/faz-0.md` (emülatörde açılış, sekme gezinme, tema değiştirme).
