@@ -325,6 +325,90 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ekle'**
   String get addButtonLabel;
+
+  /// Label of the undo action in the snackbar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get actionUndo;
+
+  /// Cancel button of dialogs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get actionCancel;
+
+  /// Default confirm button of dialogs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get actionConfirm;
+
+  /// Close button / accessibility label of sheets.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get actionClose;
+
+  /// Accessibility label of the sheet drag handle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfayı kapatmak için aşağı kaydır'**
+  String get sheetHandleLabel;
+
+  /// Default title of empty states.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada henüz bir şey yok'**
+  String get emptyStateDefaultTitle;
+
+  /// Hint of the settings search field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlarda ara'**
+  String get settingsSearchHint;
+
+  /// Empty state of the settings search.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aramanla eşleşen ayar yok'**
+  String get settingsSearchEmpty;
+
+  /// Button that restores a setting default.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılana dön'**
+  String get settingsResetToDefault;
+
+  /// Snackbar after resetting one setting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılana döndü'**
+  String get settingsResetDone;
+
+  /// Value text of a switched-on setting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get settingsOn;
+
+  /// Value text of a switched-off setting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get settingsOff;
+
+  /// Placeholder text in the quick-add sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlı ekleme sonraki aşamalarda gelecek.'**
+  String get quickAddComingSoon;
+
+  /// Title of the quick-add sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlı ekle'**
+  String get quickAddTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -125,4 +125,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addButtonLabel => 'Add';
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionConfirm => 'OK';
+
+  @override
+  String get actionClose => 'Close';
+
+  @override
+  String get sheetHandleLabel => 'Drag down to close the sheet';
+
+  @override
+  String get emptyStateDefaultTitle => 'Nothing here yet';
+
+  @override
+  String get settingsSearchHint => 'Search settings';
+
+  @override
+  String get settingsSearchEmpty => 'No setting matches your search';
+
+  @override
+  String get settingsResetToDefault => 'Reset to default';
+
+  @override
+  String get settingsResetDone => 'Reset to default';
+
+  @override
+  String get settingsOn => 'On';
+
+  @override
+  String get settingsOff => 'Off';
+
+  @override
+  String get quickAddComingSoon => 'Quick add arrives in a later step.';
+
+  @override
+  String get quickAddTitle => 'Quick add';
 }

@@ -37,5 +37,19 @@
   "screenTimerTitle": "Timer",
   "screenSuggestTitle": "What now?",
   "screenTaskTitle": "Task",
-  "addButtonLabel": "Add"
+  "addButtonLabel": "Add",
+  "actionUndo": "Undo",
+  "actionCancel": "Cancel",
+  "actionConfirm": "OK",
+  "actionClose": "Close",
+  "sheetHandleLabel": "Drag down to close the sheet",
+  "emptyStateDefaultTitle": "Nothing here yet",
+  "settingsSearchHint": "Search settings",
+  "settingsSearchEmpty": "No setting matches your search",
+  "settingsResetToDefault": "Reset to default",
+  "settingsResetDone": "Reset to default",
+  "settingsOn": "On",
+  "settingsOff": "Off",
+  "quickAddComingSoon": "Quick add arrives in a later step.",
+  "quickAddTitle": "Quick add"
 }

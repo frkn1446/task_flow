@@ -124,4 +124,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get addButtonLabel => 'Ekle';
+
+  @override
+  String get actionUndo => 'Geri al';
+
+  @override
+  String get actionCancel => 'Vazgeç';
+
+  @override
+  String get actionConfirm => 'Tamam';
+
+  @override
+  String get actionClose => 'Kapat';
+
+  @override
+  String get sheetHandleLabel => 'Sayfayı kapatmak için aşağı kaydır';
+
+  @override
+  String get emptyStateDefaultTitle => 'Burada henüz bir şey yok';
+
+  @override
+  String get settingsSearchHint => 'Ayarlarda ara';
+
+  @override
+  String get settingsSearchEmpty => 'Aramanla eşleşen ayar yok';
+
+  @override
+  String get settingsResetToDefault => 'Varsayılana dön';
+
+  @override
+  String get settingsResetDone => 'Varsayılana döndü';
+
+  @override
+  String get settingsOn => 'Açık';
+
+  @override
+  String get settingsOff => 'Kapalı';
+
+  @override
+  String get quickAddComingSoon => 'Hızlı ekleme sonraki aşamalarda gelecek.';
+
+  @override
+  String get quickAddTitle => 'Hızlı ekle';
 }

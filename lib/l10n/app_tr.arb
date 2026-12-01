@@ -151,5 +151,61 @@
   "addButtonLabel": "Ekle",
   "@addButtonLabel": {
     "description": "Accessibility label of the floating add button."
+  },
+  "actionUndo": "Geri al",
+  "@actionUndo": {
+    "description": "Label of the undo action in the snackbar."
+  },
+  "actionCancel": "Vazgeç",
+  "@actionCancel": {
+    "description": "Cancel button of dialogs."
+  },
+  "actionConfirm": "Tamam",
+  "@actionConfirm": {
+    "description": "Default confirm button of dialogs."
+  },
+  "actionClose": "Kapat",
+  "@actionClose": {
+    "description": "Close button / accessibility label of sheets."
+  },
+  "sheetHandleLabel": "Sayfayı kapatmak için aşağı kaydır",
+  "@sheetHandleLabel": {
+    "description": "Accessibility label of the sheet drag handle."
+  },
+  "emptyStateDefaultTitle": "Burada henüz bir şey yok",
+  "@emptyStateDefaultTitle": {
+    "description": "Default title of empty states."
+  },
+  "settingsSearchHint": "Ayarlarda ara",
+  "@settingsSearchHint": {
+    "description": "Hint of the settings search field."
+  },
+  "settingsSearchEmpty": "Aramanla eşleşen ayar yok",
+  "@settingsSearchEmpty": {
+    "description": "Empty state of the settings search."
+  },
+  "settingsResetToDefault": "Varsayılana dön",
+  "@settingsResetToDefault": {
+    "description": "Button that restores a setting default."
+  },
+  "settingsResetDone": "Varsayılana döndü",
+  "@settingsResetDone": {
+    "description": "Snackbar after resetting one setting."
+  },
+  "settingsOn": "Açık",
+  "@settingsOn": {
+    "description": "Value text of a switched-on setting."
+  },
+  "settingsOff": "Kapalı",
+  "@settingsOff": {
+    "description": "Value text of a switched-off setting."
+  },
+  "quickAddComingSoon": "Hızlı ekleme sonraki aşamalarda gelecek.",
+  "@quickAddComingSoon": {
+    "description": "Placeholder text in the quick-add sheet."
+  },
+  "quickAddTitle": "Hızlı ekle",
+  "@quickAddTitle": {
+    "description": "Title of the quick-add sheet."
   }
 }

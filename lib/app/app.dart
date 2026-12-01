@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/theme/theme.dart';
+import 'package:task_flow/core/widgets/undo_snackbar.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Root widget: MaterialApp.router, theme and localization wiring
@@ -17,6 +18,9 @@ class TaskFlowApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       routerConfig: ref.watch(appRouterProvider),
+      scaffoldMessengerKey: ref.watch(rootMessengerKeyProvider),
+      builder: (context, child) =>
+          KeyedSubtree(key: ref.watch(rootContextKeyProvider), child: child!),
       theme: ref.watch(lightThemeDataProvider),
       darkTheme: ref.watch(darkThemeDataProvider),
       themeMode: ref.watch(selectedThemeModeProvider),
