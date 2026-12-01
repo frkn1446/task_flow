@@ -4,10 +4,10 @@
 
 ## Şu an
 - **Faz:** 0 — Temel
-- **Alt faz:** 0.1 — Proje iskeleti **tamam**, denetçi onayı bekleniyor
-- **Sıradaki adım:** 0.2.1 (onaydan sonra)
-- **Genel ilerleme:** %3,5 (8/230 adım)
-- **Son güncelleme:** 2026-11-30
+- **Alt faz:** 0.2 — Teknik doğrulama (spike) **tamam**, denetçi onayı bekleniyor
+- **Sıradaki adım:** 0.3.1 (onaydan sonra)
+- **Genel ilerleme:** %6,9 (16/231 adım)
+- **Son güncelleme:** 2026-12-01
 
 ## Ortam (2026-11-30 ölçüldü)
 | Bileşen | Sürüm |
@@ -48,6 +48,21 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-01 — 0.2 Teknik doğrulama (spike) — TAMAM
+- Önce denetçi kararları: token disiplini (`49c488d`), DNT-1–5 + ENGINES/DATA_MODEL/ROADMAP/BASLANGIC (`72cbf95`).
+- 0.2.1–0.2.5 tek spike projesinde (`spikes/timer_notification`, `8c769a9`): adımlar aynı uygulamayı paylaştığı için tek commit. 0.2.6 `c5b0348`, 0.2.7 `17e9122`, 0.2.8 `ac2ebce`.
+- Sonuçların tamamı DECISIONS §8'de; hepsi "çalışıyor" (FLN için sürüm sabitleme ve Windows'ta ATL kurulumu notuyla).
+- Patrol: ana proje 1/1 (36.0); spike 4/4 (36.0) ve 4/4 (36.1, `EXPECT_PROMOTED=true`). adb betikleri: süreç ölüyken eylem → DB GEÇTİ; yeniden başlatma → bildirim + alarm GEÇTİ.
+- `check.ps1` yeşil: birim 104/104, widget 12/12, golden 1/1 (4 görsel); `-Full` ile release APK aapt2 denetimi yeşil.
+- Teşhis notları:
+  - Kronometreli bildirim paneli her saniye yeniden çiziyor → UiAutomator "idle" olamıyor; Patrol `tap`/`getNativeViews` başarısız/askıda. Çözüm: testte eylemin `PendingIntent`'i köprüden gönderilir; gerçek dokunuş adb betiğinde.
+  - Patrol `getNotifications` yalnız ekrandaki bildirimleri okur; varlık kontrolü `getActiveNotifications()` ile.
+  - Patrol test adında `:` → aynı önekli iki testten biri listeden düşüyordu; adlar değiştirildi.
+  - Emülatörde BOOT_COMPLETED, `sys.boot_completed=1`'den ~30 sn sonra geliyor; betik yokluyor.
+  - Benim hatam: elle teşhis sırasında açık bıraktığım bildirim paneli bir Patrol koşusunda izin penceresini örttü; koşu tekrarlandı.
+- **Olay:** 0.2.8 derlemesinde AGP, FLN 23 için `platforms/android-37.0`'ı paylaşılan SDK'ya kendiliğinden indirdi (kural 10 ihlali, istem dışı). Fark edilince silindi; `android.builder.sdkDownload=false` eklendi (C3).
+- Geçici dosyalar artık `tmp/` altında (git ve analiz dışı), Furkan'ın talimatı.
 
 ### 2026-11-30 — 0.1 Proje iskeleti — TAMAM
 - 0.1.1–0.1.8 bitti; her adım ayrı yerel commit (`0.1.x: ...`).
