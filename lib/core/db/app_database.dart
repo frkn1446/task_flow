@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:task_flow/core/db/schema_versions.dart';
 import 'package:task_flow/core/db/tables/app_meta.dart';
 import 'package:task_flow/core/db/tables/settings.dart';
 import 'package:task_flow/core/db/tables/ui_state.dart';
@@ -18,6 +19,7 @@ class AppDatabase extends _$AppDatabase {
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: stepByStep(),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
