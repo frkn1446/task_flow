@@ -48,6 +48,36 @@ ThemeData buildThemeData(ThemeTokens tokens) {
       surfaceTintColor: const Color(0x00000000),
       titleTextStyle: tokens.typography.heading,
     ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: c.background,
+      indicatorColor: c.surfaceMuted,
+      elevation: 0,
+      surfaceTintColor: const Color(0x00000000),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          size: 24,
+          color: states.contains(WidgetState.selected)
+              ? c.text
+              : c.textSecondary,
+        ),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => tokens.typography.caption.copyWith(
+          color: states.contains(WidgetState.selected)
+              ? c.text
+              : c.textSecondary,
+        ),
+      ),
+    ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: c.background,
+      indicatorColor: c.surfaceMuted,
+      elevation: 0,
+      selectedIconTheme: IconThemeData(size: 24, color: c.text),
+      unselectedIconTheme: IconThemeData(size: 24, color: c.textSecondary),
+      selectedLabelTextStyle: tokens.typography.caption.copyWith(color: c.text),
+      unselectedLabelTextStyle: tokens.typography.caption,
+    ),
     extensions: [tokens],
   );
 }

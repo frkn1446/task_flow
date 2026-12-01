@@ -47,7 +47,7 @@ Ref: D §1, M §1–2, §7, E §0–1, §12
 - [x] 0.3.9 Tema motoru iskeleti: 5 temalı token sistemine uygun token sınıfı (`docs/design/TOKENS.md`), Sade açık/koyu dolu, diğer 4 tema kayıtlı ama boş; sistem/elle tema seçimi
 - [x] 0.3.10 Ayarlar ekranı iskeleti: kayıt defterinden otomatik gruplu liste + arama + "varsayılana dön" (ilk ayarlar: tema, gün başlangıcı, varsayılan süre)
 - [x] 0.3.11 Ortak bileşenler: boş durum, onay diyaloğu, "Geri al" snackbar servisi, alttan sayfa iskeleti
-- [ ] 0.3.12 Kabuk golden testleri (telefon dikey, tablet yatay; açık/koyu)
+- [x] 0.3.12 Kabuk golden testleri (telefon dikey, tablet yatay; açık/koyu)
 **Kabul:** Uygulama açılıyor, 5 sekme gezilebiliyor, tema değişiyor ve kalıcı, ayar araması çalışıyor, testler yeşil.
 
 ### 0.4 Tasarım temeli (DNT-6, DNT-7)
