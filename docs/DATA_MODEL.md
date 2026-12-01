@@ -40,7 +40,8 @@
 | `category` | TEXT? | İsteğe bağlı gruplama |
 | `color` | INT? | ARGB; boşsa ön ayar paletinden otomatik atanır |
 | `emoji` | TEXT? | |
-| `type` | TEXT = 'sequential' | `sequential` \| `parallel` |
+| `type` | TEXT = 'sequential' | `sequential` \| `parallel` \| `pool` (DNT-14) |
+| `pool_pick` | TEXT? | `next` \| `random`; sadece `pool` tipinde |
 | `status` | TEXT = 'active' | `active` \| `on_hold` \| `someday` \| `archived` |
 | `deadline` | TEXT? | Mantıksal tarih |
 | `target_unit` | TEXT? | Tempo birimi (sayfa, soru…) |
@@ -67,6 +68,7 @@
 | `sort_key` | TEXT | Proje (veya Inbox) içi sıra |
 | `target_unit` / `target_total` | TEXT? / REAL? | Görev düzeyi tempo |
 | `postpone_count` | INT = 0 | Erteleme istatistiği |
+| `repeatable` | BOOL = 0 | Sadece havuz öğeleri: yapılınca havuzun sonuna gider (DNT-14) |
 
 ### `checklist_items` (alt adımlar)
 `task_id` FK · `title` · `done` BOOL · `done_at` INT? · `sort_key`

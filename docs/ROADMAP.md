@@ -60,6 +60,15 @@ Ref: D §6, "task_flow — 5 tema taslağı" tuvali
 - [x] 0.4.6 Görsel kalite kurallarının (D §6) otomatik denetlenebilen kısımları için test: kontrast oranı, dokunma alanı, varsayılan Material bileşeni kullanımının taranması
 **Kabul:** Bileşen galerisi 5 temada açık/koyu doğru görünüyor; ekran görüntüleri denetçiye sunuldu ve onaylandı.
 
+### 0.5 GitHub yayını (DNT-15)
+- [ ] 0.5.1 Gizlilik taraması: belgelerden ve koddan mutlak yerel yollar (C:\Users\...), kullanıcı adı, makineye özel bilgiler temizlenir; logs/, tmp/, build/, .dart_tool/ git dışında; sır/anahtar yok (taramayla doğrula; geçmiş commit'lerde de kontrol et, varsa RAPOR'a yaz)
+- [ ] 0.5.2 git user.name / user.email: e-posta olarak Furkan'ın GitHub noreply adresi (Furkan'a sor)
+- [ ] 0.5.3 README.md (önce İngilizce, sonra Türkçe bölüm): ne olduğu, özellikler, 5 temanın ekran görüntüleri (docs/screenshots/kit/genel_*.png), teknoloji yığını, mimari özet, çevrimdışı ilkesi, geliştirme süreci (Claude Code + denetçi döngüsü), lisans
+- [ ] 0.5.4 LICENSE (MIT, telif sahibi: Furkan)
+- [ ] 0.5.5 origin = https://github.com/frkn1446/task_flow.git, ilk push (main); kimlik doğrulama Git Credential Manager ile tarayıcıdan (Furkan'a "tarayıcıda açılan GitHub penceresinde onayla" de)
+- [ ] 0.5.6 Push kuralının CLAUDE.md'ye işlendiğini doğrula
+**Kabul:** Depo GitHub'da, README ekran görüntüleriyle düzgün, gizlilik taraması temiz.
+
 **→ Faz 0 sonu:** `docs/manual_checks/faz-0.md` (emülatörde açılış, sekme gezinme, tema değiştirme).
 
 ---
@@ -75,6 +84,7 @@ Ref: M §3, E §3, D §3.8, K 4.1–4.2
 - [ ] 1.1.5 Proje durumları ve arşiv; arşivden geri alma
 - [ ] 1.1.6 Proje silme → çöp kutusu (yumuşak silme; görevleriyle birlikte)
 - [ ] 1.1.7 Testler: CRUD, varsayılanlar, durum geçişleri, sıralama kalıcılığı, widget + golden
+- [ ] 1.1.8 "Vakit kalırsa" havuzları (DNT-14): proje tipi pool; havuz oluşturma (ör. Gereklilik, Hobi); öğe başına tekrarlanabilir; havuz başına seçim modu; Projeler sekmesinde ayrı grup
 **Kabul:** Proje oluşturma/düzenleme/sıralama/arşiv/silme çalışıyor; sadece ad girilerek proje oluşturulabiliyor.
 
 ### 1.2 Görevler, alt adımlar, sıralı akış
@@ -109,6 +119,7 @@ Ref: D §3.10, E §13, K M1–M2, T1
 - [ ] 1.4.4 Toplu yapıştırma ekranı + önizleme + onay; proje içinde "toplu ekle" girişi
 - [ ] 1.4.5 "AI için istem kopyala" butonu (biçimi anlatan Türkçe istem şablonu, ARB'de)
 - [ ] 1.4.6 Testler (widget + golden)
+- [ ] 1.4.7 Havuza toplu ekleme: madde madde liste yapıştır → seçilen havuza öğeler (`# Hobi [havuz]` başlığı da tanınır)
 **Kabul:** Bir AI'dan alınmış girintili liste yapıştırılınca proje + görevler + alt adımlar + süreler doğru oluşuyor.
 
 ### 1.5 Tekrar motoru ve rutinler
@@ -145,6 +156,7 @@ Ref: E §4, §11, D §3.1–3.2, K 4.4
 - [ ] 1.7.6 Dünden kalanlar ekranı (Devret / Ertele / Bırak / Hepsini devret)
 - [ ] 1.7.7 Üst şerit iskeleti (tarih, basit "planlanan toplam süre"; tam bütçe Faz 2.1'de; "Şimdi ne yapsam?" butonu yer tutucu → Faz 3.1)
 - [ ] 1.7.8 Testler (widget + golden; 03:59/04:00 gün sınırı senaryoları)
+- [ ] 1.7.10 "Vakit kalırsa" bölümü (DNT-14, ENGINES §4.7): Bugün'ün en altında; plan bitince vurgulu; ayarlar; motor testleri %100
 - [ ] 1.7.9 Görsel denetim: Bugün ekranının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.7/`; `docs/design/ref` taslaklarıyla karşılaştırma notu
 **Kabul:** Ana ekranda rutinler, kontroller ve her projenin sıradaki işi görünüyor; gün değişince kalanlar ekranı çıkıyor.
 
@@ -279,6 +291,7 @@ Ref: E §10, D §3.4, K 4.5
 - [ ] 3.1.4 Sığmayan iş için "alt adımlara böl" yönlendirmesi
 - [ ] 3.1.5 Bugün üst şeridindeki butonun bağlanması; derin bağlantı `taskflow://suggest`
 - [ ] 3.1.6 Testler
+- [ ] 3.1.7 Öneri motorunda havuz öğeleri (ENGINES §10)
 **Kabul:** 15 dk seçilince 15 dk'yı aşan iş hiç önerilmiyor; tempo gerisindeki proje öne çıkıyor; "neden" etiketleri doğru.
 
 ### 3.2 Boşta dürtmesi

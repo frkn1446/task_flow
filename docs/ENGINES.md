@@ -59,6 +59,7 @@ Girdi: logical date, projeler, görevler, rutinler, loglar, kilitler, cihaz sın
 4. `inbox` — `project_id = NULL` ve `planned_date ≤ bugün` olan açık görevler
 5. `overdue` bilgisi — `deadline < bugün` olan açık görevler işaretlenir
 6. `completedToday` — bugün `done` olan görevler + `done/not_needed` rutin logları
+7. `ifTimeAllows` (DNT-14) — `pool` projelerinden toplam N öğe (ayar, varsayılan 1). `next` = havuzun en üstteki açık öğesi; `random` = hash(tarih, havuz id) tohumlu seçim. "Başka göster" o güne yazılan ofsetle sıradaki adayı seçer. `planComplete` bayrağı: 1–5'teki tüm öğeler kapalıysa true. Görünürlük "sadece plan bitince" ise `planComplete=false` iken bölüm boş. Havuz öğeleri bütçede planlanan sayılmaz; `repeatable` öğe yapılınca havuzun sonuna gider.
 - **Filtreler:** `deleted_at` dolu olanlar, `visible_on` cihaz sınıfını içermeyenler, `on_hold/someday/archived` projeler çıkarılır.
 - **Testler:** her bölüm için dahil/hariç kuralları; cihaz görünürlüğü (masaüstünde spor gizli); kilitli gün; gün sınırında (03:59) doğru gün.
 
@@ -115,7 +116,7 @@ Kanonik değer 1–4 saklanır. Gösterim:
 
 ## 10. Öneri motoru (`suggest`)
 Girdi: `availableMin`, `energy?`, cihaz bağlamı (telefon → 📱, masaüstü → 💻), bugünkü aday öğeler, snooze listesi, geçmiş.
-**Adaylar:** Bugün derleyicinin açık öğeleri + aktif projelerin `active` görevleri + tempo `behind` olan projelerin bugünkü kotası + Inbox açık görevleri.
+**Adaylar:** Bugün derleyicinin açık öğeleri + aktif projelerin `active` görevleri + tempo `behind` olan projelerin bugünkü kotası + Inbox açık görevleri + plan içi aday yoksa veya plan bittiyse havuz öğeleri (neden: Vakit kalırsa listenden).
 **Kesin filtreler:** tahmin (yoksa varsayılan) `≤ availableMin`; görünürlük; `waiting` değil; bugün snooze edilmemiş; kontrol maddeleri hariç (onlar zaten hızlı kapanır).
 **Puan** (0–100, ağırlıklar sabit ve testli; ileride ayara açılabilir):
 - son tarih yakınlığı 30 · öncelik 20 · rutin vadesi 15 · tempo gerisi 15 · proje dengesi (en son dokunulan > 3 gün) 10 · enerji uyumu 5 · bağlam uyumu 5
@@ -145,6 +146,7 @@ Girdi: `availableMin`, `energy?`, cihaz bağlamı (telefon → 📱, masaüstü 
   > Not satırı (önceki öğeye eklenir)
 - Başka görev [1sa30dk] [enerji:düşük] [bağlam:bilgisayar]
 ```
+- `# Ad [havuz]` başlığı → `pool` tipinde proje; `[tekrar]` → `repeatable` (DNT-14).
 - Tanınmayan köşeli parantez etiketi metinde kalır (veri kaybı yok).
 - "AI için istem kopyala" butonu, bu biçimi açıklayan hazır bir Türkçe istemi panoya kopyalar (Furkan bunu dilediği AI'a verir, çıktıyı yapıştırır).
 - Önizleme ekranı: ayrıştırılan yapı gösterilir, onaydan sonra kaydedilir.

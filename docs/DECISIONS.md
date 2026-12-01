@@ -30,7 +30,7 @@
 | Bilgi tabanı | Depoda `CLAUDE.md` + `docs/` (DECISIONS, DESIGN, ENGINES, DATA_MODEL, ROADMAP, PROGRESS, IDEAS). Denetçi, güncel kopyaları claude.ai projesinde tutar ve takibi kendisi yapar. | F + Ö (S3) |
 | Furkan'ın takip yükü | Yok. "Bu vardı, bu yapılacaktı" takibi tamamen denetçide. | F (faz yorumu) |
 | Test | Birim + widget + golden + Patrol uçtan uca, **emülatörde**. Gerçek cihaz bağlama zorunlu değil. Furkan'a gereken elle adımlar adım adım verilir; Furkan yorum yazar. | F (X10) |
-| Git | **Yerel git**, GitHub yok. Faz başına dal kullanılabilir (yerel). | F (S1) |
+| Git | Yerel git + GitHub'da uzak depo (DNT-15, S1'in yerine). Push: denetçi onaylı her alt faz sonunda. | F |
 | CI | **Bulut CI yok.** Yerine yerel kontrol betiği (`tool/check.ps1`). | F (S2) |
 | Kod dili | Kod/yorum/commit İngilizce; dokümanlar ve arayüz Türkçe. | Ö (S5) |
 | Linter | `very_good_analysis` | Ö (S6) |
@@ -271,3 +271,5 @@ Akıllı saat (Wear OS), web PWA, Türkçe doğal dil girişi, sesle ekleme, uyg
 - 2026-12-01 — **DNT-11** — Kontrast: her temada iki vurgu token'ı. `accent` = onaylı referans renk (dolgu, çubuk, halka, ikon). `accentStrong` = aynı ton, açıklığı 4.5:1 olana kadar otomatik koyulaştırılmış (Gece'de gerekirse açılaştırılmış) sürüm; üzerinde metin taşıyan vurgu yüzeyleri ve vurgu renkli metin bunu kullanır. Eşikler: normal metin 4.5:1, büyük metin (≥24 px veya ≥19 px kalın) 3:1, bilgi taşıyan metin dışı öğeler 3:1 (altındaysa `accentStrong`). Türetme kodda ve testli, elle sabit yazılmaz. Beklenen örnekler: Sade #3B6FF5→#376CF5, Belge #2383E2→#1C77D2, Akış #F0603E→#DD3811, Pastel #E0844A→#BB5C20.
 - 2026-12-01 — **DNT-12** — `uuid` paketi kaldırılır (C7).
 - 2026-12-01 — **DNT-13** — patrol teşhisi: `where.exe patrol` `Pub\Cachein\patrol.bat`'ı buluyor ve klasör Git Bash PATH'inde; sorun Git Bash'in `.bat`'ı uzantısız çalıştıramaması. CLAUDE.md §7'ye "Git Bash'te `patrol.bat` kullan" notu eklendi; ortam betiği değişikliği gerekmiyor.
+- 2026-12-01 — **DNT-14** — "Vakit kalırsa" havuzları: gereklilik ve hobi gibi "bir ara yapılacaklar" listeleri. Proje tipi `pool`; Furkan madde madde liste verir (toplu ekleme). Bugün'ün en altında havuzdan en az 1 öğe görünür; seçim havuz başına sıradaki (en üstteki, varsayılan) veya rastgele (tarih tohumlu, gün içinde sabit, "başka göster" ile değişir). Plan bitince bölüm vurgulanır ("Bugünlük plan tamam — vaktin varsa:"). Tekrarlanabilir öğeler (hobi) yapılınca havuzun sonuna gider. Havuz öğeleri bütçede planlanan sayılmaz. Öneri motoru plan bitince veya aday yokken havuzdan önerir. Ayarlar: gösterilecek sayı (1), görünürlük (her zaman en altta / sadece plan bitince), seçim modu.
+- 2026-12-01 — **DNT-15** — GitHub: depo https://github.com/frkn1446/task_flow (herkese açık, MIT lisansı). Yerel git sürer; denetçi onaylı her alt faz sonunda push. GitHub Actions/bulut CI yok. Uygulamanın çalışma anı çevrimdışı ilkesi değişmez (DNT-1).

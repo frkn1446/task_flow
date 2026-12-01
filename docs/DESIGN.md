@@ -92,6 +92,7 @@ Alt sekme çubuğu (5): **Bugün · Takvim · Projeler · İstatistik · Ayarlar
 3. Projeler — proje başlığı (renk şeridi, emoji, ad, ilerleme mini çubuğu, kalan süre); **dokun = aç/kapa**, **basılı tut = düzenleme modu**; altında girintili işler (sıralı projede aktif iş net + sıradakiler soluk + "+N"); tempo hedefli projede başlık altında "Bugün: 3 sayfa (1/3)" satırı.
 4. Inbox (bugüne planlananlar).
 5. Bugün tamamlananlar (kapalı satır).
+6. Vakit kalırsa — havuzlardan 1 öğe (ayarlanabilir), soluk tonda; 'başka göster' ve ▶. Plan bitince vurgulu, 'Bugünlük plan tamam — vaktin varsa:' başlığıyla (DNT-14, ENGINES §4.7).
 **Görev satırı:** ✓ dairesi · başlık · (doluysa) süre çipi, öncelik işareti, son tarih rozeti (gecikmiş = kırmızı), ek simgesi · sağda **▶**.
 - Dokun → görev detayı (alttan açılan sayfa, telefonda tam ekrana genişler). Ayarda "dokununca başlat" seçiliyse dokunma ▶ gibi davranır, detay uzun basmayla.
 - Sağa kaydır → tamamla · sola kaydır → ertele menüsü (Yarın / Haftaya / Tarih seç / Inbox'a). Yönler ayarlanabilir.
