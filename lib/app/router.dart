@@ -5,6 +5,7 @@ import 'package:task_flow/app/shell/app_tab.dart';
 import 'package:task_flow/app/shell/shell.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/widgets/placeholder_screen.dart';
+import 'package:task_flow/features/settings/presentation/settings_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 part 'router.g.dart';
@@ -50,9 +51,12 @@ GoRouter buildRouter({
               routes: [
                 GoRoute(
                   path: tab.path,
-                  builder: (context, state) => PlaceholderScreen(
-                    title: tab.label(AppLocalizations.of(context)),
-                  ),
+                  builder: (context, state) => switch (tab) {
+                    AppTab.settings => const SettingsScreen(),
+                    _ => PlaceholderScreen(
+                      title: tab.label(AppLocalizations.of(context)),
+                    ),
+                  },
                 ),
               ],
             ),

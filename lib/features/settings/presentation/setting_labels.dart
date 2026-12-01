@@ -1,0 +1,92 @@
+import 'package:task_flow/core/format/format.dart';
+import 'package:task_flow/core/settings/settings.dart';
+import 'package:task_flow/l10n/generated/app_localizations.dart';
+
+/// Resolves the ARB keys of the settings registry to localized text.
+///
+/// `AppLocalizations` has no lookup by key, so every key used by a registry
+/// entry is listed in [_strings]; a test makes sure none is missing.
+class SettingLabels {
+  const new(this.l10n);
+
+  final AppLocalizations l10n;
+
+  /// Every ARB key the registry may ask for.
+  static Map<String, String Function(AppLocalizations)> get _strings => {
+    'settingsGroupAppearance': (l) => l.settingsGroupAppearance,
+    'settingsGroupToday': (l) => l.settingsGroupToday,
+    'settingsGroupTasks': (l) => l.settingsGroupTasks,
+    'settingsGroupTimeAndBudget': (l) => l.settingsGroupTimeAndBudget,
+    'settingsGroupTimer': (l) => l.settingsGroupTimer,
+    'settingsGroupNotifications': (l) => l.settingsGroupNotifications,
+    'settingsGroupRoutines': (l) => l.settingsGroupRoutines,
+    'settingsGroupGamification': (l) => l.settingsGroupGamification,
+    'settingsGroupDevice': (l) => l.settingsGroupDevice,
+    'settingsGroupData': (l) => l.settingsGroupData,
+    'settingsGroupDesktop': (l) => l.settingsGroupDesktop,
+    'settingAppearanceThemeTitle': (l) => l.settingAppearanceThemeTitle,
+    'settingAppearanceThemeDescription': (l) =>
+        l.settingAppearanceThemeDescription,
+    'settingAppearanceThemeOptionSade': (l) =>
+        l.settingAppearanceThemeOptionSade,
+    'settingAppearanceThemeOptionBelge': (l) =>
+        l.settingAppearanceThemeOptionBelge,
+    'settingAppearanceThemeOptionGece': (l) =>
+        l.settingAppearanceThemeOptionGece,
+    'settingAppearanceThemeOptionAkis': (l) =>
+        l.settingAppearanceThemeOptionAkis,
+    'settingAppearanceThemeOptionPastel': (l) =>
+        l.settingAppearanceThemeOptionPastel,
+    'settingAppearanceModeTitle': (l) => l.settingAppearanceModeTitle,
+    'settingAppearanceModeDescription': (l) =>
+        l.settingAppearanceModeDescription,
+    'settingAppearanceModeOptionSystem': (l) =>
+        l.settingAppearanceModeOptionSystem,
+    'settingAppearanceModeOptionLight': (l) =>
+        l.settingAppearanceModeOptionLight,
+    'settingAppearanceModeOptionDark': (l) => l.settingAppearanceModeOptionDark,
+    'settingTimeDayStartTitle': (l) => l.settingTimeDayStartTitle,
+    'settingTimeDayStartDescription': (l) => l.settingTimeDayStartDescription,
+    'settingTasksDefaultDurationTitle': (l) =>
+        l.settingTasksDefaultDurationTitle,
+    'settingTasksDefaultDurationDescription': (l) =>
+        l.settingTasksDefaultDurationDescription,
+  };
+
+  /// ARB keys that can be resolved (used by tests).
+  static Iterable<String> get knownKeys => _strings.keys;
+
+  /// Text for [arbKey]; throws [StateError] for an unlisted key.
+  String text(String arbKey) {
+    final lookup = _strings[arbKey];
+    if (lookup == null) {
+      throw StateError('No label registered for ARB key $arbKey');
+    }
+    return lookup(l10n);
+  }
+
+  String group(SettingGroup group) => text(group.arbKey);
+
+  String title(SettingDef<Object> def) => text(def.titleArbKey);
+
+  String description(SettingDef<Object> def) => text(def.descriptionArbKey);
+
+  String option(SettingDef<Object> def, String option) =>
+      text(def.optionArbKey(option));
+
+  /// The value as shown in the list: `Açık`, `Gece`, `04:00`, `25 dk`.
+  String value(SettingDef<Object> def, Object value) => switch (def.type) {
+    SettingType.toggle => (value as bool) ? l10n.settingsOn : l10n.settingsOff,
+    SettingType.choice => option(def, value as String),
+    SettingType.duration => formatMinutes(Minutes(value as int)),
+    SettingType.timeOfDay => formatTimeOfDay(value as int),
+    SettingType.integer => '$value',
+  };
+}
+
+/// `240` → `04:00` (24-hour clock, DESIGN §5).
+String formatTimeOfDay(int minutesAfterMidnight) {
+  final hours = (minutesAfterMidnight ~/ 60).toString().padLeft(2, '0');
+  final minutes = (minutesAfterMidnight % 60).toString().padLeft(2, '0');
+  return '$hours:$minutes';
+}

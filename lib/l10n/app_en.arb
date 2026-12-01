@@ -51,5 +51,9 @@
   "settingsOn": "On",
   "settingsOff": "Off",
   "quickAddComingSoon": "Quick add arrives in a later step.",
-  "quickAddTitle": "Quick add"
+  "quickAddTitle": "Quick add",
+  "settingsTitle": "Settings",
+  "settingsStepperDecrease": "Decrease",
+  "settingsStepperIncrease": "Increase",
+  "settingsSearchClear": "Clear search"
 }

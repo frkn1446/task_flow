@@ -207,5 +207,21 @@
   "quickAddTitle": "Hızlı ekle",
   "@quickAddTitle": {
     "description": "Title of the quick-add sheet."
+  },
+  "settingsTitle": "Ayarlar",
+  "@settingsTitle": {
+    "description": "Title of the settings screen."
+  },
+  "settingsStepperDecrease": "Azalt",
+  "@settingsStepperDecrease": {
+    "description": "Accessibility label of the minus button in the setting editor."
+  },
+  "settingsStepperIncrease": "Artır",
+  "@settingsStepperIncrease": {
+    "description": "Accessibility label of the plus button in the setting editor."
+  },
+  "settingsSearchClear": "Aramayı temizle",
+  "@settingsSearchClear": {
+    "description": "Accessibility label of the clear button of the search field."
   }
 }

@@ -109,9 +109,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(_location(router), tab.path);
         expect(find.text(label), findsWidgets);
+        // Settings is a real screen; the others are placeholders for now.
         expect(
           find.text('Bu ekran sonraki aşamalarda gelecek.'),
-          findsOneWidget,
+          tab == AppTab.settings ? findsNothing : findsOneWidget,
         );
       }
     });

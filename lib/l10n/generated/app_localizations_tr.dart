@@ -166,4 +166,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get quickAddTitle => 'Hızlı ekle';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsStepperDecrease => 'Azalt';
+
+  @override
+  String get settingsStepperIncrease => 'Artır';
+
+  @override
+  String get settingsSearchClear => 'Aramayı temizle';
 }

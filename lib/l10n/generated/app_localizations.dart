@@ -409,6 +409,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hızlı ekle'**
   String get quickAddTitle;
+
+  /// Title of the settings screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get settingsTitle;
+
+  /// Accessibility label of the minus button in the setting editor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Azalt'**
+  String get settingsStepperDecrease;
+
+  /// Accessibility label of the plus button in the setting editor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Artır'**
+  String get settingsStepperIncrease;
+
+  /// Accessibility label of the clear button of the search field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aramayı temizle'**
+  String get settingsSearchClear;
 }
 
 class _AppLocalizationsDelegate

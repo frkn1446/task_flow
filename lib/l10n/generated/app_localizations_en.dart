@@ -167,4 +167,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickAddTitle => 'Quick add';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsStepperDecrease => 'Decrease';
+
+  @override
+  String get settingsStepperIncrease => 'Increase';
+
+  @override
+  String get settingsSearchClear => 'Clear search';
 }
