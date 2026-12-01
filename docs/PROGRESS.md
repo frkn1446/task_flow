@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 0 — Temel
-- **Alt faz:** 0.2 — Teknik doğrulama (spike) **tamam**, denetçi onayı bekleniyor
-- **Sıradaki adım:** 0.3.1 (onaydan sonra)
-- **Genel ilerleme:** %6,9 (16/231 adım)
+- **Alt faz:** 0.3 — Çekirdek altyapı **tamam**, denetçi onayı bekliyor
+- **Sıradaki adım:** 0.4.1 (onaydan sonra)
+- **Genel ilerleme:** %11,7 (28/240 adım)
 - **Son güncelleme:** 2026-12-01
 
 ## İzlenecek riskler
@@ -57,6 +57,18 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-01 — 0.3 Çekirdek altyapı — TAMAM
+- Önce denetçi güncellemesi birleştirildi (`5172a6e`). Sonra 0.3.1 `6ad02d2`, 0.3.2 `a40bc55`, 0.3.3 `c29c7a1`, 0.3.4 `74ad9cb`, 0.3.5 `2522360`, 0.3.7 `527c01b`, 0.3.6 `2911f5d`, 0.3.9 `3177b47`, 0.3.8 `1c91ab5`, 0.3.11 `96a9373`, 0.3.10 `1fd4677`, 0.3.12 `80377cc`.
+- Sıra bağımlılığa göre değişti (günlük → ayarlar, tema → yönlendirme, ortak bileşenler → ayar ekranı); adımların hepsi ayrı commit.
+- `check.ps1` yeşil: birim 210, widget 72, golden 4 (12 görsel), motor kapsamı 142/142. Patrol (emülatör-5554, 36.0): açılış, 5 sekme, koyu tema, arka plana alıp dönme geçti.
+- Teşhis notları:
+  - Flutter 3.50 `SnackBar` eylemliyse varsayılan `persist: true` (4 sn sonra kapanmıyor); `persist: false` verildi.
+  - `ScaffoldMessenger` temanın üstünde; undo servisi tema/l10n için ayrı `rootContextKey` kullanıyor.
+  - testWidgets'ta Drift: kapatmadan önce `pumpWidget(SizedBox)` + `pump(Duration.zero)` şart, yoksa askıda kalır; DB işleri `runAsync` ile.
+  - Test ortamında `initialSettings` ile DB içeriği farklıysa DB akışı onu ezer; golden testi ayarı DB'ye yazar.
+  - `patrol` PATH'te değildi; `...\Pub\Cachein\patrol.bat -d emulator-5554` ile koşuldu.
+- Bilinen sınırlar: derin bağlantı (`taskflow://`) yönlendirme birim/widget testli, gerçek Android intent doğrulaması 1.8 Patrol'ünde; geçici Material kabuk bileşenleri (C6).
 
 ### 2026-12-01 — 0.2 Teknik doğrulama (spike) — TAMAM
 - Önce denetçi kararları: token disiplini (`49c488d`), DNT-1–5 + ENGINES/DATA_MODEL/ROADMAP/BASLANGIC (`72cbf95`).
