@@ -126,7 +126,7 @@ Ref: D §3.10, E §13, K M1–M2, T1
 
 ### 1.5 Tekrar motoru ve rutinler
 Ref: E §2, §7, M §4, D §3.6, §3.8, K 4.3
-- [ ] 1.5.1 Tekrar motoru (E §2) + %100 test
+- [x] 1.5.1 Tekrar motoru (E §2) + %100 test
 - [ ] 1.5.2 `routines`, `routine_steps`, `routine_logs`, `routine_pauses`, `templates` tabloları + repository
 - [ ] 1.5.3 Rutin oluşturma/düzenleme: tür (tekil / zincir / kontrol / spor), kural seçici (tüm tipler), gün dilimi veya kesin saat, süre, proje bağı, devretme, kilitli günde devam, hatırlatma, görsel/ek — 1.3'ten devir: rutin ve rutin adımında Ek bölümü
 - [ ] 1.5.4 Rutinler listesi (tür ve gün dilimine göre), etkin/pasif
