@@ -88,6 +88,10 @@ class TaskRepository {
     LogicalDate? plannedDate,
     String? notes,
     bool repeatable = false,
+    TaskEnergy? energy,
+    int? contextMask,
+    String? targetUnit,
+    double? targetTotal,
   }) async {
     final trimmed = _validTitle(title);
     final siblings = await _query(
@@ -115,11 +119,47 @@ class TaskRepository {
             deadline: Value(deadline?.toIso()),
             plannedDate: Value(plannedDate?.toIso()),
             notes: Value(_blankToNull(notes)),
+            energy: Value(energy?.storageName),
+            contextMask: Value(contextMask == 0 ? null : contextMask),
+            targetUnit: Value(_blankToNull(targetUnit)),
+            targetTotal: Value(targetTotal),
             repeatable: Value(await _mayRepeat(projectId, repeatable)),
           ),
         );
     return (await get(id))!;
   }
+
+  /// Moves the task to the end of [projectId] (`null` = the Inbox). Its
+  /// state stays; a repeatable task that lands outside a pool stops
+  /// repeating (DNT-14). Returns the task as it was, for [restoreMove].
+  Future<Task> moveToProject(String id, String? projectId) async {
+    final before = await _require(id);
+    final siblings = await _query(
+      projectId: projectId,
+      inbox: projectId == null,
+    ).get();
+    await _write(
+      id,
+      TasksCompanion(
+        projectId: Value(projectId),
+        sortKey: Value(
+          keyBetween(siblings.isEmpty ? null : siblings.last.sortKey, null),
+        ),
+        repeatable: Value(await _mayRepeat(projectId, before.repeatable)),
+      ),
+    );
+    return before;
+  }
+
+  /// Puts a task back where [moveToProject] found it.
+  Future<void> restoreMove(Task before) => _write(
+    before.id,
+    TasksCompanion(
+      projectId: Value(before.projectId),
+      sortKey: Value(before.sortKey),
+      repeatable: Value(before.repeatable),
+    ),
+  );
 
   /// Saves the editable fields of [task] (not its status, order, project
   /// or creation time). Throws for a blank title or an unknown id.

@@ -163,9 +163,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsOff => 'Off';
 
   @override
-  String get quickAddComingSoon => 'Quick add arrives in a later step.';
-
-  @override
   String get quickAddTitle => 'Quick add';
 
   @override
@@ -992,4 +989,195 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deviceLocalOnlyHint => 'Not synced; stays on this device only';
+
+  @override
+  String get inboxTitle => 'Inbox';
+
+  @override
+  String inboxChip(int count) {
+    return 'Inbox · $count';
+  }
+
+  @override
+  String get inboxEmptyTitle => 'Inbox is empty';
+
+  @override
+  String get inboxEmptyMessage =>
+      'Add whatever comes to mind with +; move it into a project later.';
+
+  @override
+  String get inboxMove => 'Move to project';
+
+  @override
+  String get inboxMoveTitle => 'Which project?';
+
+  @override
+  String get inboxMoveEmpty => 'Create a project first.';
+
+  @override
+  String inboxMoved(String project) {
+    return 'Moved to $project';
+  }
+
+  @override
+  String get inboxBulkAdd => 'Add many';
+
+  @override
+  String get quickAddFieldLabel => 'What to do?';
+
+  @override
+  String get quickAddFieldHint => 'Task name';
+
+  @override
+  String get quickAddNameRequired => 'Type a name';
+
+  @override
+  String get quickAddDuration => 'Duration';
+
+  @override
+  String get quickAddProject => 'Project';
+
+  @override
+  String get quickAddDate => 'Date';
+
+  @override
+  String get quickAddPriority => 'Priority';
+
+  @override
+  String get quickAddMore => 'More';
+
+  @override
+  String get quickAddBulk => 'Bulk';
+
+  @override
+  String get quickAddAction => 'Add';
+
+  @override
+  String get quickAddProjectTitle => 'Add to where?';
+
+  @override
+  String get quickAddDateTitle => 'When?';
+
+  @override
+  String get quickAddDateToday => 'Today';
+
+  @override
+  String get quickAddPriorityTitle => 'Priority';
+
+  @override
+  String get quickAddPriorityNone => 'None';
+
+  @override
+  String get quickAddAddedInbox => 'Added to Inbox';
+
+  @override
+  String quickAddAddedTo(String project) {
+    return 'Added to $project';
+  }
+
+  @override
+  String get importTitle => 'Add many';
+
+  @override
+  String get importPasteLabel => 'Paste the plan';
+
+  @override
+  String get importPasteHint => '# Project name\n- Task [25dk]\n  - Sub-step';
+
+  @override
+  String get importPasteFromClipboard => 'Paste from clipboard';
+
+  @override
+  String get importCopyPrompt => 'Copy prompt for an AI helper';
+
+  @override
+  String get importPromptCopied => 'Prompt copied';
+
+  @override
+  String get importPrompt =>
+      'Write the work I describe below as a list I can paste into my task planner. See the Turkish text for the exact format.';
+
+  @override
+  String get importTargetLabel => 'Add to where?';
+
+  @override
+  String get importTargetHeadings => 'As written';
+
+  @override
+  String get importTargetInbox => 'Inbox';
+
+  @override
+  String get importPreviewTitle => 'Preview';
+
+  @override
+  String get importPreviewEmpty => 'No tasks in the pasted text yet.';
+
+  @override
+  String importSummary(int projects, int tasks, int steps) {
+    return '$projects projects · $tasks tasks · $steps sub-steps';
+  }
+
+  @override
+  String get importGroupInbox => 'Inbox';
+
+  @override
+  String get importGroupPool => 'Pool';
+
+  @override
+  String get importHeadingsIgnored =>
+      'Headings are not used; everything goes where you chose.';
+
+  @override
+  String importStepCount(int count) {
+    return '$count sub-steps';
+  }
+
+  @override
+  String get importWarningsTitle => 'Attention';
+
+  @override
+  String importWarnBadDate(int line, String text) {
+    return 'Line $line: $text is not a valid date, kept in the text.';
+  }
+
+  @override
+  String importWarnBadDuration(int line, String text) {
+    return 'Line $line: $text is not a valid duration, kept in the text.';
+  }
+
+  @override
+  String importWarnUnknownValue(int line, String text) {
+    return 'Line $line: $text was not recognised, kept in the text.';
+  }
+
+  @override
+  String importWarnDuplicateTag(int line, String text) {
+    return 'Line $line: $text is written twice, kept in the text.';
+  }
+
+  @override
+  String importWarnEmptyTitle(int line) {
+    return 'Line $line: an item without a title was skipped.';
+  }
+
+  @override
+  String importWarnOrphanNote(int line, String text) {
+    return 'Line $line: a note with no task was skipped: $text';
+  }
+
+  @override
+  String importWarnEmptyHeading(int line) {
+    return 'Line $line: a heading without a name was skipped.';
+  }
+
+  @override
+  String get importConfirm => 'Add';
+
+  @override
+  String importDone(int tasks) {
+    return '$tasks tasks added';
+  }
+
+  @override
+  String get projectMenuBulkAdd => 'Add many';
 }

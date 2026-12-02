@@ -311,9 +311,7 @@ void main() {
     });
   });
 
-  testWidgets('the floating + opens the quick-add placeholder sheet', (
-    tester,
-  ) async {
+  testWidgets('the floating + opens the quick-add sheet', (tester) async {
     tester.view
       ..physicalSize = const Size(400, 800)
       ..devicePixelRatio = 1;
@@ -326,9 +324,6 @@ void main() {
     await tester.tap(find.byType(AddFab));
     await tester.pumpAndSettle();
     expect(find.text('Hızlı ekle'), findsOneWidget);
-    expect(
-      find.text('Hızlı ekleme sonraki aşamalarda gelecek.'),
-      findsOneWidget,
-    );
+    expect(find.text('Ne yapılacak?'), findsOneWidget);
   });
 }

@@ -200,10 +200,6 @@
   "@settingsOff": {
     "description": "Value text of a switched-off setting."
   },
-  "quickAddComingSoon": "Hızlı ekleme sonraki aşamalarda gelecek.",
-  "@quickAddComingSoon": {
-    "description": "Placeholder text in the quick-add sheet."
-  },
   "quickAddTitle": "Hızlı ekle",
   "@quickAddTitle": {
     "description": "Title of the quick-add sheet."
@@ -1338,5 +1334,307 @@
   "deviceLocalOnlyHint": "Senkron edilmez; yalnız bu cihazda kalır",
   "@deviceLocalOnlyHint": {
     "description": "Explanation under the switch."
+  },
+  "inboxTitle": "Inbox",
+  "@inboxTitle": {
+    "description": "Name of the Inbox view (tasks without a project)."
+  },
+  "inboxChip": "Inbox · {count}",
+  "@inboxChip": {
+    "description": "Inbox switch chip with the number of open tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxEmptyTitle": "Inbox boş",
+  "@inboxEmptyTitle": {
+    "description": "Empty Inbox title."
+  },
+  "inboxEmptyMessage": "Aklına gelen işi + ile ekle; sonra bir projeye taşırsın.",
+  "@inboxEmptyMessage": {
+    "description": "Empty Inbox hint."
+  },
+  "inboxMove": "Projeye taşı",
+  "@inboxMove": {
+    "description": "Action: move an Inbox task into a project."
+  },
+  "inboxMoveTitle": "Hangi projeye?",
+  "@inboxMoveTitle": {
+    "description": "Title of the project picker for moving tasks."
+  },
+  "inboxMoveEmpty": "Önce bir proje oluştur.",
+  "@inboxMoveEmpty": {
+    "description": "Shown in the picker when no project exists."
+  },
+  "inboxMoved": "{project} projesine taşındı",
+  "@inboxMoved": {
+    "description": "Undo bar after moving a task.",
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxBulkAdd": "Toplu ekle",
+  "@inboxBulkAdd": {
+    "description": "Button in the Inbox: paste many tasks at once."
+  },
+  "quickAddFieldLabel": "Ne yapılacak?",
+  "@quickAddFieldLabel": {
+    "description": "Label of the quick-add title field."
+  },
+  "quickAddFieldHint": "Görev adı yaz",
+  "@quickAddFieldHint": {
+    "description": "Hint of the quick-add title field."
+  },
+  "quickAddNameRequired": "Bir ad yaz",
+  "@quickAddNameRequired": {
+    "description": "Error when the quick-add title is empty."
+  },
+  "quickAddDuration": "Süre",
+  "@quickAddDuration": {
+    "description": "Quick-add chip: duration."
+  },
+  "quickAddProject": "Proje",
+  "@quickAddProject": {
+    "description": "Quick-add chip: target project."
+  },
+  "quickAddDate": "Tarih",
+  "@quickAddDate": {
+    "description": "Quick-add chip: planned day."
+  },
+  "quickAddPriority": "Öncelik",
+  "@quickAddPriority": {
+    "description": "Quick-add chip: priority."
+  },
+  "quickAddMore": "Daha fazla",
+  "@quickAddMore": {
+    "description": "Quick-add chip: add the task and open its page."
+  },
+  "quickAddBulk": "Toplu",
+  "@quickAddBulk": {
+    "description": "Quick-add switch to the bulk paste page."
+  },
+  "quickAddAction": "Ekle",
+  "@quickAddAction": {
+    "description": "Quick-add confirm button."
+  },
+  "quickAddProjectTitle": "Nereye eklensin?",
+  "@quickAddProjectTitle": {
+    "description": "Title of the quick-add project picker."
+  },
+  "quickAddDateTitle": "Ne zaman?",
+  "@quickAddDateTitle": {
+    "description": "Title of the quick-add day picker."
+  },
+  "quickAddDateToday": "Bugün",
+  "@quickAddDateToday": {
+    "description": "Quick-add day choice."
+  },
+  "quickAddPriorityTitle": "Öncelik",
+  "@quickAddPriorityTitle": {
+    "description": "Title of the quick-add priority picker."
+  },
+  "quickAddPriorityNone": "Yok",
+  "@quickAddPriorityNone": {
+    "description": "Quick-add priority choice: none."
+  },
+  "quickAddAddedInbox": "Inbox'a eklendi",
+  "@quickAddAddedInbox": {
+    "description": "Undo bar after a quick add to the Inbox."
+  },
+  "quickAddAddedTo": "{project} projesine eklendi",
+  "@quickAddAddedTo": {
+    "description": "Undo bar after a quick add to a project.",
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "importTitle": "Toplu ekle",
+  "@importTitle": {
+    "description": "Title of the bulk import page."
+  },
+  "importPasteLabel": "Planı yapıştır",
+  "@importPasteLabel": {
+    "description": "Label of the big paste field."
+  },
+  "importPasteHint": "# Proje adı\n- Görev [25dk]\n  - Alt adım",
+  "@importPasteHint": {
+    "description": "Example shown in the empty paste field."
+  },
+  "importPasteFromClipboard": "Panodan yapıştır",
+  "@importPasteFromClipboard": {
+    "description": "Button: paste the clipboard into the field."
+  },
+  "importCopyPrompt": "AI için istem kopyala",
+  "@importCopyPrompt": {
+    "description": "Button: copy the prompt that explains the format."
+  },
+  "importPromptCopied": "İstem kopyalandı",
+  "@importPromptCopied": {
+    "description": "Confirmation after copying the prompt."
+  },
+  "importPrompt": "Aşağıda anlatacağım işi, görev planlayıcıma yapıştırabileceğim bir liste olarak yaz. Yalnızca listeyi ver; açıklama, başlık veya kod bloğu ekleme.\n\nBiçim kuralları:\n- Her satır bir öğedir. Girinti 2 boşluktur.\n- Proje için satırın başına # koy: # Proje adı\n- Vakit kalırsa yapılacak maddelerin listesi (havuz) için başlığın sonuna [havuz] ekle: # Hobiler [havuz]\n- Görev: - Görev başlığı\n- Alt adım: görevin altına 2 boşluk girintili - Alt adım\n- Not: görevin altına 2 boşluk girintili > Not metni\n\nGörev başlığının sonuna, gerekiyorsa köşeli parantezli etiketler ekleyebilirsin:\n- Süre: [25dk] veya [1sa30dk]\n- Öncelik: [!yüksek], [!orta] veya [!düşük]\n- Miktar: [10 sayfa], [3 bölüm] gibi sayı ve birim\n- Son gün: [son:2026-12-20] (yıl-ay-gün)\n- Enerji: [enerji:düşük], [enerji:orta] veya [enerji:yüksek]\n- Bağlam: [bağlam:telefon], [bağlam:bilgisayar], [bağlam:ev] veya [bağlam:dışarı]\n- Tekrar eden havuz maddesi: [tekrar]\n\nHer göreve gerçekçi bir süre tahmini yaz. Görevleri yapılacakları sıraya diz. Alt adımları yalnızca gerçekten gerekliyse ekle.\n\nÖrnek:\n# Tez\n- Kaynakları tara [2sa] [!yüksek]\n  - Makaleleri indir\n  - Özet çıkar\n  > Önce son beş yıla bak\n- Giriş bölümünü yaz [10 sayfa] [son:2026-12-20]\n\nPlanlanacak iş:",
+  "@importPrompt": {
+    "description": "The prompt a person gives to an AI helper; explains the plan format (ENGINES 13)."
+  },
+  "importTargetLabel": "Nereye eklensin?",
+  "@importTargetLabel": {
+    "description": "Caption of the import target chips."
+  },
+  "importTargetHeadings": "Metne göre",
+  "@importTargetHeadings": {
+    "description": "Import target: each heading becomes a project."
+  },
+  "importTargetInbox": "Inbox",
+  "@importTargetInbox": {
+    "description": "Import target: the Inbox."
+  },
+  "importPreviewTitle": "Önizleme",
+  "@importPreviewTitle": {
+    "description": "Heading of the import preview."
+  },
+  "importPreviewEmpty": "Yapıştırdığın metinde henüz görev yok.",
+  "@importPreviewEmpty": {
+    "description": "Preview when nothing was parsed."
+  },
+  "importSummary": "{projects} proje · {tasks} görev · {steps} alt adım",
+  "@importSummary": {
+    "description": "Preview totals.",
+    "placeholders": {
+      "projects": {
+        "type": "int"
+      },
+      "tasks": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "importGroupInbox": "Inbox",
+  "@importGroupInbox": {
+    "description": "Preview group name for tasks without a heading."
+  },
+  "importGroupPool": "Havuz",
+  "@importGroupPool": {
+    "description": "Preview badge of a pool project."
+  },
+  "importHeadingsIgnored": "Başlıklar kullanılmaz; her şey seçtiğin yere eklenir.",
+  "@importHeadingsIgnored": {
+    "description": "Preview note when a fixed target is chosen."
+  },
+  "importStepCount": "{count} alt adım",
+  "@importStepCount": {
+    "description": "Preview chip with the number of sub-steps.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWarningsTitle": "Dikkat",
+  "@importWarningsTitle": {
+    "description": "Heading of the import warnings."
+  },
+  "importWarnBadDate": "Satır {line}: {text} geçerli bir tarih değil, metinde kaldı.",
+  "@importWarnBadDate": {
+    "description": "Import warning.",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "importWarnBadDuration": "Satır {line}: {text} geçerli bir süre değil, metinde kaldı.",
+  "@importWarnBadDuration": {
+    "description": "Import warning.",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "importWarnUnknownValue": "Satır {line}: {text} tanınmadı, metinde kaldı.",
+  "@importWarnUnknownValue": {
+    "description": "Import warning.",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "importWarnDuplicateTag": "Satır {line}: {text} ikinci kez yazılmış, metinde kaldı.",
+  "@importWarnDuplicateTag": {
+    "description": "Import warning.",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "importWarnEmptyTitle": "Satır {line}: başlığı olmayan öğe atlandı.",
+  "@importWarnEmptyTitle": {
+    "description": "Import warning.",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "importWarnOrphanNote": "Satır {line}: bir göreve bağlanamayan not atlandı: {text}",
+  "@importWarnOrphanNote": {
+    "description": "Import warning.",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "importWarnEmptyHeading": "Satır {line}: adı olmayan başlık atlandı.",
+  "@importWarnEmptyHeading": {
+    "description": "Import warning.",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "importConfirm": "Ekle",
+  "@importConfirm": {
+    "description": "Import confirm button."
+  },
+  "importDone": "{tasks} görev eklendi",
+  "@importDone": {
+    "description": "Undo bar after an import.",
+    "placeholders": {
+      "tasks": {
+        "type": "int"
+      }
+    }
+  },
+  "projectMenuBulkAdd": "Toplu ekle",
+  "@projectMenuBulkAdd": {
+    "description": "Project menu: paste many tasks into this project."
   }
 }

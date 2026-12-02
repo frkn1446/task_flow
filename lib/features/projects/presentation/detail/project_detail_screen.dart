@@ -9,6 +9,7 @@ import 'package:task_flow/core/db/ui_state_store.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/inbox/presentation/inbox_view.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_stats.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_edit_list.dart';
@@ -72,6 +73,15 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
             onTap: () {
               Navigator.of(sheet).pop();
               unawaited(context.push(projectEditLocation(widget.projectId)));
+            },
+          ),
+          SheetRow(
+            label: l10n.projectMenuBulkAdd,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              unawaited(
+                context.push(importLocation(projectId: widget.projectId)),
+              );
             },
           ),
           SheetRow(

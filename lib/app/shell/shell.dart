@@ -6,11 +6,12 @@ import 'package:task_flow/app/shell/app_tab.dart';
 import 'package:task_flow/core/platform/device_class.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/inbox/presentation/quick_add_sheet.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Navigation shell (DESIGN §2): the themed tab bar on phones, the side rail
 /// from 600 dp on (tablet and desktop), and the floating "+" on the tabs
-/// that offer quick add (it opens a placeholder sheet for now).
+/// that offer quick add (it opens the quick-add sheet, ROADMAP 1.4.2).
 class AppShell extends StatelessWidget {
   const new({required this.navigationShell, this.onAdd, super.key});
 
@@ -27,17 +28,6 @@ class AppShell extends StatelessWidget {
     );
   }
 
-  /// Stand-in until the real quick-add sheet exists (ROADMAP 1.4).
-  Future<void> _showQuickAddPlaceholder(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return showAppBottomSheet<void>(
-      context,
-      title: l10n.quickAddTitle,
-      builder: (context) =>
-          Text(l10n.quickAddComingSoon, style: context.tokens.typography.meta),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -51,8 +41,7 @@ class AppShell extends StatelessWidget {
 
     final addButton = tab.showsAddButton
         ? AddFab(
-            onPressed:
-                onAdd ?? () => unawaited(_showQuickAddPlaceholder(context)),
+            onPressed: onAdd ?? () => unawaited(showQuickAddSheet(context)),
             label: l10n.addButtonLabel,
           )
         : null;

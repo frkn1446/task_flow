@@ -420,6 +420,83 @@ void main() {
     });
   });
 
+  group('create with the import fields (ROADMAP 1.4)', () {
+    test('energy, contexts and target are stored', () async {
+      final task = await repo.create(
+        title: 'Oku',
+        projectId: projectId,
+        energy: TaskEnergy.low,
+        contextMask: TaskContext.toMask([TaskContext.home, TaskContext.phone]),
+        targetUnit: ' sayfa ',
+        targetTotal: 10,
+      );
+      expect(task.energy, TaskEnergy.low);
+      expect(task.contexts, {TaskContext.home, TaskContext.phone});
+      expect(task.targetUnit, 'sayfa');
+      expect(task.targetTotal, 10);
+      final plain = await repo.create(title: 'Düz', contextMask: 0);
+      expect(plain.energy, isNull);
+      expect(plain.contextMask, isNull);
+      expect(plain.targetUnit, isNull);
+    });
+  });
+
+  group('moveToProject (ROADMAP 1.4.1)', () {
+    test('goes to the end of the project and keeps its state', () async {
+      final other = (await projects.create(name: 'Öteki')).id;
+      await add('Var', inProject: other);
+      final inbox = await repo.create(title: 'Gelen', estimateMin: 20);
+      final before = await repo.moveToProject(inbox.id, other);
+      expect(before.projectId, isNull);
+      expect(await titles(other), ['Var', 'Gelen']);
+      expect(await repo.watchInbox().first, isEmpty);
+      final moved = (await repo.get(inbox.id))!;
+      expect(moved.estimateMin, 20);
+      expect(moved.projectId, other);
+    });
+
+    test('into an empty project, and back to the Inbox', () async {
+      final inbox = await repo.create(title: 'Gelen');
+      await repo.moveToProject(inbox.id, projectId);
+      expect(await titles(), ['Gelen']);
+      await repo.moveToProject(inbox.id, null);
+      expect((await repo.watchInbox().first).map((t) => t.title), ['Gelen']);
+      expect(await titles(), isEmpty);
+    });
+
+    test('restoreMove puts it back where it was', () async {
+      await repo.create(title: 'Önce');
+      final second = await repo.create(title: 'Sonra');
+      final before = await repo.moveToProject(second.id, projectId);
+      await repo.restoreMove(before);
+      final inbox = await repo.watchInbox().first;
+      expect(inbox.map((t) => t.title), ['Önce', 'Sonra']);
+      expect(inbox.last.sortKey, before.sortKey);
+      expect(await titles(), isEmpty);
+    });
+
+    test('a repeatable item stops repeating outside a pool', () async {
+      final pool = (await projects.create(
+        name: 'Hobi',
+        type: ProjectType.pool,
+      )).id;
+      final item = await repo.create(
+        title: 'Gitar',
+        projectId: pool,
+        repeatable: true,
+      );
+      expect(item.repeatable, isTrue);
+      await repo.moveToProject(item.id, projectId);
+      expect((await repo.get(item.id))!.repeatable, isFalse);
+      await repo.moveToProject(item.id, null);
+      expect((await repo.get(item.id))!.repeatable, isFalse);
+    });
+
+    test('an unknown task is an error', () async {
+      expect(() => repo.moveToProject('yok', projectId), throwsStateError);
+    });
+  });
+
   group('flow bridge', () {
     test('a task maps to the engine fact', () async {
       final task = await repo.create(

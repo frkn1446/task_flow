@@ -115,13 +115,13 @@ Ref: M §3 `attachments`, K X7
 
 ### 1.4 Inbox, hızlı ekleme, toplu içe aktarma
 Ref: D §3.10, E §13, K M1–M2, T1
-- [ ] 1.4.1 Inbox listesi (Projeler sekmesinde üçüncü geçiş) + projeye taşıma
-- [ ] 1.4.2 Hızlı ekleme sayfası: tek satır + çipler (süre çipleri, proje, tarih, öncelik, daha fazla); hedef Inbox/proje
-- [ ] 1.4.3 Plan içe aktarma ayrıştırıcısı (E §13) + %100 test
-- [ ] 1.4.4 Toplu yapıştırma ekranı + önizleme + onay; proje içinde "toplu ekle" girişi
-- [ ] 1.4.5 "AI için istem kopyala" butonu (biçimi anlatan Türkçe istem şablonu, ARB'de)
-- [ ] 1.4.6 Testler (widget + golden)
-- [ ] 1.4.7 Havuza toplu ekleme: madde madde liste yapıştır → seçilen havuza öğeler (`# Hobi [havuz]` başlığı da tanınır)
+- [x] 1.4.1 Inbox listesi (Projeler sekmesinde üçüncü geçiş) + projeye taşıma
+- [x] 1.4.2 Hızlı ekleme sayfası: tek satır + çipler (süre çipleri, proje, tarih, öncelik, daha fazla); hedef Inbox/proje
+- [x] 1.4.3 Plan içe aktarma ayrıştırıcısı (E §13) + %100 test
+- [x] 1.4.4 Toplu yapıştırma ekranı + önizleme + onay; proje içinde "toplu ekle" girişi
+- [x] 1.4.5 "AI için istem kopyala" butonu (biçimi anlatan Türkçe istem şablonu, ARB'de)
+- [x] 1.4.6 Testler (widget + golden)
+- [x] 1.4.7 Havuza toplu ekleme: madde madde liste yapıştır → seçilen havuza öğeler (`# Hobi [havuz]` başlığı da tanınır)
 **Kabul:** Bir AI'dan alınmış girintili liste yapıştırılınca proje + görevler + alt adımlar + süreler doğru oluşuyor.
 
 ### 1.5 Tekrar motoru ve rutinler

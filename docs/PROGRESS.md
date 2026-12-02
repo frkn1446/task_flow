@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 1.3 — Ekler **tamam, onaylı (DNT-21)**; DNT-21 düzeltmeleriyle birlikte push edilir
-- **Sıradaki adım:** 1.4.1 (onaydan sonra)
-- **Genel ilerleme:** %26,2 (66/252 adım)
+- **Alt faz:** 1.4 — Inbox, hızlı ekleme, toplu içe aktarma **tamam**, denetçi onayı bekliyor (push edilmedi; 1.3 + DNT-21 push edildi)
+- **Sıradaki adım:** 1.5.1 (onaydan sonra)
+- **Genel ilerleme:** %29 (73/252 adım)
 - **Son güncelleme:** 2026-12-02
 
 ## İzlenecek riskler
@@ -63,6 +63,17 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-02 — 1.4 Inbox, hızlı ekleme, toplu içe aktarma — TAMAM
+- 1.4.1 Projeler sekmesine **Projeler | Inbox** geçişi; Inbox listesi (tamamla, görev sayfası, «Projeye taşı» + Geri al). `TaskRepository.moveToProject/restoreMove`.
+- 1.4.2 Hızlı ekleme sayfası (+): tek satır, Süre/Proje/Tarih/Öncelik/Daha fazla çipleri, Toplu, Ekle + Geri al. Yer tutucu sayfa kalktı.
+- 1.4.3 `lib/core/engines/plan_import/`: ayrıştırıcı (başlık, havuz, görev, alt adım, not, tüm etiketler, uyarılar). Saf Dart, %100 satır kapsamı (motor kapsamı 352/352).
+- 1.4.4 Toplu yapıştırma sayfası `/import`: önizleme, uyarılar, hedef seçimi, tek işlemde kayıt (`PlanImporter`); proje menüsünde «Toplu ekle».
+- 1.4.5 «AI için istem kopyala»: Türkçe istem ARB'de (`importPrompt`), araç adı yok (testli); örnek ayrıştırıcıdan geçer.
+- 1.4.7 Havuza madde madde liste: hedef olarak havuz seçilir; `# Hobi [havuz]` başlığı da tanınır.
+- 1.4.6 Testler: motor 34, importer 6, depo 6, widget (Inbox 9, hızlı ekleme 8, toplu sayfa 15), golden 13 (Inbox, hızlı ekleme, toplu sayfa; Sade açık/koyu/1.5x, Gece koyu).
+- Teşhis notları: (1) `tester.runAsync` ile açık sayfa varken yazma ve `await router.push` testi sonsuza kadar bekletir → `TasksApp.write` ve `unawaited(push)`. (2) `AppButton` Wrap içinde tam genişliğe yayılıyordu (Container+alignment sınırlı genişliği doldurur) → `Center(widthFactor: 1)`; kit golden'ları güncellendi. (3) Donmuş bir `flutter test` süreci `sqlite3.dll`'i kilitleyip sonraki koşuları bozdu; takılan `flutter_tester` öldürülünce düzeldi. (4) Bazı bash heredoc'ları (tırnaklı Türkçe metin) yine bozuldu; dosyalar Write ile yazıldı.
+- DNT-21 düzeltmeleri aynı oturumda 1.3 commit'ine eklenip push edildi (bkz. aşağıdaki kayıt).
 
 ### 2026-12-02 — DNT-21 düzeltmeleri (1.3 onayı + 1.2 görsel denetimi)
 - (a) `tool/src/apk_permissions.dart`: release APK izin beyaz listesi (`allowedPermissions`) + uygulamanın kendi `com.furkan.task_flow.*` izinleri; dışındaki izin (INTERNET, REQUEST_INSTALL_PACKAGES, MANAGE/WRITE_EXTERNAL_STORAGE…) `check.ps1 -Full`'u kırar (birim testli). Release APK izinleri: READ_EXTERNAL_STORAGE (maxSdk 32), READ_MEDIA_IMAGES/VIDEO/AUDIO (dosya/foto seçici eklentilerinden, kapsamlı medya okuma) + uygulamanın dinamik alıcı izni. INTERNET, CAMERA, geniş depolama yok.

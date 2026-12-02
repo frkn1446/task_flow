@@ -151,6 +151,9 @@ Future<void> pumpScreens(
   /// sample data of every cell.
   Future<void> Function(AttachmentRepository attachments, SampleData data)?
   withAttachments,
+
+  /// More data for every cell, written right after the sample data.
+  Future<void> Function(AppDatabase db, Clock clock)? extraSeed,
 }) async {
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -172,6 +175,7 @@ Future<void> pumpScreens(
       AppSettings.themeMode.key: jsonEncode(spec.dark ? 'dark' : 'light'),
     };
     final data = (await tester.runAsync(() => seedSample(db, clock)))!;
+    if (extraSeed != null) await tester.runAsync(() => extraSeed(db, clock));
     final root = Directory.systemTemp.createTempSync('task_flow_shot_');
     addTearDown(() {
       if (root.existsSync()) root.deleteSync(recursive: true);

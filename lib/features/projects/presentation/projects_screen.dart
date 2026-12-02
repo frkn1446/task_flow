@@ -6,6 +6,8 @@ import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/inbox/presentation/inbox_providers.dart';
+import 'package:task_flow/features/inbox/presentation/inbox_view.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_groups.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_detail_screen.dart';
@@ -19,9 +21,13 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 /// Location of the edit page of project [id].
 String projectEditLocation(String id) => '/projects/$id/edit';
 
-/// The Projeler tab (DESIGN §3.8): projects in status groups (Aktif,
-/// Beklemede, Bir gün, Vakit kalırsa pools, a collapsed Arşiv), a way to
-/// create one, and a reorder mode with drag handles.
+/// The views of the Projeler tab (DESIGN §3.8). Rutinler joins them in 1.5.
+enum _Section { projects, inbox }
+
+/// The Projeler tab (DESIGN §3.8): a switch between Projeler and Inbox;
+/// projects in status groups (Aktif, Beklemede, Bir gün, Vakit kalırsa
+/// pools, a collapsed Arşiv), a way to create one, and a reorder mode with
+/// drag handles.
 class ProjectsScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -30,6 +36,7 @@ class ProjectsScreen extends ConsumerStatefulWidget {
 }
 
 class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
+  _Section _section = _Section.projects;
   bool _reordering = false;
   bool _archiveOpen = false;
 
@@ -66,6 +73,8 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     final l10n = AppLocalizations.of(context);
     final projects = ref.watch(projectsProvider).value;
     final today = ref.watch(todayProvider);
+    final inboxCount = ref.watch(inboxOpenCountProvider);
+    final inbox = _section == _Section.inbox;
 
     return SafeArea(
       bottom: false,
@@ -87,7 +96,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                     style: tokens.typography.display,
                   ),
                 ),
-                if (projects != null && projects.length > 1) ...[
+                if (!inbox && projects != null && projects.length > 1) ...[
                   AppButton(
                     label: _reordering
                         ? l10n.projectsSortDone
@@ -98,17 +107,45 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   ),
                   SizedBox(width: tokens.space.xs),
                 ],
-                AppButton(
-                  label: l10n.projectsNew,
-                  small: true,
-                  icon: AppIcons.add,
-                  onPressed: () => showProjectCreateSheet(context),
+                if (!inbox)
+                  AppButton(
+                    label: l10n.projectsNew,
+                    small: true,
+                    icon: AppIcons.add,
+                    onPressed: () => showProjectCreateSheet(context),
+                  ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              tokens.space.pageGutter,
+              0,
+              tokens.space.pageGutter,
+              tokens.space.xs,
+            ),
+            child: Wrap(
+              spacing: tokens.space.xs,
+              children: [
+                AppChip(
+                  l10n.tabProjects,
+                  accent: !inbox,
+                  onTap: () => setState(() => _section = _Section.projects),
+                ),
+                AppChip(
+                  inboxCount == 0
+                      ? l10n.inboxTitle
+                      : l10n.inboxChip(inboxCount),
+                  accent: inbox,
+                  onTap: () => setState(() => _section = _Section.inbox),
                 ),
               ],
             ),
           ),
           Expanded(
-            child: projects == null
+            child: inbox
+                ? const InboxView()
+                : projects == null
                 ? const SizedBox.shrink()
                 : projects.isEmpty
                 ? EmptyState(

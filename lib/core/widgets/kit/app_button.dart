@@ -108,8 +108,9 @@ class AppButton extends StatelessWidget {
                   width: tokens.borders.hairline,
                 ),
         ),
-        alignment: Alignment.center,
-        child: content,
+        // Centred, but only as wide as its content unless it expands: a
+        // Container with an alignment would fill any bounded width (a Wrap).
+        child: Center(widthFactor: expand ? null : 1, child: content),
       ),
     );
     return Tappable(

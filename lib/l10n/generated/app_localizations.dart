@@ -398,12 +398,6 @@ abstract class AppLocalizations {
   /// **'Kapalı'**
   String get settingsOff;
 
-  /// Placeholder text in the quick-add sheet.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hızlı ekleme sonraki aşamalarda gelecek.'**
-  String get quickAddComingSoon;
-
   /// Title of the quick-add sheet.
   ///
   /// In tr, this message translates to:
@@ -1879,6 +1873,330 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Senkron edilmez; yalnız bu cihazda kalır'**
   String get deviceLocalOnlyHint;
+
+  /// Name of the Inbox view (tasks without a project).
+  ///
+  /// In tr, this message translates to:
+  /// **'Inbox'**
+  String get inboxTitle;
+
+  /// Inbox switch chip with the number of open tasks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Inbox · {count}'**
+  String inboxChip(int count);
+
+  /// Empty Inbox title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Inbox boş'**
+  String get inboxEmptyTitle;
+
+  /// Empty Inbox hint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aklına gelen işi + ile ekle; sonra bir projeye taşırsın.'**
+  String get inboxEmptyMessage;
+
+  /// Action: move an Inbox task into a project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projeye taşı'**
+  String get inboxMove;
+
+  /// Title of the project picker for moving tasks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi projeye?'**
+  String get inboxMoveTitle;
+
+  /// Shown in the picker when no project exists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce bir proje oluştur.'**
+  String get inboxMoveEmpty;
+
+  /// Undo bar after moving a task.
+  ///
+  /// In tr, this message translates to:
+  /// **'{project} projesine taşındı'**
+  String inboxMoved(String project);
+
+  /// Button in the Inbox: paste many tasks at once.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplu ekle'**
+  String get inboxBulkAdd;
+
+  /// Label of the quick-add title field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne yapılacak?'**
+  String get quickAddFieldLabel;
+
+  /// Hint of the quick-add title field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev adı yaz'**
+  String get quickAddFieldHint;
+
+  /// Error when the quick-add title is empty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ad yaz'**
+  String get quickAddNameRequired;
+
+  /// Quick-add chip: duration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get quickAddDuration;
+
+  /// Quick-add chip: target project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje'**
+  String get quickAddProject;
+
+  /// Quick-add chip: planned day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih'**
+  String get quickAddDate;
+
+  /// Quick-add chip: priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelik'**
+  String get quickAddPriority;
+
+  /// Quick-add chip: add the task and open its page.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha fazla'**
+  String get quickAddMore;
+
+  /// Quick-add switch to the bulk paste page.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplu'**
+  String get quickAddBulk;
+
+  /// Quick-add confirm button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get quickAddAction;
+
+  /// Title of the quick-add project picker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nereye eklensin?'**
+  String get quickAddProjectTitle;
+
+  /// Title of the quick-add day picker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zaman?'**
+  String get quickAddDateTitle;
+
+  /// Quick-add day choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get quickAddDateToday;
+
+  /// Title of the quick-add priority picker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelik'**
+  String get quickAddPriorityTitle;
+
+  /// Quick-add priority choice: none.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get quickAddPriorityNone;
+
+  /// Undo bar after a quick add to the Inbox.
+  ///
+  /// In tr, this message translates to:
+  /// **'Inbox\'a eklendi'**
+  String get quickAddAddedInbox;
+
+  /// Undo bar after a quick add to a project.
+  ///
+  /// In tr, this message translates to:
+  /// **'{project} projesine eklendi'**
+  String quickAddAddedTo(String project);
+
+  /// Title of the bulk import page.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplu ekle'**
+  String get importTitle;
+
+  /// Label of the big paste field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planı yapıştır'**
+  String get importPasteLabel;
+
+  /// Example shown in the empty paste field.
+  ///
+  /// In tr, this message translates to:
+  /// **'# Proje adı\n- Görev [25dk]\n  - Alt adım'**
+  String get importPasteHint;
+
+  /// Button: paste the clipboard into the field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Panodan yapıştır'**
+  String get importPasteFromClipboard;
+
+  /// Button: copy the prompt that explains the format.
+  ///
+  /// In tr, this message translates to:
+  /// **'AI için istem kopyala'**
+  String get importCopyPrompt;
+
+  /// Confirmation after copying the prompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstem kopyalandı'**
+  String get importPromptCopied;
+
+  /// The prompt a person gives to an AI helper; explains the plan format (ENGINES 13).
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşağıda anlatacağım işi, görev planlayıcıma yapıştırabileceğim bir liste olarak yaz. Yalnızca listeyi ver; açıklama, başlık veya kod bloğu ekleme.\n\nBiçim kuralları:\n- Her satır bir öğedir. Girinti 2 boşluktur.\n- Proje için satırın başına # koy: # Proje adı\n- Vakit kalırsa yapılacak maddelerin listesi (havuz) için başlığın sonuna [havuz] ekle: # Hobiler [havuz]\n- Görev: - Görev başlığı\n- Alt adım: görevin altına 2 boşluk girintili - Alt adım\n- Not: görevin altına 2 boşluk girintili > Not metni\n\nGörev başlığının sonuna, gerekiyorsa köşeli parantezli etiketler ekleyebilirsin:\n- Süre: [25dk] veya [1sa30dk]\n- Öncelik: [!yüksek], [!orta] veya [!düşük]\n- Miktar: [10 sayfa], [3 bölüm] gibi sayı ve birim\n- Son gün: [son:2026-12-20] (yıl-ay-gün)\n- Enerji: [enerji:düşük], [enerji:orta] veya [enerji:yüksek]\n- Bağlam: [bağlam:telefon], [bağlam:bilgisayar], [bağlam:ev] veya [bağlam:dışarı]\n- Tekrar eden havuz maddesi: [tekrar]\n\nHer göreve gerçekçi bir süre tahmini yaz. Görevleri yapılacakları sıraya diz. Alt adımları yalnızca gerçekten gerekliyse ekle.\n\nÖrnek:\n# Tez\n- Kaynakları tara [2sa] [!yüksek]\n  - Makaleleri indir\n  - Özet çıkar\n  > Önce son beş yıla bak\n- Giriş bölümünü yaz [10 sayfa] [son:2026-12-20]\n\nPlanlanacak iş:'**
+  String get importPrompt;
+
+  /// Caption of the import target chips.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nereye eklensin?'**
+  String get importTargetLabel;
+
+  /// Import target: each heading becomes a project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metne göre'**
+  String get importTargetHeadings;
+
+  /// Import target: the Inbox.
+  ///
+  /// In tr, this message translates to:
+  /// **'Inbox'**
+  String get importTargetInbox;
+
+  /// Heading of the import preview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önizleme'**
+  String get importPreviewTitle;
+
+  /// Preview when nothing was parsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapıştırdığın metinde henüz görev yok.'**
+  String get importPreviewEmpty;
+
+  /// Preview totals.
+  ///
+  /// In tr, this message translates to:
+  /// **'{projects} proje · {tasks} görev · {steps} alt adım'**
+  String importSummary(int projects, int tasks, int steps);
+
+  /// Preview group name for tasks without a heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Inbox'**
+  String get importGroupInbox;
+
+  /// Preview badge of a pool project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Havuz'**
+  String get importGroupPool;
+
+  /// Preview note when a fixed target is chosen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlıklar kullanılmaz; her şey seçtiğin yere eklenir.'**
+  String get importHeadingsIgnored;
+
+  /// Preview chip with the number of sub-steps.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} alt adım'**
+  String importStepCount(int count);
+
+  /// Heading of the import warnings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dikkat'**
+  String get importWarningsTitle;
+
+  /// Import warning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {line}: {text} geçerli bir tarih değil, metinde kaldı.'**
+  String importWarnBadDate(int line, String text);
+
+  /// Import warning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {line}: {text} geçerli bir süre değil, metinde kaldı.'**
+  String importWarnBadDuration(int line, String text);
+
+  /// Import warning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {line}: {text} tanınmadı, metinde kaldı.'**
+  String importWarnUnknownValue(int line, String text);
+
+  /// Import warning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {line}: {text} ikinci kez yazılmış, metinde kaldı.'**
+  String importWarnDuplicateTag(int line, String text);
+
+  /// Import warning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {line}: başlığı olmayan öğe atlandı.'**
+  String importWarnEmptyTitle(int line);
+
+  /// Import warning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {line}: bir göreve bağlanamayan not atlandı: {text}'**
+  String importWarnOrphanNote(int line, String text);
+
+  /// Import warning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {line}: adı olmayan başlık atlandı.'**
+  String importWarnEmptyHeading(int line);
+
+  /// Import confirm button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get importConfirm;
+
+  /// Undo bar after an import.
+  ///
+  /// In tr, this message translates to:
+  /// **'{tasks} görev eklendi'**
+  String importDone(int tasks);
+
+  /// Project menu: paste many tasks into this project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplu ekle'**
+  String get projectMenuBulkAdd;
 }
 
 class _AppLocalizationsDelegate

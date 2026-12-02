@@ -162,9 +162,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsOff => 'Kapalı';
 
   @override
-  String get quickAddComingSoon => 'Hızlı ekleme sonraki aşamalarda gelecek.';
-
-  @override
   String get quickAddTitle => 'Hızlı ekle';
 
   @override
@@ -989,4 +986,195 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deviceLocalOnlyHint => 'Senkron edilmez; yalnız bu cihazda kalır';
+
+  @override
+  String get inboxTitle => 'Inbox';
+
+  @override
+  String inboxChip(int count) {
+    return 'Inbox · $count';
+  }
+
+  @override
+  String get inboxEmptyTitle => 'Inbox boş';
+
+  @override
+  String get inboxEmptyMessage =>
+      'Aklına gelen işi + ile ekle; sonra bir projeye taşırsın.';
+
+  @override
+  String get inboxMove => 'Projeye taşı';
+
+  @override
+  String get inboxMoveTitle => 'Hangi projeye?';
+
+  @override
+  String get inboxMoveEmpty => 'Önce bir proje oluştur.';
+
+  @override
+  String inboxMoved(String project) {
+    return '$project projesine taşındı';
+  }
+
+  @override
+  String get inboxBulkAdd => 'Toplu ekle';
+
+  @override
+  String get quickAddFieldLabel => 'Ne yapılacak?';
+
+  @override
+  String get quickAddFieldHint => 'Görev adı yaz';
+
+  @override
+  String get quickAddNameRequired => 'Bir ad yaz';
+
+  @override
+  String get quickAddDuration => 'Süre';
+
+  @override
+  String get quickAddProject => 'Proje';
+
+  @override
+  String get quickAddDate => 'Tarih';
+
+  @override
+  String get quickAddPriority => 'Öncelik';
+
+  @override
+  String get quickAddMore => 'Daha fazla';
+
+  @override
+  String get quickAddBulk => 'Toplu';
+
+  @override
+  String get quickAddAction => 'Ekle';
+
+  @override
+  String get quickAddProjectTitle => 'Nereye eklensin?';
+
+  @override
+  String get quickAddDateTitle => 'Ne zaman?';
+
+  @override
+  String get quickAddDateToday => 'Bugün';
+
+  @override
+  String get quickAddPriorityTitle => 'Öncelik';
+
+  @override
+  String get quickAddPriorityNone => 'Yok';
+
+  @override
+  String get quickAddAddedInbox => 'Inbox\'a eklendi';
+
+  @override
+  String quickAddAddedTo(String project) {
+    return '$project projesine eklendi';
+  }
+
+  @override
+  String get importTitle => 'Toplu ekle';
+
+  @override
+  String get importPasteLabel => 'Planı yapıştır';
+
+  @override
+  String get importPasteHint => '# Proje adı\n- Görev [25dk]\n  - Alt adım';
+
+  @override
+  String get importPasteFromClipboard => 'Panodan yapıştır';
+
+  @override
+  String get importCopyPrompt => 'AI için istem kopyala';
+
+  @override
+  String get importPromptCopied => 'İstem kopyalandı';
+
+  @override
+  String get importPrompt =>
+      'Aşağıda anlatacağım işi, görev planlayıcıma yapıştırabileceğim bir liste olarak yaz. Yalnızca listeyi ver; açıklama, başlık veya kod bloğu ekleme.\n\nBiçim kuralları:\n- Her satır bir öğedir. Girinti 2 boşluktur.\n- Proje için satırın başına # koy: # Proje adı\n- Vakit kalırsa yapılacak maddelerin listesi (havuz) için başlığın sonuna [havuz] ekle: # Hobiler [havuz]\n- Görev: - Görev başlığı\n- Alt adım: görevin altına 2 boşluk girintili - Alt adım\n- Not: görevin altına 2 boşluk girintili > Not metni\n\nGörev başlığının sonuna, gerekiyorsa köşeli parantezli etiketler ekleyebilirsin:\n- Süre: [25dk] veya [1sa30dk]\n- Öncelik: [!yüksek], [!orta] veya [!düşük]\n- Miktar: [10 sayfa], [3 bölüm] gibi sayı ve birim\n- Son gün: [son:2026-12-20] (yıl-ay-gün)\n- Enerji: [enerji:düşük], [enerji:orta] veya [enerji:yüksek]\n- Bağlam: [bağlam:telefon], [bağlam:bilgisayar], [bağlam:ev] veya [bağlam:dışarı]\n- Tekrar eden havuz maddesi: [tekrar]\n\nHer göreve gerçekçi bir süre tahmini yaz. Görevleri yapılacakları sıraya diz. Alt adımları yalnızca gerçekten gerekliyse ekle.\n\nÖrnek:\n# Tez\n- Kaynakları tara [2sa] [!yüksek]\n  - Makaleleri indir\n  - Özet çıkar\n  > Önce son beş yıla bak\n- Giriş bölümünü yaz [10 sayfa] [son:2026-12-20]\n\nPlanlanacak iş:';
+
+  @override
+  String get importTargetLabel => 'Nereye eklensin?';
+
+  @override
+  String get importTargetHeadings => 'Metne göre';
+
+  @override
+  String get importTargetInbox => 'Inbox';
+
+  @override
+  String get importPreviewTitle => 'Önizleme';
+
+  @override
+  String get importPreviewEmpty => 'Yapıştırdığın metinde henüz görev yok.';
+
+  @override
+  String importSummary(int projects, int tasks, int steps) {
+    return '$projects proje · $tasks görev · $steps alt adım';
+  }
+
+  @override
+  String get importGroupInbox => 'Inbox';
+
+  @override
+  String get importGroupPool => 'Havuz';
+
+  @override
+  String get importHeadingsIgnored =>
+      'Başlıklar kullanılmaz; her şey seçtiğin yere eklenir.';
+
+  @override
+  String importStepCount(int count) {
+    return '$count alt adım';
+  }
+
+  @override
+  String get importWarningsTitle => 'Dikkat';
+
+  @override
+  String importWarnBadDate(int line, String text) {
+    return 'Satır $line: $text geçerli bir tarih değil, metinde kaldı.';
+  }
+
+  @override
+  String importWarnBadDuration(int line, String text) {
+    return 'Satır $line: $text geçerli bir süre değil, metinde kaldı.';
+  }
+
+  @override
+  String importWarnUnknownValue(int line, String text) {
+    return 'Satır $line: $text tanınmadı, metinde kaldı.';
+  }
+
+  @override
+  String importWarnDuplicateTag(int line, String text) {
+    return 'Satır $line: $text ikinci kez yazılmış, metinde kaldı.';
+  }
+
+  @override
+  String importWarnEmptyTitle(int line) {
+    return 'Satır $line: başlığı olmayan öğe atlandı.';
+  }
+
+  @override
+  String importWarnOrphanNote(int line, String text) {
+    return 'Satır $line: bir göreve bağlanamayan not atlandı: $text';
+  }
+
+  @override
+  String importWarnEmptyHeading(int line) {
+    return 'Satır $line: adı olmayan başlık atlandı.';
+  }
+
+  @override
+  String get importConfirm => 'Ekle';
+
+  @override
+  String importDone(int tasks) {
+    return '$tasks görev eklendi';
+  }
+
+  @override
+  String get projectMenuBulkAdd => 'Toplu ekle';
 }
