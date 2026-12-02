@@ -66,8 +66,11 @@ void main() {
 
     expect($(taskName), findsOneWidget);
 
-    // Ticking the task closes it too.
-    await $.tester.tap(find.bySemanticsLabel(taskName));
+    // Ticking the task closes it too. The task sits in an animated list, where
+    // the label matches the list item first and the check button last: tap
+    // the check button (an ambiguous finder makes tap() throw, and any failed
+    // expect() makes the Patrol run look like a hang).
+    await $.tester.tap(find.bySemanticsLabel(taskName).last);
     await $.pumpAndSettle();
     final stored = await container.read(taskRepositoryProvider).get(task.id);
     expect(stored?.isDone, isTrue);

@@ -4,10 +4,13 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 1.7 — Bugün ekranı **KISMEN**: kod, motorlar, testler ve görsel denetim görüntüleri tamam; `check.ps1 -Full` yeşil; **Bugün Patrol testi geçmedi** (aşağıdaki rapor). Push edilmedi (DNT-24: ilgili Patrol yeşil değil). 1.6 push edildi.
-- **Sıradaki adım:** 1.7 Patrol takılmasının teşhisi; sonra görsel denetim onayı (1.7.9) ve 1.8
+- **Alt faz:** 1.7 — Bugün ekranı **TAMAM**: `check.ps1 -Full` yeşil; Patrol 8/8 yeşil (today_test dahil); push edildi (DNT-25). Denetçi onayı (1.7.9 görselleri, C20) bekleniyor.
+- **Sıradaki adım:** denetçi onayından sonra 1.8 (zamanlayıcı)
 - **Genel ilerleme:** %39,3 (99/252 adım)
-- **Son güncelleme:** 2026-12-02
+- **Son güncelleme:** 2026-12-03
+
+### 1.7 Patrol teşhisi (2026-12-03)
+- Belirti: `today_test` «Gerek yok»tan sonra zaman aşımı. Ölçüm (logcat, `logs/diag-logcat.log`): `transientCallbackCount=0`, `hasScheduledFrame=false`; sonsuz/tekrarlayan animasyon yok. Kök neden: testin görev dokunuşu `find.bySemanticsLabel(taskName)` animasyonlu listede iki widget'a (liste öğesi + onay düğmesi) eşleşti; `tap()` istisna fırlattı, düzeltilince de ilk dokunuş satır ortasına gitti ve `isDone` iddiası düştü. Bu Patrol düzeninde başarısız her `expect`/istisna `flutter_test` işleyici hatasına dönüp koşuyu zaman aşımı gibi gösteriyor. Düzeltme: `.last` (onay düğmesi). Üretim kodu değişmedi.
 
 ## İzlenecek riskler
 - KGP uygulayan paketler (patrol, home_widget, flutter_image_compress_common): sürüm yükseltmelerinde izlenir (DNT-10).

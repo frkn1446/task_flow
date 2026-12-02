@@ -4,7 +4,7 @@
 
 **task_flow** is a personal planner that tracks projects step by step, brings your daily routines in front of you automatically, tells you "do this now" when you have a free moment, and measures time and progress.
 
-> Status: early development (Phase 0 – foundation). Android (phone + tablet) first, then Windows, later sync and web. No iOS/macOS.
+> Status: early development (Phase 1 – core). Android (phone + tablet) first, then Windows, later sync and web. No iOS/macOS.
 
 ### Features (planned)
 - Sequential and parallel projects with step-by-step tracking
@@ -37,7 +37,7 @@ MIT — see [LICENSE](LICENSE).
 
 **task_flow**, projeleri adım adım takip eden, rutinleri her gün otomatik önüne getiren, boş anında "şimdi şunu yap" diyen ve zamanı ile ilerlemeyi ölçen kişisel bir planlayıcıdır.
 
-> Durum: erken geliştirme (Faz 0 – temel). Önce Android (telefon + tablet), sonra Windows, ardından senkron ve web. iOS/macOS yok.
+> Durum: erken geliştirme (Faz 1 – çekirdek). Önce Android (telefon + tablet), sonra Windows, ardından senkron ve web. iOS/macOS yok.
 
 ### Özellikler (planlanan)
 - Sıralı ve paralel projeler, adım adım takip
