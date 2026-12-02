@@ -16,15 +16,17 @@ import 'package:task_flow/features/projects/presentation/project_create_sheet.da
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/projects/presentation/project_stats_provider.dart';
+import 'package:task_flow/features/routines/presentation/list/routines_view.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the edit page of project [id].
 String projectEditLocation(String id) => '/projects/$id/edit';
 
-/// The views of the Projeler tab (DESIGN §3.8). Rutinler joins them in 1.5.
-enum _Section { projects, inbox }
+/// The views of the Projeler tab (DESIGN §3.8).
+enum _Section { projects, routines, inbox }
 
-/// The Projeler tab (DESIGN §3.8): a switch between Projeler and Inbox;
+/// The Projeler tab (DESIGN §3.8): a switch between Projeler, Rutinler and
+/// Inbox;
 /// projects in status groups (Aktif, Beklemede, Bir gün, Vakit kalırsa
 /// pools, a collapsed Arşiv), a way to create one, and a reorder mode with
 /// drag handles.
@@ -75,6 +77,8 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     final today = ref.watch(todayProvider);
     final inboxCount = ref.watch(inboxOpenCountProvider);
     final inbox = _section == _Section.inbox;
+    final routines = _section == _Section.routines;
+    final onProjects = _section == _Section.projects;
 
     return SafeArea(
       bottom: false,
@@ -96,7 +100,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                     style: tokens.typography.display,
                   ),
                 ),
-                if (!inbox && projects != null && projects.length > 1) ...[
+                if (onProjects && projects != null && projects.length > 1) ...[
                   AppButton(
                     label: _reordering
                         ? l10n.projectsSortDone
@@ -107,7 +111,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   ),
                   SizedBox(width: tokens.space.xs),
                 ],
-                if (!inbox)
+                if (onProjects)
                   AppButton(
                     label: l10n.projectsNew,
                     small: true,
@@ -129,8 +133,13 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               children: [
                 AppChip(
                   l10n.tabProjects,
-                  accent: !inbox,
+                  accent: onProjects,
                   onTap: () => setState(() => _section = _Section.projects),
+                ),
+                AppChip(
+                  l10n.tabRoutines,
+                  accent: routines,
+                  onTap: () => setState(() => _section = _Section.routines),
                 ),
                 AppChip(
                   inboxCount == 0
@@ -145,6 +154,8 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
           Expanded(
             child: inbox
                 ? const InboxView()
+                : routines
+                ? const RoutinesView()
                 : projects == null
                 ? const SizedBox.shrink()
                 : projects.isEmpty

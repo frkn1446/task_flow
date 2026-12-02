@@ -17,6 +17,9 @@ import 'package:task_flow/features/projects/presentation/detail/project_task_lis
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
+import 'package:task_flow/features/routines/presentation/project/project_routines_strip.dart';
+import 'package:task_flow/features/routines/presentation/routine_create_sheet.dart';
+import 'package:task_flow/features/routines/presentation/templates/project_template_actions.dart';
 import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
@@ -82,6 +85,22 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
               unawaited(
                 context.push(importLocation(projectId: widget.projectId)),
               );
+            },
+          ),
+          SheetRow(
+            label: l10n.projectRoutinesAdd,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              unawaited(
+                showRoutineCreateSheet(context, projectId: widget.projectId),
+              );
+            },
+          ),
+          SheetRow(
+            label: l10n.projectMenuSaveTemplate,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              unawaited(saveProjectAsTemplate(context, ref, widget.projectId));
             },
           ),
           SheetRow(
@@ -195,6 +214,8 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
               _FactsLine(
                 facts: [?flowLine, ...l10n.projectFacts(value, today)],
               ),
+            if (value != null && !_editing)
+              ProjectRoutinesStrip(projectId: value.id),
             Expanded(child: body),
           ],
         ),

@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 1.4 — Inbox, hızlı ekleme, toplu içe aktarma **tamam**, denetçi onayı bekliyor (push edilmedi; 1.3 + DNT-21 push edildi)
-- **Sıradaki adım:** 1.5.1 (onaydan sonra)
-- **Genel ilerleme:** %29 (73/252 adım)
+- **Alt faz:** 1.5 — Tekrar motoru ve rutinler **tamam**, denetçi onayı bekliyor (push edilmedi; 1.4 + DNT-22 push edildi)
+- **Sıradaki adım:** 1.6.1 (onaydan sonra)
+- **Genel ilerleme:** %34 (86/252 adım)
 - **Son güncelleme:** 2026-12-02
 
 ## İzlenecek riskler
@@ -63,6 +63,23 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-02 — 1.5 Tekrar motoru ve rutinler — TAMAM
+- DNT-22 uygulandı (aynı oturum, push edildi): medya izinleri manifestten atıldı, beyaz liste boş; gerçek sistem fotoğraf seçicisi ve SAF Patrol ile sürüldü (`integration_test/system_picker_test.dart`, `tool/picker_fixtures.ps1`); başlık dairesi hizası + regresyon testi; `tool/patrol.ps1` derleme hatasında artık 0 dönmüyor.
+- 1.5.1 `lib/core/engines/recurrence/`: kural modeli + JSON, `isScheduled`, `isDue` (duraklatma, kilit, `times_per_week`, devir), `nextOccurrences`.
+- 1.5.2 Şema v5 (5 tablo) + migration testi + 4 repository + `RoutinePauseService` (geriye dönük duraklatma `missed`'leri nötrler).
+- 1.5.3 Rutin oluşturma sayfası + düzenleme sayfası (tür, her tip kural, tarihler, gün dilimi/kesin saat, süre, öncelik, proje, davranış anahtarları, **Ek** bölümü rutinde ve her adımda — 1.3 devri), adım listesi + adım sayfası, silme + Geri al.
+- 1.5.4 Rutinler görünümü (Projeler | Rutinler | Inbox), gün dilimi bölümleri, tür filtresi, durum satırı.
+- 1.5.5 Yürütücü (`/routines/:id/run`): geri sayım, Tamam/Atla/Süre değiştir/Adım ekle, otomatik geçiş, kaldığı yerden devam.
+- 1.5.6 Kontrol maddesi: Yaptım / Gerek yok (aynı etki, farklı kayıt), Geri al.
+- 1.5.7 Duraklatma sayfası + şerit.
+- 1.5.8 `lib/core/engines/streak/` (seri + tamamlanma oranı) ve rozet; ayarlar `routines.allowedMisses`, `routines.defaultAdvance`.
+- 1.5.9 5 hazır şablon + rutin/proje «şablon olarak kaydet»; proje şablonu «Yeni proje»de kullanılır.
+- 1.5.10 Proje sayfasında «Tekrarlı işler», proje menüsünde «Tekrarlı iş ekle».
+- 1.5.11 Testler: motorlar (tekrar + seri) %100 satır kapsamı (543/543); depo/servis/yük, liste, düzenleme, duraklatma/şablon/proje, yürütücü widget testleri; golden: liste ve yürütücü × 5 tema açık/koyu + Sade 1.5x; 5 genel ekran görüntüsü (`docs/screenshots/1.5/genel_*.png`). Toplam: birim 596 · widget 424 · golden 116. Patrol: `integration_test/routines_test.dart` yazıldı ama **koşulamadı** (aşağıdaki not).
+- Teşhis notları: (1) Açık sayfada canlı sorgu varken yazma bekler (bkz. 1.4 notu): testlerde tohumlama `/today` açıkken ya da sayfa açılmadan yapılır. (2) Şablon sayfasında «Sil» çipine sahte dokunuş (`tester.tap`) iletiyi tetiklemedi, doğrudan `onTap` çağrıldığında çalıştı; `HitTest` çipi gösteriyor, nedeni bulunamadı (riskler). (3) Geri sayım zamanı animasyon süresince ilerler; testler saniye aralığına izin verir. (4) Test yazı tipinde emoji yok: örnek veride emoji kullanılmadı.
+- Patrol notu: `routines_test.dart` ilk koşuda test gövdesi başlamadan takıldı (ekranda Bugün, ilk `$` eylemi yok), sonraki koşularda 0 test / derleme 12 dk zaman aşımı; aynı cihazda `system_picker_test` bu oturumda sorunsuz derlenip geçmişti. Neden teşhis edilemedi (Gradle/emülatör durumu veya testin ilk yazma çağrısı şüpheli). Test doğrulanmış sayılmaz.
+- Yeni paket: yok.
 
 ### 2026-12-02 — 1.4 Inbox, hızlı ekleme, toplu içe aktarma — TAMAM
 - 1.4.1 Projeler sekmesine **Projeler | Inbox** geçişi; Inbox listesi (tamamla, görev sayfası, «Projeye taşı» + Geri al). `TaskRepository.moveToProject/restoreMove`.

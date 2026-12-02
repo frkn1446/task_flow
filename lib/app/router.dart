@@ -9,6 +9,8 @@ import 'package:task_flow/features/import/presentation/bulk_import_screen.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_detail_screen.dart';
 import 'package:task_flow/features/projects/presentation/project_edit_screen.dart';
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
+import 'package:task_flow/features/routines/presentation/form/routine_edit_screen.dart';
+import 'package:task_flow/features/routines/presentation/run/routine_run_screen.dart';
 import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
@@ -83,6 +85,16 @@ GoRouter buildRouter({
         path: '/projects/:id/edit',
         builder: (context, state) =>
             ProjectEditScreen(projectId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/routines/:id/run',
+        builder: (context, state) =>
+            RoutineRunScreen(routineId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/routines/:id',
+        builder: (context, state) =>
+            RoutineEditScreen(routineId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/import',

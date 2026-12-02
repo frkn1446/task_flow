@@ -166,6 +166,59 @@ final class RoutinePauseRepositoryProvider
 String _$routinePauseRepositoryHash() =>
     r'd0db3aacbd1f7e078b91ace5cb4b9c50d3dcd470';
 
+/// Pauses routines and neutralises the days it covers.
+
+@ProviderFor(routinePauseService)
+final routinePauseServiceProvider = RoutinePauseServiceProvider._();
+
+/// Pauses routines and neutralises the days it covers.
+
+final class RoutinePauseServiceProvider
+    extends
+        $FunctionalProvider<
+          RoutinePauseService,
+          RoutinePauseService,
+          RoutinePauseService
+        >
+    with $Provider<RoutinePauseService> {
+  /// Pauses routines and neutralises the days it covers.
+  RoutinePauseServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'routinePauseServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$routinePauseServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<RoutinePauseService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  RoutinePauseService create(Ref ref) {
+    return routinePauseService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RoutinePauseService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RoutinePauseService>(value),
+    );
+  }
+}
+
+String _$routinePauseServiceHash() =>
+    r'c8e94e3ef438a7ff280fbe179bf4d05a2a7ca353';
+
 /// The user's own templates.
 
 @ProviderFor(templateRepository)

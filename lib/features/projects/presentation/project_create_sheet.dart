@@ -6,6 +6,9 @@ import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/features/routines/domain/routine_template.dart';
+import 'package:task_flow/features/routines/presentation/routine_providers.dart';
+import 'package:task_flow/features/routines/presentation/templates/project_template_actions.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Opens the "Yeni proje" sheet: only the name is required; everything else
@@ -30,6 +33,9 @@ class _ProjectCreateFormState extends ConsumerState<ProjectCreateForm> {
   final _name = TextEditingController();
   ProjectType _type = ProjectType.sequential;
   PoolPick _pick = PoolPick.next;
+
+  /// A saved project template to start from, if one was chosen.
+  Template? _template;
   bool _showError = false;
   bool _saving = false;
 
@@ -47,9 +53,12 @@ class _ProjectCreateFormState extends ConsumerState<ProjectCreateForm> {
     }
     setState(() => _saving = true);
     try {
-      final project = await ref
-          .read(projectRepositoryProvider)
-          .create(name: _name.text, type: _type, poolPick: _pick);
+      final template = _template;
+      final project = template == null
+          ? await ref
+                .read(projectRepositoryProvider)
+                .create(name: _name.text, type: _type, poolPick: _pick)
+          : await createProjectFromTemplate(ref, template, name: _name.text);
       if (mounted) Navigator.of(context).pop(project);
     } on Object catch (error, stack) {
       ref
@@ -69,6 +78,11 @@ class _ProjectCreateFormState extends ConsumerState<ProjectCreateForm> {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     final gap = SizedBox(height: tokens.space.md);
+    final templates = [
+      for (final t
+          in ref.watch(userTemplatesProvider).value ?? const <Template>[])
+        if (t.kind == TemplateKind.project) t,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -86,6 +100,21 @@ class _ProjectCreateFormState extends ConsumerState<ProjectCreateForm> {
           },
           onSubmitted: (_) => _create(),
         ),
+        if (templates.isNotEmpty) ...[
+          gap,
+          ChoiceRow<Template?>(
+            label: l10n.projectCreateFromTemplate,
+            choices: [
+              Choice(null, l10n.projectCreateNoTemplate),
+              for (final t in templates) Choice(t, t.name),
+            ],
+            selected: _template,
+            onChanged: (t) => setState(() {
+              _template = t;
+              if (t != null && _name.text.trim().isEmpty) _name.text = t.name;
+            }),
+          ),
+        ],
         gap,
         ChoiceRow<ProjectType>(
           label: l10n.projectTypeLabel,

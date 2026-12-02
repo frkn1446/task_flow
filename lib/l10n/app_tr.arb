@@ -1636,5 +1636,831 @@
   "projectMenuBulkAdd": "Toplu ekle",
   "@projectMenuBulkAdd": {
     "description": "Project menu: paste many tasks into this project."
+  },
+  "routinesNew": "Yeni rutin",
+  "@routinesNew": {
+    "description": "Button that starts a new routine."
+  },
+  "routineNameLabel": "Ad",
+  "@routineNameLabel": {
+    "description": "Label of the routine name field."
+  },
+  "routineNameHint": "Örn. Sabah rutini",
+  "@routineNameHint": {
+    "description": "Hint of the routine name field."
+  },
+  "routineNameRequired": "Ad boş olamaz",
+  "@routineNameRequired": {
+    "description": "Error when the routine name is empty."
+  },
+  "routineKindLabel": "Tür",
+  "@routineKindLabel": {
+    "description": "Label of the routine kind choice."
+  },
+  "routineKindSingle": "Tekil iş",
+  "@routineKindSingle": {
+    "description": "Routine kind: one repeating job."
+  },
+  "routineKindChain": "Zincir",
+  "@routineKindChain": {
+    "description": "Routine kind: steps one after the other."
+  },
+  "routineKindCheck": "Kontrol",
+  "@routineKindCheck": {
+    "description": "Routine kind: a check item."
+  },
+  "routineKindWorkout": "Spor",
+  "@routineKindWorkout": {
+    "description": "Routine kind: a workout."
+  },
+  "routineKindHintSingle": "Her tekrarda tek bir iş",
+  "@routineKindHintSingle": {
+    "description": "Explains the single routine kind."
+  },
+  "routineKindHintChain": "Adım adım yapılan iş",
+  "@routineKindHintChain": {
+    "description": "Explains the chain routine kind."
+  },
+  "routineKindHintCheck": "«Yaptım» ya da «Gerek yok» demekle kapanan madde",
+  "@routineKindHintCheck": {
+    "description": "Explains the check routine kind."
+  },
+  "routineKindHintWorkout": "Hareketler ve setlerle spor programı",
+  "@routineKindHintWorkout": {
+    "description": "Explains the workout routine kind."
+  },
+  "routineCreate": "Oluştur",
+  "@routineCreate": {
+    "description": "Button that creates the routine."
+  },
+  "routineEditTitle": "Rutini düzenle",
+  "@routineEditTitle": {
+    "description": "Title of the edit-routine screen."
+  },
+  "routineNotFound": "Rutin bulunamadı",
+  "@routineNotFound": {
+    "description": "Shown when the routine does not exist."
+  },
+  "routineEmojiLabel": "Emoji",
+  "@routineEmojiLabel": {
+    "description": "Label of the emoji field."
+  },
+  "routineColorLabel": "Renk",
+  "@routineColorLabel": {
+    "description": "Label of the colour choice."
+  },
+  "routineColorOption": "{number}. renk",
+  "@routineColorOption": {
+    "description": "Accessibility label of a colour swatch.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "routineNotesLabel": "Not",
+  "@routineNotesLabel": {
+    "description": "Label of the notes field."
+  },
+  "routineRepeatTitle": "Tekrar",
+  "@routineRepeatTitle": {
+    "description": "Section title: repeat rule and dates."
+  },
+  "routineRuleLabel": "Kural",
+  "@routineRuleLabel": {
+    "description": "Label of the repeat rule choice."
+  },
+  "ruleDaily": "Her gün",
+  "@ruleDaily": {
+    "description": "Repeat rule: every day."
+  },
+  "ruleWeekdays": "Hafta içi",
+  "@ruleWeekdays": {
+    "description": "Repeat rule: Monday to Friday."
+  },
+  "ruleWeekends": "Hafta sonu",
+  "@ruleWeekends": {
+    "description": "Repeat rule: Saturday and Sunday."
+  },
+  "ruleWeekly": "Belirli günler",
+  "@ruleWeekly": {
+    "description": "Repeat rule: chosen weekdays."
+  },
+  "ruleEveryNDays": "N günde bir",
+  "@ruleEveryNDays": {
+    "description": "Repeat rule: every N days."
+  },
+  "ruleMonthlyDay": "Ayın günü",
+  "@ruleMonthlyDay": {
+    "description": "Repeat rule: a day of the month."
+  },
+  "ruleTimesPerWeek": "Haftada N kez",
+  "@ruleTimesPerWeek": {
+    "description": "Repeat rule: N times a week."
+  },
+  "ruleDaysLabel": "Günler",
+  "@ruleDaysLabel": {
+    "description": "Label of the weekday toggles."
+  },
+  "ruleEveryNLabel": "Kaç günde bir?",
+  "@ruleEveryNLabel": {
+    "description": "Label of the every-N-days field."
+  },
+  "ruleMonthDayLabel": "Ayın kaçı? (kısa aylarda ayın son günü)",
+  "@ruleMonthDayLabel": {
+    "description": "Label of the day-of-month field."
+  },
+  "ruleCountLabel": "Haftada kaç kez?",
+  "@ruleCountLabel": {
+    "description": "Label of the times-per-week field."
+  },
+  "ruleNumberInvalid": "Geçerli bir sayı yaz",
+  "@ruleNumberInvalid": {
+    "description": "Error for a bad rule number."
+  },
+  "ruleWeeklyNeedsDay": "En az bir gün seç",
+  "@ruleWeeklyNeedsDay": {
+    "description": "Error when no weekday is chosen."
+  },
+  "ruleSummaryEveryNDays": "{n} günde bir",
+  "@ruleSummaryEveryNDays": {
+    "description": "Short rule summary.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleSummaryMonthlyDay": "Her ayın {day}. günü",
+  "@ruleSummaryMonthlyDay": {
+    "description": "Short rule summary.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleSummaryMonthlyLast": "Her ayın son günü",
+  "@ruleSummaryMonthlyLast": {
+    "description": "Short rule summary."
+  },
+  "ruleSummaryTimesPerWeek": "Haftada {count} kez",
+  "@ruleSummaryTimesPerWeek": {
+    "description": "Short rule summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineStartLabel": "Başlangıç",
+  "@routineStartLabel": {
+    "description": "Label of the start date."
+  },
+  "routineEndLabel": "Bitiş",
+  "@routineEndLabel": {
+    "description": "Label of the end date."
+  },
+  "routineEndNone": "Süresiz",
+  "@routineEndNone": {
+    "description": "Shown when a routine has no end date."
+  },
+  "routineTimeLabel": "Zaman",
+  "@routineTimeLabel": {
+    "description": "Label of the time-of-day choice."
+  },
+  "timeModeNone": "Gün içinde",
+  "@timeModeNone": {
+    "description": "Time mode: no fixed time."
+  },
+  "timeModeDayPart": "Gün dilimi",
+  "@timeModeDayPart": {
+    "description": "Time mode: a part of the day."
+  },
+  "timeModeExact": "Kesin saat",
+  "@timeModeExact": {
+    "description": "Time mode: an exact time."
+  },
+  "dayPartMorning": "Sabah",
+  "@dayPartMorning": {
+    "description": "Part of the day."
+  },
+  "dayPartNoon": "Öğle",
+  "@dayPartNoon": {
+    "description": "Part of the day."
+  },
+  "dayPartEvening": "Akşam",
+  "@dayPartEvening": {
+    "description": "Part of the day."
+  },
+  "dayPartNight": "Gece",
+  "@dayPartNight": {
+    "description": "Part of the day."
+  },
+  "routineExactTimeLabel": "Saat (SS:DD)",
+  "@routineExactTimeLabel": {
+    "description": "Label of the exact time field."
+  },
+  "routineExactTimeInvalid": "Saati 07:30 gibi yaz",
+  "@routineExactTimeInvalid": {
+    "description": "Error for a bad exact time."
+  },
+  "routineEstimateLabel": "Süre (dk)",
+  "@routineEstimateLabel": {
+    "description": "Label of the estimate field."
+  },
+  "routineEstimateInvalid": "Geçerli bir süre yaz",
+  "@routineEstimateInvalid": {
+    "description": "Error for a bad estimate."
+  },
+  "routineEstimateFromSteps": "Süre adımlardan hesaplanır",
+  "@routineEstimateFromSteps": {
+    "description": "Shown instead of the estimate for chains and workouts."
+  },
+  "routinePriorityLabel": "Öncelik",
+  "@routinePriorityLabel": {
+    "description": "Label of the priority choice."
+  },
+  "routinePriorityNone": "Yok",
+  "@routinePriorityNone": {
+    "description": "No priority."
+  },
+  "routineProjectLabel": "Proje (tekrarlı proje işi)",
+  "@routineProjectLabel": {
+    "description": "Label of the project link."
+  },
+  "routineProjectNone": "Proje yok",
+  "@routineProjectNone": {
+    "description": "Shown when no project is linked."
+  },
+  "routineBehaviourTitle": "Davranış",
+  "@routineBehaviourTitle": {
+    "description": "Section title: switches."
+  },
+  "routineAdvanceLabel": "Adım geçişi",
+  "@routineAdvanceLabel": {
+    "description": "Label of the chain advance choice."
+  },
+  "routineAdvanceManual": "Ben tamam deyince",
+  "@routineAdvanceManual": {
+    "description": "Chain advance: manual."
+  },
+  "routineAdvanceAuto": "Süre bitince otomatik",
+  "@routineAdvanceAuto": {
+    "description": "Chain advance: automatic."
+  },
+  "routineCarryOver": "Yapılmazsa ertesi güne devret",
+  "@routineCarryOver": {
+    "description": "Switch label."
+  },
+  "routineContinueOnLocked": "Kilitli günde de devam et",
+  "@routineContinueOnLocked": {
+    "description": "Switch label."
+  },
+  "routineRemind": "Başlangıçta hatırlat",
+  "@routineRemind": {
+    "description": "Switch label."
+  },
+  "routineActive": "Etkin",
+  "@routineActive": {
+    "description": "Switch label."
+  },
+  "routineStepsTitle": "Adımlar",
+  "@routineStepsTitle": {
+    "description": "Section title of the steps."
+  },
+  "routineStepAdd": "Adım ekle",
+  "@routineStepAdd": {
+    "description": "Button that adds a step."
+  },
+  "routineStepsEmpty": "Henüz adım yok",
+  "@routineStepsEmpty": {
+    "description": "Shown when a chain has no steps."
+  },
+  "routineStepTitleLabel": "Adım adı",
+  "@routineStepTitleLabel": {
+    "description": "Label of the step name field."
+  },
+  "routineStepDurationLabel": "Süre (dk)",
+  "@routineStepDurationLabel": {
+    "description": "Label of the step duration field."
+  },
+  "routineStepSetsLabel": "Set",
+  "@routineStepSetsLabel": {
+    "description": "Label of the sets field."
+  },
+  "routineStepRepsLabel": "Tekrar",
+  "@routineStepRepsLabel": {
+    "description": "Label of the reps field."
+  },
+  "routineStepWeightLabel": "Ağırlık (kg)",
+  "@routineStepWeightLabel": {
+    "description": "Label of the weight field."
+  },
+  "routineStepRestLabel": "Dinlenme (sn)",
+  "@routineStepRestLabel": {
+    "description": "Label of the rest field."
+  },
+  "routineStepDaysLabel": "Günler",
+  "@routineStepDaysLabel": {
+    "description": "Label of the step weekday toggles."
+  },
+  "routineStepNumberInvalid": "Geçerli bir sayı yaz",
+  "@routineStepNumberInvalid": {
+    "description": "Error for a bad step number."
+  },
+  "routineStepSave": "Kaydet",
+  "@routineStepSave": {
+    "description": "Saves a step."
+  },
+  "routineStepDelete": "Adımı sil",
+  "@routineStepDelete": {
+    "description": "Deletes a step."
+  },
+  "routineStepMoveUp": "Yukarı taşı",
+  "@routineStepMoveUp": {
+    "description": "Accessibility label of the move-up button."
+  },
+  "routineStepMoveDown": "Aşağı taşı",
+  "@routineStepMoveDown": {
+    "description": "Accessibility label of the move-down button."
+  },
+  "routineStepEdit": "Adımı düzenle",
+  "@routineStepEdit": {
+    "description": "Title of the step sheet."
+  },
+  "routineSave": "Kaydet",
+  "@routineSave": {
+    "description": "Saves the routine."
+  },
+  "routineDelete": "Rutini sil",
+  "@routineDelete": {
+    "description": "Deletes the routine."
+  },
+  "routineDeleteConfirmTitle": "Rutin silinsin mi?",
+  "@routineDeleteConfirmTitle": {
+    "description": "Title of the delete confirmation."
+  },
+  "routineDeleteConfirmMessage": "Çöp kutusuna gider; geri alabilirsin.",
+  "@routineDeleteConfirmMessage": {
+    "description": "Body of the delete confirmation."
+  },
+  "routineDeleted": "Rutin silindi",
+  "@routineDeleted": {
+    "description": "Undo bar after deleting a routine."
+  },
+  "settingRoutinesAllowedMissesTitle": "Seri affediciliği",
+  "@settingRoutinesAllowedMissesTitle": {
+    "description": "Setting title."
+  },
+  "settingRoutinesAllowedMissesDescription": "Haftada bu kadar kaçırılan gün seriyi bozmaz",
+  "@settingRoutinesAllowedMissesDescription": {
+    "description": "Setting description."
+  },
+  "settingRoutinesDefaultAdvanceTitle": "Varsayılan zincir geçişi",
+  "@settingRoutinesDefaultAdvanceTitle": {
+    "description": "Setting title."
+  },
+  "settingRoutinesDefaultAdvanceDescription": "Yeni zincir rutinlerin adım geçişi",
+  "@settingRoutinesDefaultAdvanceDescription": {
+    "description": "Setting description."
+  },
+  "settingRoutinesDefaultAdvanceOptionManual": "Ben tamam deyince",
+  "@settingRoutinesDefaultAdvanceOptionManual": {
+    "description": "Setting option."
+  },
+  "settingRoutinesDefaultAdvanceOptionAuto": "Süre bitince otomatik",
+  "@settingRoutinesDefaultAdvanceOptionAuto": {
+    "description": "Setting option."
+  },
+  "routineSaveTemplate": "Şablon olarak kaydet",
+  "@routineSaveTemplate": {
+    "description": "Saves the routine as a template."
+  },
+  "routineTemplateSaved": "Şablon kaydedildi",
+  "@routineTemplateSaved": {
+    "description": "Undo bar after saving a template."
+  },
+  "durationSeconds": "{seconds} sn",
+  "@durationSeconds": {
+    "description": "Seconds, e.g. 30 sn.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "tabRoutines": "Rutinler",
+  "@tabRoutines": {
+    "description": "Label of the Rutinler view switch in the Projeler tab."
+  },
+  "routinesEmptyTitle": "Henüz rutin yok",
+  "@routinesEmptyTitle": {
+    "description": "Title of the empty routines list."
+  },
+  "routinesEmptyMessage": "Her gün önüne gelmesini istediklerini buraya ekle.",
+  "@routinesEmptyMessage": {
+    "description": "Message of the empty routines list."
+  },
+  "routinesProgress": "Bugün {done}/{total}",
+  "@routinesProgress": {
+    "description": "Today's routine progress in the list header.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "routinesFilterAll": "Tümü",
+  "@routinesFilterAll": {
+    "description": "Routine kind filter: all kinds."
+  },
+  "routineSectionAnytime": "Gün içinde",
+  "@routineSectionAnytime": {
+    "description": "List section of routines without a time of day."
+  },
+  "routineSectionInactive": "Pasif",
+  "@routineSectionInactive": {
+    "description": "List section of switched-off routines."
+  },
+  "routineStatusDue": "Bugün",
+  "@routineStatusDue": {
+    "description": "Status: due today."
+  },
+  "routineStatusCarried": "Önceki günden",
+  "@routineStatusCarried": {
+    "description": "Status: carried over from an earlier day."
+  },
+  "routineStatusDone": "Yapıldı",
+  "@routineStatusDone": {
+    "description": "Status: done."
+  },
+  "routineStatusNotNeeded": "Gerek yok",
+  "@routineStatusNotNeeded": {
+    "description": "Status: not needed."
+  },
+  "routineStatusSkipped": "Atlandı",
+  "@routineStatusSkipped": {
+    "description": "Status: skipped."
+  },
+  "routineStatusMissed": "Kaçırıldı",
+  "@routineStatusMissed": {
+    "description": "Status: missed."
+  },
+  "routineStatusPaused": "Duraklatıldı",
+  "@routineStatusPaused": {
+    "description": "Status: paused."
+  },
+  "routineStatusInactive": "Pasif",
+  "@routineStatusInactive": {
+    "description": "Status: switched off."
+  },
+  "routineStatusNext": "Sıradaki: {date}",
+  "@routineStatusNext": {
+    "description": "Status: the next day it is due.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "routineStatusNone": "Sıradaki gün yok",
+  "@routineStatusNone": {
+    "description": "Status: no next day."
+  },
+  "routineCheckDone": "Yaptım",
+  "@routineCheckDone": {
+    "description": "Check item button: did it."
+  },
+  "routineCheckNotNeeded": "Gerek yok",
+  "@routineCheckNotNeeded": {
+    "description": "Check item button: not needed."
+  },
+  "routineStartRun": "Başlat",
+  "@routineStartRun": {
+    "description": "Starts the routine executor."
+  },
+  "routineMarkedDone": "«{name}» yapıldı",
+  "@routineMarkedDone": {
+    "description": "Undo bar after marking a routine done.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routineMarkedNotNeeded": "«{name}»: gerek yok",
+  "@routineMarkedNotNeeded": {
+    "description": "Undo bar after marking a check item not needed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routineMarkedSkipped": "«{name}» atlandı",
+  "@routineMarkedSkipped": {
+    "description": "Undo bar after skipping a routine.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routinesPause": "Duraklat",
+  "@routinesPause": {
+    "description": "Button that opens the pause sheet."
+  },
+  "routinesFromTemplate": "Şablondan ekle",
+  "@routinesFromTemplate": {
+    "description": "Button that opens the routine template list."
+  },
+  "routinePauseTitle": "Rutinleri duraklat",
+  "@routinePauseTitle": {
+    "description": "Title of the pause sheet."
+  },
+  "routinePauseScopeLabel": "Kapsam",
+  "@routinePauseScopeLabel": {
+    "description": "Label of the pause scope choice."
+  },
+  "routinePauseScopeAll": "Tüm rutinler",
+  "@routinePauseScopeAll": {
+    "description": "Pause scope: every routine."
+  },
+  "routinePauseScopeOne": "Tek rutin",
+  "@routinePauseScopeOne": {
+    "description": "Pause scope: one routine."
+  },
+  "routinePauseRoutineLabel": "Rutin",
+  "@routinePauseRoutineLabel": {
+    "description": "Label of the routine choice in the pause sheet."
+  },
+  "routinePauseNeedRoutine": "Bir rutin seç",
+  "@routinePauseNeedRoutine": {
+    "description": "Error when no routine is chosen to pause."
+  },
+  "routinePauseStart": "Başlangıç",
+  "@routinePauseStart": {
+    "description": "Label of the pause start date."
+  },
+  "routinePauseEnd": "Bitiş",
+  "@routinePauseEnd": {
+    "description": "Label of the pause end date."
+  },
+  "routinePausePreset1": "1 gün",
+  "@routinePausePreset1": {
+    "description": "Pause length preset."
+  },
+  "routinePausePreset3": "3 gün",
+  "@routinePausePreset3": {
+    "description": "Pause length preset."
+  },
+  "routinePausePreset7": "1 hafta",
+  "@routinePausePreset7": {
+    "description": "Pause length preset."
+  },
+  "routinePauseNote": "Not (isteğe bağlı)",
+  "@routinePauseNote": {
+    "description": "Label of the pause note."
+  },
+  "routinePauseConfirm": "Duraklat",
+  "@routinePauseConfirm": {
+    "description": "Confirms the pause."
+  },
+  "routinePauseTooFarBack": "En fazla 7 gün geriye gidebilirsin",
+  "@routinePauseTooFarBack": {
+    "description": "Error when the pause starts too long ago."
+  },
+  "routinePauseEndBeforeStart": "Bitiş, başlangıçtan önce olamaz",
+  "@routinePauseEndBeforeStart": {
+    "description": "Error when the pause ends before it starts."
+  },
+  "routinePauseEndAction": "Bitir",
+  "@routinePauseEndAction": {
+    "description": "Ends a pause."
+  },
+  "routinePauseSpan": "{start} – {end}",
+  "@routinePauseSpan": {
+    "description": "Dates of a pause.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tplMorningName": "Sabah rutini",
+  "@tplMorningName": {
+    "description": "Built-in routine template name."
+  },
+  "tplMorningSteps": "Yatağı topla\nYüzünü yıka\nBir bardak su iç\nDişlerini fırçala\nGünün planına bak",
+  "@tplMorningSteps": {
+    "description": "Built-in routine template steps, one per line."
+  },
+  "tplEveningName": "Akşam rutini",
+  "@tplEveningName": {
+    "description": "Built-in routine template name."
+  },
+  "tplEveningSteps": "Yarının planına bak\nÇantanı hazırla\nYüzünü yıka\nDişlerini fırçala\nTelefonu şarja tak",
+  "@tplEveningSteps": {
+    "description": "Built-in routine template steps, one per line."
+  },
+  "tplCleaningName": "Haftalık temizlik",
+  "@tplCleaningName": {
+    "description": "Built-in routine template name."
+  },
+  "tplCleaningSteps": "Çöpleri topla\nToz al\nSüpür\nBanyoyu temizle\nÇamaşırları ayır",
+  "@tplCleaningSteps": {
+    "description": "Built-in routine template steps, one per line."
+  },
+  "tplFocusName": "Çalışma bloğu",
+  "@tplFocusName": {
+    "description": "Built-in routine template name."
+  },
+  "tplFocusSteps": "Masayı hazırla\nOdaklı çalışma\nMola\nOdaklı çalışma\nGün sonu notu",
+  "@tplFocusSteps": {
+    "description": "Built-in routine template steps, one per line."
+  },
+  "tplWorkoutName": "Spor — tam vücut",
+  "@tplWorkoutName": {
+    "description": "Built-in routine template name."
+  },
+  "tplWorkoutSteps": "Isınma\nSquat\nŞınav\nLunge\nPlank\nEsneme",
+  "@tplWorkoutSteps": {
+    "description": "Built-in routine template steps, one per line."
+  },
+  "routineTemplatesTitle": "Şablondan ekle",
+  "@routineTemplatesTitle": {
+    "description": "Title of the routine template sheet."
+  },
+  "routineTemplatesYours": "Kendi şablonların",
+  "@routineTemplatesYours": {
+    "description": "Heading of the user's templates."
+  },
+  "routineTemplatesBuiltin": "Hazır şablonlar",
+  "@routineTemplatesBuiltin": {
+    "description": "Heading of the built-in templates."
+  },
+  "routineTemplateDelete": "Sil",
+  "@routineTemplateDelete": {
+    "description": "Deletes a saved template."
+  },
+  "routineTemplateDeleteTitle": "Şablon silinsin mi?",
+  "@routineTemplateDeleteTitle": {
+    "description": "Title of the template delete confirmation."
+  },
+  "routineTemplateSteps": "{count} adım",
+  "@routineTemplateSteps": {
+    "description": "Number of steps of a template.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakDays": "{count} gün seri",
+  "@streakDays": {
+    "description": "Streak badge for day streaks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakWeeks": "{count} hafta seri",
+  "@streakWeeks": {
+    "description": "Streak badge for week streaks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runPosition": "{position}/{total}",
+  "@runPosition": {
+    "description": "Step counter of the routine executor.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "runDone": "Tamam",
+  "@runDone": {
+    "description": "Executor: this step is done."
+  },
+  "runSkip": "Atla",
+  "@runSkip": {
+    "description": "Executor: skip this step."
+  },
+  "runChangeDuration": "Süre değiştir",
+  "@runChangeDuration": {
+    "description": "Executor: change the length of this step."
+  },
+  "runAddStep": "Adım ekle",
+  "@runAddStep": {
+    "description": "Executor: add a one-off step."
+  },
+  "runNext": "Sıradaki: {title}",
+  "@runNext": {
+    "description": "Executor: preview of the next step.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "runLastStep": "Son adım",
+  "@runLastStep": {
+    "description": "Executor: this is the last step."
+  },
+  "runExtraBadge": "Bu seferlik",
+  "@runExtraBadge": {
+    "description": "Executor: marks a one-off step."
+  },
+  "runNoLimit": "Süre sınırı yok",
+  "@runNoLimit": {
+    "description": "Executor: the step has no length."
+  },
+  "runFinishedTitle": "Rutin tamamlandı",
+  "@runFinishedTitle": {
+    "description": "Executor: title when every step is closed."
+  },
+  "runFinishedMessage": "«{name}» bitti.",
+  "@runFinishedMessage": {
+    "description": "Executor: message when every step is closed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "runNoStepsToday": "Bu rutinin bugün için adımı yok.",
+  "@runNoStepsToday": {
+    "description": "Executor: nothing to do today."
+  },
+  "runClose": "Kapat",
+  "@runClose": {
+    "description": "Executor: closes the screen."
+  },
+  "runDurationTitle": "Süreyi değiştir",
+  "@runDurationTitle": {
+    "description": "Title of the change-length sheet."
+  },
+  "runDurationLabel": "Süre (dk)",
+  "@runDurationLabel": {
+    "description": "Label of the length field."
+  },
+  "runDurationInvalid": "Geçerli bir süre yaz",
+  "@runDurationInvalid": {
+    "description": "Error for a bad length."
+  },
+  "runDurationSave": "Kaydet",
+  "@runDurationSave": {
+    "description": "Saves the new length."
+  },
+  "runExtraTitle": "Bu seferlik adım",
+  "@runExtraTitle": {
+    "description": "Title of the add-step sheet."
+  },
+  "runExtraNameLabel": "Adım adı",
+  "@runExtraNameLabel": {
+    "description": "Label of the one-off step name."
+  },
+  "runExtraAdd": "Ekle",
+  "@runExtraAdd": {
+    "description": "Adds the one-off step."
+  },
+  "projectRoutinesTitle": "Tekrarlı işler",
+  "@projectRoutinesTitle": {
+    "description": "Section title of repeating jobs in a project."
+  },
+  "projectRoutinesAdd": "Tekrarlı iş ekle",
+  "@projectRoutinesAdd": {
+    "description": "Adds a repeating job to a project."
+  },
+  "projectMenuSaveTemplate": "Şablon olarak kaydet",
+  "@projectMenuSaveTemplate": {
+    "description": "Project menu: saves the project structure as a template."
+  },
+  "projectTemplateSaved": "Şablon kaydedildi",
+  "@projectTemplateSaved": {
+    "description": "Undo bar after saving a project template."
+  },
+  "projectCreateFromTemplate": "Şablondan başla",
+  "@projectCreateFromTemplate": {
+    "description": "Label of the project template choice in the create sheet."
+  },
+  "projectCreateNoTemplate": "Boş proje",
+  "@projectCreateNoTemplate": {
+    "description": "Create sheet: start without a template."
   }
 }

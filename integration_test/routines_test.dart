@@ -1,0 +1,61 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:patrol/patrol.dart';
+import 'package:task_flow/app/bootstrap.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/engines/recurrence/recurrence.dart';
+import 'package:task_flow/features/routines/domain/routine.dart';
+import 'package:task_flow/features/routines/presentation/routine_providers.dart';
+
+// ROADMAP 1.5 on a real Android system: a chain routine is created, run step
+// by step, survives going to the background in the middle of a run, and is
+// recorded as done when the last step is closed.
+void main() {
+  patrolTest('routine chain: run, background, resume, finish', ($) async {
+    await $.pumpWidgetAndSettle(await bootstrapApp());
+    final container = ProviderScope.containerOf(
+      $.tester.element(find.byType(Scaffold).first),
+    );
+    final repo = container.read(routineRepositoryProvider);
+    final today = container.read(todayProvider);
+    final name = 'Patrol ${DateTime.now().millisecondsSinceEpoch}';
+    final routine = await repo.create(
+      title: name,
+      kind: RoutineKind.chain,
+      startDate: today,
+    );
+    await repo.addStep(routine.id, title: 'Birinci adım', durationSec: 300);
+    await repo.addStep(routine.id, title: 'İkinci adım', durationSec: 300);
+
+    await $('Projeler').tap();
+    await $.pumpAndSettle();
+    await $('Rutinler').tap();
+    await $.pumpAndSettle();
+    expect($(name), findsOneWidget);
+    await $.tester.tap(find.bySemanticsLabel('Başlat'));
+    await $.pumpAndSettle();
+    expect($('Birinci adım'), findsOneWidget);
+    await $('Tamam').tap();
+    await $.pumpAndSettle();
+    expect($('İkinci adım'), findsOneWidget);
+
+    await $.platform.mobile.pressHome();
+    await $.platform.mobile.openApp();
+    await $.pumpAndSettle();
+    expect($('İkinci adım'), findsOneWidget);
+
+    await $('Tamam').tap();
+    await $.pumpAndSettle();
+    expect($('Rutin tamamlandı'), findsOneWidget);
+    final log = await container
+        .read(routineLogRepositoryProvider)
+        .get(routine.id, today);
+    expect(log?.outcome, RoutineOutcome.done);
+    expect(log?.progress.done, hasLength(2));
+
+    await $('Kapat').tap();
+    await $.pumpAndSettle();
+    await repo.softDelete(routine.id);
+  });
+}

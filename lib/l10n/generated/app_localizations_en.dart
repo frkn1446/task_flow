@@ -1180,4 +1180,599 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectMenuBulkAdd => 'Add many';
+
+  @override
+  String get routinesNew => 'New routine';
+
+  @override
+  String get routineNameLabel => 'Name';
+
+  @override
+  String get routineNameHint => 'E.g. Morning routine';
+
+  @override
+  String get routineNameRequired => 'The name cannot be empty';
+
+  @override
+  String get routineKindLabel => 'Kind';
+
+  @override
+  String get routineKindSingle => 'Single job';
+
+  @override
+  String get routineKindChain => 'Chain';
+
+  @override
+  String get routineKindCheck => 'Check';
+
+  @override
+  String get routineKindWorkout => 'Workout';
+
+  @override
+  String get routineKindHintSingle => 'One job on every repeat';
+
+  @override
+  String get routineKindHintChain => 'A job done step by step';
+
+  @override
+  String get routineKindHintCheck =>
+      'An item closed with \"Done\" or \"Not needed\"';
+
+  @override
+  String get routineKindHintWorkout => 'A workout with moves and sets';
+
+  @override
+  String get routineCreate => 'Create';
+
+  @override
+  String get routineEditTitle => 'Edit routine';
+
+  @override
+  String get routineNotFound => 'Routine not found';
+
+  @override
+  String get routineEmojiLabel => 'Emoji';
+
+  @override
+  String get routineColorLabel => 'Colour';
+
+  @override
+  String routineColorOption(int number) {
+    return 'Colour $number';
+  }
+
+  @override
+  String get routineNotesLabel => 'Note';
+
+  @override
+  String get routineRepeatTitle => 'Repeat';
+
+  @override
+  String get routineRuleLabel => 'Rule';
+
+  @override
+  String get ruleDaily => 'Every day';
+
+  @override
+  String get ruleWeekdays => 'Weekdays';
+
+  @override
+  String get ruleWeekends => 'Weekends';
+
+  @override
+  String get ruleWeekly => 'Chosen days';
+
+  @override
+  String get ruleEveryNDays => 'Every N days';
+
+  @override
+  String get ruleMonthlyDay => 'Day of month';
+
+  @override
+  String get ruleTimesPerWeek => 'N times a week';
+
+  @override
+  String get ruleDaysLabel => 'Days';
+
+  @override
+  String get ruleEveryNLabel => 'Every how many days?';
+
+  @override
+  String get ruleMonthDayLabel =>
+      'Which day of the month? (last day in shorter months)';
+
+  @override
+  String get ruleCountLabel => 'How many times a week?';
+
+  @override
+  String get ruleNumberInvalid => 'Enter a valid number';
+
+  @override
+  String get ruleWeeklyNeedsDay => 'Pick at least one day';
+
+  @override
+  String ruleSummaryEveryNDays(int n) {
+    return 'Every $n days';
+  }
+
+  @override
+  String ruleSummaryMonthlyDay(int day) {
+    return 'Day $day of every month';
+  }
+
+  @override
+  String get ruleSummaryMonthlyLast => 'Last day of every month';
+
+  @override
+  String ruleSummaryTimesPerWeek(int count) {
+    return '$count times a week';
+  }
+
+  @override
+  String get routineStartLabel => 'Start';
+
+  @override
+  String get routineEndLabel => 'End';
+
+  @override
+  String get routineEndNone => 'No end';
+
+  @override
+  String get routineTimeLabel => 'Time';
+
+  @override
+  String get timeModeNone => 'During the day';
+
+  @override
+  String get timeModeDayPart => 'Part of the day';
+
+  @override
+  String get timeModeExact => 'Exact time';
+
+  @override
+  String get dayPartMorning => 'Morning';
+
+  @override
+  String get dayPartNoon => 'Noon';
+
+  @override
+  String get dayPartEvening => 'Evening';
+
+  @override
+  String get dayPartNight => 'Night';
+
+  @override
+  String get routineExactTimeLabel => 'Time (HH:MM)';
+
+  @override
+  String get routineExactTimeInvalid => 'Write the time like 07:30';
+
+  @override
+  String get routineEstimateLabel => 'Length (min)';
+
+  @override
+  String get routineEstimateInvalid => 'Enter a valid length';
+
+  @override
+  String get routineEstimateFromSteps =>
+      'The length is worked out from the steps';
+
+  @override
+  String get routinePriorityLabel => 'Priority';
+
+  @override
+  String get routinePriorityNone => 'None';
+
+  @override
+  String get routineProjectLabel => 'Project (repeating project job)';
+
+  @override
+  String get routineProjectNone => 'No project';
+
+  @override
+  String get routineBehaviourTitle => 'Behaviour';
+
+  @override
+  String get routineAdvanceLabel => 'Step change';
+
+  @override
+  String get routineAdvanceManual => 'When I say done';
+
+  @override
+  String get routineAdvanceAuto => 'Automatically when time is up';
+
+  @override
+  String get routineCarryOver => 'Carry over to the next day if not done';
+
+  @override
+  String get routineContinueOnLocked => 'Continue on locked days';
+
+  @override
+  String get routineRemind => 'Remind at the start';
+
+  @override
+  String get routineActive => 'Active';
+
+  @override
+  String get routineStepsTitle => 'Steps';
+
+  @override
+  String get routineStepAdd => 'Add step';
+
+  @override
+  String get routineStepsEmpty => 'No steps yet';
+
+  @override
+  String get routineStepTitleLabel => 'Step name';
+
+  @override
+  String get routineStepDurationLabel => 'Length (min)';
+
+  @override
+  String get routineStepSetsLabel => 'Sets';
+
+  @override
+  String get routineStepRepsLabel => 'Reps';
+
+  @override
+  String get routineStepWeightLabel => 'Weight (kg)';
+
+  @override
+  String get routineStepRestLabel => 'Rest (s)';
+
+  @override
+  String get routineStepDaysLabel => 'Days';
+
+  @override
+  String get routineStepNumberInvalid => 'Enter a valid number';
+
+  @override
+  String get routineStepSave => 'Save';
+
+  @override
+  String get routineStepDelete => 'Delete step';
+
+  @override
+  String get routineStepMoveUp => 'Move up';
+
+  @override
+  String get routineStepMoveDown => 'Move down';
+
+  @override
+  String get routineStepEdit => 'Edit step';
+
+  @override
+  String get routineSave => 'Save';
+
+  @override
+  String get routineDelete => 'Delete routine';
+
+  @override
+  String get routineDeleteConfirmTitle => 'Delete the routine?';
+
+  @override
+  String get routineDeleteConfirmMessage =>
+      'It goes to the trash; you can undo.';
+
+  @override
+  String get routineDeleted => 'Routine deleted';
+
+  @override
+  String get settingRoutinesAllowedMissesTitle => 'Streak forgiveness';
+
+  @override
+  String get settingRoutinesAllowedMissesDescription =>
+      'Missed days per week that do not break a streak';
+
+  @override
+  String get settingRoutinesDefaultAdvanceTitle => 'Default chain step change';
+
+  @override
+  String get settingRoutinesDefaultAdvanceDescription =>
+      'Step change of new chain routines';
+
+  @override
+  String get settingRoutinesDefaultAdvanceOptionManual => 'When I say done';
+
+  @override
+  String get settingRoutinesDefaultAdvanceOptionAuto =>
+      'Automatically when time is up';
+
+  @override
+  String get routineSaveTemplate => 'Save as template';
+
+  @override
+  String get routineTemplateSaved => 'Template saved';
+
+  @override
+  String durationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get tabRoutines => 'Routines';
+
+  @override
+  String get routinesEmptyTitle => 'No routines yet';
+
+  @override
+  String get routinesEmptyMessage => 'Add what should come to you every day.';
+
+  @override
+  String routinesProgress(int done, int total) {
+    return 'Today $done/$total';
+  }
+
+  @override
+  String get routinesFilterAll => 'All';
+
+  @override
+  String get routineSectionAnytime => 'During the day';
+
+  @override
+  String get routineSectionInactive => 'Inactive';
+
+  @override
+  String get routineStatusDue => 'Today';
+
+  @override
+  String get routineStatusCarried => 'From an earlier day';
+
+  @override
+  String get routineStatusDone => 'Done';
+
+  @override
+  String get routineStatusNotNeeded => 'Not needed';
+
+  @override
+  String get routineStatusSkipped => 'Skipped';
+
+  @override
+  String get routineStatusMissed => 'Missed';
+
+  @override
+  String get routineStatusPaused => 'Paused';
+
+  @override
+  String get routineStatusInactive => 'Inactive';
+
+  @override
+  String routineStatusNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get routineStatusNone => 'No next day';
+
+  @override
+  String get routineCheckDone => 'Done';
+
+  @override
+  String get routineCheckNotNeeded => 'Not needed';
+
+  @override
+  String get routineStartRun => 'Start';
+
+  @override
+  String routineMarkedDone(String name) {
+    return '\"$name\" done';
+  }
+
+  @override
+  String routineMarkedNotNeeded(String name) {
+    return '\"$name\": not needed';
+  }
+
+  @override
+  String routineMarkedSkipped(String name) {
+    return '\"$name\" skipped';
+  }
+
+  @override
+  String get routinesPause => 'Pause';
+
+  @override
+  String get routinesFromTemplate => 'Add from template';
+
+  @override
+  String get routinePauseTitle => 'Pause routines';
+
+  @override
+  String get routinePauseScopeLabel => 'Scope';
+
+  @override
+  String get routinePauseScopeAll => 'All routines';
+
+  @override
+  String get routinePauseScopeOne => 'One routine';
+
+  @override
+  String get routinePauseRoutineLabel => 'Routine';
+
+  @override
+  String get routinePauseNeedRoutine => 'Pick a routine';
+
+  @override
+  String get routinePauseStart => 'Start';
+
+  @override
+  String get routinePauseEnd => 'End';
+
+  @override
+  String get routinePausePreset1 => '1 day';
+
+  @override
+  String get routinePausePreset3 => '3 days';
+
+  @override
+  String get routinePausePreset7 => '1 week';
+
+  @override
+  String get routinePauseNote => 'Note (optional)';
+
+  @override
+  String get routinePauseConfirm => 'Pause';
+
+  @override
+  String get routinePauseTooFarBack => 'You can go back 7 days at most';
+
+  @override
+  String get routinePauseEndBeforeStart => 'The end cannot be before the start';
+
+  @override
+  String get routinePauseEndAction => 'End';
+
+  @override
+  String routinePauseSpan(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get tplMorningName => 'Morning routine';
+
+  @override
+  String get tplMorningSteps =>
+      'Make the bed\\nWash your face\\nDrink a glass of water\\nBrush your teeth\\nLook at the day\'s plan';
+
+  @override
+  String get tplEveningName => 'Evening routine';
+
+  @override
+  String get tplEveningSteps =>
+      'Look at tomorrow\'s plan\\nPack your bag\\nWash your face\\nBrush your teeth\\nPlug in the phone';
+
+  @override
+  String get tplCleaningName => 'Weekly cleaning';
+
+  @override
+  String get tplCleaningSteps =>
+      'Take out the rubbish\\nDust\\nSweep\\nClean the bathroom\\nSort the laundry';
+
+  @override
+  String get tplFocusName => 'Focus block';
+
+  @override
+  String get tplFocusSteps =>
+      'Set up the desk\\nFocused work\\nBreak\\nFocused work\\nEnd-of-day note';
+
+  @override
+  String get tplWorkoutName => 'Workout — full body';
+
+  @override
+  String get tplWorkoutSteps =>
+      'Warm-up\\nSquat\\nPush-up\\nLunge\\nPlank\\nStretching';
+
+  @override
+  String get routineTemplatesTitle => 'Add from template';
+
+  @override
+  String get routineTemplatesYours => 'Your templates';
+
+  @override
+  String get routineTemplatesBuiltin => 'Ready-made templates';
+
+  @override
+  String get routineTemplateDelete => 'Delete';
+
+  @override
+  String get routineTemplateDeleteTitle => 'Delete the template?';
+
+  @override
+  String routineTemplateSteps(int count) {
+    return '$count steps';
+  }
+
+  @override
+  String streakDays(int count) {
+    return '$count-day streak';
+  }
+
+  @override
+  String streakWeeks(int count) {
+    return '$count-week streak';
+  }
+
+  @override
+  String runPosition(int position, int total) {
+    return '$position/$total';
+  }
+
+  @override
+  String get runDone => 'Done';
+
+  @override
+  String get runSkip => 'Skip';
+
+  @override
+  String get runChangeDuration => 'Change length';
+
+  @override
+  String get runAddStep => 'Add step';
+
+  @override
+  String runNext(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get runLastStep => 'Last step';
+
+  @override
+  String get runExtraBadge => 'This time only';
+
+  @override
+  String get runNoLimit => 'No time limit';
+
+  @override
+  String get runFinishedTitle => 'Routine finished';
+
+  @override
+  String runFinishedMessage(String name) {
+    return '\"$name\" is done.';
+  }
+
+  @override
+  String get runNoStepsToday => 'This routine has no steps today.';
+
+  @override
+  String get runClose => 'Close';
+
+  @override
+  String get runDurationTitle => 'Change the length';
+
+  @override
+  String get runDurationLabel => 'Length (min)';
+
+  @override
+  String get runDurationInvalid => 'Enter a valid length';
+
+  @override
+  String get runDurationSave => 'Save';
+
+  @override
+  String get runExtraTitle => 'One-off step';
+
+  @override
+  String get runExtraNameLabel => 'Step name';
+
+  @override
+  String get runExtraAdd => 'Add';
+
+  @override
+  String get projectRoutinesTitle => 'Repeating jobs';
+
+  @override
+  String get projectRoutinesAdd => 'Add repeating job';
+
+  @override
+  String get projectMenuSaveTemplate => 'Save as template';
+
+  @override
+  String get projectTemplateSaved => 'Template saved';
+
+  @override
+  String get projectCreateFromTemplate => 'Start from a template';
+
+  @override
+  String get projectCreateNoTemplate => 'Empty project';
 }

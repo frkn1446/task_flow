@@ -101,6 +101,10 @@ abstract final class AppIcons {
     PathShape('M6 9l6 6 6-6'),
   ]);
 
+  static const chevronUp = AppIconData('chevronUp', [
+    PathShape('M6 15l6-6 6 6'),
+  ]);
+
   static const play = AppIconData('play', [
     PathShape('M8 5.5v13l11-6.5z', filled: true),
   ]);
@@ -161,6 +165,7 @@ abstract final class AppIcons {
     chevronLeft,
     chevronRight,
     chevronDown,
+    chevronUp,
     play,
     pause,
     search,

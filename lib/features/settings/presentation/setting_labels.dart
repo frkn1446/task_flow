@@ -109,6 +109,18 @@ class SettingLabels {
         l.settingTasksPrioritySystemOptionFour,
     'settingTasksPrioritySystemOptionEisenhower': (l) =>
         l.settingTasksPrioritySystemOptionEisenhower,
+    'settingRoutinesAllowedMissesTitle': (l) =>
+        l.settingRoutinesAllowedMissesTitle,
+    'settingRoutinesAllowedMissesDescription': (l) =>
+        l.settingRoutinesAllowedMissesDescription,
+    'settingRoutinesDefaultAdvanceTitle': (l) =>
+        l.settingRoutinesDefaultAdvanceTitle,
+    'settingRoutinesDefaultAdvanceDescription': (l) =>
+        l.settingRoutinesDefaultAdvanceDescription,
+    'settingRoutinesDefaultAdvanceOptionManual': (l) =>
+        l.settingRoutinesDefaultAdvanceOptionManual,
+    'settingRoutinesDefaultAdvanceOptionAuto': (l) =>
+        l.settingRoutinesDefaultAdvanceOptionAuto,
   };
 
   /// ARB keys that can be resolved (used by tests).

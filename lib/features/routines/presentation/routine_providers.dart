@@ -5,6 +5,7 @@ import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/routines/data/routine_log_repository.dart';
 import 'package:task_flow/features/routines/data/routine_pause_repository.dart';
+import 'package:task_flow/features/routines/data/routine_pause_service.dart';
 import 'package:task_flow/features/routines/data/routine_repository.dart';
 import 'package:task_flow/features/routines/data/template_repository.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
@@ -46,6 +47,13 @@ RoutinePauseRepository routinePauseRepository(Ref ref) =>
       ref.watch(idGeneratorProvider),
       _deviceIdOf(ref),
     );
+
+/// Pauses routines and neutralises the days it covers.
+@Riverpod(keepAlive: true)
+RoutinePauseService routinePauseService(Ref ref) => RoutinePauseService(
+  ref.watch(routinePauseRepositoryProvider),
+  ref.watch(routineLogRepositoryProvider),
+);
 
 /// The user's own templates.
 @Riverpod(keepAlive: true)

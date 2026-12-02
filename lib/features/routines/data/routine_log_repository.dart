@@ -115,6 +115,33 @@ class RoutineLogRepository {
     );
   }
 
+  /// Removes the `missed` results from [from] to [to] (both included) of one
+  /// routine, or of every routine when [routineId] is `null`. A pause set
+  /// afterwards for those days makes them neutral (ENGINES §2). Returns how
+  /// many results were removed.
+  Future<int> clearMissed({
+    required LogicalDate from,
+    required LogicalDate to,
+    String? routineId,
+  }) async {
+    final stamp = RoutineLogsCompanion(
+      updatedAt: Value(_nowMs),
+      deviceId: Value(await _deviceId()),
+      deletedAt: Value(_nowMs),
+    );
+    return await (_db.update(_db.routineLogs)..where(
+          (t) =>
+              t.deletedAt.isNull() &
+              t.outcome.equals(RoutineOutcome.missed.storageName) &
+              t.date.isBiggerOrEqualValue(from.toIso()) &
+              t.date.isSmallerOrEqualValue(to.toIso()) &
+              (routineId == null
+                  ? const Constant(true)
+                  : t.routineId.equals(routineId)),
+        ))
+        .write(stamp);
+  }
+
   Future<RoutineLogRow?> _row(
     String routineId,
     LogicalDate date, {

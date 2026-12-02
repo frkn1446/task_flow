@@ -21,6 +21,9 @@ const swipeActions = ['complete', 'postpone', 'none'];
 /// How priority is shown (ENGINES §9): 3 levels, 4 levels, Eisenhower.
 const prioritySystems = ['three', 'four', 'eisenhower'];
 
+/// How a chain routine moves to its next step by default (DECISIONS E6).
+const advanceModes = ['manual', 'auto'];
+
 /// The settings registry (DESIGN §5). New settings are added here and
 /// appear on the settings screen automatically. Appearance settings are
 /// per device (a tablet and a phone may differ); time and task defaults
@@ -164,6 +167,27 @@ abstract final class AppSettings {
     arbKey: 'settingTasksShrinkPhotos',
   );
 
+  /// Missed days per week that do not break a streak (ENGINES §7).
+  static final SettingDef<int> allowedMisses = SettingDef.integer(
+    key: 'routines.allowedMisses',
+    group: SettingGroup.routines,
+    scope: SettingScope.synced,
+    defaultValue: 1,
+    arbKey: 'settingRoutinesAllowedMisses',
+    min: 0,
+    max: 3,
+  );
+
+  /// The step change a new chain routine starts with (DECISIONS E6).
+  static final SettingDef<String> defaultAdvance = SettingDef.choice(
+    key: 'routines.defaultAdvance',
+    group: SettingGroup.routines,
+    scope: SettingScope.synced,
+    defaultValue: 'manual',
+    arbKey: 'settingRoutinesDefaultAdvance',
+    choices: advanceModes,
+  );
+
   /// Every setting, in display order within its group.
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
@@ -181,6 +205,8 @@ abstract final class AppSettings {
     defaultDuration,
     prioritySystem,
     shrinkPhotos,
+    allowedMisses,
+    defaultAdvance,
   ]);
 
   /// The setting stored under [key], or `null` for unknown keys (e.g. left

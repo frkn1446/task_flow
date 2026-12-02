@@ -128,15 +128,15 @@ Ref: D §3.10, E §13, K M1–M2, T1
 Ref: E §2, §7, M §4, D §3.6, §3.8, K 4.3
 - [x] 1.5.1 Tekrar motoru (E §2) + %100 test
 - [x] 1.5.2 `routines`, `routine_steps`, `routine_logs`, `routine_pauses`, `templates` tabloları + repository
-- [ ] 1.5.3 Rutin oluşturma/düzenleme: tür (tekil / zincir / kontrol / spor), kural seçici (tüm tipler), gün dilimi veya kesin saat, süre, proje bağı, devretme, kilitli günde devam, hatırlatma, görsel/ek — 1.3'ten devir: rutin ve rutin adımında Ek bölümü
-- [ ] 1.5.4 Rutinler listesi (tür ve gün dilimine göre), etkin/pasif
-- [ ] 1.5.5 Rutin yürütücü (zincir): adım adım ekran, elle/otomatik geçiş, atla, süre değiştir, adım ekle (o seferlik)
-- [ ] 1.5.6 Kontrol maddesi davranışı (K X5): ✓ Yaptım / — Gerek yok, ikisi de kapatır, sonuç loglanır
-- [ ] 1.5.7 Duraklatma: ileriye ve geriye dönük (≤ 7 gün sınırı), tek rutin veya tümü
-- [ ] 1.5.8 Seri motoru (E §7) + %100 test; rutin kartında seri rozeti
-- [ ] 1.5.9 Şablonlar: 5 hazır Türkçe şablon (Sabah rutini, Akşam rutini, Haftalık temizlik, Çalışma bloğu, Spor — tam vücut) + "şablon olarak kaydet" (rutin ve proje için)
-- [ ] 1.5.10 Tekrarlı proje işleri (rutin `single` + `project_id`; ör. "her ayın 1'i kira") proje detayında da görünür
-- [ ] 1.5.11 Testler (widget + golden + yürütücü akışı)
+- [x] 1.5.3 Rutin oluşturma/düzenleme: tür (tekil / zincir / kontrol / spor), kural seçici (tüm tipler), gün dilimi veya kesin saat, süre, proje bağı, devretme, kilitli günde devam, hatırlatma, görsel/ek — 1.3'ten devir: rutin ve rutin adımında Ek bölümü
+- [x] 1.5.4 Rutinler listesi (tür ve gün dilimine göre), etkin/pasif
+- [x] 1.5.5 Rutin yürütücü (zincir): adım adım ekran, elle/otomatik geçiş, atla, süre değiştir, adım ekle (o seferlik)
+- [x] 1.5.6 Kontrol maddesi davranışı (K X5): ✓ Yaptım / — Gerek yok, ikisi de kapatır, sonuç loglanır
+- [x] 1.5.7 Duraklatma: ileriye ve geriye dönük (≤ 7 gün sınırı), tek rutin veya tümü
+- [x] 1.5.8 Seri motoru (E §7) + %100 test; rutin kartında seri rozeti
+- [x] 1.5.9 Şablonlar: 5 hazır Türkçe şablon (Sabah rutini, Akşam rutini, Haftalık temizlik, Çalışma bloğu, Spor — tam vücut) + "şablon olarak kaydet" (rutin ve proje için)
+- [x] 1.5.10 Tekrarlı proje işleri (rutin `single` + `project_id`; ör. "her ayın 1'i kira") proje detayında da görünür
+- [x] 1.5.11 Testler (widget + golden + yürütücü akışı)
 **Kabul:** Tüm tekrar tipleri doğru günlerde görünüyor; zincir yürütücü çalışıyor; geriye dönük duraklatma seriyi bozmuyor.
 
 ### 1.6 Spor şablonu

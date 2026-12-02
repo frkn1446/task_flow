@@ -1,0 +1,160 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/engines/recurrence/recurrence.dart';
+import 'package:task_flow/core/format/duration_format.dart';
+import 'package:task_flow/core/format/minutes.dart';
+import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/routines/domain/routine.dart';
+import 'package:task_flow/features/routines/domain/routine_entries.dart';
+import 'package:task_flow/features/routines/presentation/form/routine_edit_screen.dart';
+import 'package:task_flow/features/routines/presentation/routine_actions.dart';
+import 'package:task_flow/features/routines/presentation/routine_labels.dart';
+import 'package:task_flow/features/routines/presentation/streak/streak_badge.dart';
+import 'package:task_flow/l10n/generated/app_localizations.dart';
+
+/// Location of the executor of routine [id].
+String routineRunLocation(String id) => '/routines/$id/run';
+
+/// One routine in the list: the row (tick for a single job, ▶ for a chain),
+/// a quiet line with the rule, time and status, a streak badge, and for an
+/// open check item its two buttons (ROADMAP 1.5.4, 1.5.6).
+class RoutineRow extends ConsumerWidget {
+  const new({required this.entry, super.key});
+
+  final RoutineEntry entry;
+
+  static TaskRowState _rowState(RoutineStatus status) => switch (status) {
+    // "Gerek yok" closes a check item exactly like "Yaptım" (DECISIONS X5).
+    RoutineStatus.done || RoutineStatus.notNeeded => TaskRowState.done,
+    RoutineStatus.skipped || RoutineStatus.missed => TaskRowState.skipped,
+    RoutineStatus.inactive ||
+    RoutineStatus.later ||
+    RoutineStatus.paused => TaskRowState.queued,
+    RoutineStatus.due || RoutineStatus.carried => TaskRowState.open,
+  };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
+    final routine = entry.routine;
+    final today = ref.watch(todayProvider);
+    final open = entry.isOpenToday;
+    final closed = switch (entry.status) {
+      RoutineStatus.done ||
+      RoutineStatus.notNeeded ||
+      RoutineStatus.skipped => true,
+      _ => false,
+    };
+    final steps = routine.kind.hasSteps;
+    final meta = [
+      l10n.ruleSummary(routine.rule),
+      ?l10n.routineTimeText(routine),
+      if (routine.kind != RoutineKind.single &&
+          routine.kind != RoutineKind.chain)
+        l10n.kindTitle(routine.kind),
+      l10n.statusText(entry),
+    ].join(' · ');
+    final title = routine.emoji == null || routine.emoji!.isEmpty
+        ? routine.title
+        : '${routine.emoji} ${routine.title}';
+
+    VoidCallback? onToggle;
+    if (routine.kind == RoutineKind.single) {
+      if (open) {
+        onToggle = () => unawaited(
+          markRoutine(context, ref, routine, today, RoutineOutcome.done),
+        );
+      } else if (closed) {
+        onToggle = () => unawaited(reopenRoutine(ref, routine, today));
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TaskRow(
+          title: title,
+          state: _rowState(entry.status),
+          duration: entry.minutes == null
+              ? null
+              : formatMinutes(Minutes(entry.minutes!)),
+          timeLabel: routine.timeMode == TimeMode.exact
+              ? l10n.routineTimeText(routine)
+              : null,
+          tonalIndex: (routine.color ?? 0) % 4,
+          onToggle: onToggle,
+          onStart: steps && open
+              ? () => unawaited(context.push(routineRunLocation(routine.id)))
+              : null,
+          onTap: () => unawaited(context.push(routineEditLocation(routine.id))),
+        ),
+        Padding(
+          padding: EdgeInsets.only(
+            left: tokens.space.xs,
+            bottom: tokens.space.xs,
+          ),
+          child: Row(
+            children: [
+              Expanded(child: Text(meta, style: tokens.typography.meta)),
+              StreakBadge(routineId: routine.id),
+            ],
+          ),
+        ),
+        if (routine.kind == RoutineKind.check && open)
+          Padding(
+            padding: EdgeInsets.only(bottom: tokens.space.sm),
+            child: Wrap(
+              spacing: tokens.space.xs,
+              children: [
+                AppButton(
+                  label: l10n.routineCheckDone,
+                  small: true,
+                  icon: AppIcons.check,
+                  onPressed: () => unawaited(
+                    markRoutine(
+                      context,
+                      ref,
+                      routine,
+                      today,
+                      RoutineOutcome.done,
+                    ),
+                  ),
+                ),
+                AppButton(
+                  label: l10n.routineCheckNotNeeded,
+                  small: true,
+                  kind: ButtonKind.soft,
+                  icon: AppIcons.remove,
+                  onPressed: () => unawaited(
+                    markRoutine(
+                      context,
+                      ref,
+                      routine,
+                      today,
+                      RoutineOutcome.notNeeded,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (routine.kind == RoutineKind.check && closed)
+          Padding(
+            padding: EdgeInsets.only(bottom: tokens.space.sm),
+            child: AppButton(
+              label: l10n.actionUndo,
+              small: true,
+              kind: ButtonKind.soft,
+              onPressed: () => unawaited(reopenRoutine(ref, routine, today)),
+            ),
+          ),
+      ],
+    );
+  }
+}

@@ -2197,6 +2197,1104 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Toplu ekle'**
   String get projectMenuBulkAdd;
+
+  /// Button that starts a new routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni rutin'**
+  String get routinesNew;
+
+  /// Label of the routine name field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad'**
+  String get routineNameLabel;
+
+  /// Hint of the routine name field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Sabah rutini'**
+  String get routineNameHint;
+
+  /// Error when the routine name is empty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad boş olamaz'**
+  String get routineNameRequired;
+
+  /// Label of the routine kind choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tür'**
+  String get routineKindLabel;
+
+  /// Routine kind: one repeating job.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekil iş'**
+  String get routineKindSingle;
+
+  /// Routine kind: steps one after the other.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zincir'**
+  String get routineKindChain;
+
+  /// Routine kind: a check item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontrol'**
+  String get routineKindCheck;
+
+  /// Routine kind: a workout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spor'**
+  String get routineKindWorkout;
+
+  /// Explains the single routine kind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her tekrarda tek bir iş'**
+  String get routineKindHintSingle;
+
+  /// Explains the chain routine kind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım adım yapılan iş'**
+  String get routineKindHintChain;
+
+  /// Explains the check routine kind.
+  ///
+  /// In tr, this message translates to:
+  /// **'«Yaptım» ya da «Gerek yok» demekle kapanan madde'**
+  String get routineKindHintCheck;
+
+  /// Explains the workout routine kind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hareketler ve setlerle spor programı'**
+  String get routineKindHintWorkout;
+
+  /// Button that creates the routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oluştur'**
+  String get routineCreate;
+
+  /// Title of the edit-routine screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutini düzenle'**
+  String get routineEditTitle;
+
+  /// Shown when the routine does not exist.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin bulunamadı'**
+  String get routineNotFound;
+
+  /// Label of the emoji field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Emoji'**
+  String get routineEmojiLabel;
+
+  /// Label of the colour choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renk'**
+  String get routineColorLabel;
+
+  /// Accessibility label of a colour swatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. renk'**
+  String routineColorOption(int number);
+
+  /// Label of the notes field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not'**
+  String get routineNotesLabel;
+
+  /// Section title: repeat rule and dates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get routineRepeatTitle;
+
+  /// Label of the repeat rule choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kural'**
+  String get routineRuleLabel;
+
+  /// Repeat rule: every day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gün'**
+  String get ruleDaily;
+
+  /// Repeat rule: Monday to Friday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta içi'**
+  String get ruleWeekdays;
+
+  /// Repeat rule: Saturday and Sunday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta sonu'**
+  String get ruleWeekends;
+
+  /// Repeat rule: chosen weekdays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirli günler'**
+  String get ruleWeekly;
+
+  /// Repeat rule: every N days.
+  ///
+  /// In tr, this message translates to:
+  /// **'N günde bir'**
+  String get ruleEveryNDays;
+
+  /// Repeat rule: a day of the month.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayın günü'**
+  String get ruleMonthlyDay;
+
+  /// Repeat rule: N times a week.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftada N kez'**
+  String get ruleTimesPerWeek;
+
+  /// Label of the weekday toggles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günler'**
+  String get ruleDaysLabel;
+
+  /// Label of the every-N-days field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç günde bir?'**
+  String get ruleEveryNLabel;
+
+  /// Label of the day-of-month field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayın kaçı? (kısa aylarda ayın son günü)'**
+  String get ruleMonthDayLabel;
+
+  /// Label of the times-per-week field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftada kaç kez?'**
+  String get ruleCountLabel;
+
+  /// Error for a bad rule number.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir sayı yaz'**
+  String get ruleNumberInvalid;
+
+  /// Error when no weekday is chosen.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir gün seç'**
+  String get ruleWeeklyNeedsDay;
+
+  /// Short rule summary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} günde bir'**
+  String ruleSummaryEveryNDays(int n);
+
+  /// Short rule summary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her ayın {day}. günü'**
+  String ruleSummaryMonthlyDay(int day);
+
+  /// Short rule summary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her ayın son günü'**
+  String get ruleSummaryMonthlyLast;
+
+  /// Short rule summary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftada {count} kez'**
+  String ruleSummaryTimesPerWeek(int count);
+
+  /// Label of the start date.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç'**
+  String get routineStartLabel;
+
+  /// Label of the end date.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş'**
+  String get routineEndLabel;
+
+  /// Shown when a routine has no end date.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresiz'**
+  String get routineEndNone;
+
+  /// Label of the time-of-day choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman'**
+  String get routineTimeLabel;
+
+  /// Time mode: no fixed time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün içinde'**
+  String get timeModeNone;
+
+  /// Time mode: a part of the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün dilimi'**
+  String get timeModeDayPart;
+
+  /// Time mode: an exact time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kesin saat'**
+  String get timeModeExact;
+
+  /// Part of the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah'**
+  String get dayPartMorning;
+
+  /// Part of the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğle'**
+  String get dayPartNoon;
+
+  /// Part of the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam'**
+  String get dayPartEvening;
+
+  /// Part of the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece'**
+  String get dayPartNight;
+
+  /// Label of the exact time field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat (SS:DD)'**
+  String get routineExactTimeLabel;
+
+  /// Error for a bad exact time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saati 07:30 gibi yaz'**
+  String get routineExactTimeInvalid;
+
+  /// Label of the estimate field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre (dk)'**
+  String get routineEstimateLabel;
+
+  /// Error for a bad estimate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir süre yaz'**
+  String get routineEstimateInvalid;
+
+  /// Shown instead of the estimate for chains and workouts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre adımlardan hesaplanır'**
+  String get routineEstimateFromSteps;
+
+  /// Label of the priority choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelik'**
+  String get routinePriorityLabel;
+
+  /// No priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get routinePriorityNone;
+
+  /// Label of the project link.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje (tekrarlı proje işi)'**
+  String get routineProjectLabel;
+
+  /// Shown when no project is linked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje yok'**
+  String get routineProjectNone;
+
+  /// Section title: switches.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davranış'**
+  String get routineBehaviourTitle;
+
+  /// Label of the chain advance choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım geçişi'**
+  String get routineAdvanceLabel;
+
+  /// Chain advance: manual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ben tamam deyince'**
+  String get routineAdvanceManual;
+
+  /// Chain advance: automatic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre bitince otomatik'**
+  String get routineAdvanceAuto;
+
+  /// Switch label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapılmazsa ertesi güne devret'**
+  String get routineCarryOver;
+
+  /// Switch label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitli günde de devam et'**
+  String get routineContinueOnLocked;
+
+  /// Switch label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıçta hatırlat'**
+  String get routineRemind;
+
+  /// Switch label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin'**
+  String get routineActive;
+
+  /// Section title of the steps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adımlar'**
+  String get routineStepsTitle;
+
+  /// Button that adds a step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım ekle'**
+  String get routineStepAdd;
+
+  /// Shown when a chain has no steps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz adım yok'**
+  String get routineStepsEmpty;
+
+  /// Label of the step name field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım adı'**
+  String get routineStepTitleLabel;
+
+  /// Label of the step duration field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre (dk)'**
+  String get routineStepDurationLabel;
+
+  /// Label of the sets field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Set'**
+  String get routineStepSetsLabel;
+
+  /// Label of the reps field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get routineStepRepsLabel;
+
+  /// Label of the weight field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ağırlık (kg)'**
+  String get routineStepWeightLabel;
+
+  /// Label of the rest field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinlenme (sn)'**
+  String get routineStepRestLabel;
+
+  /// Label of the step weekday toggles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günler'**
+  String get routineStepDaysLabel;
+
+  /// Error for a bad step number.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir sayı yaz'**
+  String get routineStepNumberInvalid;
+
+  /// Saves a step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get routineStepSave;
+
+  /// Deletes a step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adımı sil'**
+  String get routineStepDelete;
+
+  /// Accessibility label of the move-up button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yukarı taşı'**
+  String get routineStepMoveUp;
+
+  /// Accessibility label of the move-down button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşağı taşı'**
+  String get routineStepMoveDown;
+
+  /// Title of the step sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adımı düzenle'**
+  String get routineStepEdit;
+
+  /// Saves the routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get routineSave;
+
+  /// Deletes the routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutini sil'**
+  String get routineDelete;
+
+  /// Title of the delete confirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin silinsin mi?'**
+  String get routineDeleteConfirmTitle;
+
+  /// Body of the delete confirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çöp kutusuna gider; geri alabilirsin.'**
+  String get routineDeleteConfirmMessage;
+
+  /// Undo bar after deleting a routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin silindi'**
+  String get routineDeleted;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri affediciliği'**
+  String get settingRoutinesAllowedMissesTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftada bu kadar kaçırılan gün seriyi bozmaz'**
+  String get settingRoutinesAllowedMissesDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan zincir geçişi'**
+  String get settingRoutinesDefaultAdvanceTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni zincir rutinlerin adım geçişi'**
+  String get settingRoutinesDefaultAdvanceDescription;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ben tamam deyince'**
+  String get settingRoutinesDefaultAdvanceOptionManual;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre bitince otomatik'**
+  String get settingRoutinesDefaultAdvanceOptionAuto;
+
+  /// Saves the routine as a template.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablon olarak kaydet'**
+  String get routineSaveTemplate;
+
+  /// Undo bar after saving a template.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablon kaydedildi'**
+  String get routineTemplateSaved;
+
+  /// Seconds, e.g. 30 sn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{seconds} sn'**
+  String durationSeconds(int seconds);
+
+  /// Label of the Rutinler view switch in the Projeler tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler'**
+  String get tabRoutines;
+
+  /// Title of the empty routines list.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz rutin yok'**
+  String get routinesEmptyTitle;
+
+  /// Message of the empty routines list.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gün önüne gelmesini istediklerini buraya ekle.'**
+  String get routinesEmptyMessage;
+
+  /// Today's routine progress in the list header.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {done}/{total}'**
+  String routinesProgress(int done, int total);
+
+  /// Routine kind filter: all kinds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get routinesFilterAll;
+
+  /// List section of routines without a time of day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün içinde'**
+  String get routineSectionAnytime;
+
+  /// List section of switched-off routines.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pasif'**
+  String get routineSectionInactive;
+
+  /// Status: due today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get routineStatusDue;
+
+  /// Status: carried over from an earlier day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki günden'**
+  String get routineStatusCarried;
+
+  /// Status: done.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapıldı'**
+  String get routineStatusDone;
+
+  /// Status: not needed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerek yok'**
+  String get routineStatusNotNeeded;
+
+  /// Status: skipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atlandı'**
+  String get routineStatusSkipped;
+
+  /// Status: missed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaçırıldı'**
+  String get routineStatusMissed;
+
+  /// Status: paused.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklatıldı'**
+  String get routineStatusPaused;
+
+  /// Status: switched off.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pasif'**
+  String get routineStatusInactive;
+
+  /// Status: the next day it is due.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki: {date}'**
+  String routineStatusNext(String date);
+
+  /// Status: no next day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki gün yok'**
+  String get routineStatusNone;
+
+  /// Check item button: did it.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptım'**
+  String get routineCheckDone;
+
+  /// Check item button: not needed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerek yok'**
+  String get routineCheckNotNeeded;
+
+  /// Starts the routine executor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlat'**
+  String get routineStartRun;
+
+  /// Undo bar after marking a routine done.
+  ///
+  /// In tr, this message translates to:
+  /// **'«{name}» yapıldı'**
+  String routineMarkedDone(String name);
+
+  /// Undo bar after marking a check item not needed.
+  ///
+  /// In tr, this message translates to:
+  /// **'«{name}»: gerek yok'**
+  String routineMarkedNotNeeded(String name);
+
+  /// Undo bar after skipping a routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'«{name}» atlandı'**
+  String routineMarkedSkipped(String name);
+
+  /// Button that opens the pause sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get routinesPause;
+
+  /// Button that opens the routine template list.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablondan ekle'**
+  String get routinesFromTemplate;
+
+  /// Title of the pause sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinleri duraklat'**
+  String get routinePauseTitle;
+
+  /// Label of the pause scope choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapsam'**
+  String get routinePauseScopeLabel;
+
+  /// Pause scope: every routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm rutinler'**
+  String get routinePauseScopeAll;
+
+  /// Pause scope: one routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek rutin'**
+  String get routinePauseScopeOne;
+
+  /// Label of the routine choice in the pause sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin'**
+  String get routinePauseRoutineLabel;
+
+  /// Error when no routine is chosen to pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir rutin seç'**
+  String get routinePauseNeedRoutine;
+
+  /// Label of the pause start date.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç'**
+  String get routinePauseStart;
+
+  /// Label of the pause end date.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş'**
+  String get routinePauseEnd;
+
+  /// Pause length preset.
+  ///
+  /// In tr, this message translates to:
+  /// **'1 gün'**
+  String get routinePausePreset1;
+
+  /// Pause length preset.
+  ///
+  /// In tr, this message translates to:
+  /// **'3 gün'**
+  String get routinePausePreset3;
+
+  /// Pause length preset.
+  ///
+  /// In tr, this message translates to:
+  /// **'1 hafta'**
+  String get routinePausePreset7;
+
+  /// Label of the pause note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not (isteğe bağlı)'**
+  String get routinePauseNote;
+
+  /// Confirms the pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get routinePauseConfirm;
+
+  /// Error when the pause starts too long ago.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla 7 gün geriye gidebilirsin'**
+  String get routinePauseTooFarBack;
+
+  /// Error when the pause ends before it starts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş, başlangıçtan önce olamaz'**
+  String get routinePauseEndBeforeStart;
+
+  /// Ends a pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitir'**
+  String get routinePauseEndAction;
+
+  /// Dates of a pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'{start} – {end}'**
+  String routinePauseSpan(String start, String end);
+
+  /// Built-in routine template name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah rutini'**
+  String get tplMorningName;
+
+  /// Built-in routine template steps, one per line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatağı topla\nYüzünü yıka\nBir bardak su iç\nDişlerini fırçala\nGünün planına bak'**
+  String get tplMorningSteps;
+
+  /// Built-in routine template name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam rutini'**
+  String get tplEveningName;
+
+  /// Built-in routine template steps, one per line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarının planına bak\nÇantanı hazırla\nYüzünü yıka\nDişlerini fırçala\nTelefonu şarja tak'**
+  String get tplEveningSteps;
+
+  /// Built-in routine template name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık temizlik'**
+  String get tplCleaningName;
+
+  /// Built-in routine template steps, one per line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çöpleri topla\nToz al\nSüpür\nBanyoyu temizle\nÇamaşırları ayır'**
+  String get tplCleaningSteps;
+
+  /// Built-in routine template name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma bloğu'**
+  String get tplFocusName;
+
+  /// Built-in routine template steps, one per line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Masayı hazırla\nOdaklı çalışma\nMola\nOdaklı çalışma\nGün sonu notu'**
+  String get tplFocusSteps;
+
+  /// Built-in routine template name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spor — tam vücut'**
+  String get tplWorkoutName;
+
+  /// Built-in routine template steps, one per line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Isınma\nSquat\nŞınav\nLunge\nPlank\nEsneme'**
+  String get tplWorkoutSteps;
+
+  /// Title of the routine template sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablondan ekle'**
+  String get routineTemplatesTitle;
+
+  /// Heading of the user's templates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi şablonların'**
+  String get routineTemplatesYours;
+
+  /// Heading of the built-in templates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır şablonlar'**
+  String get routineTemplatesBuiltin;
+
+  /// Deletes a saved template.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get routineTemplateDelete;
+
+  /// Title of the template delete confirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablon silinsin mi?'**
+  String get routineTemplateDeleteTitle;
+
+  /// Number of steps of a template.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} adım'**
+  String routineTemplateSteps(int count);
+
+  /// Streak badge for day streaks.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün seri'**
+  String streakDays(int count);
+
+  /// Streak badge for week streaks.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} hafta seri'**
+  String streakWeeks(int count);
+
+  /// Step counter of the routine executor.
+  ///
+  /// In tr, this message translates to:
+  /// **'{position}/{total}'**
+  String runPosition(int position, int total);
+
+  /// Executor: this step is done.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get runDone;
+
+  /// Executor: skip this step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get runSkip;
+
+  /// Executor: change the length of this step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre değiştir'**
+  String get runChangeDuration;
+
+  /// Executor: add a one-off step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım ekle'**
+  String get runAddStep;
+
+  /// Executor: preview of the next step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki: {title}'**
+  String runNext(String title);
+
+  /// Executor: this is the last step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son adım'**
+  String get runLastStep;
+
+  /// Executor: marks a one-off step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seferlik'**
+  String get runExtraBadge;
+
+  /// Executor: the step has no length.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre sınırı yok'**
+  String get runNoLimit;
+
+  /// Executor: title when every step is closed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin tamamlandı'**
+  String get runFinishedTitle;
+
+  /// Executor: message when every step is closed.
+  ///
+  /// In tr, this message translates to:
+  /// **'«{name}» bitti.'**
+  String runFinishedMessage(String name);
+
+  /// Executor: nothing to do today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu rutinin bugün için adımı yok.'**
+  String get runNoStepsToday;
+
+  /// Executor: closes the screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get runClose;
+
+  /// Title of the change-length sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreyi değiştir'**
+  String get runDurationTitle;
+
+  /// Label of the length field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre (dk)'**
+  String get runDurationLabel;
+
+  /// Error for a bad length.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir süre yaz'**
+  String get runDurationInvalid;
+
+  /// Saves the new length.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get runDurationSave;
+
+  /// Title of the add-step sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seferlik adım'**
+  String get runExtraTitle;
+
+  /// Label of the one-off step name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım adı'**
+  String get runExtraNameLabel;
+
+  /// Adds the one-off step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get runExtraAdd;
+
+  /// Section title of repeating jobs in a project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrarlı işler'**
+  String get projectRoutinesTitle;
+
+  /// Adds a repeating job to a project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrarlı iş ekle'**
+  String get projectRoutinesAdd;
+
+  /// Project menu: saves the project structure as a template.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablon olarak kaydet'**
+  String get projectMenuSaveTemplate;
+
+  /// Undo bar after saving a project template.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablon kaydedildi'**
+  String get projectTemplateSaved;
+
+  /// Label of the project template choice in the create sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablondan başla'**
+  String get projectCreateFromTemplate;
+
+  /// Create sheet: start without a template.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş proje'**
+  String get projectCreateNoTemplate;
 }
 
 class _AppLocalizationsDelegate

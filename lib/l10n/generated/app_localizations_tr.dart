@@ -1177,4 +1177,596 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get projectMenuBulkAdd => 'Toplu ekle';
+
+  @override
+  String get routinesNew => 'Yeni rutin';
+
+  @override
+  String get routineNameLabel => 'Ad';
+
+  @override
+  String get routineNameHint => 'Örn. Sabah rutini';
+
+  @override
+  String get routineNameRequired => 'Ad boş olamaz';
+
+  @override
+  String get routineKindLabel => 'Tür';
+
+  @override
+  String get routineKindSingle => 'Tekil iş';
+
+  @override
+  String get routineKindChain => 'Zincir';
+
+  @override
+  String get routineKindCheck => 'Kontrol';
+
+  @override
+  String get routineKindWorkout => 'Spor';
+
+  @override
+  String get routineKindHintSingle => 'Her tekrarda tek bir iş';
+
+  @override
+  String get routineKindHintChain => 'Adım adım yapılan iş';
+
+  @override
+  String get routineKindHintCheck =>
+      '«Yaptım» ya da «Gerek yok» demekle kapanan madde';
+
+  @override
+  String get routineKindHintWorkout => 'Hareketler ve setlerle spor programı';
+
+  @override
+  String get routineCreate => 'Oluştur';
+
+  @override
+  String get routineEditTitle => 'Rutini düzenle';
+
+  @override
+  String get routineNotFound => 'Rutin bulunamadı';
+
+  @override
+  String get routineEmojiLabel => 'Emoji';
+
+  @override
+  String get routineColorLabel => 'Renk';
+
+  @override
+  String routineColorOption(int number) {
+    return '$number. renk';
+  }
+
+  @override
+  String get routineNotesLabel => 'Not';
+
+  @override
+  String get routineRepeatTitle => 'Tekrar';
+
+  @override
+  String get routineRuleLabel => 'Kural';
+
+  @override
+  String get ruleDaily => 'Her gün';
+
+  @override
+  String get ruleWeekdays => 'Hafta içi';
+
+  @override
+  String get ruleWeekends => 'Hafta sonu';
+
+  @override
+  String get ruleWeekly => 'Belirli günler';
+
+  @override
+  String get ruleEveryNDays => 'N günde bir';
+
+  @override
+  String get ruleMonthlyDay => 'Ayın günü';
+
+  @override
+  String get ruleTimesPerWeek => 'Haftada N kez';
+
+  @override
+  String get ruleDaysLabel => 'Günler';
+
+  @override
+  String get ruleEveryNLabel => 'Kaç günde bir?';
+
+  @override
+  String get ruleMonthDayLabel => 'Ayın kaçı? (kısa aylarda ayın son günü)';
+
+  @override
+  String get ruleCountLabel => 'Haftada kaç kez?';
+
+  @override
+  String get ruleNumberInvalid => 'Geçerli bir sayı yaz';
+
+  @override
+  String get ruleWeeklyNeedsDay => 'En az bir gün seç';
+
+  @override
+  String ruleSummaryEveryNDays(int n) {
+    return '$n günde bir';
+  }
+
+  @override
+  String ruleSummaryMonthlyDay(int day) {
+    return 'Her ayın $day. günü';
+  }
+
+  @override
+  String get ruleSummaryMonthlyLast => 'Her ayın son günü';
+
+  @override
+  String ruleSummaryTimesPerWeek(int count) {
+    return 'Haftada $count kez';
+  }
+
+  @override
+  String get routineStartLabel => 'Başlangıç';
+
+  @override
+  String get routineEndLabel => 'Bitiş';
+
+  @override
+  String get routineEndNone => 'Süresiz';
+
+  @override
+  String get routineTimeLabel => 'Zaman';
+
+  @override
+  String get timeModeNone => 'Gün içinde';
+
+  @override
+  String get timeModeDayPart => 'Gün dilimi';
+
+  @override
+  String get timeModeExact => 'Kesin saat';
+
+  @override
+  String get dayPartMorning => 'Sabah';
+
+  @override
+  String get dayPartNoon => 'Öğle';
+
+  @override
+  String get dayPartEvening => 'Akşam';
+
+  @override
+  String get dayPartNight => 'Gece';
+
+  @override
+  String get routineExactTimeLabel => 'Saat (SS:DD)';
+
+  @override
+  String get routineExactTimeInvalid => 'Saati 07:30 gibi yaz';
+
+  @override
+  String get routineEstimateLabel => 'Süre (dk)';
+
+  @override
+  String get routineEstimateInvalid => 'Geçerli bir süre yaz';
+
+  @override
+  String get routineEstimateFromSteps => 'Süre adımlardan hesaplanır';
+
+  @override
+  String get routinePriorityLabel => 'Öncelik';
+
+  @override
+  String get routinePriorityNone => 'Yok';
+
+  @override
+  String get routineProjectLabel => 'Proje (tekrarlı proje işi)';
+
+  @override
+  String get routineProjectNone => 'Proje yok';
+
+  @override
+  String get routineBehaviourTitle => 'Davranış';
+
+  @override
+  String get routineAdvanceLabel => 'Adım geçişi';
+
+  @override
+  String get routineAdvanceManual => 'Ben tamam deyince';
+
+  @override
+  String get routineAdvanceAuto => 'Süre bitince otomatik';
+
+  @override
+  String get routineCarryOver => 'Yapılmazsa ertesi güne devret';
+
+  @override
+  String get routineContinueOnLocked => 'Kilitli günde de devam et';
+
+  @override
+  String get routineRemind => 'Başlangıçta hatırlat';
+
+  @override
+  String get routineActive => 'Etkin';
+
+  @override
+  String get routineStepsTitle => 'Adımlar';
+
+  @override
+  String get routineStepAdd => 'Adım ekle';
+
+  @override
+  String get routineStepsEmpty => 'Henüz adım yok';
+
+  @override
+  String get routineStepTitleLabel => 'Adım adı';
+
+  @override
+  String get routineStepDurationLabel => 'Süre (dk)';
+
+  @override
+  String get routineStepSetsLabel => 'Set';
+
+  @override
+  String get routineStepRepsLabel => 'Tekrar';
+
+  @override
+  String get routineStepWeightLabel => 'Ağırlık (kg)';
+
+  @override
+  String get routineStepRestLabel => 'Dinlenme (sn)';
+
+  @override
+  String get routineStepDaysLabel => 'Günler';
+
+  @override
+  String get routineStepNumberInvalid => 'Geçerli bir sayı yaz';
+
+  @override
+  String get routineStepSave => 'Kaydet';
+
+  @override
+  String get routineStepDelete => 'Adımı sil';
+
+  @override
+  String get routineStepMoveUp => 'Yukarı taşı';
+
+  @override
+  String get routineStepMoveDown => 'Aşağı taşı';
+
+  @override
+  String get routineStepEdit => 'Adımı düzenle';
+
+  @override
+  String get routineSave => 'Kaydet';
+
+  @override
+  String get routineDelete => 'Rutini sil';
+
+  @override
+  String get routineDeleteConfirmTitle => 'Rutin silinsin mi?';
+
+  @override
+  String get routineDeleteConfirmMessage =>
+      'Çöp kutusuna gider; geri alabilirsin.';
+
+  @override
+  String get routineDeleted => 'Rutin silindi';
+
+  @override
+  String get settingRoutinesAllowedMissesTitle => 'Seri affediciliği';
+
+  @override
+  String get settingRoutinesAllowedMissesDescription =>
+      'Haftada bu kadar kaçırılan gün seriyi bozmaz';
+
+  @override
+  String get settingRoutinesDefaultAdvanceTitle => 'Varsayılan zincir geçişi';
+
+  @override
+  String get settingRoutinesDefaultAdvanceDescription =>
+      'Yeni zincir rutinlerin adım geçişi';
+
+  @override
+  String get settingRoutinesDefaultAdvanceOptionManual => 'Ben tamam deyince';
+
+  @override
+  String get settingRoutinesDefaultAdvanceOptionAuto => 'Süre bitince otomatik';
+
+  @override
+  String get routineSaveTemplate => 'Şablon olarak kaydet';
+
+  @override
+  String get routineTemplateSaved => 'Şablon kaydedildi';
+
+  @override
+  String durationSeconds(int seconds) {
+    return '$seconds sn';
+  }
+
+  @override
+  String get tabRoutines => 'Rutinler';
+
+  @override
+  String get routinesEmptyTitle => 'Henüz rutin yok';
+
+  @override
+  String get routinesEmptyMessage =>
+      'Her gün önüne gelmesini istediklerini buraya ekle.';
+
+  @override
+  String routinesProgress(int done, int total) {
+    return 'Bugün $done/$total';
+  }
+
+  @override
+  String get routinesFilterAll => 'Tümü';
+
+  @override
+  String get routineSectionAnytime => 'Gün içinde';
+
+  @override
+  String get routineSectionInactive => 'Pasif';
+
+  @override
+  String get routineStatusDue => 'Bugün';
+
+  @override
+  String get routineStatusCarried => 'Önceki günden';
+
+  @override
+  String get routineStatusDone => 'Yapıldı';
+
+  @override
+  String get routineStatusNotNeeded => 'Gerek yok';
+
+  @override
+  String get routineStatusSkipped => 'Atlandı';
+
+  @override
+  String get routineStatusMissed => 'Kaçırıldı';
+
+  @override
+  String get routineStatusPaused => 'Duraklatıldı';
+
+  @override
+  String get routineStatusInactive => 'Pasif';
+
+  @override
+  String routineStatusNext(String date) {
+    return 'Sıradaki: $date';
+  }
+
+  @override
+  String get routineStatusNone => 'Sıradaki gün yok';
+
+  @override
+  String get routineCheckDone => 'Yaptım';
+
+  @override
+  String get routineCheckNotNeeded => 'Gerek yok';
+
+  @override
+  String get routineStartRun => 'Başlat';
+
+  @override
+  String routineMarkedDone(String name) {
+    return '«$name» yapıldı';
+  }
+
+  @override
+  String routineMarkedNotNeeded(String name) {
+    return '«$name»: gerek yok';
+  }
+
+  @override
+  String routineMarkedSkipped(String name) {
+    return '«$name» atlandı';
+  }
+
+  @override
+  String get routinesPause => 'Duraklat';
+
+  @override
+  String get routinesFromTemplate => 'Şablondan ekle';
+
+  @override
+  String get routinePauseTitle => 'Rutinleri duraklat';
+
+  @override
+  String get routinePauseScopeLabel => 'Kapsam';
+
+  @override
+  String get routinePauseScopeAll => 'Tüm rutinler';
+
+  @override
+  String get routinePauseScopeOne => 'Tek rutin';
+
+  @override
+  String get routinePauseRoutineLabel => 'Rutin';
+
+  @override
+  String get routinePauseNeedRoutine => 'Bir rutin seç';
+
+  @override
+  String get routinePauseStart => 'Başlangıç';
+
+  @override
+  String get routinePauseEnd => 'Bitiş';
+
+  @override
+  String get routinePausePreset1 => '1 gün';
+
+  @override
+  String get routinePausePreset3 => '3 gün';
+
+  @override
+  String get routinePausePreset7 => '1 hafta';
+
+  @override
+  String get routinePauseNote => 'Not (isteğe bağlı)';
+
+  @override
+  String get routinePauseConfirm => 'Duraklat';
+
+  @override
+  String get routinePauseTooFarBack => 'En fazla 7 gün geriye gidebilirsin';
+
+  @override
+  String get routinePauseEndBeforeStart => 'Bitiş, başlangıçtan önce olamaz';
+
+  @override
+  String get routinePauseEndAction => 'Bitir';
+
+  @override
+  String routinePauseSpan(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get tplMorningName => 'Sabah rutini';
+
+  @override
+  String get tplMorningSteps =>
+      'Yatağı topla\nYüzünü yıka\nBir bardak su iç\nDişlerini fırçala\nGünün planına bak';
+
+  @override
+  String get tplEveningName => 'Akşam rutini';
+
+  @override
+  String get tplEveningSteps =>
+      'Yarının planına bak\nÇantanı hazırla\nYüzünü yıka\nDişlerini fırçala\nTelefonu şarja tak';
+
+  @override
+  String get tplCleaningName => 'Haftalık temizlik';
+
+  @override
+  String get tplCleaningSteps =>
+      'Çöpleri topla\nToz al\nSüpür\nBanyoyu temizle\nÇamaşırları ayır';
+
+  @override
+  String get tplFocusName => 'Çalışma bloğu';
+
+  @override
+  String get tplFocusSteps =>
+      'Masayı hazırla\nOdaklı çalışma\nMola\nOdaklı çalışma\nGün sonu notu';
+
+  @override
+  String get tplWorkoutName => 'Spor — tam vücut';
+
+  @override
+  String get tplWorkoutSteps => 'Isınma\nSquat\nŞınav\nLunge\nPlank\nEsneme';
+
+  @override
+  String get routineTemplatesTitle => 'Şablondan ekle';
+
+  @override
+  String get routineTemplatesYours => 'Kendi şablonların';
+
+  @override
+  String get routineTemplatesBuiltin => 'Hazır şablonlar';
+
+  @override
+  String get routineTemplateDelete => 'Sil';
+
+  @override
+  String get routineTemplateDeleteTitle => 'Şablon silinsin mi?';
+
+  @override
+  String routineTemplateSteps(int count) {
+    return '$count adım';
+  }
+
+  @override
+  String streakDays(int count) {
+    return '$count gün seri';
+  }
+
+  @override
+  String streakWeeks(int count) {
+    return '$count hafta seri';
+  }
+
+  @override
+  String runPosition(int position, int total) {
+    return '$position/$total';
+  }
+
+  @override
+  String get runDone => 'Tamam';
+
+  @override
+  String get runSkip => 'Atla';
+
+  @override
+  String get runChangeDuration => 'Süre değiştir';
+
+  @override
+  String get runAddStep => 'Adım ekle';
+
+  @override
+  String runNext(String title) {
+    return 'Sıradaki: $title';
+  }
+
+  @override
+  String get runLastStep => 'Son adım';
+
+  @override
+  String get runExtraBadge => 'Bu seferlik';
+
+  @override
+  String get runNoLimit => 'Süre sınırı yok';
+
+  @override
+  String get runFinishedTitle => 'Rutin tamamlandı';
+
+  @override
+  String runFinishedMessage(String name) {
+    return '«$name» bitti.';
+  }
+
+  @override
+  String get runNoStepsToday => 'Bu rutinin bugün için adımı yok.';
+
+  @override
+  String get runClose => 'Kapat';
+
+  @override
+  String get runDurationTitle => 'Süreyi değiştir';
+
+  @override
+  String get runDurationLabel => 'Süre (dk)';
+
+  @override
+  String get runDurationInvalid => 'Geçerli bir süre yaz';
+
+  @override
+  String get runDurationSave => 'Kaydet';
+
+  @override
+  String get runExtraTitle => 'Bu seferlik adım';
+
+  @override
+  String get runExtraNameLabel => 'Adım adı';
+
+  @override
+  String get runExtraAdd => 'Ekle';
+
+  @override
+  String get projectRoutinesTitle => 'Tekrarlı işler';
+
+  @override
+  String get projectRoutinesAdd => 'Tekrarlı iş ekle';
+
+  @override
+  String get projectMenuSaveTemplate => 'Şablon olarak kaydet';
+
+  @override
+  String get projectTemplateSaved => 'Şablon kaydedildi';
+
+  @override
+  String get projectCreateFromTemplate => 'Şablondan başla';
+
+  @override
+  String get projectCreateNoTemplate => 'Boş proje';
 }
