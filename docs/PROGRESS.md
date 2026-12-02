@@ -6,7 +6,7 @@
 - **Faz:** 1 — Çekirdek (başladı)
 - **Alt faz:** 1.5 — Tekrar motoru ve rutinler **tamam**, denetçi onayı bekliyor (push edilmedi; 1.4 + DNT-22 push edildi)
 - **Sıradaki adım:** 1.6.1 (onaydan sonra)
-- **Genel ilerleme:** %34 (86/252 adım)
+- **Genel ilerleme:** %33,3 (84/252 adım)
 - **Son güncelleme:** 2026-12-02
 
 ## İzlenecek riskler
