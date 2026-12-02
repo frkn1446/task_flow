@@ -119,7 +119,7 @@ class RoutineLogRepository {
   /// routine, or of every routine when [routineId] is `null`. A pause set
   /// afterwards for those days makes them neutral (ENGINES §2). Returns how
   /// many results were removed.
-  Future<int> clearMissed({
+  Future<List<String>> clearMissed({
     required LogicalDate from,
     required LogicalDate to,
     String? routineId,
@@ -129,17 +129,43 @@ class RoutineLogRepository {
       deviceId: Value(await _deviceId()),
       deletedAt: Value(_nowMs),
     );
+    final matches = (_db.select(_db.routineLogs)
+      ..where(
+        (t) =>
+            t.deletedAt.isNull() &
+            t.outcome.equals(RoutineOutcome.missed.storageName) &
+            t.date.isBiggerOrEqualValue(from.toIso()) &
+            t.date.isSmallerOrEqualValue(to.toIso()) &
+            (routineId == null
+                ? const Constant(true)
+                : t.routineId.equals(routineId)),
+      ));
+    final ids = [for (final row in await matches.get()) row.id];
+    if (ids.isEmpty) return ids;
+    await (_db.update(
+      _db.routineLogs,
+    )..where((t) => t.id.isIn(ids))).write(stamp);
+    return ids;
+  }
+
+  /// Brings back the `missed` results that [clearMissed] removed (undo of a
+  /// pause). A result whose day was closed again in the meantime is left
+  /// alone. Returns how many results came back.
+  Future<int> restoreMissed(List<String> ids) async {
+    if (ids.isEmpty) return 0;
     return await (_db.update(_db.routineLogs)..where(
           (t) =>
-              t.deletedAt.isNull() &
-              t.outcome.equals(RoutineOutcome.missed.storageName) &
-              t.date.isBiggerOrEqualValue(from.toIso()) &
-              t.date.isSmallerOrEqualValue(to.toIso()) &
-              (routineId == null
-                  ? const Constant(true)
-                  : t.routineId.equals(routineId)),
+              t.id.isIn(ids) &
+              t.deletedAt.isNotNull() &
+              t.outcome.equals(RoutineOutcome.missed.storageName),
         ))
-        .write(stamp);
+        .write(
+          RoutineLogsCompanion(
+            updatedAt: Value(_nowMs),
+            deviceId: Value(await _deviceId()),
+            deletedAt: const Value(null),
+          ),
+        );
   }
 
   Future<RoutineLogRow?> _row(

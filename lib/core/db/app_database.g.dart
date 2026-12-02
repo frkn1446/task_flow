@@ -10267,6 +10267,814 @@ class TemplatesCompanion extends UpdateCompanion<TemplateRow> {
   }
 }
 
+class $WorkoutSetLogsTable extends WorkoutSetLogs
+    with TableInfo<$WorkoutSetLogsTable, WorkoutSetLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WorkoutSetLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localOnlyMeta = const VerificationMeta(
+    'localOnly',
+  );
+  @override
+  late final GeneratedColumn<bool> localOnly = GeneratedColumn<bool>(
+    'local_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("local_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _visibleOnMeta = const VerificationMeta(
+    'visibleOn',
+  );
+  @override
+  late final GeneratedColumn<int> visibleOn = GeneratedColumn<int>(
+    'visible_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(15),
+  );
+  static const VerificationMeta _routineIdMeta = const VerificationMeta(
+    'routineId',
+  );
+  @override
+  late final GeneratedColumn<String> routineId = GeneratedColumn<String>(
+    'routine_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stepIdMeta = const VerificationMeta('stepId');
+  @override
+  late final GeneratedColumn<String> stepId = GeneratedColumn<String>(
+    'step_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _setIndexMeta = const VerificationMeta(
+    'setIndex',
+  );
+  @override
+  late final GeneratedColumn<int> setIndex = GeneratedColumn<int>(
+    'set_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _repsMeta = const VerificationMeta('reps');
+  @override
+  late final GeneratedColumn<int> reps = GeneratedColumn<int>(
+    'reps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weightMeta = const VerificationMeta('weight');
+  @override
+  late final GeneratedColumn<double> weight = GeneratedColumn<double>(
+    'weight',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _doneAtMeta = const VerificationMeta('doneAt');
+  @override
+  late final GeneratedColumn<int> doneAt = GeneratedColumn<int>(
+    'done_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    routineId,
+    stepId,
+    date,
+    setIndex,
+    reps,
+    weight,
+    doneAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'workout_set_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WorkoutSetLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('local_only')) {
+      context.handle(
+        _localOnlyMeta,
+        localOnly.isAcceptableOrUnknown(data['local_only']!, _localOnlyMeta),
+      );
+    }
+    if (data.containsKey('visible_on')) {
+      context.handle(
+        _visibleOnMeta,
+        visibleOn.isAcceptableOrUnknown(data['visible_on']!, _visibleOnMeta),
+      );
+    }
+    if (data.containsKey('routine_id')) {
+      context.handle(
+        _routineIdMeta,
+        routineId.isAcceptableOrUnknown(data['routine_id']!, _routineIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_routineIdMeta);
+    }
+    if (data.containsKey('step_id')) {
+      context.handle(
+        _stepIdMeta,
+        stepId.isAcceptableOrUnknown(data['step_id']!, _stepIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stepIdMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('set_index')) {
+      context.handle(
+        _setIndexMeta,
+        setIndex.isAcceptableOrUnknown(data['set_index']!, _setIndexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_setIndexMeta);
+    }
+    if (data.containsKey('reps')) {
+      context.handle(
+        _repsMeta,
+        reps.isAcceptableOrUnknown(data['reps']!, _repsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_repsMeta);
+    }
+    if (data.containsKey('weight')) {
+      context.handle(
+        _weightMeta,
+        weight.isAcceptableOrUnknown(data['weight']!, _weightMeta),
+      );
+    }
+    if (data.containsKey('done_at')) {
+      context.handle(
+        _doneAtMeta,
+        doneAt.isAcceptableOrUnknown(data['done_at']!, _doneAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_doneAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WorkoutSetLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WorkoutSetLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      localOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}local_only'],
+      )!,
+      visibleOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visible_on'],
+      )!,
+      routineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}routine_id'],
+      )!,
+      stepId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}step_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      setIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}set_index'],
+      )!,
+      reps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reps'],
+      )!,
+      weight: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}weight'],
+      ),
+      doneAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}done_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WorkoutSetLogsTable createAlias(String alias) {
+    return $WorkoutSetLogsTable(attachedDatabase, alias);
+  }
+}
+
+class WorkoutSetLogRow extends DataClass
+    implements Insertable<WorkoutSetLogRow> {
+  final String id;
+  final int createdAt;
+
+  /// Set on every write.
+  final int updatedAt;
+
+  /// Soft delete: non-null means "in the trash".
+  final int? deletedAt;
+
+  /// Device that last changed the record (`app_meta.device_id`).
+  final String deviceId;
+
+  /// 1 = never synced ("only this device").
+  final bool localOnly;
+
+  /// Bit mask: 1 phone · 2 tablet · 4 desktop · 8 web (default all = 15).
+  final int visibleOn;
+  final String routineId;
+  final String stepId;
+
+  /// Logical date `YYYY-MM-DD` of the workout.
+  final String date;
+
+  /// Number of the set within the exercise, from 1.
+  final int setIndex;
+  final int reps;
+
+  /// Kilograms; `null` for bodyweight.
+  final double? weight;
+  final int doneAt;
+  const WorkoutSetLogRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.deviceId,
+    required this.localOnly,
+    required this.visibleOn,
+    required this.routineId,
+    required this.stepId,
+    required this.date,
+    required this.setIndex,
+    required this.reps,
+    this.weight,
+    required this.doneAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['device_id'] = Variable<String>(deviceId);
+    map['local_only'] = Variable<bool>(localOnly);
+    map['visible_on'] = Variable<int>(visibleOn);
+    map['routine_id'] = Variable<String>(routineId);
+    map['step_id'] = Variable<String>(stepId);
+    map['date'] = Variable<String>(date);
+    map['set_index'] = Variable<int>(setIndex);
+    map['reps'] = Variable<int>(reps);
+    if (!nullToAbsent || weight != null) {
+      map['weight'] = Variable<double>(weight);
+    }
+    map['done_at'] = Variable<int>(doneAt);
+    return map;
+  }
+
+  WorkoutSetLogsCompanion toCompanion(bool nullToAbsent) {
+    return WorkoutSetLogsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      deviceId: Value(deviceId),
+      localOnly: Value(localOnly),
+      visibleOn: Value(visibleOn),
+      routineId: Value(routineId),
+      stepId: Value(stepId),
+      date: Value(date),
+      setIndex: Value(setIndex),
+      reps: Value(reps),
+      weight: weight == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weight),
+      doneAt: Value(doneAt),
+    );
+  }
+
+  factory WorkoutSetLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WorkoutSetLogRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      localOnly: serializer.fromJson<bool>(json['localOnly']),
+      visibleOn: serializer.fromJson<int>(json['visibleOn']),
+      routineId: serializer.fromJson<String>(json['routineId']),
+      stepId: serializer.fromJson<String>(json['stepId']),
+      date: serializer.fromJson<String>(json['date']),
+      setIndex: serializer.fromJson<int>(json['setIndex']),
+      reps: serializer.fromJson<int>(json['reps']),
+      weight: serializer.fromJson<double?>(json['weight']),
+      doneAt: serializer.fromJson<int>(json['doneAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'localOnly': serializer.toJson<bool>(localOnly),
+      'visibleOn': serializer.toJson<int>(visibleOn),
+      'routineId': serializer.toJson<String>(routineId),
+      'stepId': serializer.toJson<String>(stepId),
+      'date': serializer.toJson<String>(date),
+      'setIndex': serializer.toJson<int>(setIndex),
+      'reps': serializer.toJson<int>(reps),
+      'weight': serializer.toJson<double?>(weight),
+      'doneAt': serializer.toJson<int>(doneAt),
+    };
+  }
+
+  WorkoutSetLogRow copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? deviceId,
+    bool? localOnly,
+    int? visibleOn,
+    String? routineId,
+    String? stepId,
+    String? date,
+    int? setIndex,
+    int? reps,
+    Value<double?> weight = const Value.absent(),
+    int? doneAt,
+  }) => WorkoutSetLogRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    deviceId: deviceId ?? this.deviceId,
+    localOnly: localOnly ?? this.localOnly,
+    visibleOn: visibleOn ?? this.visibleOn,
+    routineId: routineId ?? this.routineId,
+    stepId: stepId ?? this.stepId,
+    date: date ?? this.date,
+    setIndex: setIndex ?? this.setIndex,
+    reps: reps ?? this.reps,
+    weight: weight.present ? weight.value : this.weight,
+    doneAt: doneAt ?? this.doneAt,
+  );
+  WorkoutSetLogRow copyWithCompanion(WorkoutSetLogsCompanion data) {
+    return WorkoutSetLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      localOnly: data.localOnly.present ? data.localOnly.value : this.localOnly,
+      visibleOn: data.visibleOn.present ? data.visibleOn.value : this.visibleOn,
+      routineId: data.routineId.present ? data.routineId.value : this.routineId,
+      stepId: data.stepId.present ? data.stepId.value : this.stepId,
+      date: data.date.present ? data.date.value : this.date,
+      setIndex: data.setIndex.present ? data.setIndex.value : this.setIndex,
+      reps: data.reps.present ? data.reps.value : this.reps,
+      weight: data.weight.present ? data.weight.value : this.weight,
+      doneAt: data.doneAt.present ? data.doneAt.value : this.doneAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkoutSetLogRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('routineId: $routineId, ')
+          ..write('stepId: $stepId, ')
+          ..write('date: $date, ')
+          ..write('setIndex: $setIndex, ')
+          ..write('reps: $reps, ')
+          ..write('weight: $weight, ')
+          ..write('doneAt: $doneAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    routineId,
+    stepId,
+    date,
+    setIndex,
+    reps,
+    weight,
+    doneAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WorkoutSetLogRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.deviceId == this.deviceId &&
+          other.localOnly == this.localOnly &&
+          other.visibleOn == this.visibleOn &&
+          other.routineId == this.routineId &&
+          other.stepId == this.stepId &&
+          other.date == this.date &&
+          other.setIndex == this.setIndex &&
+          other.reps == this.reps &&
+          other.weight == this.weight &&
+          other.doneAt == this.doneAt);
+}
+
+class WorkoutSetLogsCompanion extends UpdateCompanion<WorkoutSetLogRow> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> deviceId;
+  final Value<bool> localOnly;
+  final Value<int> visibleOn;
+  final Value<String> routineId;
+  final Value<String> stepId;
+  final Value<String> date;
+  final Value<int> setIndex;
+  final Value<int> reps;
+  final Value<double?> weight;
+  final Value<int> doneAt;
+  final Value<int> rowid;
+  const WorkoutSetLogsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    this.routineId = const Value.absent(),
+    this.stepId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.setIndex = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.weight = const Value.absent(),
+    this.doneAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WorkoutSetLogsCompanion.insert({
+    required String id,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String deviceId,
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    required String routineId,
+    required String stepId,
+    required String date,
+    required int setIndex,
+    required int reps,
+    this.weight = const Value.absent(),
+    required int doneAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       deviceId = Value(deviceId),
+       routineId = Value(routineId),
+       stepId = Value(stepId),
+       date = Value(date),
+       setIndex = Value(setIndex),
+       reps = Value(reps),
+       doneAt = Value(doneAt);
+  static Insertable<WorkoutSetLogRow> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? deviceId,
+    Expression<bool>? localOnly,
+    Expression<int>? visibleOn,
+    Expression<String>? routineId,
+    Expression<String>? stepId,
+    Expression<String>? date,
+    Expression<int>? setIndex,
+    Expression<int>? reps,
+    Expression<double>? weight,
+    Expression<int>? doneAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (deviceId != null) 'device_id': deviceId,
+      if (localOnly != null) 'local_only': localOnly,
+      if (visibleOn != null) 'visible_on': visibleOn,
+      if (routineId != null) 'routine_id': routineId,
+      if (stepId != null) 'step_id': stepId,
+      if (date != null) 'date': date,
+      if (setIndex != null) 'set_index': setIndex,
+      if (reps != null) 'reps': reps,
+      if (weight != null) 'weight': weight,
+      if (doneAt != null) 'done_at': doneAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WorkoutSetLogsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? deviceId,
+    Value<bool>? localOnly,
+    Value<int>? visibleOn,
+    Value<String>? routineId,
+    Value<String>? stepId,
+    Value<String>? date,
+    Value<int>? setIndex,
+    Value<int>? reps,
+    Value<double?>? weight,
+    Value<int>? doneAt,
+    Value<int>? rowid,
+  }) {
+    return WorkoutSetLogsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      deviceId: deviceId ?? this.deviceId,
+      localOnly: localOnly ?? this.localOnly,
+      visibleOn: visibleOn ?? this.visibleOn,
+      routineId: routineId ?? this.routineId,
+      stepId: stepId ?? this.stepId,
+      date: date ?? this.date,
+      setIndex: setIndex ?? this.setIndex,
+      reps: reps ?? this.reps,
+      weight: weight ?? this.weight,
+      doneAt: doneAt ?? this.doneAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (localOnly.present) {
+      map['local_only'] = Variable<bool>(localOnly.value);
+    }
+    if (visibleOn.present) {
+      map['visible_on'] = Variable<int>(visibleOn.value);
+    }
+    if (routineId.present) {
+      map['routine_id'] = Variable<String>(routineId.value);
+    }
+    if (stepId.present) {
+      map['step_id'] = Variable<String>(stepId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (setIndex.present) {
+      map['set_index'] = Variable<int>(setIndex.value);
+    }
+    if (reps.present) {
+      map['reps'] = Variable<int>(reps.value);
+    }
+    if (weight.present) {
+      map['weight'] = Variable<double>(weight.value);
+    }
+    if (doneAt.present) {
+      map['done_at'] = Variable<int>(doneAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkoutSetLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('routineId: $routineId, ')
+          ..write('stepId: $stepId, ')
+          ..write('date: $date, ')
+          ..write('setIndex: $setIndex, ')
+          ..write('reps: $reps, ')
+          ..write('weight: $weight, ')
+          ..write('doneAt: $doneAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -10284,6 +11092,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RoutineLogsTable routineLogs = $RoutineLogsTable(this);
   late final $RoutinePausesTable routinePauses = $RoutinePausesTable(this);
   late final $TemplatesTable templates = $TemplatesTable(this);
+  late final $WorkoutSetLogsTable workoutSetLogs = $WorkoutSetLogsTable(this);
   late final Index projectsStatusOrder = Index(
     'projects_status_order',
     'CREATE INDEX projects_status_order ON projects (deleted_at, status, sort_key)',
@@ -10316,6 +11125,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'routine_logs_date',
     'CREATE INDEX routine_logs_date ON routine_logs (date)',
   );
+  late final Index workoutSetLogsStepDate = Index(
+    'workout_set_logs_step_date',
+    'CREATE INDEX workout_set_logs_step_date ON workout_set_logs (step_id, date)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -10335,6 +11148,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     routineLogs,
     routinePauses,
     templates,
+    workoutSetLogs,
     projectsStatusOrder,
     tasksProjectOrder,
     checklistItemsTask,
@@ -10343,6 +11157,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     routineStepsRoutine,
     routineLogsRoutineDate,
     routineLogsDate,
+    workoutSetLogsStepDate,
   ];
 }
 
@@ -15201,6 +16016,392 @@ typedef $$TemplatesTableProcessedTableManager =
       TemplateRow,
       PrefetchHooks Function()
     >;
+typedef $$WorkoutSetLogsTableCreateCompanionBuilder =
+    WorkoutSetLogsCompanion Function({
+      required String id,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      required String deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      required String routineId,
+      required String stepId,
+      required String date,
+      required int setIndex,
+      required int reps,
+      Value<double?> weight,
+      required int doneAt,
+      Value<int> rowid,
+    });
+typedef $$WorkoutSetLogsTableUpdateCompanionBuilder =
+    WorkoutSetLogsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      Value<String> routineId,
+      Value<String> stepId,
+      Value<String> date,
+      Value<int> setIndex,
+      Value<int> reps,
+      Value<double?> weight,
+      Value<int> doneAt,
+      Value<int> rowid,
+    });
+
+class $$WorkoutSetLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $WorkoutSetLogsTable> {
+  $$WorkoutSetLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stepId => $composableBuilder(
+    column: $table.stepId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get setIndex => $composableBuilder(
+    column: $table.setIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get weight => $composableBuilder(
+    column: $table.weight,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get doneAt => $composableBuilder(
+    column: $table.doneAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WorkoutSetLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WorkoutSetLogsTable> {
+  $$WorkoutSetLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stepId => $composableBuilder(
+    column: $table.stepId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get setIndex => $composableBuilder(
+    column: $table.setIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get weight => $composableBuilder(
+    column: $table.weight,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get doneAt => $composableBuilder(
+    column: $table.doneAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WorkoutSetLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WorkoutSetLogsTable> {
+  $$WorkoutSetLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<bool> get localOnly =>
+      $composableBuilder(column: $table.localOnly, builder: (column) => column);
+
+  GeneratedColumn<int> get visibleOn =>
+      $composableBuilder(column: $table.visibleOn, builder: (column) => column);
+
+  GeneratedColumn<String> get routineId =>
+      $composableBuilder(column: $table.routineId, builder: (column) => column);
+
+  GeneratedColumn<String> get stepId =>
+      $composableBuilder(column: $table.stepId, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get setIndex =>
+      $composableBuilder(column: $table.setIndex, builder: (column) => column);
+
+  GeneratedColumn<int> get reps =>
+      $composableBuilder(column: $table.reps, builder: (column) => column);
+
+  GeneratedColumn<double> get weight =>
+      $composableBuilder(column: $table.weight, builder: (column) => column);
+
+  GeneratedColumn<int> get doneAt =>
+      $composableBuilder(column: $table.doneAt, builder: (column) => column);
+}
+
+class $$WorkoutSetLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WorkoutSetLogsTable,
+          WorkoutSetLogRow,
+          $$WorkoutSetLogsTableFilterComposer,
+          $$WorkoutSetLogsTableOrderingComposer,
+          $$WorkoutSetLogsTableAnnotationComposer,
+          $$WorkoutSetLogsTableCreateCompanionBuilder,
+          $$WorkoutSetLogsTableUpdateCompanionBuilder,
+          (
+            WorkoutSetLogRow,
+            BaseReferences<
+              _$AppDatabase,
+              $WorkoutSetLogsTable,
+              WorkoutSetLogRow
+            >,
+          ),
+          WorkoutSetLogRow,
+          PrefetchHooks Function()
+        > {
+  $$WorkoutSetLogsTableTableManager(
+    _$AppDatabase db,
+    $WorkoutSetLogsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WorkoutSetLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WorkoutSetLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WorkoutSetLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                Value<String> routineId = const Value.absent(),
+                Value<String> stepId = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int> setIndex = const Value.absent(),
+                Value<int> reps = const Value.absent(),
+                Value<double?> weight = const Value.absent(),
+                Value<int> doneAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WorkoutSetLogsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                routineId: routineId,
+                stepId: stepId,
+                date: date,
+                setIndex: setIndex,
+                reps: reps,
+                weight: weight,
+                doneAt: doneAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required String deviceId,
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                required String routineId,
+                required String stepId,
+                required String date,
+                required int setIndex,
+                required int reps,
+                Value<double?> weight = const Value.absent(),
+                required int doneAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WorkoutSetLogsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                routineId: routineId,
+                stepId: stepId,
+                date: date,
+                setIndex: setIndex,
+                reps: reps,
+                weight: weight,
+                doneAt: doneAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WorkoutSetLogsTable, WorkoutSetLogRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WorkoutSetLogsTable,
+                    WorkoutSetLogRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WorkoutSetLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WorkoutSetLogsTable,
+      WorkoutSetLogRow,
+      $$WorkoutSetLogsTableFilterComposer,
+      $$WorkoutSetLogsTableOrderingComposer,
+      $$WorkoutSetLogsTableAnnotationComposer,
+      $$WorkoutSetLogsTableCreateCompanionBuilder,
+      $$WorkoutSetLogsTableUpdateCompanionBuilder,
+      (
+        WorkoutSetLogRow,
+        BaseReferences<_$AppDatabase, $WorkoutSetLogsTable, WorkoutSetLogRow>,
+      ),
+      WorkoutSetLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -15232,4 +16433,6 @@ class $AppDatabaseManager {
       $$RoutinePausesTableTableManager(_db, _db.routinePauses);
   $$TemplatesTableTableManager get templates =>
       $$TemplatesTableTableManager(_db, _db.templates);
+  $$WorkoutSetLogsTableTableManager get workoutSetLogs =>
+      $$WorkoutSetLogsTableTableManager(_db, _db.workoutSetLogs);
 }

@@ -141,11 +141,11 @@ Ref: E §2, §7, M §4, D §3.6, §3.8, K 4.3
 
 ### 1.6 Spor şablonu
 Ref: K X6, M §4, D §3.6
-- [ ] 1.6.1 Spor rutini türü: adım = hareket; hedef set/tekrar/ağırlık/dinlenme; hareket görseli
-- [ ] 1.6.2 Günlere göre program (`weekday_mask`): "Pazartesi göğüs, Salı sırt…" düzenleyici
-- [ ] 1.6.3 Yürütücüde set girişi + set arası dinlenme sayacı + geçen seferin değerleri
-- [ ] 1.6.4 `workout_set_logs` + hareket başına ilerleme geçmişi (basit liste; grafik Faz 3'te)
-- [ ] 1.6.5 Testler
+- [x] 1.6.1 Spor rutini türü: adım = hareket; hedef set/tekrar/ağırlık/dinlenme; hareket görseli
+- [x] 1.6.2 Günlere göre program (`weekday_mask`): "Pazartesi göğüs, Salı sırt…" düzenleyici
+- [x] 1.6.3 Yürütücüde set girişi + set arası dinlenme sayacı + geçen seferin değerleri
+- [x] 1.6.4 `workout_set_logs` + hareket başına ilerleme geçmişi (basit liste; grafik Faz 3'te)
+- [x] 1.6.5 Testler
 **Kabul:** Bugünün programındaki hareketler sırayla setleriyle yürütülüyor ve kaydediliyor.
 
 ### 1.7 Bugün ekranı (liste görünümü)

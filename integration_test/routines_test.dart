@@ -6,6 +6,7 @@ import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
+import 'package:task_flow/features/routines/domain/routine_template.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 
 // ROADMAP 1.5 on a real Android system: a chain routine is created, run step
@@ -57,5 +58,41 @@ void main() {
     await $('Kapat').tap();
     await $.pumpAndSettle();
     await repo.softDelete(routine.id);
+  });
+
+  // DNT-23: the delete chip of the template sheet works with a real touch
+  // (the sheet used to sit under the add button, which took the tap).
+  patrolTest('template sheet: the delete chip takes a real tap', ($) async {
+    await $.pumpWidgetAndSettle(await bootstrapApp());
+    final container = ProviderScope.containerOf(
+      $.tester.element(find.byType(Scaffold).first),
+    );
+    final name = 'Sablon ${DateTime.now().millisecondsSinceEpoch}';
+    await container
+        .read(templateRepositoryProvider)
+        .save(
+          name: name,
+          kind: TemplateKind.routine,
+          payload: {
+            'title': name,
+            'kind': 'single',
+            'rule': {'type': 'daily'},
+          },
+        );
+
+    await $('Projeler').tap();
+    await $.pumpAndSettle();
+    await $('Rutinler').tap();
+    await $.pumpAndSettle();
+    await $('Şablondan ekle').tap();
+    await $.pumpAndSettle();
+    expect($(name), findsOneWidget);
+
+    await $('Sil').tap();
+    await $.pumpAndSettle();
+    await $(Dialog).$('Sil').tap();
+    await $.pumpAndSettle();
+    expect($(name), findsNothing);
+    expect(await container.read(templateRepositoryProvider).getAll(), isEmpty);
   });
 }

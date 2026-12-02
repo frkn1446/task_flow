@@ -8,8 +8,10 @@ import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
 import 'package:task_flow/features/routines/presentation/form/routine_step_sheet.dart';
+import 'package:task_flow/features/routines/presentation/form/workout_program.dart';
 import 'package:task_flow/features/routines/presentation/routine_labels.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
+import 'package:task_flow/features/routines/presentation/run/workout_format.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The steps of a chain or workout: a list to tap, reorder with the arrow
@@ -99,7 +101,16 @@ class RoutineStepsEditor extends ConsumerWidget {
                               style: tokens.typography.body,
                             ),
                           ),
-                          if (step.durationSec != null)
+                          if (kind == RoutineKind.workout &&
+                              l10n.workoutTargetLine(step).isNotEmpty)
+                            Flexible(
+                              child: Text(
+                                l10n.workoutTargetLine(step),
+                                style: tokens.typography.meta,
+                                textAlign: TextAlign.end,
+                              ),
+                            )
+                          else if (step.durationSec != null)
                             Text(
                               l10n.stepDurationText(step.durationSec!),
                               style: tokens.typography.meta,
@@ -139,6 +150,10 @@ class RoutineStepsEditor extends ConsumerWidget {
             showRoutineStepSheet(context, routineId: routineId, kind: kind),
           ),
         ),
+        if (kind == RoutineKind.workout) ...[
+          SizedBox(height: tokens.space.md),
+          WorkoutProgram(routineId: routineId, steps: steps),
+        ],
       ],
     );
   }

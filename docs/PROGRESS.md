@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 1.5 — Tekrar motoru ve rutinler **tamam**, denetçi onayı bekliyor (push edilmedi; 1.4 + DNT-22 push edildi)
-- **Sıradaki adım:** 1.6.1 (onaydan sonra)
-- **Genel ilerleme:** %33,3 (84/252 adım)
+- **Alt faz:** 1.6 — Spor şablonu **tamam** (DNT-23 düzeltmeleriyle birlikte push edildi); 1.7 sürüyor
+- **Sıradaki adım:** 1.7.1
+- **Genel ilerleme:** %35,3 (89/252 adım)
 - **Son güncelleme:** 2026-12-02
 
 ## İzlenecek riskler
@@ -63,6 +63,40 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-02 — 1.6 Spor şablonu (+ DNT-23 / 1.5 düzeltmeleri) — TAMAM
+=== RAPOR: 1.6 — Spor şablonu ===
+Durum: TAMAM
+Genel ilerleme: %35,3 (89/252 adım)
+Yapılanlar:
+- DNT-23 A: yerel yönerge dosyası §2 kural 2, DECISIONS §9 C18 (✔ onaylı) + DNT-23 + DNT-24, README'den süreç bölümleri (EN+TR) kaldırıldı.
+- DNT-23 B1 Patrol teşhisi: `gradlew --stop` + emülatör soğuk açılış (`-no-snapshot-load`) + logcat/patrol logu (`logs/routines_logcat.log`, `logs/patrol-*.log`). `routines_test` bu koşulda ilk denemede derlendi ve geçti (≈2 dk). Önceki takılmalar test kodundan değil, önceki zaman aşımlarının bıraktığı takılı Gradle servisinden ve açık kalmış emülatör anlık görüntüsünden geliyordu (kesin kanıt: aynı test, aynı kod, temiz ortamda geçti; logcat'te uygulama çökmesi/ANR yok). Önlem: `tool/patrol.ps1` zaman aşımında süreç ağacını öldürdükten sonra `android\gradlew.bat --stop` çalıştırır.
+- DNT-23 B2 «Sil» çipi: kök neden **hata uygulamadaydı**: sekme sayfalarından açılan alt sayfalar sekmenin kendi gezgininde kalıyor, kabuğun «+» düğmesi sayfanın üstünde durup sağ alttaki dokunuşları yakalıyordu (hit-test zinciri `AddFab`'a gidiyordu). `showAppBottomSheet` artık `useRootNavigator: true` ile açar. Widget testi gerçek `tester.tap`; Patrol testi (`template sheet: the delete chip takes a real tap`) gerçek dokunuşla geçti. Geçici çözüm (`onTap!()`) kaldırıldı.
+- DNT-23 B3: geriye dönük duraklatma `missed` kayıtlarını yumuşak siler; «Rutinler duraklatıldı» + Geri al çubuğu duraklatmayı siler ve silinen kayıtları geri getirir (sonradan kapatılmış güne dokunmaz). Birim + widget testli.
+- 1.6.1 Spor adımı: hedef set/tekrar/ağırlık/dinlenme, hareket görseli (ek), hareket satırında hedef özeti.
+- 1.6.2 Düzenleme sayfasında «Haftalık program»: günlere göre hareketler, «Dinlenme günü», günün «Hareket ekle» düğmesi yeni hareketi yalnız o güne atar.
+- 1.6.3 Yürütücüde Setler bölümü: set satırları (hedef + geçen sefer gri), tekrar/ağırlık sayfası, set sonrası dinlenme sayacı, set ekle/düzelt/sil, Geçmiş.
+- 1.6.4 Şema v6 `workout_set_logs` + `WorkoutSetLogRepository` (kaydet/güncelle, yumuşak sil, geçen sefer, hareket başına geçmiş) + geçmiş sayfası (basit liste).
+- 1.6.5 Testler (aşağıda).
+Değişen/eklenen önemli dosyalar:
+- lib/core/widgets/app_bottom_sheet.dart — sayfalar kök gezginde (DNT-23 kök neden)
+- lib/core/db/tables/workout_set_logs.dart, drift_schemas/drift_schema_v6.json, lib/core/db/app_database.dart — şema v6
+- lib/features/routines/data/{workout_set_log_repository,routine_pause_service,routine_log_repository}.dart
+- lib/features/routines/presentation/run/{workout_sets_panel,workout_set_sheet,workout_history_sheet,workout_format,run_clock}.dart, form/workout_program.dart
+- tool/patrol.ps1 — zaman aşımında Gradle servisini durdurur
+Testler: toplam 1238 geçti (birim + widget + golden birlikte; golden 128, bunun 12'si yeni spor yürütücü goldeni: 5 tema × açık/koyu + Sade 1,5x) · patrol 2/2 (`routines_test.dart`: zincir akışı + şablon «Sil» çipi gerçek dokunuş; Android 16 emülatörü)
+flutter analyze: 0 sorun
+`tool/check.ps1 -Full`: GEÇTİ (format, analyze, testler, motor kapsamı %100, motor içe aktarmaları, tasarım kuralları, release manifest, release APK, ağ yalıtımı)
+Kabul kriterleri:
+- [x] Bugünün programındaki hareketler sırayla setleriyle yürütülüyor ve kaydediliyor
+Yeni paketler: yok
+Karar notları (DECISIONS §9): C19 — şema v6 (routine_log_id yerine routine_id + date), yürütücüde set girişi/dinlenme/geçmiş davranışları, haftalık program, geri alınan duraklatma, sayfaların kök gezginde açılması.
+Riskler / açık sorular: Dinlenme bitişinde ses/titreşim yok (zamanlayıcı fazı 1.8). Spor yürütücüsünün Patrol akışı yazılmadı (widget testleri + goldenlar kapsıyor); 1.7 Patrol'ünde Bugün'den yürütücüye geçiş sürülür.
+Sıradaki: 1.7 — Bugün ekranı (liste görünümü)
+=== RAPOR SONU ===
+
+### 2026-12-02 — 1.5 koşullu onay kapanışı (DNT-23)
+- Patrol takılması çözüldü (yukarıdaki 1.6 raporunda teşhis); `routines_test.dart` doğrulandı. 1.5 notundaki «Sil» çipi riski kapandı (kök neden: sayfa kök gezginde değildi). Push edildi.
 
 ### 2026-12-02 — 1.5 Tekrar motoru ve rutinler — TAMAM
 - DNT-22 uygulandı (aynı oturum, push edildi): medya izinleri manifestten atıldı, beyaz liste boş; gerçek sistem fotoğraf seçicisi ve SAF Patrol ile sürüldü (`integration_test/system_picker_test.dart`, `tool/picker_fixtures.ps1`); başlık dairesi hizası + regresyon testi; `tool/patrol.ps1` derleme hatasında artık 0 dönmüyor.

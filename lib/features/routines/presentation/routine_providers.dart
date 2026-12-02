@@ -8,10 +8,12 @@ import 'package:task_flow/features/routines/data/routine_pause_repository.dart';
 import 'package:task_flow/features/routines/data/routine_pause_service.dart';
 import 'package:task_flow/features/routines/data/routine_repository.dart';
 import 'package:task_flow/features/routines/data/template_repository.dart';
+import 'package:task_flow/features/routines/data/workout_set_log_repository.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_pause.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
 import 'package:task_flow/features/routines/domain/routine_template.dart';
+import 'package:task_flow/features/routines/domain/workout_set_log.dart';
 
 part 'routine_providers.g.dart';
 
@@ -37,6 +39,16 @@ RoutineLogRepository routineLogRepository(Ref ref) => RoutineLogRepository(
   ref.watch(idGeneratorProvider),
   _deviceIdOf(ref),
 );
+
+/// The sets done in workout runs.
+@Riverpod(keepAlive: true)
+WorkoutSetLogRepository workoutSetLogRepository(Ref ref) =>
+    WorkoutSetLogRepository(
+      ref.watch(appDatabaseProvider),
+      ref.watch(clockProvider),
+      ref.watch(idGeneratorProvider),
+      _deviceIdOf(ref),
+    );
 
 /// The pause repository.
 @Riverpod(keepAlive: true)
@@ -75,6 +87,11 @@ Stream<Routine?> routineById(Ref ref, String id) => ref
     .watch(routineRepositoryProvider)
     .watchAll()
     .map((all) => all.where((r) => r.id == id).firstOrNull);
+
+/// The days an exercise (routine step) was done, newest first.
+@riverpod
+Future<List<WorkoutSession>> workoutHistory(Ref ref, String stepId) =>
+    ref.watch(workoutSetLogRepositoryProvider).history(stepId);
 
 /// The steps of one routine in order.
 @riverpod

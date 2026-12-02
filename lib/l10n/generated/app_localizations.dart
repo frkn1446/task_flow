@@ -3008,6 +3008,12 @@ abstract class AppLocalizations {
   /// **'Duraklat'**
   String get routinePauseConfirm;
 
+  /// Undo bar text after pausing routines.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler duraklatıldı'**
+  String get routinePauseDone;
+
   /// Error when the pause starts too long ago.
   ///
   /// In tr, this message translates to:
@@ -3295,6 +3301,138 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Boş proje'**
   String get projectCreateNoTemplate;
+
+  /// Workout run: title of the sets block.
+  ///
+  /// In tr, this message translates to:
+  /// **'Setler'**
+  String get workoutSetsTitle;
+
+  /// Workout run: a set row, by number.
+  ///
+  /// In tr, this message translates to:
+  /// **'Set {n}'**
+  String workoutSetName(int n);
+
+  /// Reps times weight.
+  ///
+  /// In tr, this message translates to:
+  /// **'{reps} × {weight} kg'**
+  String workoutValueWeighted(int reps, String weight);
+
+  /// Reps of a bodyweight set.
+  ///
+  /// In tr, this message translates to:
+  /// **'{reps} tekrar'**
+  String workoutValueReps(int reps);
+
+  /// Workout run: the target of a set.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef: {value}'**
+  String workoutTarget(String value);
+
+  /// Workout run: the value of the last session.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçen sefer: {value}'**
+  String workoutLastTime(String value);
+
+  /// Workout run: adds one more set.
+  ///
+  /// In tr, this message translates to:
+  /// **'Set ekle'**
+  String get workoutAddSet;
+
+  /// Workout run: removes the set entry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seti sil'**
+  String get workoutRemoveSet;
+
+  /// Workout set sheet: reps missing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar sayısı gerekli'**
+  String get workoutRepsRequired;
+
+  /// Workout run: rest timer label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinlenme'**
+  String get workoutRestRunning;
+
+  /// Workout run: ends the rest early.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinlenmeyi atla'**
+  String get workoutRestSkip;
+
+  /// Workout run: the rest ran out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinlenme bitti'**
+  String get workoutRestOver;
+
+  /// Opens the history of an exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş'**
+  String get workoutHistory;
+
+  /// Title of the exercise history sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş: {name}'**
+  String workoutHistoryTitle(String name);
+
+  /// Empty exercise history.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kayıtlı set yok'**
+  String get workoutHistoryEmpty;
+
+  /// One day of an exercise history.
+  ///
+  /// In tr, this message translates to:
+  /// **'En ağır {top} kg · toplam {volume} kg'**
+  String workoutHistorySummary(String top, String volume);
+
+  /// Workout editor: exercises by weekday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık program'**
+  String get workoutProgramTitle;
+
+  /// Workout editor: a weekday without exercises.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinlenme günü'**
+  String get workoutProgramRestDay;
+
+  /// Workout editor: adds an exercise to a weekday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hareket ekle'**
+  String get workoutProgramAdd;
+
+  /// Sets times reps of an exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'{sets} × {reps}'**
+  String workoutSetsReps(String sets, String reps);
+
+  /// A weight in kilograms.
+  ///
+  /// In tr, this message translates to:
+  /// **'{weight} kg'**
+  String workoutWeightKg(String weight);
+
+  /// Rest between sets, in seconds.
+  ///
+  /// In tr, this message translates to:
+  /// **'{sec} sn dinlenme'**
+  String workoutRestSec(int sec);
 }
 
 class _AppLocalizationsDelegate

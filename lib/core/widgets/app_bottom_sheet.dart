@@ -14,6 +14,10 @@ Future<T?> showAppBottomSheet<T>(
   final tokens = context.tokens;
   return showModalBottomSheet<T>(
     context: context,
+    // The root navigator puts the sheet above the add button and the tab
+    // bar of the shell; in a tab's own navigator they stayed on top of it
+    // and took the taps at the bottom right.
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: false,

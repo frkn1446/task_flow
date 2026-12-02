@@ -15,20 +15,15 @@ import 'package:task_flow/features/routines/domain/routine_log.dart';
 import 'package:task_flow/features/routines/domain/routine_run.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
+import 'package:task_flow/features/routines/presentation/run/run_clock.dart';
 import 'package:task_flow/features/routines/presentation/run/run_providers.dart';
 import 'package:task_flow/features/routines/presentation/run/run_sheets.dart';
+import 'package:task_flow/features/routines/presentation/run/workout_sets_panel.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Where the unfinished run of a routine on a day is kept (per device).
 String routineRunKey(String routineId, LogicalDate day) =>
     'routine_run:$routineId:${day.toIso()}';
-
-/// "5:00" for 300 seconds; a minus sign when the time is over.
-String formatRunClock(int seconds) {
-  final abs = seconds.abs();
-  final text = '${abs ~/ 60}:${(abs % 60).toString().padLeft(2, '0')}';
-  return seconds < 0 ? '-$text' : text;
-}
 
 /// The executor of a chain or workout (ROADMAP 1.5.5, DESIGN §3.6): the
 /// current step big with its picture and a countdown, the next step, and
@@ -272,6 +267,9 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
     final length = step.durationSec;
     final left = length == null ? null : length - _elapsed;
     final image = ref.watch(stepImageProvider(step.id)).value;
+    final workoutStep = _routine?.kind == RoutineKind.workout && !step.isExtra
+        ? _steps.where((s) => s.id == step.id).firstOrNull
+        : null;
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -303,32 +301,46 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
             ),
           ),
         if (image != null) SizedBox(height: tokens.space.md),
-        Center(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              TimerRing(
-                progress: length == null || length == 0 ? 0 : _elapsed / length,
-                size: 200,
-                strokeWidth: 10,
-              ),
-              Semantics(
-                label: left == null ? l10n.runNoLimit : formatRunClock(left),
-                child: Text(
-                  left == null ? '—' : formatRunClock(left),
-                  style: tokens.typography.display,
+        // An exercise without a time limit shows its sets instead of a ring.
+        if (workoutStep == null || length != null) ...[
+          Center(
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                TimerRing(
+                  progress: length == null || length == 0
+                      ? 0
+                      : _elapsed / length,
+                  size: 200,
+                  strokeWidth: 10,
                 ),
-              ),
-            ],
-          ),
-        ),
-        if (length == null)
-          Padding(
-            padding: EdgeInsets.only(top: tokens.space.xs),
-            child: Center(
-              child: Text(l10n.runNoLimit, style: tokens.typography.meta),
+                Semantics(
+                  label: left == null ? l10n.runNoLimit : formatRunClock(left),
+                  child: Text(
+                    left == null ? '—' : formatRunClock(left),
+                    style: tokens.typography.display,
+                  ),
+                ),
+              ],
             ),
           ),
+          if (length == null)
+            Padding(
+              padding: EdgeInsets.only(top: tokens.space.xs),
+              child: Center(
+                child: Text(l10n.runNoLimit, style: tokens.typography.meta),
+              ),
+            ),
+        ],
+        if (workoutStep != null) ...[
+          SizedBox(height: tokens.space.md),
+          WorkoutSetsPanel(
+            key: ValueKey(workoutStep.id),
+            routineId: widget.routineId,
+            step: workoutStep,
+            day: _day,
+          ),
+        ],
         SizedBox(height: tokens.space.md),
         Text(
           next == null ? l10n.runLastStep : l10n.runNext(next.title),

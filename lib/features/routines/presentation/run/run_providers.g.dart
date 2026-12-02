@@ -65,7 +65,7 @@ final class StepImageProvider
   }
 }
 
-String _$stepImageHash() => r'3be996b1f338ada06f46c50ad7f1e790b61fd66b';
+String _$stepImageHash() => r'5073b41a8e05a491f0a2efa767f57d1d1d46d685';
 
 /// The first photo attached to a routine step, shown large while the step
 /// runs; `null` when there is none (or its file is gone).

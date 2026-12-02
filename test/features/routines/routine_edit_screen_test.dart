@@ -468,5 +468,74 @@ void main() {
       expect(step.restSec, 60);
       expect(step.weekdayMask, 1 | 4); // Monday and Wednesday
     });
+
+    testWidgets('a workout shows its program by weekday and adds per day', (
+      tester,
+    ) async {
+      late Routine routine;
+      final app = await openEdit(tester, (app) async {
+        routine = await app.routine('Sabah', kind: RoutineKind.workout);
+        await app.run(() async {
+          await app.routines.addStep(
+            routine.id,
+            title: 'Bench press',
+            weekdayMask: 1, // Monday
+            sets: 3,
+            reps: 10,
+            weight: 20,
+            restSec: 90,
+          );
+          await app.routines.addStep(
+            routine.id,
+            title: 'Barfiks',
+            weekdayMask: 1 | 4, // Monday and Wednesday
+          );
+        });
+        return routine;
+      });
+      await tester.pumpAndSettle();
+      await scrollTo(tester, sectionHeader('Haftalık program'));
+      expect(sectionHeader('Haftalık program'), findsOneWidget);
+      // Monday has both, Wednesday one; the other five days are rest days.
+      expect(find.text('Bench press'), findsNWidgets(2)); // list + program
+      expect(find.text('Barfiks'), findsNWidgets(3)); // list + Mon + Wed
+      await scrollTo(tester, find.text('Dinlenme günü').last);
+      expect(find.text('Dinlenme günü'), findsNWidgets(5));
+      // The step list shows the targets of an exercise.
+      expect(find.text('3 × 10 · 20 kg · 90 sn dinlenme'), findsWidgets);
+
+      // "Hareket ekle" on Friday starts a step that applies on Friday only.
+      await tester.ensureVisible(find.text('Hareket ekle').at(4));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Hareket ekle').at(4));
+      await tester.pumpAndSettle();
+      await tester.enterText(sheetFields().first, 'Squat');
+      await tester.tap(find.text('Kaydet').last);
+      await tester.pumpAndSettle();
+      final steps = await app.run(() => app.routines.getSteps(routine.id));
+      expect(steps.last.title, 'Squat');
+      expect(steps.last.weekdayMask, 1 << 4);
+      expect(find.text('Dinlenme günü'), findsNWidgets(4));
+    });
+
+    testWidgets('the history of an exercise opens from its step sheet', (
+      tester,
+    ) async {
+      late Routine routine;
+      await openEdit(tester, (app) async {
+        routine = await app.routine('Sabah', kind: RoutineKind.workout);
+        await app.run(
+          () => app.routines.addStep(routine.id, title: 'Bench press'),
+        );
+        return routine;
+      });
+      await scrollTo(tester, find.text('Bench press'));
+      await tester.tap(find.text('Bench press').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Geçmiş'));
+      await tester.pumpAndSettle();
+      expect(find.text('Geçmiş: Bench press'), findsOneWidget);
+      expect(find.text('Henüz kayıtlı set yok'), findsOneWidget);
+    });
   });
 }

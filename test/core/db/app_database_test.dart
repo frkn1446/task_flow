@@ -35,6 +35,7 @@ void main() {
         'tasks',
         'templates',
         'ui_state',
+        'workout_set_logs',
       ]);
     },
   );

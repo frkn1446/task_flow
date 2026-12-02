@@ -2230,6 +2230,10 @@
   "@routinePauseConfirm": {
     "description": "Confirms the pause."
   },
+  "routinePauseDone": "Rutinler duraklatıldı",
+  "@routinePauseDone": {
+    "description": "Undo bar text after pausing routines."
+  },
   "routinePauseTooFarBack": "En fazla 7 gün geriye gidebilirsin",
   "@routinePauseTooFarBack": {
     "description": "Error when the pause starts too long ago."
@@ -2462,5 +2466,152 @@
   "projectCreateNoTemplate": "Boş proje",
   "@projectCreateNoTemplate": {
     "description": "Create sheet: start without a template."
+  },
+  "workoutSetsTitle": "Setler",
+  "@workoutSetsTitle": {
+    "description": "Workout run: title of the sets block."
+  },
+  "workoutSetName": "Set {n}",
+  "@workoutSetName": {
+    "description": "Workout run: a set row, by number.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutValueWeighted": "{reps} × {weight} kg",
+  "@workoutValueWeighted": {
+    "description": "Reps times weight.",
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutValueReps": "{reps} tekrar",
+  "@workoutValueReps": {
+    "description": "Reps of a bodyweight set.",
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutTarget": "Hedef: {value}",
+  "@workoutTarget": {
+    "description": "Workout run: the target of a set.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutLastTime": "Geçen sefer: {value}",
+  "@workoutLastTime": {
+    "description": "Workout run: the value of the last session.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutAddSet": "Set ekle",
+  "@workoutAddSet": {
+    "description": "Workout run: adds one more set."
+  },
+  "workoutRemoveSet": "Seti sil",
+  "@workoutRemoveSet": {
+    "description": "Workout run: removes the set entry."
+  },
+  "workoutRepsRequired": "Tekrar sayısı gerekli",
+  "@workoutRepsRequired": {
+    "description": "Workout set sheet: reps missing."
+  },
+  "workoutRestRunning": "Dinlenme",
+  "@workoutRestRunning": {
+    "description": "Workout run: rest timer label."
+  },
+  "workoutRestSkip": "Dinlenmeyi atla",
+  "@workoutRestSkip": {
+    "description": "Workout run: ends the rest early."
+  },
+  "workoutRestOver": "Dinlenme bitti",
+  "@workoutRestOver": {
+    "description": "Workout run: the rest ran out."
+  },
+  "workoutHistory": "Geçmiş",
+  "@workoutHistory": {
+    "description": "Opens the history of an exercise."
+  },
+  "workoutHistoryTitle": "Geçmiş: {name}",
+  "@workoutHistoryTitle": {
+    "description": "Title of the exercise history sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutHistoryEmpty": "Henüz kayıtlı set yok",
+  "@workoutHistoryEmpty": {
+    "description": "Empty exercise history."
+  },
+  "workoutHistorySummary": "En ağır {top} kg · toplam {volume} kg",
+  "@workoutHistorySummary": {
+    "description": "One day of an exercise history.",
+    "placeholders": {
+      "top": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutProgramTitle": "Haftalık program",
+  "@workoutProgramTitle": {
+    "description": "Workout editor: exercises by weekday."
+  },
+  "workoutProgramRestDay": "Dinlenme günü",
+  "@workoutProgramRestDay": {
+    "description": "Workout editor: a weekday without exercises."
+  },
+  "workoutProgramAdd": "Hareket ekle",
+  "@workoutProgramAdd": {
+    "description": "Workout editor: adds an exercise to a weekday."
+  },
+  "workoutSetsReps": "{sets} × {reps}",
+  "@workoutSetsReps": {
+    "description": "Sets times reps of an exercise.",
+    "placeholders": {
+      "sets": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutWeightKg": "{weight} kg",
+  "@workoutWeightKg": {
+    "description": "A weight in kilograms.",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutRestSec": "{sec} sn dinlenme",
+  "@workoutRestSec": {
+    "description": "Rest between sets, in seconds.",
+    "placeholders": {
+      "sec": {
+        "type": "int"
+      }
+    }
   }
 }

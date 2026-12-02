@@ -9,6 +9,7 @@ import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
 import 'package:task_flow/features/routines/presentation/routine_labels.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
+import 'package:task_flow/features/routines/presentation/run/workout_history_sheet.dart';
 import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachments_section.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -19,21 +20,35 @@ Future<void> showRoutineStepSheet(
   required String routineId,
   required RoutineKind kind,
   RoutineStep? step,
+  int? initialMask,
 }) {
   final l10n = AppLocalizations.of(context);
   return showAppBottomSheet<void>(
     context,
     title: step == null ? l10n.routineStepAdd : l10n.routineStepEdit,
-    builder: (_) => _StepForm(routineId: routineId, kind: kind, step: step),
+    builder: (_) => _StepForm(
+      routineId: routineId,
+      kind: kind,
+      step: step,
+      initialMask: initialMask,
+    ),
   );
 }
 
 class _StepForm extends ConsumerStatefulWidget {
-  const new({required this.routineId, required this.kind, this.step});
+  const new({
+    required this.routineId,
+    required this.kind,
+    this.step,
+    this.initialMask,
+  });
 
   final String routineId;
   final RoutineKind kind;
   final RoutineStep? step;
+
+  /// Weekdays preselected for a new exercise (the day it is added from).
+  final int? initialMask;
 
   @override
   ConsumerState<_StepForm> createState() => _StepFormState();
@@ -56,7 +71,8 @@ class _StepFormState extends ConsumerState<_StepForm> {
   late final _rest = TextEditingController(
     text: '${widget.step?.restSec ?? ''}',
   );
-  late int _mask = widget.step?.weekdayMask ?? allWeekdaysMask;
+  late int _mask =
+      widget.step?.weekdayMask ?? widget.initialMask ?? allWeekdaysMask;
   bool _showErrors = false;
   bool _busy = false;
 
@@ -220,6 +236,21 @@ class _StepFormState extends ConsumerState<_StepForm> {
                   onTap: () => setState(() => _mask ^= 1 << (day - 1)),
                 ),
             ],
+          ),
+        ],
+        if (workout && widget.step != null) ...[
+          gap,
+          AppButton(
+            label: l10n.workoutHistory,
+            kind: ButtonKind.soft,
+            expand: true,
+            onPressed: () => unawaited(
+              showWorkoutHistorySheet(
+                context,
+                stepId: widget.step!.id,
+                name: widget.step!.title,
+              ),
+            ),
           ),
         ],
         if (widget.step != null) ...[

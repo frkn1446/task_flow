@@ -1614,6 +1614,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routinePauseConfirm => 'Pause';
 
   @override
+  String get routinePauseDone => 'Routines paused';
+
+  @override
   String get routinePauseTooFarBack => 'You can go back 7 days at most';
 
   @override
@@ -1775,4 +1778,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectCreateNoTemplate => 'Empty project';
+
+  @override
+  String get workoutSetsTitle => 'Sets';
+
+  @override
+  String workoutSetName(int n) {
+    return 'Set $n';
+  }
+
+  @override
+  String workoutValueWeighted(int reps, String weight) {
+    return '$reps × $weight kg';
+  }
+
+  @override
+  String workoutValueReps(int reps) {
+    return '$reps reps';
+  }
+
+  @override
+  String workoutTarget(String value) {
+    return 'Target: $value';
+  }
+
+  @override
+  String workoutLastTime(String value) {
+    return 'Last time: $value';
+  }
+
+  @override
+  String get workoutAddSet => 'Add set';
+
+  @override
+  String get workoutRemoveSet => 'Delete set';
+
+  @override
+  String get workoutRepsRequired => 'Reps are required';
+
+  @override
+  String get workoutRestRunning => 'Rest';
+
+  @override
+  String get workoutRestSkip => 'Skip rest';
+
+  @override
+  String get workoutRestOver => 'Rest is over';
+
+  @override
+  String get workoutHistory => 'History';
+
+  @override
+  String workoutHistoryTitle(String name) {
+    return 'History: $name';
+  }
+
+  @override
+  String get workoutHistoryEmpty => 'No sets recorded yet';
+
+  @override
+  String workoutHistorySummary(String top, String volume) {
+    return 'Heaviest $top kg · total $volume kg';
+  }
+
+  @override
+  String get workoutProgramTitle => 'Weekly program';
+
+  @override
+  String get workoutProgramRestDay => 'Rest day';
+
+  @override
+  String get workoutProgramAdd => 'Add exercise';
+
+  @override
+  String workoutSetsReps(String sets, String reps) {
+    return '$sets × $reps';
+  }
+
+  @override
+  String workoutWeightKg(String weight) {
+    return '$weight kg';
+  }
+
+  @override
+  String workoutRestSec(int sec) {
+    return '$sec s rest';
+  }
 }

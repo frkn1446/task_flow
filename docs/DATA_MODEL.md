@@ -133,7 +133,8 @@ Ek satırı SyncColumns taşır; `deleted_at` yalnız kullanıcı eki **kendisi*
 | `step_progress` | TEXT (JSON)? — zincirde hangi adımlar bitti |
 
 ### `workout_set_logs`
-`routine_log_id` FK · `step_id` FK · `set_index` · `reps` · `weight` · `done_at`
+`routine_id` · `step_id` · `date` (mantıksal gün) · `set_index` (1'den) · `reps` · `weight`? · `done_at`
+(Sürüm 6, 1.6.4: set, rutinin günlük sonucundan bağımsız; koşu sürerken `routine_logs` satırı henüz yoktur, bu yüzden `routine_log_id` yerine `routine_id` + `date` kullanılır.)
 
 ### `routine_pauses`
 `routine_id` FK? (NULL = tüm rutinler) · `start_date` · `end_date` · `note`
@@ -147,7 +148,7 @@ Ek satırı SyncColumns taşır; `deleted_at` yalnız kullanıcı eki **kendisi*
 - `step_progress` JSON: `{"done":[adım id], "skipped":[adım id], "extras":[{"id","title","duration"}], "durations":{adım id: sn}}` (o seferlik ekstra adımlar ve değişen süreler).
 - `routines.project_id`, `routine_steps.routine_id`, `routine_logs.routine_id`, `routine_pauses.routine_id`: düz sütun, yabancı anahtar yok (yumuşak silme; sahibi çöpteyken alt kayıtlara dokunulmaz, sahibi geri gelince onlar da gelir).
 - `templates`: yalnız kullanıcının kendi şablonları satırdır (`builtin` = 0); hazır şablonlar kodda durur. `payload` yapısı: rutin için `{"title","kind","emoji","rule","timeMode","dayPart","exactTime","estimateMin","advanceMode","steps":[{"title","durationSec","weekdayMask","sets","reps","weight","restSec"}]}`; proje için `{"name","type",...,"tasks":[...]}`.
-- `workout_set_logs` bu sürümde yoktur (Faz 2 spor kaydıyla gelir).
+- `workout_set_logs` sürüm 6'da (1.6.4) gelir. Satır `SyncColumns` taşır; `(step_id, date, set_index)` canlı satırlar arasında tektir (kayıt eden kod aynı seti günceller, silme yumuşaktır). Düz sütunlar, yabancı anahtar yok (hareket çöpteyken kayıtlara dokunulmaz). İndeks: `(step_id, date)`.
 
 ## 5. Zaman ve ilerleme
 

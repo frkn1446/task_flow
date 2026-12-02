@@ -77,16 +77,18 @@ class _PauseFormState extends ConsumerState<_PauseForm> {
     setState(() => _busy = true);
     final navigator = Navigator.of(context);
     try {
-      await ref
-          .read(routinePauseServiceProvider)
-          .pause(
-            startDate: _start,
-            endDate: _end,
-            today: ref.read(todayProvider),
-            routineId: _single ? _routineId : null,
-            note: _note.text,
-          );
+      final service = ref.read(routinePauseServiceProvider);
+      final undoBar = ref.read(undoSnackbarServiceProvider);
+      final message = AppLocalizations.of(context).routinePauseDone;
+      final result = await service.pause(
+        startDate: _start,
+        endDate: _end,
+        today: ref.read(todayProvider),
+        routineId: _single ? _routineId : null,
+        note: _note.text,
+      );
       navigator.pop();
+      unawaited(undoBar.show(message, onUndo: () => service.undo(result)));
     } on Object catch (error, stack) {
       ref
           .read(appLoggerProvider)

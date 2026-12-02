@@ -236,4 +236,38 @@ void main() {
       throwsA(isA<Exception>()),
     );
   });
+
+  test('5 → 6 adds workout set logs and keeps routines', () async {
+    final schema = await verifier.schemaAt(5);
+    schema.rawDatabase.execute(
+      'INSERT INTO routines (id, created_at, updated_at, device_id, title, '
+      "kind, rule, start_date, sort_key) VALUES ('r1', 1, 1, 'abc', 'Spor', "
+      "'workout', '{\"type\":\"daily\"}', '2026-12-02', 'a0')",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 6);
+
+    expect((await db.select(db.routines).get()).single.title, 'Spor');
+    expect(await db.select(db.workoutSetLogs).get(), isEmpty);
+    await db
+        .into(db.workoutSetLogs)
+        .insert(
+          WorkoutSetLogsCompanion.insert(
+            id: 's1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            routineId: 'r1',
+            stepId: 'st1',
+            date: '2026-12-02',
+            setIndex: 1,
+            reps: 10,
+            doneAt: 5,
+          ),
+        );
+    final row = (await db.select(db.workoutSetLogs).get()).single;
+    expect(row.weight, isNull);
+    expect(row.reps, 10);
+  });
 }

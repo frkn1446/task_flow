@@ -45,6 +45,28 @@ void main() {
       expect(find.text('Yaptım'), findsOneWidget);
     });
 
+    testWidgets('a pause can be undone from the bar', (tester) async {
+      final app = await launchRoutines(
+        tester,
+        seed: (app) async {
+          await app.routine('Su iç');
+        },
+      );
+      await tester.tap(find.text('Duraklat').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Duraklat').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Rutinler duraklatıldı'), findsOneWidget);
+      expect(find.textContaining('Duraklatıldı'), findsWidgets);
+      await tester.tap(find.text('Geri al'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Duraklatıldı'), findsNothing);
+      final pauses = await app.run(
+        () => app.container.read(routinePauseRepositoryProvider).getAll(),
+      );
+      expect(pauses, isEmpty);
+    });
+
     testWidgets('one routine can be paused for a chosen length', (
       tester,
     ) async {
@@ -189,7 +211,8 @@ void main() {
       expect(sectionHeader('Kendi şablonların'), findsOneWidget);
       expect(find.textContaining('Benim şablonum'), findsOneWidget);
       expect(find.textContaining('Proje şablonu'), findsNothing);
-      tester.widget<AppChip>(find.widgetWithText(AppChip, 'Sil')).onTap!();
+      // A real tap: the sheet sits above the add button (root navigator).
+      await tester.tap(find.widgetWithText(AppChip, 'Sil'));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(of: find.byType(Dialog), matching: find.text('Sil')),

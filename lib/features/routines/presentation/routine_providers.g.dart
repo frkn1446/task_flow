@@ -113,6 +113,59 @@ final class RoutineLogRepositoryProvider
 String _$routineLogRepositoryHash() =>
     r'f483924599565e60872486c72e3dcf726902a781';
 
+/// The sets done in workout runs.
+
+@ProviderFor(workoutSetLogRepository)
+final workoutSetLogRepositoryProvider = WorkoutSetLogRepositoryProvider._();
+
+/// The sets done in workout runs.
+
+final class WorkoutSetLogRepositoryProvider
+    extends
+        $FunctionalProvider<
+          WorkoutSetLogRepository,
+          WorkoutSetLogRepository,
+          WorkoutSetLogRepository
+        >
+    with $Provider<WorkoutSetLogRepository> {
+  /// The sets done in workout runs.
+  WorkoutSetLogRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'workoutSetLogRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$workoutSetLogRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<WorkoutSetLogRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  WorkoutSetLogRepository create(Ref ref) {
+    return workoutSetLogRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(WorkoutSetLogRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WorkoutSetLogRepository>(value),
+    );
+  }
+}
+
+String _$workoutSetLogRepositoryHash() =>
+    r'0c1a51ee415b1dc89abc3e76c04ece782b9a4455';
+
 /// The pause repository.
 
 @ProviderFor(routinePauseRepository)
@@ -393,6 +446,92 @@ final class RoutineByIdFamily extends $Family
 
   @override
   String toString() => r'routineByIdProvider';
+}
+
+/// The days an exercise (routine step) was done, newest first.
+
+@ProviderFor(workoutHistory)
+final workoutHistoryProvider = WorkoutHistoryFamily._();
+
+/// The days an exercise (routine step) was done, newest first.
+
+final class WorkoutHistoryProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<WorkoutSession>>,
+          List<WorkoutSession>,
+          FutureOr<List<WorkoutSession>>
+        >
+    with
+        $FutureModifier<List<WorkoutSession>>,
+        $FutureProvider<List<WorkoutSession>> {
+  /// The days an exercise (routine step) was done, newest first.
+  WorkoutHistoryProvider._({
+    required WorkoutHistoryFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'workoutHistoryProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$workoutHistoryHash();
+
+  @override
+  String toString() {
+    return r'workoutHistoryProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<WorkoutSession>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<WorkoutSession>> create(Ref ref) {
+    final argument = this.argument as String;
+    return workoutHistory(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is WorkoutHistoryProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$workoutHistoryHash() => r'5266526444ca46cd31c69651dbb4aabbde81324c';
+
+/// The days an exercise (routine step) was done, newest first.
+
+final class WorkoutHistoryFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<WorkoutSession>>, String> {
+  WorkoutHistoryFamily._()
+    : super(
+        retry: null,
+        name: r'workoutHistoryProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The days an exercise (routine step) was done, newest first.
+
+  WorkoutHistoryProvider call(String stepId) =>
+      WorkoutHistoryProvider._(argument: stepId, from: this);
+
+  @override
+  String toString() => r'workoutHistoryProvider';
 }
 
 /// The steps of one routine in order.

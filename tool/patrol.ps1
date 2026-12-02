@@ -42,6 +42,8 @@ $finished = $proc.WaitForExit($TimeoutMinutes * 60 * 1000)
 if (-not $finished) {
   Write-Host "TIMEOUT: patrol exceeded $TimeoutMinutes min; killing process tree."
   & taskkill /PID $proc.Id /T /F | Out-Null
+  # A killed build leaves a stuck Gradle daemon behind (DNT-23 diagnosis).
+  & (Join-Path $PSScriptRoot '..ndroid\gradlew.bat') --stop | Out-Null
   $code = 124
 } else {
   $proc.WaitForExit()

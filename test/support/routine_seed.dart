@@ -10,6 +10,7 @@ import 'package:task_flow/core/engines/recurrence/recurrence_rule.dart';
 import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/features/routines/data/routine_log_repository.dart';
 import 'package:task_flow/features/routines/data/routine_repository.dart';
+import 'package:task_flow/features/routines/data/workout_set_log_repository.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 
@@ -117,4 +118,73 @@ Future<void> showRoutineScreens(
     containers[i].read(appRouterProvider).go('/routines/$id/run');
     await tester.pumpAndSettle();
   }
+}
+
+/// Gives the workout of [seedRoutines] its exercises, last week's sets and
+/// one set done today (the executor's subject in the workout goldens).
+/// Returns the routine id.
+Future<String> seedWorkout(AppDatabase db, Clock clock) async {
+  final ids = UuidV7Generator(clock);
+  Future<String> device() async => 'device-1';
+  final routines = RoutineRepository(db, clock, ids, device);
+  final sets = WorkoutSetLogRepository(db, clock, ids, device);
+  final workout = (await routines.getAll()).firstWhere(
+    (r) => r.kind == RoutineKind.workout,
+  );
+  final bench = await routines.addStep(
+    workout.id,
+    title: 'Bench press',
+    sets: 3,
+    reps: 10,
+    weight: 40,
+    restSec: 90,
+  );
+  await routines.addStep(
+    workout.id,
+    title: 'Squat',
+    sets: 4,
+    reps: 8,
+    weight: 60,
+    restSec: 120,
+  );
+  final today = LogicalDate(2026, 12, 1);
+  for (final (i, reps, kg) in [(1, 10, 37.5), (2, 9, 37.5), (3, 8, 37.5)]) {
+    await sets.record(
+      routineId: workout.id,
+      stepId: bench.id,
+      date: today.addDays(-5),
+      setIndex: i,
+      reps: reps,
+      weight: kg,
+    );
+  }
+  await sets.record(
+    routineId: workout.id,
+    stepId: bench.id,
+    date: today,
+    setIndex: 1,
+    reps: 10,
+    weight: 40,
+  );
+  return workout.id;
+}
+
+/// Opens the executor of the workout in every cell of pumpScreens.
+Future<void> showWorkoutRun(WidgetTester tester) async {
+  final containers = [
+    for (final element in find.byType(MaterialApp).evaluate())
+      ProviderScope.containerOf(element),
+  ];
+  for (final container in containers) {
+    final id = (await tester.runAsync(
+      () => container
+          .read(routineRepositoryProvider)
+          .getAll()
+          .then(
+            (all) => all.firstWhere((r) => r.kind == RoutineKind.workout).id,
+          ),
+    ))!;
+    container.read(appRouterProvider).go('/routines/$id/run');
+  }
+  await tester.pumpAndSettle();
 }

@@ -14,7 +14,7 @@ import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_payload.dart';
 import 'package:task_flow/features/routines/presentation/form/routine_rule_editor.dart';
 import 'package:task_flow/features/routines/presentation/routine_labels.dart';
-import 'package:task_flow/features/routines/presentation/run/routine_run_screen.dart';
+import 'package:task_flow/features/routines/presentation/run/run_clock.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 import '../../support/harness.dart';
@@ -356,7 +356,58 @@ void main() {
         today: today,
       );
       expect(await logs.get(b.id, today.addDays(-3)), isNull);
-      expect(await logs.clearMissed(from: today.addDays(-9), to: today), 0);
+      expect(
+        await logs.clearMissed(from: today.addDays(-9), to: today),
+        isEmpty,
+      );
+    });
+
+    test(
+      'undoing a pause removes it and brings the missed days back',
+      () async {
+        final a = await repo.create(
+          title: 'A',
+          kind: RoutineKind.single,
+          startDate: today.addDays(-20),
+        );
+        await logs.setOutcome(a.id, today.addDays(-3), RoutineOutcome.missed);
+        await logs.setOutcome(a.id, today.addDays(-2), RoutineOutcome.missed);
+        final service = RoutinePauseService(pauses, logs);
+        final result = await service.pause(
+          startDate: today.addDays(-3),
+          endDate: today,
+          today: today,
+          routineId: a.id,
+        );
+        expect(result.clearedLogIds, hasLength(2));
+        expect(await logs.get(a.id, today.addDays(-3)), isNull);
+        expect(await pauses.getAll(), hasLength(1));
+
+        // A day closed again in the meantime is not overwritten.
+        await logs.setOutcome(a.id, today.addDays(-2), RoutineOutcome.done);
+        await service.undo(result);
+        expect(await pauses.getAll(), isEmpty);
+        expect(
+          (await logs.get(a.id, today.addDays(-3)))!.outcome,
+          RoutineOutcome.missed,
+        );
+        expect(
+          (await logs.get(a.id, today.addDays(-2)))!.outcome,
+          RoutineOutcome.done,
+        );
+      },
+    );
+
+    test('undoing a forward pause only removes the pause', () async {
+      final service = RoutinePauseService(pauses, logs);
+      final result = await service.pause(
+        startDate: today,
+        endDate: today.addDays(2),
+        today: today,
+      );
+      expect(result.clearedLogIds, isEmpty);
+      await service.undo(result);
+      expect(await pauses.getAll(), isEmpty);
     });
 
     test('the service keeps the back limit of the repository', () async {
