@@ -70,3 +70,14 @@
 | Pastel aileler (zemin / koyu / metin) | lavanta #E7E0F8 / #5B47C2 / #3A2C8F · nane #DDF2E8 / #2E9E73 / #1E5C44 · şeftali #FDE5D6 / #B5532A / #6B2E14 · mavi #E3EAFE / #3E5BD9 · nötr çip #F1EEF6 · halka rayı #EFEAF8 |
 | Öğeler | "Günaydın, Furkan" selamlaması · günlük süre halkası (64) · tam genişlik "Şimdi ne yapsam?" · 2 sütun rutin kartları · ilerleme çubuklu proje kartı |
 | Sekme çubuğu | üst köşeler 26, seçili sekmede hap zemin #EEE8FC |
+
+## textGhost — çalışan token setinden okunan değerler (DNT-20, 2026-12-02)
+`resolveTokens(...).colors.textGhost` (zemin ve kartta ≥3:1 türetmesinden sonra). Taslak değerler yukarıdaki tablolardadır; uygulamada geçerli olan bunlardır.
+
+| Tema | Açık | Koyu |
+|---|---|---|
+| Sade | #8E95A1 | #5F656F |
+| Belge | #959590 | #6A6A67 |
+| Gece | #8E919F | #60646F |
+| Akış | #968F9B | #6F6A75 |
+| Pastel | #918AA3 | #7A7490 |
