@@ -142,6 +142,13 @@ Ek satırı SyncColumns taşır; `deleted_at` yalnız kullanıcı eki **kendisi*
 ### `templates`
 `name` · `kind` (`routine` \| `project`) · `payload` TEXT (JSON, tam yapı) · `builtin` BOOL
 
+**Uygulama notları (sürüm 5, 1.5.2, 2026-12-02):**
+- `routine_logs`: `(routine_id, date)` benzersiz dizini **silinmişler dahil** tüm satırlarda geçerlidir (kısmi dizin yok). Sonucu geri almak satırı yumuşak siler; aynı güne sonradan sonuç yazılırsa aynı satır dirilir (`deleted_at` temizlenir). Sürmekte olan (bitmemiş) zincir ilerlemesi bu tabloya yazılmaz: `outcome` zorunludur; ilerleme cihaz durumunda (`ui_state`) tutulur, bitince `step_progress` olarak yazılır.
+- `step_progress` JSON: `{"done":[adım id], "skipped":[adım id], "extras":[{"id","title","duration"}], "durations":{adım id: sn}}` (o seferlik ekstra adımlar ve değişen süreler).
+- `routines.project_id`, `routine_steps.routine_id`, `routine_logs.routine_id`, `routine_pauses.routine_id`: düz sütun, yabancı anahtar yok (yumuşak silme; sahibi çöpteyken alt kayıtlara dokunulmaz, sahibi geri gelince onlar da gelir).
+- `templates`: yalnız kullanıcının kendi şablonları satırdır (`builtin` = 0); hazır şablonlar kodda durur. `payload` yapısı: rutin için `{"title","kind","emoji","rule","timeMode","dayPart","exactTime","estimateMin","advanceMode","steps":[{"title","durationSec","weekdayMask","sets","reps","weight","restSec"}]}`; proje için `{"name","type",...,"tasks":[...]}`.
+- `workout_set_logs` bu sürümde yoktur (Faz 2 spor kaydıyla gelir).
+
 ## 5. Zaman ve ilerleme
 
 ### `timer_sessions`

@@ -5837,6 +5837,4436 @@ class AttachmentsCompanion extends UpdateCompanion<AttachmentRow> {
   }
 }
 
+class $RoutinesTable extends Routines
+    with TableInfo<$RoutinesTable, RoutineRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RoutinesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localOnlyMeta = const VerificationMeta(
+    'localOnly',
+  );
+  @override
+  late final GeneratedColumn<bool> localOnly = GeneratedColumn<bool>(
+    'local_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("local_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _visibleOnMeta = const VerificationMeta(
+    'visibleOn',
+  );
+  @override
+  late final GeneratedColumn<int> visibleOn = GeneratedColumn<int>(
+    'visible_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(15),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _emojiMeta = const VerificationMeta('emoji');
+  @override
+  late final GeneratedColumn<String> emoji = GeneratedColumn<String>(
+    'emoji',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _colorMeta = const VerificationMeta('color');
+  @override
+  late final GeneratedColumn<int> color = GeneratedColumn<int>(
+    'color',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _projectIdMeta = const VerificationMeta(
+    'projectId',
+  );
+  @override
+  late final GeneratedColumn<String> projectId = GeneratedColumn<String>(
+    'project_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _estimateMinMeta = const VerificationMeta(
+    'estimateMin',
+  );
+  @override
+  late final GeneratedColumn<int> estimateMin = GeneratedColumn<int>(
+    'estimate_min',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _priorityMeta = const VerificationMeta(
+    'priority',
+  );
+  @override
+  late final GeneratedColumn<int> priority = GeneratedColumn<int>(
+    'priority',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ruleMeta = const VerificationMeta('rule');
+  @override
+  late final GeneratedColumn<String> rule = GeneratedColumn<String>(
+    'rule',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<String> startDate = GeneratedColumn<String>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<String> endDate = GeneratedColumn<String>(
+    'end_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _timeModeMeta = const VerificationMeta(
+    'timeMode',
+  );
+  @override
+  late final GeneratedColumn<String> timeMode = GeneratedColumn<String>(
+    'time_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('none'),
+  );
+  static const VerificationMeta _dayPartMeta = const VerificationMeta(
+    'dayPart',
+  );
+  @override
+  late final GeneratedColumn<String> dayPart = GeneratedColumn<String>(
+    'day_part',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _exactTimeMeta = const VerificationMeta(
+    'exactTime',
+  );
+  @override
+  late final GeneratedColumn<int> exactTime = GeneratedColumn<int>(
+    'exact_time',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _advanceModeMeta = const VerificationMeta(
+    'advanceMode',
+  );
+  @override
+  late final GeneratedColumn<String> advanceMode = GeneratedColumn<String>(
+    'advance_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  static const VerificationMeta _carryOverMeta = const VerificationMeta(
+    'carryOver',
+  );
+  @override
+  late final GeneratedColumn<bool> carryOver = GeneratedColumn<bool>(
+    'carry_over',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("carry_over" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _continueOnLockedMeta = const VerificationMeta(
+    'continueOnLocked',
+  );
+  @override
+  late final GeneratedColumn<bool> continueOnLocked = GeneratedColumn<bool>(
+    'continue_on_locked',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("continue_on_locked" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _remindMeta = const VerificationMeta('remind');
+  @override
+  late final GeneratedColumn<bool> remind = GeneratedColumn<bool>(
+    'remind',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("remind" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _activeMeta = const VerificationMeta('active');
+  @override
+  late final GeneratedColumn<bool> active = GeneratedColumn<bool>(
+    'active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _sortKeyMeta = const VerificationMeta(
+    'sortKey',
+  );
+  @override
+  late final GeneratedColumn<String> sortKey = GeneratedColumn<String>(
+    'sort_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    title,
+    kind,
+    notes,
+    emoji,
+    color,
+    projectId,
+    estimateMin,
+    priority,
+    rule,
+    startDate,
+    endDate,
+    timeMode,
+    dayPart,
+    exactTime,
+    advanceMode,
+    carryOver,
+    continueOnLocked,
+    remind,
+    active,
+    sortKey,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'routines';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RoutineRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('local_only')) {
+      context.handle(
+        _localOnlyMeta,
+        localOnly.isAcceptableOrUnknown(data['local_only']!, _localOnlyMeta),
+      );
+    }
+    if (data.containsKey('visible_on')) {
+      context.handle(
+        _visibleOnMeta,
+        visibleOn.isAcceptableOrUnknown(data['visible_on']!, _visibleOnMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('emoji')) {
+      context.handle(
+        _emojiMeta,
+        emoji.isAcceptableOrUnknown(data['emoji']!, _emojiMeta),
+      );
+    }
+    if (data.containsKey('color')) {
+      context.handle(
+        _colorMeta,
+        color.isAcceptableOrUnknown(data['color']!, _colorMeta),
+      );
+    }
+    if (data.containsKey('project_id')) {
+      context.handle(
+        _projectIdMeta,
+        projectId.isAcceptableOrUnknown(data['project_id']!, _projectIdMeta),
+      );
+    }
+    if (data.containsKey('estimate_min')) {
+      context.handle(
+        _estimateMinMeta,
+        estimateMin.isAcceptableOrUnknown(
+          data['estimate_min']!,
+          _estimateMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('priority')) {
+      context.handle(
+        _priorityMeta,
+        priority.isAcceptableOrUnknown(data['priority']!, _priorityMeta),
+      );
+    }
+    if (data.containsKey('rule')) {
+      context.handle(
+        _ruleMeta,
+        rule.isAcceptableOrUnknown(data['rule']!, _ruleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ruleMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    }
+    if (data.containsKey('time_mode')) {
+      context.handle(
+        _timeModeMeta,
+        timeMode.isAcceptableOrUnknown(data['time_mode']!, _timeModeMeta),
+      );
+    }
+    if (data.containsKey('day_part')) {
+      context.handle(
+        _dayPartMeta,
+        dayPart.isAcceptableOrUnknown(data['day_part']!, _dayPartMeta),
+      );
+    }
+    if (data.containsKey('exact_time')) {
+      context.handle(
+        _exactTimeMeta,
+        exactTime.isAcceptableOrUnknown(data['exact_time']!, _exactTimeMeta),
+      );
+    }
+    if (data.containsKey('advance_mode')) {
+      context.handle(
+        _advanceModeMeta,
+        advanceMode.isAcceptableOrUnknown(
+          data['advance_mode']!,
+          _advanceModeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('carry_over')) {
+      context.handle(
+        _carryOverMeta,
+        carryOver.isAcceptableOrUnknown(data['carry_over']!, _carryOverMeta),
+      );
+    }
+    if (data.containsKey('continue_on_locked')) {
+      context.handle(
+        _continueOnLockedMeta,
+        continueOnLocked.isAcceptableOrUnknown(
+          data['continue_on_locked']!,
+          _continueOnLockedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('remind')) {
+      context.handle(
+        _remindMeta,
+        remind.isAcceptableOrUnknown(data['remind']!, _remindMeta),
+      );
+    }
+    if (data.containsKey('active')) {
+      context.handle(
+        _activeMeta,
+        active.isAcceptableOrUnknown(data['active']!, _activeMeta),
+      );
+    }
+    if (data.containsKey('sort_key')) {
+      context.handle(
+        _sortKeyMeta,
+        sortKey.isAcceptableOrUnknown(data['sort_key']!, _sortKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortKeyMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RoutineRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RoutineRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      localOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}local_only'],
+      )!,
+      visibleOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visible_on'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      emoji: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}emoji'],
+      ),
+      color: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color'],
+      ),
+      projectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}project_id'],
+      ),
+      estimateMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}estimate_min'],
+      ),
+      priority: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}priority'],
+      ),
+      rule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rule'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_date'],
+      ),
+      timeMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}time_mode'],
+      )!,
+      dayPart: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day_part'],
+      ),
+      exactTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}exact_time'],
+      ),
+      advanceMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}advance_mode'],
+      )!,
+      carryOver: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}carry_over'],
+      )!,
+      continueOnLocked: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}continue_on_locked'],
+      )!,
+      remind: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}remind'],
+      )!,
+      active: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}active'],
+      )!,
+      sortKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sort_key'],
+      )!,
+    );
+  }
+
+  @override
+  $RoutinesTable createAlias(String alias) {
+    return $RoutinesTable(attachedDatabase, alias);
+  }
+}
+
+class RoutineRow extends DataClass implements Insertable<RoutineRow> {
+  final String id;
+  final int createdAt;
+
+  /// Set on every write.
+  final int updatedAt;
+
+  /// Soft delete: non-null means "in the trash".
+  final int? deletedAt;
+
+  /// Device that last changed the record (`app_meta.device_id`).
+  final String deviceId;
+
+  /// 1 = never synced ("only this device").
+  final bool localOnly;
+
+  /// Bit mask: 1 phone · 2 tablet · 4 desktop · 8 web (default all = 15).
+  final int visibleOn;
+  final String title;
+
+  /// `single` | `chain` | `check` | `workout`.
+  final String kind;
+  final String? notes;
+  final String? emoji;
+  final int? color;
+
+  /// A repeating project job ("rent on the 1st"): plain column, no key.
+  final String? projectId;
+  final int? estimateMin;
+  final int? priority;
+
+  /// Repeat rule JSON (ENGINES §2).
+  final String rule;
+
+  /// Logical date `YYYY-MM-DD`.
+  final String startDate;
+  final String? endDate;
+
+  /// `none` | `day_part` | `exact`.
+  final String timeMode;
+
+  /// `morning` | `noon` | `evening` | `night`.
+  final String? dayPart;
+
+  /// Minutes after midnight.
+  final int? exactTime;
+
+  /// Chain step change: `manual` | `auto`.
+  final String advanceMode;
+  final bool carryOver;
+  final bool continueOnLocked;
+  final bool remind;
+  final bool active;
+  final String sortKey;
+  const RoutineRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.deviceId,
+    required this.localOnly,
+    required this.visibleOn,
+    required this.title,
+    required this.kind,
+    this.notes,
+    this.emoji,
+    this.color,
+    this.projectId,
+    this.estimateMin,
+    this.priority,
+    required this.rule,
+    required this.startDate,
+    this.endDate,
+    required this.timeMode,
+    this.dayPart,
+    this.exactTime,
+    required this.advanceMode,
+    required this.carryOver,
+    required this.continueOnLocked,
+    required this.remind,
+    required this.active,
+    required this.sortKey,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['device_id'] = Variable<String>(deviceId);
+    map['local_only'] = Variable<bool>(localOnly);
+    map['visible_on'] = Variable<int>(visibleOn);
+    map['title'] = Variable<String>(title);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || emoji != null) {
+      map['emoji'] = Variable<String>(emoji);
+    }
+    if (!nullToAbsent || color != null) {
+      map['color'] = Variable<int>(color);
+    }
+    if (!nullToAbsent || projectId != null) {
+      map['project_id'] = Variable<String>(projectId);
+    }
+    if (!nullToAbsent || estimateMin != null) {
+      map['estimate_min'] = Variable<int>(estimateMin);
+    }
+    if (!nullToAbsent || priority != null) {
+      map['priority'] = Variable<int>(priority);
+    }
+    map['rule'] = Variable<String>(rule);
+    map['start_date'] = Variable<String>(startDate);
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<String>(endDate);
+    }
+    map['time_mode'] = Variable<String>(timeMode);
+    if (!nullToAbsent || dayPart != null) {
+      map['day_part'] = Variable<String>(dayPart);
+    }
+    if (!nullToAbsent || exactTime != null) {
+      map['exact_time'] = Variable<int>(exactTime);
+    }
+    map['advance_mode'] = Variable<String>(advanceMode);
+    map['carry_over'] = Variable<bool>(carryOver);
+    map['continue_on_locked'] = Variable<bool>(continueOnLocked);
+    map['remind'] = Variable<bool>(remind);
+    map['active'] = Variable<bool>(active);
+    map['sort_key'] = Variable<String>(sortKey);
+    return map;
+  }
+
+  RoutinesCompanion toCompanion(bool nullToAbsent) {
+    return RoutinesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      deviceId: Value(deviceId),
+      localOnly: Value(localOnly),
+      visibleOn: Value(visibleOn),
+      title: Value(title),
+      kind: Value(kind),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      emoji: emoji == null && nullToAbsent
+          ? const Value.absent()
+          : Value(emoji),
+      color: color == null && nullToAbsent
+          ? const Value.absent()
+          : Value(color),
+      projectId: projectId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(projectId),
+      estimateMin: estimateMin == null && nullToAbsent
+          ? const Value.absent()
+          : Value(estimateMin),
+      priority: priority == null && nullToAbsent
+          ? const Value.absent()
+          : Value(priority),
+      rule: Value(rule),
+      startDate: Value(startDate),
+      endDate: endDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDate),
+      timeMode: Value(timeMode),
+      dayPart: dayPart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dayPart),
+      exactTime: exactTime == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exactTime),
+      advanceMode: Value(advanceMode),
+      carryOver: Value(carryOver),
+      continueOnLocked: Value(continueOnLocked),
+      remind: Value(remind),
+      active: Value(active),
+      sortKey: Value(sortKey),
+    );
+  }
+
+  factory RoutineRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RoutineRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      localOnly: serializer.fromJson<bool>(json['localOnly']),
+      visibleOn: serializer.fromJson<int>(json['visibleOn']),
+      title: serializer.fromJson<String>(json['title']),
+      kind: serializer.fromJson<String>(json['kind']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      emoji: serializer.fromJson<String?>(json['emoji']),
+      color: serializer.fromJson<int?>(json['color']),
+      projectId: serializer.fromJson<String?>(json['projectId']),
+      estimateMin: serializer.fromJson<int?>(json['estimateMin']),
+      priority: serializer.fromJson<int?>(json['priority']),
+      rule: serializer.fromJson<String>(json['rule']),
+      startDate: serializer.fromJson<String>(json['startDate']),
+      endDate: serializer.fromJson<String?>(json['endDate']),
+      timeMode: serializer.fromJson<String>(json['timeMode']),
+      dayPart: serializer.fromJson<String?>(json['dayPart']),
+      exactTime: serializer.fromJson<int?>(json['exactTime']),
+      advanceMode: serializer.fromJson<String>(json['advanceMode']),
+      carryOver: serializer.fromJson<bool>(json['carryOver']),
+      continueOnLocked: serializer.fromJson<bool>(json['continueOnLocked']),
+      remind: serializer.fromJson<bool>(json['remind']),
+      active: serializer.fromJson<bool>(json['active']),
+      sortKey: serializer.fromJson<String>(json['sortKey']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'localOnly': serializer.toJson<bool>(localOnly),
+      'visibleOn': serializer.toJson<int>(visibleOn),
+      'title': serializer.toJson<String>(title),
+      'kind': serializer.toJson<String>(kind),
+      'notes': serializer.toJson<String?>(notes),
+      'emoji': serializer.toJson<String?>(emoji),
+      'color': serializer.toJson<int?>(color),
+      'projectId': serializer.toJson<String?>(projectId),
+      'estimateMin': serializer.toJson<int?>(estimateMin),
+      'priority': serializer.toJson<int?>(priority),
+      'rule': serializer.toJson<String>(rule),
+      'startDate': serializer.toJson<String>(startDate),
+      'endDate': serializer.toJson<String?>(endDate),
+      'timeMode': serializer.toJson<String>(timeMode),
+      'dayPart': serializer.toJson<String?>(dayPart),
+      'exactTime': serializer.toJson<int?>(exactTime),
+      'advanceMode': serializer.toJson<String>(advanceMode),
+      'carryOver': serializer.toJson<bool>(carryOver),
+      'continueOnLocked': serializer.toJson<bool>(continueOnLocked),
+      'remind': serializer.toJson<bool>(remind),
+      'active': serializer.toJson<bool>(active),
+      'sortKey': serializer.toJson<String>(sortKey),
+    };
+  }
+
+  RoutineRow copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? deviceId,
+    bool? localOnly,
+    int? visibleOn,
+    String? title,
+    String? kind,
+    Value<String?> notes = const Value.absent(),
+    Value<String?> emoji = const Value.absent(),
+    Value<int?> color = const Value.absent(),
+    Value<String?> projectId = const Value.absent(),
+    Value<int?> estimateMin = const Value.absent(),
+    Value<int?> priority = const Value.absent(),
+    String? rule,
+    String? startDate,
+    Value<String?> endDate = const Value.absent(),
+    String? timeMode,
+    Value<String?> dayPart = const Value.absent(),
+    Value<int?> exactTime = const Value.absent(),
+    String? advanceMode,
+    bool? carryOver,
+    bool? continueOnLocked,
+    bool? remind,
+    bool? active,
+    String? sortKey,
+  }) => RoutineRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    deviceId: deviceId ?? this.deviceId,
+    localOnly: localOnly ?? this.localOnly,
+    visibleOn: visibleOn ?? this.visibleOn,
+    title: title ?? this.title,
+    kind: kind ?? this.kind,
+    notes: notes.present ? notes.value : this.notes,
+    emoji: emoji.present ? emoji.value : this.emoji,
+    color: color.present ? color.value : this.color,
+    projectId: projectId.present ? projectId.value : this.projectId,
+    estimateMin: estimateMin.present ? estimateMin.value : this.estimateMin,
+    priority: priority.present ? priority.value : this.priority,
+    rule: rule ?? this.rule,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate.present ? endDate.value : this.endDate,
+    timeMode: timeMode ?? this.timeMode,
+    dayPart: dayPart.present ? dayPart.value : this.dayPart,
+    exactTime: exactTime.present ? exactTime.value : this.exactTime,
+    advanceMode: advanceMode ?? this.advanceMode,
+    carryOver: carryOver ?? this.carryOver,
+    continueOnLocked: continueOnLocked ?? this.continueOnLocked,
+    remind: remind ?? this.remind,
+    active: active ?? this.active,
+    sortKey: sortKey ?? this.sortKey,
+  );
+  RoutineRow copyWithCompanion(RoutinesCompanion data) {
+    return RoutineRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      localOnly: data.localOnly.present ? data.localOnly.value : this.localOnly,
+      visibleOn: data.visibleOn.present ? data.visibleOn.value : this.visibleOn,
+      title: data.title.present ? data.title.value : this.title,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      emoji: data.emoji.present ? data.emoji.value : this.emoji,
+      color: data.color.present ? data.color.value : this.color,
+      projectId: data.projectId.present ? data.projectId.value : this.projectId,
+      estimateMin: data.estimateMin.present
+          ? data.estimateMin.value
+          : this.estimateMin,
+      priority: data.priority.present ? data.priority.value : this.priority,
+      rule: data.rule.present ? data.rule.value : this.rule,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      timeMode: data.timeMode.present ? data.timeMode.value : this.timeMode,
+      dayPart: data.dayPart.present ? data.dayPart.value : this.dayPart,
+      exactTime: data.exactTime.present ? data.exactTime.value : this.exactTime,
+      advanceMode: data.advanceMode.present
+          ? data.advanceMode.value
+          : this.advanceMode,
+      carryOver: data.carryOver.present ? data.carryOver.value : this.carryOver,
+      continueOnLocked: data.continueOnLocked.present
+          ? data.continueOnLocked.value
+          : this.continueOnLocked,
+      remind: data.remind.present ? data.remind.value : this.remind,
+      active: data.active.present ? data.active.value : this.active,
+      sortKey: data.sortKey.present ? data.sortKey.value : this.sortKey,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutineRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('title: $title, ')
+          ..write('kind: $kind, ')
+          ..write('notes: $notes, ')
+          ..write('emoji: $emoji, ')
+          ..write('color: $color, ')
+          ..write('projectId: $projectId, ')
+          ..write('estimateMin: $estimateMin, ')
+          ..write('priority: $priority, ')
+          ..write('rule: $rule, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('timeMode: $timeMode, ')
+          ..write('dayPart: $dayPart, ')
+          ..write('exactTime: $exactTime, ')
+          ..write('advanceMode: $advanceMode, ')
+          ..write('carryOver: $carryOver, ')
+          ..write('continueOnLocked: $continueOnLocked, ')
+          ..write('remind: $remind, ')
+          ..write('active: $active, ')
+          ..write('sortKey: $sortKey')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    title,
+    kind,
+    notes,
+    emoji,
+    color,
+    projectId,
+    estimateMin,
+    priority,
+    rule,
+    startDate,
+    endDate,
+    timeMode,
+    dayPart,
+    exactTime,
+    advanceMode,
+    carryOver,
+    continueOnLocked,
+    remind,
+    active,
+    sortKey,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RoutineRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.deviceId == this.deviceId &&
+          other.localOnly == this.localOnly &&
+          other.visibleOn == this.visibleOn &&
+          other.title == this.title &&
+          other.kind == this.kind &&
+          other.notes == this.notes &&
+          other.emoji == this.emoji &&
+          other.color == this.color &&
+          other.projectId == this.projectId &&
+          other.estimateMin == this.estimateMin &&
+          other.priority == this.priority &&
+          other.rule == this.rule &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.timeMode == this.timeMode &&
+          other.dayPart == this.dayPart &&
+          other.exactTime == this.exactTime &&
+          other.advanceMode == this.advanceMode &&
+          other.carryOver == this.carryOver &&
+          other.continueOnLocked == this.continueOnLocked &&
+          other.remind == this.remind &&
+          other.active == this.active &&
+          other.sortKey == this.sortKey);
+}
+
+class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> deviceId;
+  final Value<bool> localOnly;
+  final Value<int> visibleOn;
+  final Value<String> title;
+  final Value<String> kind;
+  final Value<String?> notes;
+  final Value<String?> emoji;
+  final Value<int?> color;
+  final Value<String?> projectId;
+  final Value<int?> estimateMin;
+  final Value<int?> priority;
+  final Value<String> rule;
+  final Value<String> startDate;
+  final Value<String?> endDate;
+  final Value<String> timeMode;
+  final Value<String?> dayPart;
+  final Value<int?> exactTime;
+  final Value<String> advanceMode;
+  final Value<bool> carryOver;
+  final Value<bool> continueOnLocked;
+  final Value<bool> remind;
+  final Value<bool> active;
+  final Value<String> sortKey;
+  final Value<int> rowid;
+  const RoutinesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    this.title = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.emoji = const Value.absent(),
+    this.color = const Value.absent(),
+    this.projectId = const Value.absent(),
+    this.estimateMin = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.rule = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.timeMode = const Value.absent(),
+    this.dayPart = const Value.absent(),
+    this.exactTime = const Value.absent(),
+    this.advanceMode = const Value.absent(),
+    this.carryOver = const Value.absent(),
+    this.continueOnLocked = const Value.absent(),
+    this.remind = const Value.absent(),
+    this.active = const Value.absent(),
+    this.sortKey = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RoutinesCompanion.insert({
+    required String id,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String deviceId,
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    required String title,
+    required String kind,
+    this.notes = const Value.absent(),
+    this.emoji = const Value.absent(),
+    this.color = const Value.absent(),
+    this.projectId = const Value.absent(),
+    this.estimateMin = const Value.absent(),
+    this.priority = const Value.absent(),
+    required String rule,
+    required String startDate,
+    this.endDate = const Value.absent(),
+    this.timeMode = const Value.absent(),
+    this.dayPart = const Value.absent(),
+    this.exactTime = const Value.absent(),
+    this.advanceMode = const Value.absent(),
+    this.carryOver = const Value.absent(),
+    this.continueOnLocked = const Value.absent(),
+    this.remind = const Value.absent(),
+    this.active = const Value.absent(),
+    required String sortKey,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       deviceId = Value(deviceId),
+       title = Value(title),
+       kind = Value(kind),
+       rule = Value(rule),
+       startDate = Value(startDate),
+       sortKey = Value(sortKey);
+  static Insertable<RoutineRow> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? deviceId,
+    Expression<bool>? localOnly,
+    Expression<int>? visibleOn,
+    Expression<String>? title,
+    Expression<String>? kind,
+    Expression<String>? notes,
+    Expression<String>? emoji,
+    Expression<int>? color,
+    Expression<String>? projectId,
+    Expression<int>? estimateMin,
+    Expression<int>? priority,
+    Expression<String>? rule,
+    Expression<String>? startDate,
+    Expression<String>? endDate,
+    Expression<String>? timeMode,
+    Expression<String>? dayPart,
+    Expression<int>? exactTime,
+    Expression<String>? advanceMode,
+    Expression<bool>? carryOver,
+    Expression<bool>? continueOnLocked,
+    Expression<bool>? remind,
+    Expression<bool>? active,
+    Expression<String>? sortKey,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (deviceId != null) 'device_id': deviceId,
+      if (localOnly != null) 'local_only': localOnly,
+      if (visibleOn != null) 'visible_on': visibleOn,
+      if (title != null) 'title': title,
+      if (kind != null) 'kind': kind,
+      if (notes != null) 'notes': notes,
+      if (emoji != null) 'emoji': emoji,
+      if (color != null) 'color': color,
+      if (projectId != null) 'project_id': projectId,
+      if (estimateMin != null) 'estimate_min': estimateMin,
+      if (priority != null) 'priority': priority,
+      if (rule != null) 'rule': rule,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (timeMode != null) 'time_mode': timeMode,
+      if (dayPart != null) 'day_part': dayPart,
+      if (exactTime != null) 'exact_time': exactTime,
+      if (advanceMode != null) 'advance_mode': advanceMode,
+      if (carryOver != null) 'carry_over': carryOver,
+      if (continueOnLocked != null) 'continue_on_locked': continueOnLocked,
+      if (remind != null) 'remind': remind,
+      if (active != null) 'active': active,
+      if (sortKey != null) 'sort_key': sortKey,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RoutinesCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? deviceId,
+    Value<bool>? localOnly,
+    Value<int>? visibleOn,
+    Value<String>? title,
+    Value<String>? kind,
+    Value<String?>? notes,
+    Value<String?>? emoji,
+    Value<int?>? color,
+    Value<String?>? projectId,
+    Value<int?>? estimateMin,
+    Value<int?>? priority,
+    Value<String>? rule,
+    Value<String>? startDate,
+    Value<String?>? endDate,
+    Value<String>? timeMode,
+    Value<String?>? dayPart,
+    Value<int?>? exactTime,
+    Value<String>? advanceMode,
+    Value<bool>? carryOver,
+    Value<bool>? continueOnLocked,
+    Value<bool>? remind,
+    Value<bool>? active,
+    Value<String>? sortKey,
+    Value<int>? rowid,
+  }) {
+    return RoutinesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      deviceId: deviceId ?? this.deviceId,
+      localOnly: localOnly ?? this.localOnly,
+      visibleOn: visibleOn ?? this.visibleOn,
+      title: title ?? this.title,
+      kind: kind ?? this.kind,
+      notes: notes ?? this.notes,
+      emoji: emoji ?? this.emoji,
+      color: color ?? this.color,
+      projectId: projectId ?? this.projectId,
+      estimateMin: estimateMin ?? this.estimateMin,
+      priority: priority ?? this.priority,
+      rule: rule ?? this.rule,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      timeMode: timeMode ?? this.timeMode,
+      dayPart: dayPart ?? this.dayPart,
+      exactTime: exactTime ?? this.exactTime,
+      advanceMode: advanceMode ?? this.advanceMode,
+      carryOver: carryOver ?? this.carryOver,
+      continueOnLocked: continueOnLocked ?? this.continueOnLocked,
+      remind: remind ?? this.remind,
+      active: active ?? this.active,
+      sortKey: sortKey ?? this.sortKey,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (localOnly.present) {
+      map['local_only'] = Variable<bool>(localOnly.value);
+    }
+    if (visibleOn.present) {
+      map['visible_on'] = Variable<int>(visibleOn.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (emoji.present) {
+      map['emoji'] = Variable<String>(emoji.value);
+    }
+    if (color.present) {
+      map['color'] = Variable<int>(color.value);
+    }
+    if (projectId.present) {
+      map['project_id'] = Variable<String>(projectId.value);
+    }
+    if (estimateMin.present) {
+      map['estimate_min'] = Variable<int>(estimateMin.value);
+    }
+    if (priority.present) {
+      map['priority'] = Variable<int>(priority.value);
+    }
+    if (rule.present) {
+      map['rule'] = Variable<String>(rule.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<String>(endDate.value);
+    }
+    if (timeMode.present) {
+      map['time_mode'] = Variable<String>(timeMode.value);
+    }
+    if (dayPart.present) {
+      map['day_part'] = Variable<String>(dayPart.value);
+    }
+    if (exactTime.present) {
+      map['exact_time'] = Variable<int>(exactTime.value);
+    }
+    if (advanceMode.present) {
+      map['advance_mode'] = Variable<String>(advanceMode.value);
+    }
+    if (carryOver.present) {
+      map['carry_over'] = Variable<bool>(carryOver.value);
+    }
+    if (continueOnLocked.present) {
+      map['continue_on_locked'] = Variable<bool>(continueOnLocked.value);
+    }
+    if (remind.present) {
+      map['remind'] = Variable<bool>(remind.value);
+    }
+    if (active.present) {
+      map['active'] = Variable<bool>(active.value);
+    }
+    if (sortKey.present) {
+      map['sort_key'] = Variable<String>(sortKey.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutinesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('title: $title, ')
+          ..write('kind: $kind, ')
+          ..write('notes: $notes, ')
+          ..write('emoji: $emoji, ')
+          ..write('color: $color, ')
+          ..write('projectId: $projectId, ')
+          ..write('estimateMin: $estimateMin, ')
+          ..write('priority: $priority, ')
+          ..write('rule: $rule, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('timeMode: $timeMode, ')
+          ..write('dayPart: $dayPart, ')
+          ..write('exactTime: $exactTime, ')
+          ..write('advanceMode: $advanceMode, ')
+          ..write('carryOver: $carryOver, ')
+          ..write('continueOnLocked: $continueOnLocked, ')
+          ..write('remind: $remind, ')
+          ..write('active: $active, ')
+          ..write('sortKey: $sortKey, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RoutineStepsTable extends RoutineSteps
+    with TableInfo<$RoutineStepsTable, RoutineStepRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RoutineStepsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localOnlyMeta = const VerificationMeta(
+    'localOnly',
+  );
+  @override
+  late final GeneratedColumn<bool> localOnly = GeneratedColumn<bool>(
+    'local_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("local_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _visibleOnMeta = const VerificationMeta(
+    'visibleOn',
+  );
+  @override
+  late final GeneratedColumn<int> visibleOn = GeneratedColumn<int>(
+    'visible_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(15),
+  );
+  static const VerificationMeta _routineIdMeta = const VerificationMeta(
+    'routineId',
+  );
+  @override
+  late final GeneratedColumn<String> routineId = GeneratedColumn<String>(
+    'routine_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationSecMeta = const VerificationMeta(
+    'durationSec',
+  );
+  @override
+  late final GeneratedColumn<int> durationSec = GeneratedColumn<int>(
+    'duration_sec',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _weekdayMaskMeta = const VerificationMeta(
+    'weekdayMask',
+  );
+  @override
+  late final GeneratedColumn<int> weekdayMask = GeneratedColumn<int>(
+    'weekday_mask',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(127),
+  );
+  static const VerificationMeta _setsMeta = const VerificationMeta('sets');
+  @override
+  late final GeneratedColumn<int> sets = GeneratedColumn<int>(
+    'sets',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _repsMeta = const VerificationMeta('reps');
+  @override
+  late final GeneratedColumn<int> reps = GeneratedColumn<int>(
+    'reps',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _weightMeta = const VerificationMeta('weight');
+  @override
+  late final GeneratedColumn<double> weight = GeneratedColumn<double>(
+    'weight',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _restSecMeta = const VerificationMeta(
+    'restSec',
+  );
+  @override
+  late final GeneratedColumn<int> restSec = GeneratedColumn<int>(
+    'rest_sec',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sortKeyMeta = const VerificationMeta(
+    'sortKey',
+  );
+  @override
+  late final GeneratedColumn<String> sortKey = GeneratedColumn<String>(
+    'sort_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    routineId,
+    title,
+    durationSec,
+    weekdayMask,
+    sets,
+    reps,
+    weight,
+    restSec,
+    sortKey,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'routine_steps';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RoutineStepRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('local_only')) {
+      context.handle(
+        _localOnlyMeta,
+        localOnly.isAcceptableOrUnknown(data['local_only']!, _localOnlyMeta),
+      );
+    }
+    if (data.containsKey('visible_on')) {
+      context.handle(
+        _visibleOnMeta,
+        visibleOn.isAcceptableOrUnknown(data['visible_on']!, _visibleOnMeta),
+      );
+    }
+    if (data.containsKey('routine_id')) {
+      context.handle(
+        _routineIdMeta,
+        routineId.isAcceptableOrUnknown(data['routine_id']!, _routineIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_routineIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('duration_sec')) {
+      context.handle(
+        _durationSecMeta,
+        durationSec.isAcceptableOrUnknown(
+          data['duration_sec']!,
+          _durationSecMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weekday_mask')) {
+      context.handle(
+        _weekdayMaskMeta,
+        weekdayMask.isAcceptableOrUnknown(
+          data['weekday_mask']!,
+          _weekdayMaskMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sets')) {
+      context.handle(
+        _setsMeta,
+        sets.isAcceptableOrUnknown(data['sets']!, _setsMeta),
+      );
+    }
+    if (data.containsKey('reps')) {
+      context.handle(
+        _repsMeta,
+        reps.isAcceptableOrUnknown(data['reps']!, _repsMeta),
+      );
+    }
+    if (data.containsKey('weight')) {
+      context.handle(
+        _weightMeta,
+        weight.isAcceptableOrUnknown(data['weight']!, _weightMeta),
+      );
+    }
+    if (data.containsKey('rest_sec')) {
+      context.handle(
+        _restSecMeta,
+        restSec.isAcceptableOrUnknown(data['rest_sec']!, _restSecMeta),
+      );
+    }
+    if (data.containsKey('sort_key')) {
+      context.handle(
+        _sortKeyMeta,
+        sortKey.isAcceptableOrUnknown(data['sort_key']!, _sortKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortKeyMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RoutineStepRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RoutineStepRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      localOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}local_only'],
+      )!,
+      visibleOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visible_on'],
+      )!,
+      routineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}routine_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      durationSec: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_sec'],
+      ),
+      weekdayMask: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekday_mask'],
+      )!,
+      sets: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sets'],
+      ),
+      reps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reps'],
+      ),
+      weight: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}weight'],
+      ),
+      restSec: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rest_sec'],
+      ),
+      sortKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sort_key'],
+      )!,
+    );
+  }
+
+  @override
+  $RoutineStepsTable createAlias(String alias) {
+    return $RoutineStepsTable(attachedDatabase, alias);
+  }
+}
+
+class RoutineStepRow extends DataClass implements Insertable<RoutineStepRow> {
+  final String id;
+  final int createdAt;
+
+  /// Set on every write.
+  final int updatedAt;
+
+  /// Soft delete: non-null means "in the trash".
+  final int? deletedAt;
+
+  /// Device that last changed the record (`app_meta.device_id`).
+  final String deviceId;
+
+  /// 1 = never synced ("only this device").
+  final bool localOnly;
+
+  /// Bit mask: 1 phone · 2 tablet · 4 desktop · 8 web (default all = 15).
+  final int visibleOn;
+  final String routineId;
+  final String title;
+  final int? durationSec;
+
+  /// Weekdays the step applies to (Mon = 1 … Sun = 64); workouts only.
+  final int weekdayMask;
+  final int? sets;
+  final int? reps;
+  final double? weight;
+  final int? restSec;
+  final String sortKey;
+  const RoutineStepRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.deviceId,
+    required this.localOnly,
+    required this.visibleOn,
+    required this.routineId,
+    required this.title,
+    this.durationSec,
+    required this.weekdayMask,
+    this.sets,
+    this.reps,
+    this.weight,
+    this.restSec,
+    required this.sortKey,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['device_id'] = Variable<String>(deviceId);
+    map['local_only'] = Variable<bool>(localOnly);
+    map['visible_on'] = Variable<int>(visibleOn);
+    map['routine_id'] = Variable<String>(routineId);
+    map['title'] = Variable<String>(title);
+    if (!nullToAbsent || durationSec != null) {
+      map['duration_sec'] = Variable<int>(durationSec);
+    }
+    map['weekday_mask'] = Variable<int>(weekdayMask);
+    if (!nullToAbsent || sets != null) {
+      map['sets'] = Variable<int>(sets);
+    }
+    if (!nullToAbsent || reps != null) {
+      map['reps'] = Variable<int>(reps);
+    }
+    if (!nullToAbsent || weight != null) {
+      map['weight'] = Variable<double>(weight);
+    }
+    if (!nullToAbsent || restSec != null) {
+      map['rest_sec'] = Variable<int>(restSec);
+    }
+    map['sort_key'] = Variable<String>(sortKey);
+    return map;
+  }
+
+  RoutineStepsCompanion toCompanion(bool nullToAbsent) {
+    return RoutineStepsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      deviceId: Value(deviceId),
+      localOnly: Value(localOnly),
+      visibleOn: Value(visibleOn),
+      routineId: Value(routineId),
+      title: Value(title),
+      durationSec: durationSec == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationSec),
+      weekdayMask: Value(weekdayMask),
+      sets: sets == null && nullToAbsent ? const Value.absent() : Value(sets),
+      reps: reps == null && nullToAbsent ? const Value.absent() : Value(reps),
+      weight: weight == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weight),
+      restSec: restSec == null && nullToAbsent
+          ? const Value.absent()
+          : Value(restSec),
+      sortKey: Value(sortKey),
+    );
+  }
+
+  factory RoutineStepRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RoutineStepRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      localOnly: serializer.fromJson<bool>(json['localOnly']),
+      visibleOn: serializer.fromJson<int>(json['visibleOn']),
+      routineId: serializer.fromJson<String>(json['routineId']),
+      title: serializer.fromJson<String>(json['title']),
+      durationSec: serializer.fromJson<int?>(json['durationSec']),
+      weekdayMask: serializer.fromJson<int>(json['weekdayMask']),
+      sets: serializer.fromJson<int?>(json['sets']),
+      reps: serializer.fromJson<int?>(json['reps']),
+      weight: serializer.fromJson<double?>(json['weight']),
+      restSec: serializer.fromJson<int?>(json['restSec']),
+      sortKey: serializer.fromJson<String>(json['sortKey']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'localOnly': serializer.toJson<bool>(localOnly),
+      'visibleOn': serializer.toJson<int>(visibleOn),
+      'routineId': serializer.toJson<String>(routineId),
+      'title': serializer.toJson<String>(title),
+      'durationSec': serializer.toJson<int?>(durationSec),
+      'weekdayMask': serializer.toJson<int>(weekdayMask),
+      'sets': serializer.toJson<int?>(sets),
+      'reps': serializer.toJson<int?>(reps),
+      'weight': serializer.toJson<double?>(weight),
+      'restSec': serializer.toJson<int?>(restSec),
+      'sortKey': serializer.toJson<String>(sortKey),
+    };
+  }
+
+  RoutineStepRow copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? deviceId,
+    bool? localOnly,
+    int? visibleOn,
+    String? routineId,
+    String? title,
+    Value<int?> durationSec = const Value.absent(),
+    int? weekdayMask,
+    Value<int?> sets = const Value.absent(),
+    Value<int?> reps = const Value.absent(),
+    Value<double?> weight = const Value.absent(),
+    Value<int?> restSec = const Value.absent(),
+    String? sortKey,
+  }) => RoutineStepRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    deviceId: deviceId ?? this.deviceId,
+    localOnly: localOnly ?? this.localOnly,
+    visibleOn: visibleOn ?? this.visibleOn,
+    routineId: routineId ?? this.routineId,
+    title: title ?? this.title,
+    durationSec: durationSec.present ? durationSec.value : this.durationSec,
+    weekdayMask: weekdayMask ?? this.weekdayMask,
+    sets: sets.present ? sets.value : this.sets,
+    reps: reps.present ? reps.value : this.reps,
+    weight: weight.present ? weight.value : this.weight,
+    restSec: restSec.present ? restSec.value : this.restSec,
+    sortKey: sortKey ?? this.sortKey,
+  );
+  RoutineStepRow copyWithCompanion(RoutineStepsCompanion data) {
+    return RoutineStepRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      localOnly: data.localOnly.present ? data.localOnly.value : this.localOnly,
+      visibleOn: data.visibleOn.present ? data.visibleOn.value : this.visibleOn,
+      routineId: data.routineId.present ? data.routineId.value : this.routineId,
+      title: data.title.present ? data.title.value : this.title,
+      durationSec: data.durationSec.present
+          ? data.durationSec.value
+          : this.durationSec,
+      weekdayMask: data.weekdayMask.present
+          ? data.weekdayMask.value
+          : this.weekdayMask,
+      sets: data.sets.present ? data.sets.value : this.sets,
+      reps: data.reps.present ? data.reps.value : this.reps,
+      weight: data.weight.present ? data.weight.value : this.weight,
+      restSec: data.restSec.present ? data.restSec.value : this.restSec,
+      sortKey: data.sortKey.present ? data.sortKey.value : this.sortKey,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutineStepRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('routineId: $routineId, ')
+          ..write('title: $title, ')
+          ..write('durationSec: $durationSec, ')
+          ..write('weekdayMask: $weekdayMask, ')
+          ..write('sets: $sets, ')
+          ..write('reps: $reps, ')
+          ..write('weight: $weight, ')
+          ..write('restSec: $restSec, ')
+          ..write('sortKey: $sortKey')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    routineId,
+    title,
+    durationSec,
+    weekdayMask,
+    sets,
+    reps,
+    weight,
+    restSec,
+    sortKey,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RoutineStepRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.deviceId == this.deviceId &&
+          other.localOnly == this.localOnly &&
+          other.visibleOn == this.visibleOn &&
+          other.routineId == this.routineId &&
+          other.title == this.title &&
+          other.durationSec == this.durationSec &&
+          other.weekdayMask == this.weekdayMask &&
+          other.sets == this.sets &&
+          other.reps == this.reps &&
+          other.weight == this.weight &&
+          other.restSec == this.restSec &&
+          other.sortKey == this.sortKey);
+}
+
+class RoutineStepsCompanion extends UpdateCompanion<RoutineStepRow> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> deviceId;
+  final Value<bool> localOnly;
+  final Value<int> visibleOn;
+  final Value<String> routineId;
+  final Value<String> title;
+  final Value<int?> durationSec;
+  final Value<int> weekdayMask;
+  final Value<int?> sets;
+  final Value<int?> reps;
+  final Value<double?> weight;
+  final Value<int?> restSec;
+  final Value<String> sortKey;
+  final Value<int> rowid;
+  const RoutineStepsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    this.routineId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.durationSec = const Value.absent(),
+    this.weekdayMask = const Value.absent(),
+    this.sets = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.weight = const Value.absent(),
+    this.restSec = const Value.absent(),
+    this.sortKey = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RoutineStepsCompanion.insert({
+    required String id,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String deviceId,
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    required String routineId,
+    required String title,
+    this.durationSec = const Value.absent(),
+    this.weekdayMask = const Value.absent(),
+    this.sets = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.weight = const Value.absent(),
+    this.restSec = const Value.absent(),
+    required String sortKey,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       deviceId = Value(deviceId),
+       routineId = Value(routineId),
+       title = Value(title),
+       sortKey = Value(sortKey);
+  static Insertable<RoutineStepRow> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? deviceId,
+    Expression<bool>? localOnly,
+    Expression<int>? visibleOn,
+    Expression<String>? routineId,
+    Expression<String>? title,
+    Expression<int>? durationSec,
+    Expression<int>? weekdayMask,
+    Expression<int>? sets,
+    Expression<int>? reps,
+    Expression<double>? weight,
+    Expression<int>? restSec,
+    Expression<String>? sortKey,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (deviceId != null) 'device_id': deviceId,
+      if (localOnly != null) 'local_only': localOnly,
+      if (visibleOn != null) 'visible_on': visibleOn,
+      if (routineId != null) 'routine_id': routineId,
+      if (title != null) 'title': title,
+      if (durationSec != null) 'duration_sec': durationSec,
+      if (weekdayMask != null) 'weekday_mask': weekdayMask,
+      if (sets != null) 'sets': sets,
+      if (reps != null) 'reps': reps,
+      if (weight != null) 'weight': weight,
+      if (restSec != null) 'rest_sec': restSec,
+      if (sortKey != null) 'sort_key': sortKey,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RoutineStepsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? deviceId,
+    Value<bool>? localOnly,
+    Value<int>? visibleOn,
+    Value<String>? routineId,
+    Value<String>? title,
+    Value<int?>? durationSec,
+    Value<int>? weekdayMask,
+    Value<int?>? sets,
+    Value<int?>? reps,
+    Value<double?>? weight,
+    Value<int?>? restSec,
+    Value<String>? sortKey,
+    Value<int>? rowid,
+  }) {
+    return RoutineStepsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      deviceId: deviceId ?? this.deviceId,
+      localOnly: localOnly ?? this.localOnly,
+      visibleOn: visibleOn ?? this.visibleOn,
+      routineId: routineId ?? this.routineId,
+      title: title ?? this.title,
+      durationSec: durationSec ?? this.durationSec,
+      weekdayMask: weekdayMask ?? this.weekdayMask,
+      sets: sets ?? this.sets,
+      reps: reps ?? this.reps,
+      weight: weight ?? this.weight,
+      restSec: restSec ?? this.restSec,
+      sortKey: sortKey ?? this.sortKey,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (localOnly.present) {
+      map['local_only'] = Variable<bool>(localOnly.value);
+    }
+    if (visibleOn.present) {
+      map['visible_on'] = Variable<int>(visibleOn.value);
+    }
+    if (routineId.present) {
+      map['routine_id'] = Variable<String>(routineId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (durationSec.present) {
+      map['duration_sec'] = Variable<int>(durationSec.value);
+    }
+    if (weekdayMask.present) {
+      map['weekday_mask'] = Variable<int>(weekdayMask.value);
+    }
+    if (sets.present) {
+      map['sets'] = Variable<int>(sets.value);
+    }
+    if (reps.present) {
+      map['reps'] = Variable<int>(reps.value);
+    }
+    if (weight.present) {
+      map['weight'] = Variable<double>(weight.value);
+    }
+    if (restSec.present) {
+      map['rest_sec'] = Variable<int>(restSec.value);
+    }
+    if (sortKey.present) {
+      map['sort_key'] = Variable<String>(sortKey.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutineStepsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('routineId: $routineId, ')
+          ..write('title: $title, ')
+          ..write('durationSec: $durationSec, ')
+          ..write('weekdayMask: $weekdayMask, ')
+          ..write('sets: $sets, ')
+          ..write('reps: $reps, ')
+          ..write('weight: $weight, ')
+          ..write('restSec: $restSec, ')
+          ..write('sortKey: $sortKey, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RoutineLogsTable extends RoutineLogs
+    with TableInfo<$RoutineLogsTable, RoutineLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RoutineLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localOnlyMeta = const VerificationMeta(
+    'localOnly',
+  );
+  @override
+  late final GeneratedColumn<bool> localOnly = GeneratedColumn<bool>(
+    'local_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("local_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _visibleOnMeta = const VerificationMeta(
+    'visibleOn',
+  );
+  @override
+  late final GeneratedColumn<int> visibleOn = GeneratedColumn<int>(
+    'visible_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(15),
+  );
+  static const VerificationMeta _routineIdMeta = const VerificationMeta(
+    'routineId',
+  );
+  @override
+  late final GeneratedColumn<String> routineId = GeneratedColumn<String>(
+    'routine_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _outcomeMeta = const VerificationMeta(
+    'outcome',
+  );
+  @override
+  late final GeneratedColumn<String> outcome = GeneratedColumn<String>(
+    'outcome',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<int> completedAt = GeneratedColumn<int>(
+    'completed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stepProgressMeta = const VerificationMeta(
+    'stepProgress',
+  );
+  @override
+  late final GeneratedColumn<String> stepProgress = GeneratedColumn<String>(
+    'step_progress',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    routineId,
+    date,
+    outcome,
+    completedAt,
+    stepProgress,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'routine_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RoutineLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('local_only')) {
+      context.handle(
+        _localOnlyMeta,
+        localOnly.isAcceptableOrUnknown(data['local_only']!, _localOnlyMeta),
+      );
+    }
+    if (data.containsKey('visible_on')) {
+      context.handle(
+        _visibleOnMeta,
+        visibleOn.isAcceptableOrUnknown(data['visible_on']!, _visibleOnMeta),
+      );
+    }
+    if (data.containsKey('routine_id')) {
+      context.handle(
+        _routineIdMeta,
+        routineId.isAcceptableOrUnknown(data['routine_id']!, _routineIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_routineIdMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('outcome')) {
+      context.handle(
+        _outcomeMeta,
+        outcome.isAcceptableOrUnknown(data['outcome']!, _outcomeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_outcomeMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('step_progress')) {
+      context.handle(
+        _stepProgressMeta,
+        stepProgress.isAcceptableOrUnknown(
+          data['step_progress']!,
+          _stepProgressMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RoutineLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RoutineLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      localOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}local_only'],
+      )!,
+      visibleOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visible_on'],
+      )!,
+      routineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}routine_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      outcome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outcome'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}completed_at'],
+      ),
+      stepProgress: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}step_progress'],
+      ),
+    );
+  }
+
+  @override
+  $RoutineLogsTable createAlias(String alias) {
+    return $RoutineLogsTable(attachedDatabase, alias);
+  }
+}
+
+class RoutineLogRow extends DataClass implements Insertable<RoutineLogRow> {
+  final String id;
+  final int createdAt;
+
+  /// Set on every write.
+  final int updatedAt;
+
+  /// Soft delete: non-null means "in the trash".
+  final int? deletedAt;
+
+  /// Device that last changed the record (`app_meta.device_id`).
+  final String deviceId;
+
+  /// 1 = never synced ("only this device").
+  final bool localOnly;
+
+  /// Bit mask: 1 phone · 2 tablet · 4 desktop · 8 web (default all = 15).
+  final int visibleOn;
+  final String routineId;
+
+  /// Logical date `YYYY-MM-DD`.
+  final String date;
+
+  /// `done` | `not_needed` | `skipped` | `missed`.
+  final String outcome;
+  final int? completedAt;
+
+  /// Chain progress JSON (done/skipped step ids, one-off extras).
+  final String? stepProgress;
+  const RoutineLogRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.deviceId,
+    required this.localOnly,
+    required this.visibleOn,
+    required this.routineId,
+    required this.date,
+    required this.outcome,
+    this.completedAt,
+    this.stepProgress,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['device_id'] = Variable<String>(deviceId);
+    map['local_only'] = Variable<bool>(localOnly);
+    map['visible_on'] = Variable<int>(visibleOn);
+    map['routine_id'] = Variable<String>(routineId);
+    map['date'] = Variable<String>(date);
+    map['outcome'] = Variable<String>(outcome);
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<int>(completedAt);
+    }
+    if (!nullToAbsent || stepProgress != null) {
+      map['step_progress'] = Variable<String>(stepProgress);
+    }
+    return map;
+  }
+
+  RoutineLogsCompanion toCompanion(bool nullToAbsent) {
+    return RoutineLogsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      deviceId: Value(deviceId),
+      localOnly: Value(localOnly),
+      visibleOn: Value(visibleOn),
+      routineId: Value(routineId),
+      date: Value(date),
+      outcome: Value(outcome),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+      stepProgress: stepProgress == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stepProgress),
+    );
+  }
+
+  factory RoutineLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RoutineLogRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      localOnly: serializer.fromJson<bool>(json['localOnly']),
+      visibleOn: serializer.fromJson<int>(json['visibleOn']),
+      routineId: serializer.fromJson<String>(json['routineId']),
+      date: serializer.fromJson<String>(json['date']),
+      outcome: serializer.fromJson<String>(json['outcome']),
+      completedAt: serializer.fromJson<int?>(json['completedAt']),
+      stepProgress: serializer.fromJson<String?>(json['stepProgress']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'localOnly': serializer.toJson<bool>(localOnly),
+      'visibleOn': serializer.toJson<int>(visibleOn),
+      'routineId': serializer.toJson<String>(routineId),
+      'date': serializer.toJson<String>(date),
+      'outcome': serializer.toJson<String>(outcome),
+      'completedAt': serializer.toJson<int?>(completedAt),
+      'stepProgress': serializer.toJson<String?>(stepProgress),
+    };
+  }
+
+  RoutineLogRow copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? deviceId,
+    bool? localOnly,
+    int? visibleOn,
+    String? routineId,
+    String? date,
+    String? outcome,
+    Value<int?> completedAt = const Value.absent(),
+    Value<String?> stepProgress = const Value.absent(),
+  }) => RoutineLogRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    deviceId: deviceId ?? this.deviceId,
+    localOnly: localOnly ?? this.localOnly,
+    visibleOn: visibleOn ?? this.visibleOn,
+    routineId: routineId ?? this.routineId,
+    date: date ?? this.date,
+    outcome: outcome ?? this.outcome,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+    stepProgress: stepProgress.present ? stepProgress.value : this.stepProgress,
+  );
+  RoutineLogRow copyWithCompanion(RoutineLogsCompanion data) {
+    return RoutineLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      localOnly: data.localOnly.present ? data.localOnly.value : this.localOnly,
+      visibleOn: data.visibleOn.present ? data.visibleOn.value : this.visibleOn,
+      routineId: data.routineId.present ? data.routineId.value : this.routineId,
+      date: data.date.present ? data.date.value : this.date,
+      outcome: data.outcome.present ? data.outcome.value : this.outcome,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+      stepProgress: data.stepProgress.present
+          ? data.stepProgress.value
+          : this.stepProgress,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutineLogRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('routineId: $routineId, ')
+          ..write('date: $date, ')
+          ..write('outcome: $outcome, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('stepProgress: $stepProgress')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    routineId,
+    date,
+    outcome,
+    completedAt,
+    stepProgress,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RoutineLogRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.deviceId == this.deviceId &&
+          other.localOnly == this.localOnly &&
+          other.visibleOn == this.visibleOn &&
+          other.routineId == this.routineId &&
+          other.date == this.date &&
+          other.outcome == this.outcome &&
+          other.completedAt == this.completedAt &&
+          other.stepProgress == this.stepProgress);
+}
+
+class RoutineLogsCompanion extends UpdateCompanion<RoutineLogRow> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> deviceId;
+  final Value<bool> localOnly;
+  final Value<int> visibleOn;
+  final Value<String> routineId;
+  final Value<String> date;
+  final Value<String> outcome;
+  final Value<int?> completedAt;
+  final Value<String?> stepProgress;
+  final Value<int> rowid;
+  const RoutineLogsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    this.routineId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.stepProgress = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RoutineLogsCompanion.insert({
+    required String id,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String deviceId,
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    required String routineId,
+    required String date,
+    required String outcome,
+    this.completedAt = const Value.absent(),
+    this.stepProgress = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       deviceId = Value(deviceId),
+       routineId = Value(routineId),
+       date = Value(date),
+       outcome = Value(outcome);
+  static Insertable<RoutineLogRow> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? deviceId,
+    Expression<bool>? localOnly,
+    Expression<int>? visibleOn,
+    Expression<String>? routineId,
+    Expression<String>? date,
+    Expression<String>? outcome,
+    Expression<int>? completedAt,
+    Expression<String>? stepProgress,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (deviceId != null) 'device_id': deviceId,
+      if (localOnly != null) 'local_only': localOnly,
+      if (visibleOn != null) 'visible_on': visibleOn,
+      if (routineId != null) 'routine_id': routineId,
+      if (date != null) 'date': date,
+      if (outcome != null) 'outcome': outcome,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (stepProgress != null) 'step_progress': stepProgress,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RoutineLogsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? deviceId,
+    Value<bool>? localOnly,
+    Value<int>? visibleOn,
+    Value<String>? routineId,
+    Value<String>? date,
+    Value<String>? outcome,
+    Value<int?>? completedAt,
+    Value<String?>? stepProgress,
+    Value<int>? rowid,
+  }) {
+    return RoutineLogsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      deviceId: deviceId ?? this.deviceId,
+      localOnly: localOnly ?? this.localOnly,
+      visibleOn: visibleOn ?? this.visibleOn,
+      routineId: routineId ?? this.routineId,
+      date: date ?? this.date,
+      outcome: outcome ?? this.outcome,
+      completedAt: completedAt ?? this.completedAt,
+      stepProgress: stepProgress ?? this.stepProgress,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (localOnly.present) {
+      map['local_only'] = Variable<bool>(localOnly.value);
+    }
+    if (visibleOn.present) {
+      map['visible_on'] = Variable<int>(visibleOn.value);
+    }
+    if (routineId.present) {
+      map['routine_id'] = Variable<String>(routineId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (outcome.present) {
+      map['outcome'] = Variable<String>(outcome.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<int>(completedAt.value);
+    }
+    if (stepProgress.present) {
+      map['step_progress'] = Variable<String>(stepProgress.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutineLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('routineId: $routineId, ')
+          ..write('date: $date, ')
+          ..write('outcome: $outcome, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('stepProgress: $stepProgress, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RoutinePausesTable extends RoutinePauses
+    with TableInfo<$RoutinePausesTable, RoutinePauseRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RoutinePausesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localOnlyMeta = const VerificationMeta(
+    'localOnly',
+  );
+  @override
+  late final GeneratedColumn<bool> localOnly = GeneratedColumn<bool>(
+    'local_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("local_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _visibleOnMeta = const VerificationMeta(
+    'visibleOn',
+  );
+  @override
+  late final GeneratedColumn<int> visibleOn = GeneratedColumn<int>(
+    'visible_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(15),
+  );
+  static const VerificationMeta _routineIdMeta = const VerificationMeta(
+    'routineId',
+  );
+  @override
+  late final GeneratedColumn<String> routineId = GeneratedColumn<String>(
+    'routine_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<String> startDate = GeneratedColumn<String>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<String> endDate = GeneratedColumn<String>(
+    'end_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    routineId,
+    startDate,
+    endDate,
+    note,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'routine_pauses';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RoutinePauseRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('local_only')) {
+      context.handle(
+        _localOnlyMeta,
+        localOnly.isAcceptableOrUnknown(data['local_only']!, _localOnlyMeta),
+      );
+    }
+    if (data.containsKey('visible_on')) {
+      context.handle(
+        _visibleOnMeta,
+        visibleOn.isAcceptableOrUnknown(data['visible_on']!, _visibleOnMeta),
+      );
+    }
+    if (data.containsKey('routine_id')) {
+      context.handle(
+        _routineIdMeta,
+        routineId.isAcceptableOrUnknown(data['routine_id']!, _routineIdMeta),
+      );
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endDateMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RoutinePauseRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RoutinePauseRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      localOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}local_only'],
+      )!,
+      visibleOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visible_on'],
+      )!,
+      routineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}routine_id'],
+      ),
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_date'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+    );
+  }
+
+  @override
+  $RoutinePausesTable createAlias(String alias) {
+    return $RoutinePausesTable(attachedDatabase, alias);
+  }
+}
+
+class RoutinePauseRow extends DataClass implements Insertable<RoutinePauseRow> {
+  final String id;
+  final int createdAt;
+
+  /// Set on every write.
+  final int updatedAt;
+
+  /// Soft delete: non-null means "in the trash".
+  final int? deletedAt;
+
+  /// Device that last changed the record (`app_meta.device_id`).
+  final String deviceId;
+
+  /// 1 = never synced ("only this device").
+  final bool localOnly;
+
+  /// Bit mask: 1 phone · 2 tablet · 4 desktop · 8 web (default all = 15).
+  final int visibleOn;
+
+  /// `NULL` = all routines.
+  final String? routineId;
+  final String startDate;
+  final String endDate;
+  final String? note;
+  const RoutinePauseRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.deviceId,
+    required this.localOnly,
+    required this.visibleOn,
+    this.routineId,
+    required this.startDate,
+    required this.endDate,
+    this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['device_id'] = Variable<String>(deviceId);
+    map['local_only'] = Variable<bool>(localOnly);
+    map['visible_on'] = Variable<int>(visibleOn);
+    if (!nullToAbsent || routineId != null) {
+      map['routine_id'] = Variable<String>(routineId);
+    }
+    map['start_date'] = Variable<String>(startDate);
+    map['end_date'] = Variable<String>(endDate);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    return map;
+  }
+
+  RoutinePausesCompanion toCompanion(bool nullToAbsent) {
+    return RoutinePausesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      deviceId: Value(deviceId),
+      localOnly: Value(localOnly),
+      visibleOn: Value(visibleOn),
+      routineId: routineId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(routineId),
+      startDate: Value(startDate),
+      endDate: Value(endDate),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+    );
+  }
+
+  factory RoutinePauseRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RoutinePauseRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      localOnly: serializer.fromJson<bool>(json['localOnly']),
+      visibleOn: serializer.fromJson<int>(json['visibleOn']),
+      routineId: serializer.fromJson<String?>(json['routineId']),
+      startDate: serializer.fromJson<String>(json['startDate']),
+      endDate: serializer.fromJson<String>(json['endDate']),
+      note: serializer.fromJson<String?>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'localOnly': serializer.toJson<bool>(localOnly),
+      'visibleOn': serializer.toJson<int>(visibleOn),
+      'routineId': serializer.toJson<String?>(routineId),
+      'startDate': serializer.toJson<String>(startDate),
+      'endDate': serializer.toJson<String>(endDate),
+      'note': serializer.toJson<String?>(note),
+    };
+  }
+
+  RoutinePauseRow copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? deviceId,
+    bool? localOnly,
+    int? visibleOn,
+    Value<String?> routineId = const Value.absent(),
+    String? startDate,
+    String? endDate,
+    Value<String?> note = const Value.absent(),
+  }) => RoutinePauseRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    deviceId: deviceId ?? this.deviceId,
+    localOnly: localOnly ?? this.localOnly,
+    visibleOn: visibleOn ?? this.visibleOn,
+    routineId: routineId.present ? routineId.value : this.routineId,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate ?? this.endDate,
+    note: note.present ? note.value : this.note,
+  );
+  RoutinePauseRow copyWithCompanion(RoutinePausesCompanion data) {
+    return RoutinePauseRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      localOnly: data.localOnly.present ? data.localOnly.value : this.localOnly,
+      visibleOn: data.visibleOn.present ? data.visibleOn.value : this.visibleOn,
+      routineId: data.routineId.present ? data.routineId.value : this.routineId,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutinePauseRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('routineId: $routineId, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    routineId,
+    startDate,
+    endDate,
+    note,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RoutinePauseRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.deviceId == this.deviceId &&
+          other.localOnly == this.localOnly &&
+          other.visibleOn == this.visibleOn &&
+          other.routineId == this.routineId &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.note == this.note);
+}
+
+class RoutinePausesCompanion extends UpdateCompanion<RoutinePauseRow> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> deviceId;
+  final Value<bool> localOnly;
+  final Value<int> visibleOn;
+  final Value<String?> routineId;
+  final Value<String> startDate;
+  final Value<String> endDate;
+  final Value<String?> note;
+  final Value<int> rowid;
+  const RoutinePausesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    this.routineId = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RoutinePausesCompanion.insert({
+    required String id,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String deviceId,
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    this.routineId = const Value.absent(),
+    required String startDate,
+    required String endDate,
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       deviceId = Value(deviceId),
+       startDate = Value(startDate),
+       endDate = Value(endDate);
+  static Insertable<RoutinePauseRow> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? deviceId,
+    Expression<bool>? localOnly,
+    Expression<int>? visibleOn,
+    Expression<String>? routineId,
+    Expression<String>? startDate,
+    Expression<String>? endDate,
+    Expression<String>? note,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (deviceId != null) 'device_id': deviceId,
+      if (localOnly != null) 'local_only': localOnly,
+      if (visibleOn != null) 'visible_on': visibleOn,
+      if (routineId != null) 'routine_id': routineId,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (note != null) 'note': note,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RoutinePausesCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? deviceId,
+    Value<bool>? localOnly,
+    Value<int>? visibleOn,
+    Value<String?>? routineId,
+    Value<String>? startDate,
+    Value<String>? endDate,
+    Value<String?>? note,
+    Value<int>? rowid,
+  }) {
+    return RoutinePausesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      deviceId: deviceId ?? this.deviceId,
+      localOnly: localOnly ?? this.localOnly,
+      visibleOn: visibleOn ?? this.visibleOn,
+      routineId: routineId ?? this.routineId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      note: note ?? this.note,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (localOnly.present) {
+      map['local_only'] = Variable<bool>(localOnly.value);
+    }
+    if (visibleOn.present) {
+      map['visible_on'] = Variable<int>(visibleOn.value);
+    }
+    if (routineId.present) {
+      map['routine_id'] = Variable<String>(routineId.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<String>(endDate.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutinePausesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('routineId: $routineId, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('note: $note, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TemplatesTable extends Templates
+    with TableInfo<$TemplatesTable, TemplateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TemplatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localOnlyMeta = const VerificationMeta(
+    'localOnly',
+  );
+  @override
+  late final GeneratedColumn<bool> localOnly = GeneratedColumn<bool>(
+    'local_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("local_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _visibleOnMeta = const VerificationMeta(
+    'visibleOn',
+  );
+  @override
+  late final GeneratedColumn<int> visibleOn = GeneratedColumn<int>(
+    'visible_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(15),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _builtinMeta = const VerificationMeta(
+    'builtin',
+  );
+  @override
+  late final GeneratedColumn<bool> builtin = GeneratedColumn<bool>(
+    'builtin',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("builtin" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    name,
+    kind,
+    payload,
+    builtin,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'templates';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TemplateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('local_only')) {
+      context.handle(
+        _localOnlyMeta,
+        localOnly.isAcceptableOrUnknown(data['local_only']!, _localOnlyMeta),
+      );
+    }
+    if (data.containsKey('visible_on')) {
+      context.handle(
+        _visibleOnMeta,
+        visibleOn.isAcceptableOrUnknown(data['visible_on']!, _visibleOnMeta),
+      );
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('builtin')) {
+      context.handle(
+        _builtinMeta,
+        builtin.isAcceptableOrUnknown(data['builtin']!, _builtinMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TemplateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TemplateRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      localOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}local_only'],
+      )!,
+      visibleOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visible_on'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      builtin: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}builtin'],
+      )!,
+    );
+  }
+
+  @override
+  $TemplatesTable createAlias(String alias) {
+    return $TemplatesTable(attachedDatabase, alias);
+  }
+}
+
+class TemplateRow extends DataClass implements Insertable<TemplateRow> {
+  final String id;
+  final int createdAt;
+
+  /// Set on every write.
+  final int updatedAt;
+
+  /// Soft delete: non-null means "in the trash".
+  final int? deletedAt;
+
+  /// Device that last changed the record (`app_meta.device_id`).
+  final String deviceId;
+
+  /// 1 = never synced ("only this device").
+  final bool localOnly;
+
+  /// Bit mask: 1 phone · 2 tablet · 4 desktop · 8 web (default all = 15).
+  final int visibleOn;
+  final String name;
+
+  /// `routine` | `project`.
+  final String kind;
+
+  /// The whole structure as JSON.
+  final String payload;
+  final bool builtin;
+  const TemplateRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.deviceId,
+    required this.localOnly,
+    required this.visibleOn,
+    required this.name,
+    required this.kind,
+    required this.payload,
+    required this.builtin,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['device_id'] = Variable<String>(deviceId);
+    map['local_only'] = Variable<bool>(localOnly);
+    map['visible_on'] = Variable<int>(visibleOn);
+    map['name'] = Variable<String>(name);
+    map['kind'] = Variable<String>(kind);
+    map['payload'] = Variable<String>(payload);
+    map['builtin'] = Variable<bool>(builtin);
+    return map;
+  }
+
+  TemplatesCompanion toCompanion(bool nullToAbsent) {
+    return TemplatesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      deviceId: Value(deviceId),
+      localOnly: Value(localOnly),
+      visibleOn: Value(visibleOn),
+      name: Value(name),
+      kind: Value(kind),
+      payload: Value(payload),
+      builtin: Value(builtin),
+    );
+  }
+
+  factory TemplateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TemplateRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      localOnly: serializer.fromJson<bool>(json['localOnly']),
+      visibleOn: serializer.fromJson<int>(json['visibleOn']),
+      name: serializer.fromJson<String>(json['name']),
+      kind: serializer.fromJson<String>(json['kind']),
+      payload: serializer.fromJson<String>(json['payload']),
+      builtin: serializer.fromJson<bool>(json['builtin']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'localOnly': serializer.toJson<bool>(localOnly),
+      'visibleOn': serializer.toJson<int>(visibleOn),
+      'name': serializer.toJson<String>(name),
+      'kind': serializer.toJson<String>(kind),
+      'payload': serializer.toJson<String>(payload),
+      'builtin': serializer.toJson<bool>(builtin),
+    };
+  }
+
+  TemplateRow copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? deviceId,
+    bool? localOnly,
+    int? visibleOn,
+    String? name,
+    String? kind,
+    String? payload,
+    bool? builtin,
+  }) => TemplateRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    deviceId: deviceId ?? this.deviceId,
+    localOnly: localOnly ?? this.localOnly,
+    visibleOn: visibleOn ?? this.visibleOn,
+    name: name ?? this.name,
+    kind: kind ?? this.kind,
+    payload: payload ?? this.payload,
+    builtin: builtin ?? this.builtin,
+  );
+  TemplateRow copyWithCompanion(TemplatesCompanion data) {
+    return TemplateRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      localOnly: data.localOnly.present ? data.localOnly.value : this.localOnly,
+      visibleOn: data.visibleOn.present ? data.visibleOn.value : this.visibleOn,
+      name: data.name.present ? data.name.value : this.name,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      builtin: data.builtin.present ? data.builtin.value : this.builtin,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TemplateRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('payload: $payload, ')
+          ..write('builtin: $builtin')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    name,
+    kind,
+    payload,
+    builtin,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TemplateRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.deviceId == this.deviceId &&
+          other.localOnly == this.localOnly &&
+          other.visibleOn == this.visibleOn &&
+          other.name == this.name &&
+          other.kind == this.kind &&
+          other.payload == this.payload &&
+          other.builtin == this.builtin);
+}
+
+class TemplatesCompanion extends UpdateCompanion<TemplateRow> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> deviceId;
+  final Value<bool> localOnly;
+  final Value<int> visibleOn;
+  final Value<String> name;
+  final Value<String> kind;
+  final Value<String> payload;
+  final Value<bool> builtin;
+  final Value<int> rowid;
+  const TemplatesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    this.name = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.builtin = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TemplatesCompanion.insert({
+    required String id,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String deviceId,
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    required String name,
+    required String kind,
+    required String payload,
+    this.builtin = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       deviceId = Value(deviceId),
+       name = Value(name),
+       kind = Value(kind),
+       payload = Value(payload);
+  static Insertable<TemplateRow> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? deviceId,
+    Expression<bool>? localOnly,
+    Expression<int>? visibleOn,
+    Expression<String>? name,
+    Expression<String>? kind,
+    Expression<String>? payload,
+    Expression<bool>? builtin,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (deviceId != null) 'device_id': deviceId,
+      if (localOnly != null) 'local_only': localOnly,
+      if (visibleOn != null) 'visible_on': visibleOn,
+      if (name != null) 'name': name,
+      if (kind != null) 'kind': kind,
+      if (payload != null) 'payload': payload,
+      if (builtin != null) 'builtin': builtin,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TemplatesCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? deviceId,
+    Value<bool>? localOnly,
+    Value<int>? visibleOn,
+    Value<String>? name,
+    Value<String>? kind,
+    Value<String>? payload,
+    Value<bool>? builtin,
+    Value<int>? rowid,
+  }) {
+    return TemplatesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      deviceId: deviceId ?? this.deviceId,
+      localOnly: localOnly ?? this.localOnly,
+      visibleOn: visibleOn ?? this.visibleOn,
+      name: name ?? this.name,
+      kind: kind ?? this.kind,
+      payload: payload ?? this.payload,
+      builtin: builtin ?? this.builtin,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (localOnly.present) {
+      map['local_only'] = Variable<bool>(localOnly.value);
+    }
+    if (visibleOn.present) {
+      map['visible_on'] = Variable<int>(visibleOn.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (builtin.present) {
+      map['builtin'] = Variable<bool>(builtin.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TemplatesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('payload: $payload, ')
+          ..write('builtin: $builtin, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5849,6 +10279,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TagsTable tags = $TagsTable(this);
   late final $TaskTagsTable taskTags = $TaskTagsTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
+  late final $RoutinesTable routines = $RoutinesTable(this);
+  late final $RoutineStepsTable routineSteps = $RoutineStepsTable(this);
+  late final $RoutineLogsTable routineLogs = $RoutineLogsTable(this);
+  late final $RoutinePausesTable routinePauses = $RoutinePausesTable(this);
+  late final $TemplatesTable templates = $TemplatesTable(this);
   late final Index projectsStatusOrder = Index(
     'projects_status_order',
     'CREATE INDEX projects_status_order ON projects (deleted_at, status, sort_key)',
@@ -5865,6 +10300,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'attachments_owner',
     'CREATE INDEX attachments_owner ON attachments (owner_type, owner_id, sort_key)',
   );
+  late final Index routinesActive = Index(
+    'routines_active',
+    'CREATE INDEX routines_active ON routines (active, deleted_at)',
+  );
+  late final Index routineStepsRoutine = Index(
+    'routine_steps_routine',
+    'CREATE INDEX routine_steps_routine ON routine_steps (routine_id, sort_key)',
+  );
+  late final Index routineLogsRoutineDate = Index(
+    'routine_logs_routine_date',
+    'CREATE UNIQUE INDEX routine_logs_routine_date ON routine_logs (routine_id, date)',
+  );
+  late final Index routineLogsDate = Index(
+    'routine_logs_date',
+    'CREATE INDEX routine_logs_date ON routine_logs (date)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5879,10 +10330,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     tags,
     taskTags,
     attachments,
+    routines,
+    routineSteps,
+    routineLogs,
+    routinePauses,
+    templates,
     projectsStatusOrder,
     tasksProjectOrder,
     checklistItemsTask,
     attachmentsOwner,
+    routinesActive,
+    routineStepsRoutine,
+    routineLogsRoutineDate,
+    routineLogsDate,
   ];
 }
 
@@ -8701,6 +13161,2046 @@ typedef $$AttachmentsTableProcessedTableManager =
       AttachmentRow,
       PrefetchHooks Function()
     >;
+typedef $$RoutinesTableCreateCompanionBuilder = RoutinesCompanion Function({
+  required String id,
+  required int createdAt,
+  required int updatedAt,
+  Value<int?> deletedAt,
+  required String deviceId,
+  Value<bool> localOnly,
+  Value<int> visibleOn,
+  required String title,
+  required String kind,
+  Value<String?> notes,
+  Value<String?> emoji,
+  Value<int?> color,
+  Value<String?> projectId,
+  Value<int?> estimateMin,
+  Value<int?> priority,
+  required String rule,
+  required String startDate,
+  Value<String?> endDate,
+  Value<String> timeMode,
+  Value<String?> dayPart,
+  Value<int?> exactTime,
+  Value<String> advanceMode,
+  Value<bool> carryOver,
+  Value<bool> continueOnLocked,
+  Value<bool> remind,
+  Value<bool> active,
+  required String sortKey,
+  Value<int> rowid,
+});
+typedef $$RoutinesTableUpdateCompanionBuilder = RoutinesCompanion Function({
+  Value<String> id,
+  Value<int> createdAt,
+  Value<int> updatedAt,
+  Value<int?> deletedAt,
+  Value<String> deviceId,
+  Value<bool> localOnly,
+  Value<int> visibleOn,
+  Value<String> title,
+  Value<String> kind,
+  Value<String?> notes,
+  Value<String?> emoji,
+  Value<int?> color,
+  Value<String?> projectId,
+  Value<int?> estimateMin,
+  Value<int?> priority,
+  Value<String> rule,
+  Value<String> startDate,
+  Value<String?> endDate,
+  Value<String> timeMode,
+  Value<String?> dayPart,
+  Value<int?> exactTime,
+  Value<String> advanceMode,
+  Value<bool> carryOver,
+  Value<bool> continueOnLocked,
+  Value<bool> remind,
+  Value<bool> active,
+  Value<String> sortKey,
+  Value<int> rowid,
+});
+
+class $$RoutinesTableFilterComposer
+    extends Composer<_$AppDatabase, $RoutinesTable> {
+  $$RoutinesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get emoji => $composableBuilder(
+    column: $table.emoji,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get projectId => $composableBuilder(
+    column: $table.projectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get estimateMin => $composableBuilder(
+    column: $table.estimateMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priority => $composableBuilder(
+    column: $table.priority,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rule => $composableBuilder(
+    column: $table.rule,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get timeMode => $composableBuilder(
+    column: $table.timeMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dayPart => $composableBuilder(
+    column: $table.dayPart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get exactTime => $composableBuilder(
+    column: $table.exactTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get advanceMode => $composableBuilder(
+    column: $table.advanceMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get carryOver => $composableBuilder(
+    column: $table.carryOver,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get continueOnLocked => $composableBuilder(
+    column: $table.continueOnLocked,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get remind => $composableBuilder(
+    column: $table.remind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sortKey => $composableBuilder(
+    column: $table.sortKey,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RoutinesTableOrderingComposer
+    extends Composer<_$AppDatabase, $RoutinesTable> {
+  $$RoutinesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get emoji => $composableBuilder(
+    column: $table.emoji,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get projectId => $composableBuilder(
+    column: $table.projectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get estimateMin => $composableBuilder(
+    column: $table.estimateMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priority => $composableBuilder(
+    column: $table.priority,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rule => $composableBuilder(
+    column: $table.rule,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get timeMode => $composableBuilder(
+    column: $table.timeMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dayPart => $composableBuilder(
+    column: $table.dayPart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get exactTime => $composableBuilder(
+    column: $table.exactTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get advanceMode => $composableBuilder(
+    column: $table.advanceMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get carryOver => $composableBuilder(
+    column: $table.carryOver,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get continueOnLocked => $composableBuilder(
+    column: $table.continueOnLocked,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get remind => $composableBuilder(
+    column: $table.remind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sortKey => $composableBuilder(
+    column: $table.sortKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RoutinesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RoutinesTable> {
+  $$RoutinesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<bool> get localOnly =>
+      $composableBuilder(column: $table.localOnly, builder: (column) => column);
+
+  GeneratedColumn<int> get visibleOn =>
+      $composableBuilder(column: $table.visibleOn, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get emoji =>
+      $composableBuilder(column: $table.emoji, builder: (column) => column);
+
+  GeneratedColumn<int> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => column);
+
+  GeneratedColumn<String> get projectId =>
+      $composableBuilder(column: $table.projectId, builder: (column) => column);
+
+  GeneratedColumn<int> get estimateMin => $composableBuilder(
+    column: $table.estimateMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get priority =>
+      $composableBuilder(column: $table.priority, builder: (column) => column);
+
+  GeneratedColumn<String> get rule =>
+      $composableBuilder(column: $table.rule, builder: (column) => column);
+
+  GeneratedColumn<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<String> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<String> get timeMode =>
+      $composableBuilder(column: $table.timeMode, builder: (column) => column);
+
+  GeneratedColumn<String> get dayPart =>
+      $composableBuilder(column: $table.dayPart, builder: (column) => column);
+
+  GeneratedColumn<int> get exactTime =>
+      $composableBuilder(column: $table.exactTime, builder: (column) => column);
+
+  GeneratedColumn<String> get advanceMode => $composableBuilder(
+    column: $table.advanceMode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get carryOver =>
+      $composableBuilder(column: $table.carryOver, builder: (column) => column);
+
+  GeneratedColumn<bool> get continueOnLocked => $composableBuilder(
+    column: $table.continueOnLocked,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get remind =>
+      $composableBuilder(column: $table.remind, builder: (column) => column);
+
+  GeneratedColumn<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => column);
+
+  GeneratedColumn<String> get sortKey =>
+      $composableBuilder(column: $table.sortKey, builder: (column) => column);
+}
+
+class $$RoutinesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RoutinesTable,
+          RoutineRow,
+          $$RoutinesTableFilterComposer,
+          $$RoutinesTableOrderingComposer,
+          $$RoutinesTableAnnotationComposer,
+          $$RoutinesTableCreateCompanionBuilder,
+          $$RoutinesTableUpdateCompanionBuilder,
+          (
+            RoutineRow,
+            BaseReferences<_$AppDatabase, $RoutinesTable, RoutineRow>,
+          ),
+          RoutineRow,
+          PrefetchHooks Function()
+        > {
+  $$RoutinesTableTableManager(_$AppDatabase db, $RoutinesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RoutinesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RoutinesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RoutinesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> emoji = const Value.absent(),
+                Value<int?> color = const Value.absent(),
+                Value<String?> projectId = const Value.absent(),
+                Value<int?> estimateMin = const Value.absent(),
+                Value<int?> priority = const Value.absent(),
+                Value<String> rule = const Value.absent(),
+                Value<String> startDate = const Value.absent(),
+                Value<String?> endDate = const Value.absent(),
+                Value<String> timeMode = const Value.absent(),
+                Value<String?> dayPart = const Value.absent(),
+                Value<int?> exactTime = const Value.absent(),
+                Value<String> advanceMode = const Value.absent(),
+                Value<bool> carryOver = const Value.absent(),
+                Value<bool> continueOnLocked = const Value.absent(),
+                Value<bool> remind = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<String> sortKey = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RoutinesCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                title: title,
+                kind: kind,
+                notes: notes,
+                emoji: emoji,
+                color: color,
+                projectId: projectId,
+                estimateMin: estimateMin,
+                priority: priority,
+                rule: rule,
+                startDate: startDate,
+                endDate: endDate,
+                timeMode: timeMode,
+                dayPart: dayPart,
+                exactTime: exactTime,
+                advanceMode: advanceMode,
+                carryOver: carryOver,
+                continueOnLocked: continueOnLocked,
+                remind: remind,
+                active: active,
+                sortKey: sortKey,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required String deviceId,
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                required String title,
+                required String kind,
+                Value<String?> notes = const Value.absent(),
+                Value<String?> emoji = const Value.absent(),
+                Value<int?> color = const Value.absent(),
+                Value<String?> projectId = const Value.absent(),
+                Value<int?> estimateMin = const Value.absent(),
+                Value<int?> priority = const Value.absent(),
+                required String rule,
+                required String startDate,
+                Value<String?> endDate = const Value.absent(),
+                Value<String> timeMode = const Value.absent(),
+                Value<String?> dayPart = const Value.absent(),
+                Value<int?> exactTime = const Value.absent(),
+                Value<String> advanceMode = const Value.absent(),
+                Value<bool> carryOver = const Value.absent(),
+                Value<bool> continueOnLocked = const Value.absent(),
+                Value<bool> remind = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                required String sortKey,
+                Value<int> rowid = const Value.absent(),
+              }) => RoutinesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                title: title,
+                kind: kind,
+                notes: notes,
+                emoji: emoji,
+                color: color,
+                projectId: projectId,
+                estimateMin: estimateMin,
+                priority: priority,
+                rule: rule,
+                startDate: startDate,
+                endDate: endDate,
+                timeMode: timeMode,
+                dayPart: dayPart,
+                exactTime: exactTime,
+                advanceMode: advanceMode,
+                carryOver: carryOver,
+                continueOnLocked: continueOnLocked,
+                remind: remind,
+                active: active,
+                sortKey: sortKey,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RoutinesTable, RoutineRow>(table),
+                  BaseReferences<_$AppDatabase, $RoutinesTable, RoutineRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RoutinesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RoutinesTable,
+      RoutineRow,
+      $$RoutinesTableFilterComposer,
+      $$RoutinesTableOrderingComposer,
+      $$RoutinesTableAnnotationComposer,
+      $$RoutinesTableCreateCompanionBuilder,
+      $$RoutinesTableUpdateCompanionBuilder,
+      (RoutineRow, BaseReferences<_$AppDatabase, $RoutinesTable, RoutineRow>),
+      RoutineRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RoutineStepsTableCreateCompanionBuilder =
+    RoutineStepsCompanion Function({
+      required String id,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      required String deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      required String routineId,
+      required String title,
+      Value<int?> durationSec,
+      Value<int> weekdayMask,
+      Value<int?> sets,
+      Value<int?> reps,
+      Value<double?> weight,
+      Value<int?> restSec,
+      required String sortKey,
+      Value<int> rowid,
+    });
+typedef $$RoutineStepsTableUpdateCompanionBuilder =
+    RoutineStepsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      Value<String> routineId,
+      Value<String> title,
+      Value<int?> durationSec,
+      Value<int> weekdayMask,
+      Value<int?> sets,
+      Value<int?> reps,
+      Value<double?> weight,
+      Value<int?> restSec,
+      Value<String> sortKey,
+      Value<int> rowid,
+    });
+
+class $$RoutineStepsTableFilterComposer
+    extends Composer<_$AppDatabase, $RoutineStepsTable> {
+  $$RoutineStepsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationSec => $composableBuilder(
+    column: $table.durationSec,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weekdayMask => $composableBuilder(
+    column: $table.weekdayMask,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sets => $composableBuilder(
+    column: $table.sets,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get weight => $composableBuilder(
+    column: $table.weight,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get restSec => $composableBuilder(
+    column: $table.restSec,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sortKey => $composableBuilder(
+    column: $table.sortKey,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RoutineStepsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RoutineStepsTable> {
+  $$RoutineStepsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationSec => $composableBuilder(
+    column: $table.durationSec,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weekdayMask => $composableBuilder(
+    column: $table.weekdayMask,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sets => $composableBuilder(
+    column: $table.sets,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get weight => $composableBuilder(
+    column: $table.weight,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get restSec => $composableBuilder(
+    column: $table.restSec,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sortKey => $composableBuilder(
+    column: $table.sortKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RoutineStepsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RoutineStepsTable> {
+  $$RoutineStepsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<bool> get localOnly =>
+      $composableBuilder(column: $table.localOnly, builder: (column) => column);
+
+  GeneratedColumn<int> get visibleOn =>
+      $composableBuilder(column: $table.visibleOn, builder: (column) => column);
+
+  GeneratedColumn<String> get routineId =>
+      $composableBuilder(column: $table.routineId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get durationSec => $composableBuilder(
+    column: $table.durationSec,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weekdayMask => $composableBuilder(
+    column: $table.weekdayMask,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sets =>
+      $composableBuilder(column: $table.sets, builder: (column) => column);
+
+  GeneratedColumn<int> get reps =>
+      $composableBuilder(column: $table.reps, builder: (column) => column);
+
+  GeneratedColumn<double> get weight =>
+      $composableBuilder(column: $table.weight, builder: (column) => column);
+
+  GeneratedColumn<int> get restSec =>
+      $composableBuilder(column: $table.restSec, builder: (column) => column);
+
+  GeneratedColumn<String> get sortKey =>
+      $composableBuilder(column: $table.sortKey, builder: (column) => column);
+}
+
+class $$RoutineStepsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RoutineStepsTable,
+          RoutineStepRow,
+          $$RoutineStepsTableFilterComposer,
+          $$RoutineStepsTableOrderingComposer,
+          $$RoutineStepsTableAnnotationComposer,
+          $$RoutineStepsTableCreateCompanionBuilder,
+          $$RoutineStepsTableUpdateCompanionBuilder,
+          (
+            RoutineStepRow,
+            BaseReferences<_$AppDatabase, $RoutineStepsTable, RoutineStepRow>,
+          ),
+          RoutineStepRow,
+          PrefetchHooks Function()
+        > {
+  $$RoutineStepsTableTableManager(_$AppDatabase db, $RoutineStepsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RoutineStepsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RoutineStepsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RoutineStepsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                Value<String> routineId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<int?> durationSec = const Value.absent(),
+                Value<int> weekdayMask = const Value.absent(),
+                Value<int?> sets = const Value.absent(),
+                Value<int?> reps = const Value.absent(),
+                Value<double?> weight = const Value.absent(),
+                Value<int?> restSec = const Value.absent(),
+                Value<String> sortKey = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RoutineStepsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                routineId: routineId,
+                title: title,
+                durationSec: durationSec,
+                weekdayMask: weekdayMask,
+                sets: sets,
+                reps: reps,
+                weight: weight,
+                restSec: restSec,
+                sortKey: sortKey,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required String deviceId,
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                required String routineId,
+                required String title,
+                Value<int?> durationSec = const Value.absent(),
+                Value<int> weekdayMask = const Value.absent(),
+                Value<int?> sets = const Value.absent(),
+                Value<int?> reps = const Value.absent(),
+                Value<double?> weight = const Value.absent(),
+                Value<int?> restSec = const Value.absent(),
+                required String sortKey,
+                Value<int> rowid = const Value.absent(),
+              }) => RoutineStepsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                routineId: routineId,
+                title: title,
+                durationSec: durationSec,
+                weekdayMask: weekdayMask,
+                sets: sets,
+                reps: reps,
+                weight: weight,
+                restSec: restSec,
+                sortKey: sortKey,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RoutineStepsTable, RoutineStepRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RoutineStepsTable,
+                    RoutineStepRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RoutineStepsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RoutineStepsTable,
+      RoutineStepRow,
+      $$RoutineStepsTableFilterComposer,
+      $$RoutineStepsTableOrderingComposer,
+      $$RoutineStepsTableAnnotationComposer,
+      $$RoutineStepsTableCreateCompanionBuilder,
+      $$RoutineStepsTableUpdateCompanionBuilder,
+      (
+        RoutineStepRow,
+        BaseReferences<_$AppDatabase, $RoutineStepsTable, RoutineStepRow>,
+      ),
+      RoutineStepRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RoutineLogsTableCreateCompanionBuilder =
+    RoutineLogsCompanion Function({
+      required String id,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      required String deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      required String routineId,
+      required String date,
+      required String outcome,
+      Value<int?> completedAt,
+      Value<String?> stepProgress,
+      Value<int> rowid,
+    });
+typedef $$RoutineLogsTableUpdateCompanionBuilder =
+    RoutineLogsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      Value<String> routineId,
+      Value<String> date,
+      Value<String> outcome,
+      Value<int?> completedAt,
+      Value<String?> stepProgress,
+      Value<int> rowid,
+    });
+
+class $$RoutineLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $RoutineLogsTable> {
+  $$RoutineLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stepProgress => $composableBuilder(
+    column: $table.stepProgress,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RoutineLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RoutineLogsTable> {
+  $$RoutineLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stepProgress => $composableBuilder(
+    column: $table.stepProgress,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RoutineLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RoutineLogsTable> {
+  $$RoutineLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<bool> get localOnly =>
+      $composableBuilder(column: $table.localOnly, builder: (column) => column);
+
+  GeneratedColumn<int> get visibleOn =>
+      $composableBuilder(column: $table.visibleOn, builder: (column) => column);
+
+  GeneratedColumn<String> get routineId =>
+      $composableBuilder(column: $table.routineId, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get outcome =>
+      $composableBuilder(column: $table.outcome, builder: (column) => column);
+
+  GeneratedColumn<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get stepProgress => $composableBuilder(
+    column: $table.stepProgress,
+    builder: (column) => column,
+  );
+}
+
+class $$RoutineLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RoutineLogsTable,
+          RoutineLogRow,
+          $$RoutineLogsTableFilterComposer,
+          $$RoutineLogsTableOrderingComposer,
+          $$RoutineLogsTableAnnotationComposer,
+          $$RoutineLogsTableCreateCompanionBuilder,
+          $$RoutineLogsTableUpdateCompanionBuilder,
+          (
+            RoutineLogRow,
+            BaseReferences<_$AppDatabase, $RoutineLogsTable, RoutineLogRow>,
+          ),
+          RoutineLogRow,
+          PrefetchHooks Function()
+        > {
+  $$RoutineLogsTableTableManager(_$AppDatabase db, $RoutineLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RoutineLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RoutineLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RoutineLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                Value<String> routineId = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<String> outcome = const Value.absent(),
+                Value<int?> completedAt = const Value.absent(),
+                Value<String?> stepProgress = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RoutineLogsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                routineId: routineId,
+                date: date,
+                outcome: outcome,
+                completedAt: completedAt,
+                stepProgress: stepProgress,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required String deviceId,
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                required String routineId,
+                required String date,
+                required String outcome,
+                Value<int?> completedAt = const Value.absent(),
+                Value<String?> stepProgress = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RoutineLogsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                routineId: routineId,
+                date: date,
+                outcome: outcome,
+                completedAt: completedAt,
+                stepProgress: stepProgress,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RoutineLogsTable, RoutineLogRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RoutineLogsTable,
+                    RoutineLogRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RoutineLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RoutineLogsTable,
+      RoutineLogRow,
+      $$RoutineLogsTableFilterComposer,
+      $$RoutineLogsTableOrderingComposer,
+      $$RoutineLogsTableAnnotationComposer,
+      $$RoutineLogsTableCreateCompanionBuilder,
+      $$RoutineLogsTableUpdateCompanionBuilder,
+      (
+        RoutineLogRow,
+        BaseReferences<_$AppDatabase, $RoutineLogsTable, RoutineLogRow>,
+      ),
+      RoutineLogRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RoutinePausesTableCreateCompanionBuilder =
+    RoutinePausesCompanion Function({
+      required String id,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      required String deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      Value<String?> routineId,
+      required String startDate,
+      required String endDate,
+      Value<String?> note,
+      Value<int> rowid,
+    });
+typedef $$RoutinePausesTableUpdateCompanionBuilder =
+    RoutinePausesCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      Value<String?> routineId,
+      Value<String> startDate,
+      Value<String> endDate,
+      Value<String?> note,
+      Value<int> rowid,
+    });
+
+class $$RoutinePausesTableFilterComposer
+    extends Composer<_$AppDatabase, $RoutinePausesTable> {
+  $$RoutinePausesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RoutinePausesTableOrderingComposer
+    extends Composer<_$AppDatabase, $RoutinePausesTable> {
+  $$RoutinePausesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RoutinePausesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RoutinePausesTable> {
+  $$RoutinePausesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<bool> get localOnly =>
+      $composableBuilder(column: $table.localOnly, builder: (column) => column);
+
+  GeneratedColumn<int> get visibleOn =>
+      $composableBuilder(column: $table.visibleOn, builder: (column) => column);
+
+  GeneratedColumn<String> get routineId =>
+      $composableBuilder(column: $table.routineId, builder: (column) => column);
+
+  GeneratedColumn<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<String> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+}
+
+class $$RoutinePausesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RoutinePausesTable,
+          RoutinePauseRow,
+          $$RoutinePausesTableFilterComposer,
+          $$RoutinePausesTableOrderingComposer,
+          $$RoutinePausesTableAnnotationComposer,
+          $$RoutinePausesTableCreateCompanionBuilder,
+          $$RoutinePausesTableUpdateCompanionBuilder,
+          (
+            RoutinePauseRow,
+            BaseReferences<_$AppDatabase, $RoutinePausesTable, RoutinePauseRow>,
+          ),
+          RoutinePauseRow,
+          PrefetchHooks Function()
+        > {
+  $$RoutinePausesTableTableManager(_$AppDatabase db, $RoutinePausesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RoutinePausesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RoutinePausesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RoutinePausesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                Value<String?> routineId = const Value.absent(),
+                Value<String> startDate = const Value.absent(),
+                Value<String> endDate = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RoutinePausesCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                routineId: routineId,
+                startDate: startDate,
+                endDate: endDate,
+                note: note,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required String deviceId,
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                Value<String?> routineId = const Value.absent(),
+                required String startDate,
+                required String endDate,
+                Value<String?> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RoutinePausesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                routineId: routineId,
+                startDate: startDate,
+                endDate: endDate,
+                note: note,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RoutinePausesTable, RoutinePauseRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RoutinePausesTable,
+                    RoutinePauseRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RoutinePausesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RoutinePausesTable,
+      RoutinePauseRow,
+      $$RoutinePausesTableFilterComposer,
+      $$RoutinePausesTableOrderingComposer,
+      $$RoutinePausesTableAnnotationComposer,
+      $$RoutinePausesTableCreateCompanionBuilder,
+      $$RoutinePausesTableUpdateCompanionBuilder,
+      (
+        RoutinePauseRow,
+        BaseReferences<_$AppDatabase, $RoutinePausesTable, RoutinePauseRow>,
+      ),
+      RoutinePauseRow,
+      PrefetchHooks Function()
+    >;
+typedef $$TemplatesTableCreateCompanionBuilder = TemplatesCompanion Function({
+  required String id,
+  required int createdAt,
+  required int updatedAt,
+  Value<int?> deletedAt,
+  required String deviceId,
+  Value<bool> localOnly,
+  Value<int> visibleOn,
+  required String name,
+  required String kind,
+  required String payload,
+  Value<bool> builtin,
+  Value<int> rowid,
+});
+typedef $$TemplatesTableUpdateCompanionBuilder = TemplatesCompanion Function({
+  Value<String> id,
+  Value<int> createdAt,
+  Value<int> updatedAt,
+  Value<int?> deletedAt,
+  Value<String> deviceId,
+  Value<bool> localOnly,
+  Value<int> visibleOn,
+  Value<String> name,
+  Value<String> kind,
+  Value<String> payload,
+  Value<bool> builtin,
+  Value<int> rowid,
+});
+
+class $$TemplatesTableFilterComposer
+    extends Composer<_$AppDatabase, $TemplatesTable> {
+  $$TemplatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get builtin => $composableBuilder(
+    column: $table.builtin,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TemplatesTableOrderingComposer
+    extends Composer<_$AppDatabase, $TemplatesTable> {
+  $$TemplatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get builtin => $composableBuilder(
+    column: $table.builtin,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TemplatesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TemplatesTable> {
+  $$TemplatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<bool> get localOnly =>
+      $composableBuilder(column: $table.localOnly, builder: (column) => column);
+
+  GeneratedColumn<int> get visibleOn =>
+      $composableBuilder(column: $table.visibleOn, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<bool> get builtin =>
+      $composableBuilder(column: $table.builtin, builder: (column) => column);
+}
+
+class $$TemplatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TemplatesTable,
+          TemplateRow,
+          $$TemplatesTableFilterComposer,
+          $$TemplatesTableOrderingComposer,
+          $$TemplatesTableAnnotationComposer,
+          $$TemplatesTableCreateCompanionBuilder,
+          $$TemplatesTableUpdateCompanionBuilder,
+          (
+            TemplateRow,
+            BaseReferences<_$AppDatabase, $TemplatesTable, TemplateRow>,
+          ),
+          TemplateRow,
+          PrefetchHooks Function()
+        > {
+  $$TemplatesTableTableManager(_$AppDatabase db, $TemplatesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TemplatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TemplatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TemplatesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<bool> builtin = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TemplatesCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                name: name,
+                kind: kind,
+                payload: payload,
+                builtin: builtin,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required String deviceId,
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                required String name,
+                required String kind,
+                required String payload,
+                Value<bool> builtin = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TemplatesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                name: name,
+                kind: kind,
+                payload: payload,
+                builtin: builtin,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TemplatesTable, TemplateRow>(table),
+                  BaseReferences<_$AppDatabase, $TemplatesTable, TemplateRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TemplatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TemplatesTable,
+      TemplateRow,
+      $$TemplatesTableFilterComposer,
+      $$TemplatesTableOrderingComposer,
+      $$TemplatesTableAnnotationComposer,
+      $$TemplatesTableCreateCompanionBuilder,
+      $$TemplatesTableUpdateCompanionBuilder,
+      (
+        TemplateRow,
+        BaseReferences<_$AppDatabase, $TemplatesTable, TemplateRow>,
+      ),
+      TemplateRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8722,4 +15222,14 @@ class $AppDatabaseManager {
       $$TaskTagsTableTableManager(_db, _db.taskTags);
   $$AttachmentsTableTableManager get attachments =>
       $$AttachmentsTableTableManager(_db, _db.attachments);
+  $$RoutinesTableTableManager get routines =>
+      $$RoutinesTableTableManager(_db, _db.routines);
+  $$RoutineStepsTableTableManager get routineSteps =>
+      $$RoutineStepsTableTableManager(_db, _db.routineSteps);
+  $$RoutineLogsTableTableManager get routineLogs =>
+      $$RoutineLogsTableTableManager(_db, _db.routineLogs);
+  $$RoutinePausesTableTableManager get routinePauses =>
+      $$RoutinePausesTableTableManager(_db, _db.routinePauses);
+  $$TemplatesTableTableManager get templates =>
+      $$TemplatesTableTableManager(_db, _db.templates);
 }

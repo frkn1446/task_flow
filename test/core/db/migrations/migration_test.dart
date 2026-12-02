@@ -178,4 +178,62 @@ void main() {
     expect(row.deletedAt, isNull);
     expect(row.visibleOn, 15);
   });
+
+  test('4 → 5 adds the routine tables and keeps tasks', () async {
+    final schema = await verifier.schemaAt(4);
+    schema.rawDatabase.execute(
+      'INSERT INTO tasks (id, created_at, updated_at, device_id, title, '
+      "sort_key) VALUES ('t1', 1, 1, 'abc', 'Kaynak tara', 'a0')",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 5);
+
+    expect((await db.select(db.tasks).get()).single.title, 'Kaynak tara');
+    for (final rows in [
+      await db.select(db.routines).get(),
+      await db.select(db.routineSteps).get(),
+      await db.select(db.routineLogs).get(),
+      await db.select(db.routinePauses).get(),
+      await db.select(db.templates).get(),
+    ]) {
+      expect(rows, isEmpty);
+    }
+    await db
+        .into(db.routines)
+        .insert(
+          RoutinesCompanion.insert(
+            id: 'r1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            title: 'Sabah',
+            kind: 'chain',
+            rule: '{"type":"daily"}',
+            startDate: '2026-12-02',
+            sortKey: 'a0',
+          ),
+        );
+    final row = (await db.select(db.routines).get()).single;
+    expect(row.timeMode, 'none');
+    expect(row.advanceMode, 'manual');
+    expect(row.active, isTrue);
+    expect(row.carryOver, isFalse);
+
+    RoutineLogsCompanion log(String id) => RoutineLogsCompanion.insert(
+      id: id,
+      createdAt: 1,
+      updatedAt: 1,
+      deviceId: 'abc',
+      routineId: 'r1',
+      date: '2026-12-02',
+      outcome: 'done',
+    );
+    await db.into(db.routineLogs).insert(log('l1'));
+    // One result per routine and day.
+    await expectLater(
+      db.into(db.routineLogs).insert(log('l2')),
+      throwsA(isA<Exception>()),
+    );
+  });
 }

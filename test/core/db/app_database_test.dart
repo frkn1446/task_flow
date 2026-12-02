@@ -11,25 +11,33 @@ void main() {
   setUp(() => db = AppDatabase(NativeDatabase.memory()));
   tearDown(() => db.close());
 
-  test('creates the foundation, project, task and attachment tables', () async {
-    final rows = await db
-        .customSelect(
-          "SELECT name FROM sqlite_master WHERE type = 'table' "
-          "AND name NOT LIKE 'sqlite_%' ORDER BY name",
-        )
-        .get();
-    expect(rows.map((r) => r.read<String>('name')), [
-      'app_meta',
-      'attachments',
-      'checklist_items',
-      'projects',
-      'settings',
-      'tags',
-      'task_tags',
-      'tasks',
-      'ui_state',
-    ]);
-  });
+  test(
+    'creates the foundation, project, task, attachment and routine tables',
+    () async {
+      final rows = await db
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'table' "
+            "AND name NOT LIKE 'sqlite_%' ORDER BY name",
+          )
+          .get();
+      expect(rows.map((r) => r.read<String>('name')), [
+        'app_meta',
+        'attachments',
+        'checklist_items',
+        'projects',
+        'routine_logs',
+        'routine_pauses',
+        'routine_steps',
+        'routines',
+        'settings',
+        'tags',
+        'task_tags',
+        'tasks',
+        'templates',
+        'ui_state',
+      ]);
+    },
+  );
 
   test('foreign keys are switched on', () async {
     final row = await db.customSelect('PRAGMA foreign_keys').getSingle();

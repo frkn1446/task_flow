@@ -4,9 +4,14 @@ import 'package:task_flow/core/db/tables/app_meta.dart';
 import 'package:task_flow/core/db/tables/attachments.dart';
 import 'package:task_flow/core/db/tables/checklist_items.dart';
 import 'package:task_flow/core/db/tables/projects.dart';
+import 'package:task_flow/core/db/tables/routine_logs.dart';
+import 'package:task_flow/core/db/tables/routine_pauses.dart';
+import 'package:task_flow/core/db/tables/routine_steps.dart';
+import 'package:task_flow/core/db/tables/routines.dart';
 import 'package:task_flow/core/db/tables/settings.dart';
 import 'package:task_flow/core/db/tables/tags.dart';
 import 'package:task_flow/core/db/tables/tasks.dart';
+import 'package:task_flow/core/db/tables/templates.dart';
 import 'package:task_flow/core/db/tables/ui_state.dart';
 import 'package:task_flow/core/settings/setting_scope.dart';
 
@@ -26,13 +31,18 @@ part 'app_database.g.dart';
     Tags,
     TaskTags,
     Attachments,
+    Routines,
+    RoutineSteps,
+    RoutineLogs,
+    RoutinePauses,
+    Templates,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -53,6 +63,17 @@ class AppDatabase extends _$AppDatabase {
       from3To4: (m, schema) async {
         await m.createTable(schema.attachments);
         await m.createIndex(schema.attachmentsOwner);
+      },
+      from4To5: (m, schema) async {
+        await m.createTable(schema.routines);
+        await m.createIndex(schema.routinesActive);
+        await m.createTable(schema.routineSteps);
+        await m.createIndex(schema.routineStepsRoutine);
+        await m.createTable(schema.routineLogs);
+        await m.createIndex(schema.routineLogsRoutineDate);
+        await m.createIndex(schema.routineLogsDate);
+        await m.createTable(schema.routinePauses);
+        await m.createTable(schema.templates);
       },
     ),
     beforeOpen: (details) async {
