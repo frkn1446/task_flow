@@ -3433,6 +3433,258 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{sec} sn dinlenme'**
   String workoutRestSec(int sec);
+
+  /// Full weekday name (1 = Monday).
+  ///
+  /// In tr, this message translates to:
+  /// **'{day, select, 1{Pazartesi} 2{Salı} 3{Çarşamba} 4{Perşembe} 5{Cuma} 6{Cumartesi} 7{Pazar} other{}}'**
+  String weekdayLong(String day);
+
+  /// Today header: weekday and date.
+  ///
+  /// In tr, this message translates to:
+  /// **'{weekday}, {date}'**
+  String todayHeaderDate(String weekday, String date);
+
+  /// Today header: total planned time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan: {duration}'**
+  String todayPlanned(String duration);
+
+  /// Today header: nothing with a duration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan süre yok'**
+  String get todayPlannedNone;
+
+  /// Today header button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi ne yapsam?'**
+  String get todayWhatNow;
+
+  /// Shown when the placeholder button is pressed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öneriler yakında geliyor'**
+  String get todayWhatNowSoon;
+
+  /// Today banner that opens the carry-over screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dünden kalanlar ({count})'**
+  String todayCarryoverBanner(int count);
+
+  /// Today section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler'**
+  String get todaySectionRoutines;
+
+  /// Today section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontroller'**
+  String get todaySectionChecks;
+
+  /// Today section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Inbox'**
+  String get todaySectionInbox;
+
+  /// Today section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün tamamlananlar'**
+  String get todaySectionDone;
+
+  /// Today section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit kalırsa'**
+  String get todaySectionIfTime;
+
+  /// Today section when the plan is complete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünlük plan tamam — vaktin varsa:'**
+  String get todaySectionIfTimePlanDone;
+
+  /// Today empty state title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün için plan boş'**
+  String get todayEmptyTitle;
+
+  /// Today empty state text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin, proje ya da Inbox işi eklediğinde burada görünür.'**
+  String get todayEmptyMessage;
+
+  /// Moves the if-time-allows choice on.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka göster'**
+  String get todayAnotherPick;
+
+  /// Remaining time of a project on Today.
+  ///
+  /// In tr, this message translates to:
+  /// **'{duration} kalan'**
+  String todayRemaining(String duration);
+
+  /// Task action: plans the task for today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün\'e ekle'**
+  String get taskActionAddToToday;
+
+  /// Task action: clears the planned day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünden çıkar'**
+  String get taskActionRemoveFromToday;
+
+  /// Undo bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün\'e eklendi'**
+  String get taskAddedToToday;
+
+  /// Undo bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünden çıkarıldı'**
+  String get taskRemovedFromToday;
+
+  /// Carry-over screen title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dünden kalanlar'**
+  String get carryoverTitle;
+
+  /// Carry-over screen intro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlandığı günde yapılmamış işler. Her biri için bir şey seç.'**
+  String get carryoverMessage;
+
+  /// Plans the task for today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devret'**
+  String get carryoverCarry;
+
+  /// Plans the task for a later day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ertele'**
+  String get carryoverPostpone;
+
+  /// Removes the planned day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bırak'**
+  String get carryoverDrop;
+
+  /// Plans every left-over task for today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsini devret'**
+  String get carryoverCarryAll;
+
+  /// Carry-over row hint.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} için planlanmıştı'**
+  String carryoverPlannedOn(String date);
+
+  /// Carry-over empty state.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dünden kalan iş yok'**
+  String get carryoverEmptyTitle;
+
+  /// Carry-over empty state text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her şey yerli yerinde.'**
+  String get carryoverEmptyMessage;
+
+  /// Undo bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugüne devredildi'**
+  String get carryoverCarried;
+
+  /// Undo bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan kaldırıldı'**
+  String get carryoverDropped;
+
+  /// Undo bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} iş bugüne devredildi'**
+  String carryoverCarriedAll(int count);
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit kalırsa sayısı'**
+  String get settingTodayIfTimeCountTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün\'ün en altında kaç havuz işi görünsün (0 = gizli)'**
+  String get settingTodayIfTimeCountDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit kalırsa ne zaman görünsün'**
+  String get settingTodayIfTimeShowTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Havuz işlerinin görünürlüğü'**
+  String get settingTodayIfTimeShowDescription;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her zaman en altta'**
+  String get settingTodayIfTimeShowOptionAlways;
+
+  /// Setting option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız plan bitince'**
+  String get settingTodayIfTimeShowOptionAfterPlan;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest projelerin ilk işi'**
+  String get settingTodayFreeFirstTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest projelerin ilk açık işi de Bugün\'de görünsün'**
+  String get settingTodayFreeFirstDescription;
+
+  /// Today section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projeler'**
+  String get todaySectionProjects;
 }
 
 class _AppLocalizationsDelegate

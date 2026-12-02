@@ -8,6 +8,12 @@ import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
 
+/// `visible_on` of a workout: phone and tablet only (bits 1 and 2).
+const workoutVisibleOn = 3;
+
+/// `visible_on` of every other routine: all devices.
+const allDevicesMask = 15;
+
 /// Reads and writes routines and their steps (ROADMAP 1.5.2). Drift rows
 /// never leave this class.
 ///
@@ -119,6 +125,11 @@ class RoutineRepository {
             carryOver: Value(carryOver),
             continueOnLocked: Value(continueOnLocked),
             remind: Value(remind),
+            // A workout is not for the desktop (DESIGN §5, DNT-14): phone
+            // and tablet only.
+            visibleOn: Value(
+              kind == RoutineKind.workout ? workoutVisibleOn : allDevicesMask,
+            ),
           ),
         );
     return (await get(id))!;
@@ -413,6 +424,7 @@ class RoutineRepository {
     continueOnLocked: row.continueOnLocked,
     remind: row.remind,
     active: row.active,
+    visibleOn: row.visibleOn,
   );
 
   RoutineStep _toStep(RoutineStepRow row) => RoutineStep(

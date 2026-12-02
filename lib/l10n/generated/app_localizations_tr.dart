@@ -1858,4 +1858,159 @@ class AppLocalizationsTr extends AppLocalizations {
   String workoutRestSec(int sec) {
     return '$sec sn dinlenme';
   }
+
+  @override
+  String weekdayLong(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '1': 'Pazartesi',
+      '2': 'Salı',
+      '3': 'Çarşamba',
+      '4': 'Perşembe',
+      '5': 'Cuma',
+      '6': 'Cumartesi',
+      '7': 'Pazar',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String todayHeaderDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
+  String todayPlanned(String duration) {
+    return 'Planlanan: $duration';
+  }
+
+  @override
+  String get todayPlannedNone => 'Planlanan süre yok';
+
+  @override
+  String get todayWhatNow => 'Şimdi ne yapsam?';
+
+  @override
+  String get todayWhatNowSoon => 'Öneriler yakında geliyor';
+
+  @override
+  String todayCarryoverBanner(int count) {
+    return 'Dünden kalanlar ($count)';
+  }
+
+  @override
+  String get todaySectionRoutines => 'Rutinler';
+
+  @override
+  String get todaySectionChecks => 'Kontroller';
+
+  @override
+  String get todaySectionInbox => 'Inbox';
+
+  @override
+  String get todaySectionDone => 'Bugün tamamlananlar';
+
+  @override
+  String get todaySectionIfTime => 'Vakit kalırsa';
+
+  @override
+  String get todaySectionIfTimePlanDone =>
+      'Bugünlük plan tamam — vaktin varsa:';
+
+  @override
+  String get todayEmptyTitle => 'Bugün için plan boş';
+
+  @override
+  String get todayEmptyMessage =>
+      'Rutin, proje ya da Inbox işi eklediğinde burada görünür.';
+
+  @override
+  String get todayAnotherPick => 'Başka göster';
+
+  @override
+  String todayRemaining(String duration) {
+    return '$duration kalan';
+  }
+
+  @override
+  String get taskActionAddToToday => 'Bugün\'e ekle';
+
+  @override
+  String get taskActionRemoveFromToday => 'Bugünden çıkar';
+
+  @override
+  String get taskAddedToToday => 'Bugün\'e eklendi';
+
+  @override
+  String get taskRemovedFromToday => 'Bugünden çıkarıldı';
+
+  @override
+  String get carryoverTitle => 'Dünden kalanlar';
+
+  @override
+  String get carryoverMessage =>
+      'Planlandığı günde yapılmamış işler. Her biri için bir şey seç.';
+
+  @override
+  String get carryoverCarry => 'Devret';
+
+  @override
+  String get carryoverPostpone => 'Ertele';
+
+  @override
+  String get carryoverDrop => 'Bırak';
+
+  @override
+  String get carryoverCarryAll => 'Hepsini devret';
+
+  @override
+  String carryoverPlannedOn(String date) {
+    return '$date için planlanmıştı';
+  }
+
+  @override
+  String get carryoverEmptyTitle => 'Dünden kalan iş yok';
+
+  @override
+  String get carryoverEmptyMessage => 'Her şey yerli yerinde.';
+
+  @override
+  String get carryoverCarried => 'Bugüne devredildi';
+
+  @override
+  String get carryoverDropped => 'Plan kaldırıldı';
+
+  @override
+  String carryoverCarriedAll(int count) {
+    return '$count iş bugüne devredildi';
+  }
+
+  @override
+  String get settingTodayIfTimeCountTitle => 'Vakit kalırsa sayısı';
+
+  @override
+  String get settingTodayIfTimeCountDescription =>
+      'Bugün\'ün en altında kaç havuz işi görünsün (0 = gizli)';
+
+  @override
+  String get settingTodayIfTimeShowTitle => 'Vakit kalırsa ne zaman görünsün';
+
+  @override
+  String get settingTodayIfTimeShowDescription => 'Havuz işlerinin görünürlüğü';
+
+  @override
+  String get settingTodayIfTimeShowOptionAlways => 'Her zaman en altta';
+
+  @override
+  String get settingTodayIfTimeShowOptionAfterPlan => 'Yalnız plan bitince';
+
+  @override
+  String get settingTodayFreeFirstTitle => 'Serbest projelerin ilk işi';
+
+  @override
+  String get settingTodayFreeFirstDescription =>
+      'Serbest projelerin ilk açık işi de Bugün\'de görünsün';
+
+  @override
+  String get todaySectionProjects => 'Projeler';
 }

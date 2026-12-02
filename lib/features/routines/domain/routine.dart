@@ -111,6 +111,9 @@ abstract class Routine with _$Routine {
     @Default(false) bool continueOnLocked,
     @Default(false) bool remind,
     @Default(true) bool active,
+
+    /// `visible_on` bit mask: 1 phone, 2 tablet, 4 desktop, 8 web.
+    @Default(15) int visibleOn,
   }) = _Routine;
 
   const new _();

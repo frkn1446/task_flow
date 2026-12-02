@@ -254,6 +254,15 @@ class TaskRepository {
     return before;
   }
 
+  /// Sets the planned day of the task to [date] (`null` clears it) without
+  /// counting a postponement ("Bugün'e ekle", "Devret", "Bırak"). Returns the
+  /// task as it was, for [restoreState].
+  Future<Task> plan(String id, LogicalDate? date) async {
+    final before = await _require(id);
+    await _write(id, TasksCompanion(plannedDate: Value(date?.toIso())));
+    return before;
+  }
+
   /// Writes back what [complete], [skip] or [postpone] changed: status,
   /// done time, order, planned date and postpone count of [before].
   Future<void> restoreState(Task before) => _write(

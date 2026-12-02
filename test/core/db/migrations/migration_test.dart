@@ -270,4 +270,35 @@ void main() {
     expect(row.weight, isNull);
     expect(row.reps, 10);
   });
+
+  test('6 → 7 adds day plans and keeps workout sets', () async {
+    final schema = await verifier.schemaAt(6);
+    schema.rawDatabase.execute(
+      'INSERT INTO workout_set_logs (id, created_at, updated_at, device_id, '
+      'routine_id, step_id, date, set_index, reps, done_at) VALUES '
+      "('s1', 1, 1, 'abc', 'r1', 'st1', '2026-12-02', 1, 10, 5)",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 7);
+
+    expect((await db.select(db.workoutSetLogs).get()).single.reps, 10);
+    expect(await db.select(db.dayPlans).get(), isEmpty);
+    DayPlansCompanion plan(String id) => DayPlansCompanion.insert(
+      id: id,
+      createdAt: 1,
+      updatedAt: 1,
+      deviceId: 'abc',
+      date: '2026-12-02',
+    );
+    await db.into(db.dayPlans).insert(plan('d1'));
+    final row = (await db.select(db.dayPlans).get()).single;
+    expect(row.closedAt, isNull);
+    expect(row.carryoverResolvedAt, isNull);
+    // One row per day.
+    await expectLater(
+      db.into(db.dayPlans).insert(plan('d2')),
+      throwsA(isA<Exception>()),
+    );
+  });
 }

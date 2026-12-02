@@ -15,6 +15,8 @@ import 'package:task_flow/features/settings/presentation/gallery/component_galle
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
 import 'package:task_flow/features/tasks/presentation/detail/task_detail_screen.dart';
+import 'package:task_flow/features/today/presentation/carryover_screen.dart';
+import 'package:task_flow/features/today/presentation/today_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 part 'router.g.dart';
@@ -63,6 +65,7 @@ GoRouter buildRouter({
                   builder: (context, state) => switch (tab) {
                     AppTab.settings => const SettingsScreen(),
                     AppTab.projects => const ProjectsScreen(),
+                    AppTab.today => const TodayScreen(),
                     _ => PlaceholderScreen(
                       title: tab.label(AppLocalizations.of(context)),
                     ),
@@ -95,6 +98,10 @@ GoRouter buildRouter({
         path: '/routines/:id',
         builder: (context, state) =>
             RoutineEditScreen(routineId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: carryoverLocation,
+        builder: (context, state) => const CarryoverScreen(),
       ),
       GoRoute(
         path: '/import',

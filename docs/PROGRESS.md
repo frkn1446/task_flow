@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 1.6 — Spor şablonu **tamam** (DNT-23 düzeltmeleriyle birlikte push edildi); 1.7 sürüyor
-- **Sıradaki adım:** 1.7.1
-- **Genel ilerleme:** %35,3 (89/252 adım)
+- **Alt faz:** 1.7 — Bugün ekranı **KISMEN**: kod, motorlar, testler ve görsel denetim görüntüleri tamam; `check.ps1 -Full` yeşil; **Bugün Patrol testi geçmedi** (aşağıdaki rapor). Push edilmedi (DNT-24: ilgili Patrol yeşil değil). 1.6 push edildi.
+- **Sıradaki adım:** 1.7 Patrol takılmasının teşhisi; sonra görsel denetim onayı (1.7.9) ve 1.8
+- **Genel ilerleme:** %39,3 (99/252 adım)
 - **Son güncelleme:** 2026-12-02
 
 ## İzlenecek riskler
@@ -63,6 +63,40 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-03 — 1.7 Bugün ekranı (liste görünümü) — KISMEN
+=== RAPOR: 1.7 — Bugün ekranı (liste görünümü) ===
+Durum: KISMEN
+Genel ilerleme: %39,3 (99/252 adım)
+Yapılanlar:
+- 1.7.1 Bugün derleyici (`lib/core/engines/today_builder/`): bölümler, `visible_on` süzgeci, gecikmiş işaretleme, bugün tamamlananlar, Vakit kalırsa (havuz seçimi, tohum, ofset, plan bitti bayrağı); %100 satır kapsamı.
+- 1.7.2 Bugün ekranı: gün dilimi bölümleri, kontroller, projeler (katlanır başlık + girintili işler), Inbox, tamamlananlar, Vakit kalırsa; boş bölüm gizli.
+- 1.7.3 Projelerin sıradaki işi otomatik; proje sayfasındaki görev menüsünde «Bugün'e ekle» (planned_date, Geri al'lı); Bugün'de «Bugünden çıkar».
+- 1.7.4 Cihaz görünürlüğü: görev ve rutin `visible_on`; yeni spor rutini yalnız telefon + tablet.
+- 1.7.5 Gün kapanışı (`day_close`, %100) + `DayCloseService` + şema v7 `day_plans`: açılışta ve gün değişince `missed` yazar (en çok 14 gün, tekrar çalışınca aynı sonuç).
+- 1.7.6 «Dünden kalanlar» ekranı: Devret / Ertele / Bırak / Hepsini devret, hepsi Geri al'lı; günde bir kez kendiliğinden açılır, Bugün'de düğme kalır.
+- 1.7.7 Üst şerit: mantıksal tarih, planlanan toplam süre, «Şimdi ne yapsam?» yer tutucu.
+- 1.7.8 Testler (aşağıda; 03:59/04:00 gün sınırı senaryosu dahil).
+- 1.7.9 Görsel denetim: `docs/screenshots/1.7/genel_{sade,belge,gece,akis,pastel}.png` (her biri açık solda, koyu sağda).
+- 1.7.10 «Vakit kalırsa»: ayarlar (`today.ifTimeAllowsCount`, `today.ifTimeAllowsShow`, `today.showFirstOfFree`), «Başka göster» (gün başına saklanır), plan bitince vurgulu başlık; motor testleri %100.
+Değişen/eklenen önemli dosyalar:
+- lib/core/engines/{today_builder,day_close}/ — iki yeni motor
+- lib/features/today/ — veri (day_plans deposu, kapanış servisi), sağlayıcılar, ekranlar
+- lib/core/db/tables/day_plans.dart, drift_schemas/drift_schema_v7.json — şema v7
+- lib/features/tasks/data/task_repository.dart — `plan()`; lib/features/routines — `Routine.visibleOn`
+- test/features/today/, test/core/engines/{today_builder,day_close}/, test/goldens/today*_test.dart, integration_test/today_test.dart
+Testler: `check.ps1 -Full` GEÇTİ (format, analyze 0 sorun, tüm birim/widget/golden testleri, motor kapsamı %100, motor içe aktarmaları, tasarım kuralları, release manifest, release APK, ağ yalıtımı) · patrol: **koşulamadı/geçmedi** — `integration_test/today_test.dart` Android 16 emülatöründe derleniyor ve başlıyor; rutin işaretleme sonrası «Gerek yok» adımından sonraki ilk `pumpAndSettle`'da takılıp zaman aşımına uğruyor (iki koşuda aynı yer; arka plana alma adımı çıkarılınca da). Neden teşhis edilemedi: widget testlerinde aynı akış geçiyor; cihazda sürekli bir animasyon/yeniden çizim şüpheli. Test doğrulanmış sayılmaz.
+flutter analyze: 0 sorun
+Kabul kriterleri:
+- [x] Bugün bölümleri doğru içerikle (motor + widget testleri)
+- [x] Gün sınırı (03:59 / 04:00), dünden kalanlar ve kapanış testli
+- [ ] Bugün Patrol akışı (açılış + rutin tamamlama + kontrol maddesi) — takıldı, yukarıdaki not
+Yeni paketler: yok
+Karar notları (DECISIONS §9): C20 — derleyici/kapanış kuralları, Vakit kalırsa algoritması, Dünden kalanlar akışı, satır davranışı, cihaz görünürlüğü, test altyapısı (nötr başlangıç ekranı). Bilinçli golden güncellemeleri: Bugün (shell) ve hızlı ekleme.
+Taslak karşılaştırması (`docs/design/ref/*.dc.html` ↔ `docs/screenshots/1.7`): taslakta olup yok: bütçe şeridi (Kullanılabilir · Rutinler · İşler · Boşta — Faz 2.1), çalışan zamanlayıcı kartı (1.8), «Bugün 3 / 10 sayfa» tempo satırı (2.3), büyük «Bugün» başlığı (sekme adıyla yinelendiği için tarih başlığı kullanıldı). Taslakla uyumlu: «Şimdi ne yapsam?» düğmesi, gün dilimi başlığı (SABAH…), kontrol maddesinde Yaptım / Gerek yok, PROJELER bölümü ve girintili işler, soluk sıradakiler + «+N». Farklı: rutin satırları rutin listesindeki satırdır (kural özeti satırı taslakta «4 adım · 20 dk» gibi kısa); gecikmiş iş rozeti kırmızı değil, süre metninin önünde yazı (kit'te rozet yok). Beş temada yerleşim aynı, renk/yoğunluk temanın kendi belirteçlerinden geliyor.
+Riskler / açık sorular: Bugün Patrol takılması (yukarıda). Emülatör ortamı bu oturumda defalarca bozuldu (sistem servisleri düştü, Gradle takıldı); soğuk açılış + `gradlew --stop` ile toparlandı. «Gerek yok» sonrası takılma için sonraki oturumda logcat + `adb shell dumpsys gfxinfo` ile bakılmalı.
+Sıradaki: 1.7 Patrol teşhisi, görsel denetim onayı, 1.8 — Zamanlayıcı
+=== RAPOR SONU ===
 
 ### 2026-12-02 — 1.6 Spor şablonu (+ DNT-23 / 1.5 düzeltmeleri) — TAMAM
 === RAPOR: 1.6 — Spor şablonu ===

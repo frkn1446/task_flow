@@ -51,7 +51,7 @@ class TasksApp {
     // async time would wait forever on a query that needs the fake clock.
     final app = await ProjectsApp.launch(
       tester,
-      location: '/today',
+      location: neutralLocation,
       theme: theme,
       dark: dark,
       textScale: textScale,

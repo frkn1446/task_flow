@@ -13,6 +13,7 @@ import 'package:task_flow/features/routines/data/routine_repository.dart';
 import 'package:task_flow/features/routines/data/workout_set_log_repository.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
+import 'package:task_flow/features/tasks/data/task_repository.dart';
 
 /// Routines for the screenshots and goldens: a streak of a single job, a
 /// morning chain with five steps (the executor's subject), a check item
@@ -187,4 +188,23 @@ Future<void> showWorkoutRun(WidgetTester tester) async {
     container.read(appRouterProvider).go('/routines/$id/run');
   }
   await tester.pumpAndSettle();
+}
+
+/// Adds to the sample day what Bugün shows besides routines and projects:
+/// Inbox tasks planned for today (one with a passed deadline) and a task
+/// done today. Today is the fixed clock's 2026-12-01.
+Future<void> seedTodayExtras(AppDatabase db, Clock clock) async {
+  final ids = UuidV7Generator(clock);
+  Future<String> device() async => 'device-1';
+  final tasks = TaskRepository(db, clock, ids, device);
+  final today = LogicalDate(2026, 12, 1);
+  await tasks.create(
+    title: 'Faturayı öde',
+    plannedDate: today,
+    estimateMin: 10,
+    deadline: today.addDays(-2),
+  );
+  await tasks.create(title: 'Kitabı iade et', plannedDate: today);
+  final done = await tasks.create(title: 'Postaya git');
+  await tasks.complete(done.id);
 }

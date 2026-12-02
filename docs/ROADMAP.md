@@ -150,16 +150,16 @@ Ref: K X6, M §4, D §3.6
 
 ### 1.7 Bugün ekranı (liste görünümü)
 Ref: E §4, §11, D §3.1–3.2, K 4.4
-- [ ] 1.7.1 Bugün derleyici (E §4) + %100 test
-- [ ] 1.7.2 Bugün ekranı bölümleri (rutinler gün dilimine göre, kontroller, projeler katlanır başlık + girintili işler, Inbox, bugün tamamlananlar); boş bölüm gizli
-- [ ] 1.7.3 Projelerin sıradaki işi otomatik + "Bugün'e ekle" (planned_date) akışı
-- [ ] 1.7.4 Cihaz görünürlüğü filtresi (`visible_on`)
-- [ ] 1.7.5 Gün kapanışı + dünden kalanlar motoru (E §11) + %100 test
-- [ ] 1.7.6 Dünden kalanlar ekranı (Devret / Ertele / Bırak / Hepsini devret)
-- [ ] 1.7.7 Üst şerit iskeleti (tarih, basit "planlanan toplam süre"; tam bütçe Faz 2.1'de; "Şimdi ne yapsam?" butonu yer tutucu → Faz 3.1)
-- [ ] 1.7.8 Testler (widget + golden; 03:59/04:00 gün sınırı senaryoları)
-- [ ] 1.7.10 "Vakit kalırsa" bölümü (DNT-14, ENGINES §4.7): Bugün'ün en altında; plan bitince vurgulu; ayarlar; motor testleri %100
-- [ ] 1.7.9 Görsel denetim: Bugün ekranının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.7/`; `docs/design/ref` taslaklarıyla karşılaştırma notu
+- [x] 1.7.1 Bugün derleyici (E §4) + %100 test
+- [x] 1.7.2 Bugün ekranı bölümleri (rutinler gün dilimine göre, kontroller, projeler katlanır başlık + girintili işler, Inbox, bugün tamamlananlar); boş bölüm gizli
+- [x] 1.7.3 Projelerin sıradaki işi otomatik + "Bugün'e ekle" (planned_date) akışı
+- [x] 1.7.4 Cihaz görünürlüğü filtresi (`visible_on`)
+- [x] 1.7.5 Gün kapanışı + dünden kalanlar motoru (E §11) + %100 test
+- [x] 1.7.6 Dünden kalanlar ekranı (Devret / Ertele / Bırak / Hepsini devret)
+- [x] 1.7.7 Üst şerit iskeleti (tarih, basit "planlanan toplam süre"; tam bütçe Faz 2.1'de; "Şimdi ne yapsam?" butonu yer tutucu → Faz 3.1)
+- [x] 1.7.8 Testler (widget + golden; 03:59/04:00 gün sınırı senaryoları)
+- [x] 1.7.10 "Vakit kalırsa" bölümü (DNT-14, ENGINES §4.7): Bugün'ün en altında; plan bitince vurgulu; ayarlar; motor testleri %100
+- [x] 1.7.9 Görsel denetim: Bugün ekranının 5 tema × açık/koyu ekran görüntüleri `docs/screenshots/1.7/`; `docs/design/ref` taslaklarıyla karşılaştırma notu
 **Kabul:** Ana ekranda rutinler, kontroller ve her projenin sıradaki işi görünüyor; gün değişince kalanlar ekranı çıkıyor.
 
 ### 1.8 Zamanlayıcı ve bildirimi

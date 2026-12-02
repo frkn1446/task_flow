@@ -24,6 +24,7 @@ void main() {
         'app_meta',
         'attachments',
         'checklist_items',
+        'day_plans',
         'projects',
         'routine_logs',
         'routine_pauses',

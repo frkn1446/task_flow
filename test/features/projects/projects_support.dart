@@ -6,12 +6,17 @@ import 'package:task_flow/app/app.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/format/turkish_case.dart';
+import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/projects/data/project_repository.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 
 import '../../support/harness.dart';
+
+/// A screen with no live queries (a placeholder): the place a test stands on
+/// while it seeds data.
+const neutralLocation = '/timer';
 
 /// The running app for a projects test: the router, the provider container
 /// and helpers that talk to the database in real async time.
@@ -52,7 +57,21 @@ class ProjectsApp {
     final stored = await tester.runAsync(store.loadRaw);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: harness.overrides(initialSettings: stored),
+        overrides: [
+          ...harness.overrides(initialSettings: stored),
+          // Start on a screen without live queries: data is seeded in real
+          // async time, which would wait forever on the queries of an open
+          // tab page (Bugün, Projeler, ...). The test then goes to
+          // [location].
+          appRouterProvider.overrideWith((ref) {
+            final router = buildRouter(
+              initialLocation: neutralLocation,
+              logger: ref.watch(appLoggerProvider),
+            );
+            ref.onDispose(router.dispose);
+            return router;
+          }),
+        ],
         child: const TaskFlowApp(),
       ),
     );

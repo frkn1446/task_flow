@@ -1864,4 +1864,160 @@ class AppLocalizationsEn extends AppLocalizations {
   String workoutRestSec(int sec) {
     return '$sec s rest';
   }
+
+  @override
+  String weekdayLong(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '1': 'Monday',
+      '2': 'Tuesday',
+      '3': 'Wednesday',
+      '4': 'Thursday',
+      '5': 'Friday',
+      '6': 'Saturday',
+      '7': 'Sunday',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String todayHeaderDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
+  String todayPlanned(String duration) {
+    return 'Planned: $duration';
+  }
+
+  @override
+  String get todayPlannedNone => 'No planned time';
+
+  @override
+  String get todayWhatNow => 'What now?';
+
+  @override
+  String get todayWhatNowSoon => 'Suggestions are coming soon';
+
+  @override
+  String todayCarryoverBanner(int count) {
+    return 'Left over ($count)';
+  }
+
+  @override
+  String get todaySectionRoutines => 'Routines';
+
+  @override
+  String get todaySectionChecks => 'Checks';
+
+  @override
+  String get todaySectionInbox => 'Inbox';
+
+  @override
+  String get todaySectionDone => 'Done today';
+
+  @override
+  String get todaySectionIfTime => 'If time allows';
+
+  @override
+  String get todaySectionIfTimePlanDone =>
+      'Plan done for today — if you have time:';
+
+  @override
+  String get todayEmptyTitle => 'Nothing planned today';
+
+  @override
+  String get todayEmptyMessage =>
+      'Routines, projects and Inbox tasks show up here.';
+
+  @override
+  String get todayAnotherPick => 'Show another';
+
+  @override
+  String todayRemaining(String duration) {
+    return '$duration left';
+  }
+
+  @override
+  String get taskActionAddToToday => 'Add to today';
+
+  @override
+  String get taskActionRemoveFromToday => 'Remove from today';
+
+  @override
+  String get taskAddedToToday => 'Added to today';
+
+  @override
+  String get taskRemovedFromToday => 'Removed from today';
+
+  @override
+  String get carryoverTitle => 'Left over';
+
+  @override
+  String get carryoverMessage =>
+      'Tasks not done on their planned day. Choose something for each.';
+
+  @override
+  String get carryoverCarry => 'Carry over';
+
+  @override
+  String get carryoverPostpone => 'Postpone';
+
+  @override
+  String get carryoverDrop => 'Drop';
+
+  @override
+  String get carryoverCarryAll => 'Carry all over';
+
+  @override
+  String carryoverPlannedOn(String date) {
+    return 'Was planned for $date';
+  }
+
+  @override
+  String get carryoverEmptyTitle => 'Nothing left over';
+
+  @override
+  String get carryoverEmptyMessage => 'Everything is in its place.';
+
+  @override
+  String get carryoverCarried => 'Carried over to today';
+
+  @override
+  String get carryoverDropped => 'Plan dropped';
+
+  @override
+  String carryoverCarriedAll(int count) {
+    return '$count tasks carried over to today';
+  }
+
+  @override
+  String get settingTodayIfTimeCountTitle => 'If-time-allows items';
+
+  @override
+  String get settingTodayIfTimeCountDescription =>
+      'How many pool items show at the bottom of Today (0 = hidden)';
+
+  @override
+  String get settingTodayIfTimeShowTitle => 'When if-time-allows shows';
+
+  @override
+  String get settingTodayIfTimeShowDescription => 'Visibility of pool items';
+
+  @override
+  String get settingTodayIfTimeShowOptionAlways => 'Always at the bottom';
+
+  @override
+  String get settingTodayIfTimeShowOptionAfterPlan =>
+      'Only when the plan is done';
+
+  @override
+  String get settingTodayFreeFirstTitle => 'First task of free projects';
+
+  @override
+  String get settingTodayFreeFirstDescription =>
+      'Show the first open task of free projects on Today too';
+
+  @override
+  String get todaySectionProjects => 'Projects';
 }

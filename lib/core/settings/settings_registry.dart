@@ -21,6 +21,10 @@ const swipeActions = ['complete', 'postpone', 'none'];
 /// How priority is shown (ENGINES §9): 3 levels, 4 levels, Eisenhower.
 const prioritySystems = ['three', 'four', 'eisenhower'];
 
+/// When the "if time allows" section shows (DNT-14): always at the bottom,
+/// or only once the plan is done.
+const ifTimeShows = ['always', 'afterPlan'];
+
 /// How a chain routine moves to its next step by default (DECISIONS E6).
 const advanceModes = ['manual', 'auto'];
 
@@ -149,6 +153,37 @@ abstract final class AppSettings {
     choices: swipeActions,
   );
 
+  /// How many pool items "Vakit kalırsa" shows (DNT-14); 0 hides it.
+  static final SettingDef<int> ifTimeCount = SettingDef.integer(
+    key: 'today.ifTimeAllowsCount',
+    group: SettingGroup.today,
+    scope: SettingScope.synced,
+    defaultValue: 1,
+    arbKey: 'settingTodayIfTimeCount',
+    min: 0,
+    max: 5,
+  );
+
+  /// When "Vakit kalırsa" shows (DNT-14).
+  static final SettingDef<String> ifTimeShow = SettingDef.choice(
+    key: 'today.ifTimeAllowsShow',
+    group: SettingGroup.today,
+    scope: SettingScope.synced,
+    defaultValue: 'always',
+    arbKey: 'settingTodayIfTimeShow',
+    choices: ifTimeShows,
+  );
+
+  /// Whether a free project also shows its first open task on Today
+  /// (ENGINES §3).
+  static final SettingDef<bool> freeFirst = SettingDef.toggle(
+    key: 'today.showFirstOfFree',
+    group: SettingGroup.today,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingTodayFreeFirst',
+  );
+
   static final SettingDef<String> prioritySystem = SettingDef.choice(
     key: 'tasks.prioritySystem',
     group: SettingGroup.tasks,
@@ -202,6 +237,9 @@ abstract final class AppSettings {
     rowTap,
     swipeRight,
     swipeLeft,
+    ifTimeCount,
+    ifTimeShow,
+    freeFirst,
     defaultDuration,
     prioritySystem,
     shrinkPhotos,

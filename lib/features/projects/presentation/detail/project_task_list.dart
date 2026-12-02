@@ -15,6 +15,7 @@ import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
 import 'package:task_flow/features/tasks/presentation/task_tile.dart';
+import 'package:task_flow/features/today/presentation/today_actions.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the detail page of task [id].
@@ -176,6 +177,15 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
                 label: l10n.taskActionResume,
                 onTap: () => close(
                   () => unawaited(actions.setWaiting(task, waiting: false)),
+                ),
+              ),
+            if (task.isOpen && task.plannedDate != ref.read(todayProvider))
+              SheetRow(
+                label: l10n.taskActionAddToToday,
+                onTap: () => close(
+                  () => unawaited(
+                    ref.read(todayActionsProvider).addToToday(task, l10n),
+                  ),
                 ),
               ),
             if (!task.isDone)

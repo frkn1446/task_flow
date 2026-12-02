@@ -183,6 +183,8 @@ Ek satırı SyncColumns taşır; `deleted_at` yalnız kullanıcı eki **kendisi*
 | `carryover_resolved_at` | INT? — dünden kalanlar ekranı tamamlandı |
 | `closed_at` | INT? — gün kapanış işi çalıştı (missed yazıldı) |
 
+**Uygulama notu (sürüm 7, 1.7.5, 2026-12-02):** `day_plans` bu sürümde gelir; `SyncColumns` taşır, `date` benzersiz (silinmişler dahil tek indeks `day_plans_date`). Kapanış işi (`closed_at`) ve «dünden kalanlar» ekranı (`carryover_resolved_at`) kullanır; `available_min_override` ve `planned_at` Faz 2'de dolar. Kapanış işi en çok 14 gün geriye bakar.
+
 ### `suggestion_snoozes`
 `target_type` · `target_id` · `date` — "Bugün değil" (o gün öneri dışı)
 

@@ -2613,5 +2613,211 @@
         "type": "int"
       }
     }
+  },
+  "weekdayLong": "{day, select, 1{Pazartesi} 2{Salı} 3{Çarşamba} 4{Perşembe} 5{Cuma} 6{Cumartesi} 7{Pazar} other{}}",
+  "@weekdayLong": {
+    "description": "Full weekday name (1 = Monday).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "todayHeaderDate": "{weekday}, {date}",
+  "@todayHeaderDate": {
+    "description": "Today header: weekday and date.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPlanned": "Planlanan: {duration}",
+  "@todayPlanned": {
+    "description": "Today header: total planned time.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPlannedNone": "Planlanan süre yok",
+  "@todayPlannedNone": {
+    "description": "Today header: nothing with a duration."
+  },
+  "todayWhatNow": "Şimdi ne yapsam?",
+  "@todayWhatNow": {
+    "description": "Today header button."
+  },
+  "todayWhatNowSoon": "Öneriler yakında geliyor",
+  "@todayWhatNowSoon": {
+    "description": "Shown when the placeholder button is pressed."
+  },
+  "todayCarryoverBanner": "Dünden kalanlar ({count})",
+  "@todayCarryoverBanner": {
+    "description": "Today banner that opens the carry-over screen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todaySectionRoutines": "Rutinler",
+  "@todaySectionRoutines": {
+    "description": "Today section."
+  },
+  "todaySectionChecks": "Kontroller",
+  "@todaySectionChecks": {
+    "description": "Today section."
+  },
+  "todaySectionInbox": "Inbox",
+  "@todaySectionInbox": {
+    "description": "Today section."
+  },
+  "todaySectionDone": "Bugün tamamlananlar",
+  "@todaySectionDone": {
+    "description": "Today section."
+  },
+  "todaySectionIfTime": "Vakit kalırsa",
+  "@todaySectionIfTime": {
+    "description": "Today section."
+  },
+  "todaySectionIfTimePlanDone": "Bugünlük plan tamam — vaktin varsa:",
+  "@todaySectionIfTimePlanDone": {
+    "description": "Today section when the plan is complete."
+  },
+  "todayEmptyTitle": "Bugün için plan boş",
+  "@todayEmptyTitle": {
+    "description": "Today empty state title."
+  },
+  "todayEmptyMessage": "Rutin, proje ya da Inbox işi eklediğinde burada görünür.",
+  "@todayEmptyMessage": {
+    "description": "Today empty state text."
+  },
+  "todayAnotherPick": "Başka göster",
+  "@todayAnotherPick": {
+    "description": "Moves the if-time-allows choice on."
+  },
+  "todayRemaining": "{duration} kalan",
+  "@todayRemaining": {
+    "description": "Remaining time of a project on Today.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "taskActionAddToToday": "Bugün'e ekle",
+  "@taskActionAddToToday": {
+    "description": "Task action: plans the task for today."
+  },
+  "taskActionRemoveFromToday": "Bugünden çıkar",
+  "@taskActionRemoveFromToday": {
+    "description": "Task action: clears the planned day."
+  },
+  "taskAddedToToday": "Bugün'e eklendi",
+  "@taskAddedToToday": {
+    "description": "Undo bar text."
+  },
+  "taskRemovedFromToday": "Bugünden çıkarıldı",
+  "@taskRemovedFromToday": {
+    "description": "Undo bar text."
+  },
+  "carryoverTitle": "Dünden kalanlar",
+  "@carryoverTitle": {
+    "description": "Carry-over screen title."
+  },
+  "carryoverMessage": "Planlandığı günde yapılmamış işler. Her biri için bir şey seç.",
+  "@carryoverMessage": {
+    "description": "Carry-over screen intro."
+  },
+  "carryoverCarry": "Devret",
+  "@carryoverCarry": {
+    "description": "Plans the task for today."
+  },
+  "carryoverPostpone": "Ertele",
+  "@carryoverPostpone": {
+    "description": "Plans the task for a later day."
+  },
+  "carryoverDrop": "Bırak",
+  "@carryoverDrop": {
+    "description": "Removes the planned day."
+  },
+  "carryoverCarryAll": "Hepsini devret",
+  "@carryoverCarryAll": {
+    "description": "Plans every left-over task for today."
+  },
+  "carryoverPlannedOn": "{date} için planlanmıştı",
+  "@carryoverPlannedOn": {
+    "description": "Carry-over row hint.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "carryoverEmptyTitle": "Dünden kalan iş yok",
+  "@carryoverEmptyTitle": {
+    "description": "Carry-over empty state."
+  },
+  "carryoverEmptyMessage": "Her şey yerli yerinde.",
+  "@carryoverEmptyMessage": {
+    "description": "Carry-over empty state text."
+  },
+  "carryoverCarried": "Bugüne devredildi",
+  "@carryoverCarried": {
+    "description": "Undo bar text."
+  },
+  "carryoverDropped": "Plan kaldırıldı",
+  "@carryoverDropped": {
+    "description": "Undo bar text."
+  },
+  "carryoverCarriedAll": "{count} iş bugüne devredildi",
+  "@carryoverCarriedAll": {
+    "description": "Undo bar text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingTodayIfTimeCountTitle": "Vakit kalırsa sayısı",
+  "@settingTodayIfTimeCountTitle": {
+    "description": "Setting title."
+  },
+  "settingTodayIfTimeCountDescription": "Bugün'ün en altında kaç havuz işi görünsün (0 = gizli)",
+  "@settingTodayIfTimeCountDescription": {
+    "description": "Setting description."
+  },
+  "settingTodayIfTimeShowTitle": "Vakit kalırsa ne zaman görünsün",
+  "@settingTodayIfTimeShowTitle": {
+    "description": "Setting title."
+  },
+  "settingTodayIfTimeShowDescription": "Havuz işlerinin görünürlüğü",
+  "@settingTodayIfTimeShowDescription": {
+    "description": "Setting description."
+  },
+  "settingTodayIfTimeShowOptionAlways": "Her zaman en altta",
+  "@settingTodayIfTimeShowOptionAlways": {
+    "description": "Setting option."
+  },
+  "settingTodayIfTimeShowOptionAfterPlan": "Yalnız plan bitince",
+  "@settingTodayIfTimeShowOptionAfterPlan": {
+    "description": "Setting option."
+  },
+  "settingTodayFreeFirstTitle": "Serbest projelerin ilk işi",
+  "@settingTodayFreeFirstTitle": {
+    "description": "Setting title."
+  },
+  "settingTodayFreeFirstDescription": "Serbest projelerin ilk açık işi de Bugün'de görünsün",
+  "@settingTodayFreeFirstDescription": {
+    "description": "Setting description."
+  },
+  "todaySectionProjects": "Projeler",
+  "@todaySectionProjects": {
+    "description": "Today section."
   }
 }

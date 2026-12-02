@@ -287,7 +287,7 @@ void main() {
       tester,
     ) async {
       // Seed while no page with live queries is open (see tasks_support).
-      final app = await ProjectsApp.launch(tester, location: '/today');
+      final app = await ProjectsApp.launch(tester, location: neutralLocation);
       late Project project;
       await app.run(() async {
         project = await app.repo.create(name: 'Ev');

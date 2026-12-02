@@ -73,6 +73,19 @@ class SettingLabels {
     'settingTodayDimmedCountTitle': (l) => l.settingTodayDimmedCountTitle,
     'settingTodayDimmedCountDescription': (l) =>
         l.settingTodayDimmedCountDescription,
+    'settingTodayIfTimeCountTitle': (l) => l.settingTodayIfTimeCountTitle,
+    'settingTodayIfTimeCountDescription': (l) =>
+        l.settingTodayIfTimeCountDescription,
+    'settingTodayIfTimeShowTitle': (l) => l.settingTodayIfTimeShowTitle,
+    'settingTodayIfTimeShowDescription': (l) =>
+        l.settingTodayIfTimeShowDescription,
+    'settingTodayIfTimeShowOptionAlways': (l) =>
+        l.settingTodayIfTimeShowOptionAlways,
+    'settingTodayIfTimeShowOptionAfterPlan': (l) =>
+        l.settingTodayIfTimeShowOptionAfterPlan,
+    'settingTodayFreeFirstTitle': (l) => l.settingTodayFreeFirstTitle,
+    'settingTodayFreeFirstDescription': (l) =>
+        l.settingTodayFreeFirstDescription,
     'settingTodayRowTapTitle': (l) => l.settingTodayRowTapTitle,
     'settingTodayRowTapDescription': (l) => l.settingTodayRowTapDescription,
     'settingTodayRowTapOptionDetail': (l) => l.settingTodayRowTapOptionDetail,

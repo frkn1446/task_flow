@@ -3,6 +3,7 @@ import 'package:task_flow/core/db/schema_versions.dart';
 import 'package:task_flow/core/db/tables/app_meta.dart';
 import 'package:task_flow/core/db/tables/attachments.dart';
 import 'package:task_flow/core/db/tables/checklist_items.dart';
+import 'package:task_flow/core/db/tables/day_plans.dart';
 import 'package:task_flow/core/db/tables/projects.dart';
 import 'package:task_flow/core/db/tables/routine_logs.dart';
 import 'package:task_flow/core/db/tables/routine_pauses.dart';
@@ -38,13 +39,14 @@ part 'app_database.g.dart';
     RoutinePauses,
     Templates,
     WorkoutSetLogs,
+    DayPlans,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -80,6 +82,10 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) async {
         await m.createTable(schema.workoutSetLogs);
         await m.createIndex(schema.workoutSetLogsStepDate);
+      },
+      from6To7: (m, schema) async {
+        await m.createTable(schema.dayPlans);
+        await m.createIndex(schema.dayPlansDate);
       },
     ),
     beforeOpen: (details) async {

@@ -30,6 +30,7 @@ class TaskTile extends StatelessWidget {
     required this.onLongPress,
     required this.onSwipe,
     this.onStart,
+    this.overdueText,
     this.completing = false,
     this.highlight = false,
     super.key,
@@ -48,11 +49,23 @@ class TaskTile extends StatelessWidget {
   final ValueChanged<SwipeAction> onSwipe;
   final VoidCallback? onStart;
 
+  /// "3 gün gecikti": shown in front of the duration when the deadline has
+  /// passed.
+  final String? overdueText;
+
   /// The check was just pressed: show the task as done for a moment.
   final bool completing;
 
   /// The task has just become the active one.
   final bool highlight;
+
+  String? _duration(int? minutes) {
+    final parts = [
+      ?overdueText,
+      if (minutes != null) formatMinutes(Minutes(minutes)),
+    ];
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +74,7 @@ class TaskTile extends StatelessWidget {
     Widget row = TaskRow(
       title: task.title,
       state: completing ? TaskRowState.done : state,
-      duration: minutes == null ? null : formatMinutes(Minutes(minutes)),
+      duration: _duration(minutes),
       priority: rowPriority(task.priority),
       onToggle: onToggle,
       onTap: onTap,

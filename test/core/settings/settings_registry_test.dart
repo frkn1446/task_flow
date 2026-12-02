@@ -113,6 +113,9 @@ void main() {
         AppSettings.rowTap,
         AppSettings.swipeRight,
         AppSettings.swipeLeft,
+        AppSettings.ifTimeCount,
+        AppSettings.ifTimeShow,
+        AppSettings.freeFirst,
       ]);
       expect(AppSettings.inGroup(SettingGroup.desktop), isEmpty);
     });
