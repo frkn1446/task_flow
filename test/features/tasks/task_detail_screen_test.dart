@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/settings/settings.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 
@@ -58,6 +59,25 @@ Finder get _titleField => find.byType(EditableText).first;
 
 void main() {
   group('the page of a task (ROADMAP 1.2.4)', () {
+    testWidgets('the done circle is centred on the title box (DNT-22)', (
+      tester,
+    ) async {
+      await _open(tester);
+      final circle = tester.getCenter(
+        find.descendant(
+          of: find.byKey(const Key('taskTitleRow')),
+          matching: find.byType(AppCheck),
+        ),
+      );
+      final box = tester.getCenter(
+        find.descendant(
+          of: find.byKey(const Key('taskTitleRow')),
+          matching: find.byType(TextField),
+        ),
+      );
+      expect(circle.dy, closeTo(box.dy, 0.5));
+    });
+
     testWidgets('shows a title and the chips for every field', (tester) async {
       await _open(tester);
       expect(find.text('Görev'), findsOneWidget);

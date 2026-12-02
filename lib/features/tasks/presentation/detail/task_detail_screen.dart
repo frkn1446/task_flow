@@ -429,24 +429,26 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
         tokens.space.xxl,
       ),
       children: [
+        // The label sits above the row so the circle lines up with the input
+        // box itself (both 44 dp tall), DNT-22.
+        Padding(
+          padding: EdgeInsets.only(bottom: tokens.space.xxs),
+          child: Text(l10n.taskTitleLabel, style: tokens.typography.caption),
+        ),
         Row(
+          key: const Key('taskTitleRow'),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Tappable(
-                onTap: () => unawaited(_toggleDone(task)),
-                selected: task.isDone,
-                semanticLabel: l10n.taskToggleDone,
-                child: AppCheck(
-                  task.isDone ? CheckState.done : CheckState.empty,
-                ),
-              ),
+            Tappable(
+              onTap: () => unawaited(_toggleDone(task)),
+              selected: task.isDone,
+              semanticLabel: l10n.taskToggleDone,
+              child: AppCheck(task.isDone ? CheckState.done : CheckState.empty),
             ),
             Expanded(
               child: AppTextField(
                 controller: _title,
-                label: l10n.taskTitleLabel,
+                label: '',
                 errorText: _titleMissing ? l10n.taskTitleRequired : null,
                 focusNode: _titleFocus,
                 textInputAction: TextInputAction.done,

@@ -23,6 +23,9 @@ if ($installed -match $package) {
 } else {
   Write-Host "$package is not installed on $Device; nothing to clear."
 }
+if ($Test -match 'system_picker') {
+  & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'picker_fixtures.ps1') -Device $Device | Out-Host
+}
 New-Item -ItemType Directory -Force logs | Out-Null
 $stamp = Get-Date -Format yyyyMMdd-HHmmss
 $log = "logs/patrol-$stamp.log"
@@ -46,5 +49,10 @@ if (-not $finished) {
 }
 Stop-OnDevice
 Get-Content $err -ErrorAction SilentlyContinue | Add-Content $log
-Select-String -Path $log -Pattern 'FAIL|Exception|All tests passed|Test summary' | Select-Object -Last 15 | ForEach-Object { $_.Line }
+Select-String -Path $log -Pattern 'FAIL|Exception|All tests passed|Test summary|Successful|Failed' | Select-Object -Last 15 | ForEach-Object { $_.Line }
+# patrol can exit 0 after a failed Gradle build: require a passing summary.
+if ($code -eq 0 -and -not (Select-String -Path $log -Pattern 'Successful: [1-9]' -Quiet)) {
+  Write-Host 'No passing test summary in the log; treating the run as failed.'
+  $code = 1
+}
 exit $code
