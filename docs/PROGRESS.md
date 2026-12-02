@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 1.2 — Görevler, alt adımlar, sıralı akış **tamam**, denetçi onayı bekliyor (push edilmedi; 0.5.7 yeniden yazımı push edildi)
-- **Sıradaki adım:** 1.3.1 (onaydan sonra)
-- **Genel ilerleme:** %24,2 (61/252 adım)
+- **Alt faz:** 1.3 — Ekler **tamam, onaylı (DNT-21)**; DNT-21 düzeltmeleriyle birlikte push edilir
+- **Sıradaki adım:** 1.4.1 (onaydan sonra)
+- **Genel ilerleme:** %26,2 (66/252 adım)
 - **Son güncelleme:** 2026-12-02
 
 ## İzlenecek riskler
@@ -53,10 +53,31 @@
 | mocktail | 1.0.5 | Testlerde sahte nesneler | Hayır (yalnız test) | 0.1.2 |
 | very_good_analysis | 11.0.0 | Lint (K S6). `public_member_api_docs` kapalı: uygulama, yayımlanan paket değil | Hayır (yalnız geliştirme) | 0.1.2 |
 | patrol (dev) | 4.12.0 | Uçtan uca testler: izin pencereleri, bildirim paneli, arka plan (çalışma yönergesi §5). CLI 4.10.0 ile uyumlu. Not: KGP uyguluyor (Flutter Built-in Kotlin uyarısı). Alternatif: yalnız `integration_test` — native pencereleri süremez. Bakım: aktif (LeanCode, aylık sürüm). | Hayır (yalnız test) | 0.2.1 |
+| image_picker | 1.2.4 | Kamera ve galeriden fotoğraf (X7, DESIGN §1.3). Sistem seçicisi; izin gerektirmez. Alternatif: kendi platform kanalımız (bakım yükü, test edilemez). Bakım: Flutter ekibi (flutter/packages). | Hayır | 1.3.2 |
+| file_picker | 13.4.1 | Sistem dosya seçicisi, çoklu seçim (X7). Alternatif: kendi SAF kanalımız. Bakım: aktif (miguelpruivo). Windows/Linux/macOS eklentileri (windows_file_picker vb.) geçişli gelir, Faz 5'te işe yarar. | Hayır | 1.3.2 |
+| flutter_image_compress | 2.5.1 | Fotoğrafı eklerken küçültme (X7: uzun kenar 1920, kalite 85, ayardan kapanır). Android'in kendi kodlayıcıları. Alternatif: `image` (saf Dart, çok yavaş, büyük fotoğrafta bellek) ve image_picker'ın kendi `maxWidth` seçeneği (yalnız kameradan/galeriden, dosya seçiciden gelen resmi küçültmez). KGP uyguluyor, DNT-10 izleme listesinde. | Hayır | 1.3.2 |
+| crypto | 3.0.8 | Ek dosyasının sha256'sı (DATA_MODEL §3, ileride eşitleme). Dart ekibinin saf Dart paketi; zaten geçişli bağımlılıktı, doğrudan bağımlılığa çıkarıldı. | Hayır | 1.3.1 |
+| url_launcher | 6.3.3 | Not/Bağlantı alanındaki adresi tarayıcıda açmak (DNT-20). `INTERNET` izni gerektirmez: açma işini tarayıcı uygulaması yapar; release izin denetimi (check.ps1 ağ yalıtımı + birleşik manifest) yeşil kaldı. Alternatif: kendi intent kanalımız. Bakım: Flutter ekibi. | Hayır (tarayıcıyı dış uygulama açar) | 1.3.3 |
+| open_filex | 5.0.0 | Eki başka uygulamada açmak (1.3.3 "harici uygulamada açma"). Android 7+ `file://` yasak olduğundan FileProvider gerekir; paket kendi `FileProvider`'ını manifeste ekler. Alternatifler: url_launcher (yerel dosya URI'sini Android 7+ açamaz), kendi Kotlin köprümüz + FileProvider (bakım yükü, emülatör dışı sınanamaz). Bakım: orta (tek geliştirici; yedek plan kendi köprü). DNT-20 yalnız url_launcher'a izin verdi; open_filex **uygulayıcı önerisi**, denetçi onayı bekliyor (C16). | Hayır | 1.3.3 |
 
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-02 — DNT-21 düzeltmeleri (1.3 onayı + 1.2 görsel denetimi)
+- (a) `tool/src/apk_permissions.dart`: release APK izin beyaz listesi (`allowedPermissions`) + uygulamanın kendi `com.furkan.task_flow.*` izinleri; dışındaki izin (INTERNET, REQUEST_INSTALL_PACKAGES, MANAGE/WRITE_EXTERNAL_STORAGE…) `check.ps1 -Full`'u kırar (birim testli). Release APK izinleri: READ_EXTERNAL_STORAGE (maxSdk 32), READ_MEDIA_IMAGES/VIDEO/AUDIO (dosya/foto seçici eklentilerinden, kapsamlı medya okuma) + uygulamanın dinamik alıcı izni. INTERNET, CAMERA, geniş depolama yok.
+- (b) `tool/patrol.ps1`: süre sınırı (`-TimeoutMinutes`, 20), aşımda süreç ağacı öldürülür (kod 124); her çıkışta uygulama ve test koşucusu cihazda durdurulur.
+- (c) `docs/manual_checks/faz-1.md` taslağı: gerçek kamera/dosya seçici maddesi (Faz 1 sonunda tamamlanır).
+- 1.2 görsel düzeltmeleri, her biri için regresyon testi (`test/features/tasks/dnt21_visual_fixes_test.dart`): (1) proje sayfası başlığında yalnız ad; ilerleme metni olgu satırıyla tek satır; (2) Gece başlığında meta kalan genişliği kullanır (ad en çok yarım); (3) Not ipucu yalnız boşken (`AppTextField` boş `label` etiketi gizler); (4) «Yeni görev» alanı ile «Ekle» aynı yükseklikte (`AppTextField.trailing` + `AppButton.stretch`). Golden'lar ve `docs/screenshots/1.2/` yeniden üretildi.
+
+### 2026-12-02 — 1.3 Ekler (dosya/fotoğraf) — TAMAM
+- Şema v4: `attachments` + `attachments_owner` dizini, migration 3→4 testli (DATA_MODEL §3 önce güncellendi). `Attachment` freezed modeli; `AttachmentStore` (`attachments/<id>.<ext>`, sha256), `AttachmentRepository` (ekle/sil/geri yükle/kalıcı sil, sıra, eksik dosya).
+- Seçiciler arayüz arkasında (`AttachmentPicker`, `ImageShrinker`, `ExternalOpener`): kamera/galeri (image_picker), dosya (file_picker), küçültme (flutter_image_compress; ayar `tasks.shrinkPhotos`), açma (open_filex, url_launcher).
+- Arayüz: görev sayfasında "Ek" alanı (küçük resim ızgarası + Ek ekle), proje düzenleme sayfasında Ek bölümü, tam ekran görüntüleyici `/attachment/:id` (yakınlaştırma, başka uygulamada aç, sil + Geri al, eksik dosya yer tutucusu). Not/Bağlantı adresleri tarayıcıda açılır, açılamazsa panoya kopyalanır (DNT-20).
+- Ekran bileşenleri yalnız kitten (tasarım denetimi yeşil). Yeni golden: `task_attachments_{light,dark}`.
+- Teşhis notları: (1) widget testinde `dart:io` çağrıları gerçek zamanda biter, devamları sahte zamanda çalışır → test yardımcısı ikisini sırayla döndürür. (2) Patrol'de bir `expect` başarısız olursa koşu takılıyor (binding hatası) → takılan koşular elle durdurulunca emülatörde `androidx.test.services` bozuldu; paketler `adb uninstall` ile silinip Patrol'ün yeniden kurmasıyla düzeldi. (3) Patrol bulucusu `Semantics` etiketini değil metni arar; küçük resim için `find.byType(AttachmentTile)`. (4) Bazı bash heredoc'ları yine bozuldu (Write kullanıldı).
+- Patrol (emülatör-5554, API 36): `integration_test/attachments_test.dart` geçti (gerçek dosya deposu, sha256, Android küçültücü ile 3000×2000 fotoğraf küçüldü, arka plana alıp dönme, silme, temizlik). Koşulardan önce `tool/patrol.ps1` ile `pm clear` (DNT-20).
+- Kabul: kamera/galeri/dosyadan ek eklenip görüntülenebiliyor (kamera ve galeri, birim/widget testinde sahte seçiciyle; Patrol'de seçici sahte, gerçek kamera ekranı sürülmedi); görev çöpe gidip geri gelince ek de geri geliyor (`attachment_repository_test`).
 
 ### 2026-12-02 — 1.2 Görevler, alt adımlar, sıralı akış — TAMAM
 - Şema v3: `tasks`, `checklist_items`, `tags`, `task_tags` (+ 2 dizin), migration 2→3 testli. `Task`/`ChecklistItem`/`Tag` freezed modelleri; `TaskRepository` (oluştur/güncelle/tamamla/yeniden aç/bekle/atla/ertele/geri yükle/sırala/toplu süre/toplu sil), `ChecklistRepository`, `TagRepository`. Proje silinince görevleri aynı `deleted_at` ile çöpe gider, geri alınca yalnız onlar döner (1.1'den devir, testli); `repeatable` yalnız havuz öğesinde, tamamlanınca sona gider.

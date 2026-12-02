@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,10 +17,15 @@ import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/projects/data/project_repository.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
+import 'package:task_flow/features/tasks/data/attachments/attachment_repository.dart';
+import 'package:task_flow/features/tasks/data/attachments/attachment_store.dart';
 import 'package:task_flow/features/tasks/data/checklist_repository.dart';
 import 'package:task_flow/features/tasks/data/tag_repository.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
+import 'package:task_flow/features/tasks/presentation/attachments/attachment_providers.dart';
+
+import 'attachment_fakes.dart';
 
 /// The data of the screens in a screenshot: one project with tasks in every
 /// state, and one task with many fields filled in.
@@ -140,6 +146,11 @@ Future<void> pumpScreens(
   required int columns,
   Size cellSize = const Size(400, 760),
   double textScale = 1,
+
+  /// Adds attachments (files under the given documents folder) to the
+  /// sample data of every cell.
+  Future<void> Function(AttachmentRepository attachments, SampleData data)?
+  withAttachments,
 }) async {
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -161,6 +172,27 @@ Future<void> pumpScreens(
       AppSettings.themeMode.key: jsonEncode(spec.dark ? 'dark' : 'light'),
     };
     final data = (await tester.runAsync(() => seedSample(db, clock)))!;
+    final root = Directory.systemTemp.createTempSync('task_flow_shot_');
+    addTearDown(() {
+      if (root.existsSync()) root.deleteSync(recursive: true);
+    });
+    if (withAttachments != null) {
+      await tester.runAsync(
+        () => withAttachments(
+          AttachmentRepository(
+            db,
+            clock,
+            UuidV7Generator(clock),
+            () async => 'device-1',
+            AttachmentStore(() async => root),
+            FakeImageShrinker(),
+            MemoryLogger(),
+            () => false,
+          ),
+          data,
+        ),
+      );
+    }
     await tester.runAsync(() async {
       final store = SettingsStore(db, clock, MemoryLogger());
       await store.write(AppSettings.theme, theme);
@@ -182,6 +214,7 @@ Future<void> pumpScreens(
               clockProvider.overrideWithValue(clock),
               appLoggerProvider.overrideWithValue(MemoryLogger()),
               initialSettingsProvider.overrideWithValue(stored),
+              attachmentsRootProvider.overrideWithValue(() async => root),
             ],
             child: const TaskFlowApp(),
           ),

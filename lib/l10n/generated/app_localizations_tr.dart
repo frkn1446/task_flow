@@ -647,6 +647,67 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir görevi bitirince kısa titreşim';
 
   @override
+  String get settingTasksShrinkPhotosTitle => 'Fotoğrafları küçült';
+
+  @override
+  String get settingTasksShrinkPhotosDescription =>
+      'Eklenen fotoğrafların uzun kenarı 1920 pikseli geçmesin';
+
+  @override
+  String get fieldAttachments => 'Ek';
+
+  @override
+  String get attachmentAdd => 'Ek ekle';
+
+  @override
+  String get attachmentCamera => 'Kamera';
+
+  @override
+  String get attachmentGallery => 'Galeri';
+
+  @override
+  String get attachmentFile => 'Dosya seç';
+
+  @override
+  String get attachmentAddFailed => 'Ek eklenemedi';
+
+  @override
+  String get attachmentDeleted => 'Ek silindi';
+
+  @override
+  String get attachmentOpenExternal => 'Başka uygulamada aç';
+
+  @override
+  String get attachmentOpenFailed => 'Bu dosyayı açabilecek bir uygulama yok';
+
+  @override
+  String get attachmentDelete => 'Eki sil';
+
+  @override
+  String get attachmentMissingTitle => 'Dosya bulunamadı';
+
+  @override
+  String get attachmentMissingHint =>
+      'Dosya cihazda yok. Yeniden ekleyebilirsin.';
+
+  @override
+  String get attachmentReattach => 'Yeniden ekle';
+
+  @override
+  String attachmentTileLabel(String name) {
+    return 'Ek: $name';
+  }
+
+  @override
+  String get attachmentViewerTitle => 'Ek';
+
+  @override
+  String get attachmentNotFound => 'Bu ek bulunamadı';
+
+  @override
+  String get linkCopiedNoBrowser => 'Tarayıcı bulunamadı, bağlantı kopyalandı';
+
+  @override
   String get settingTasksPrioritySystemTitle => 'Öncelik sistemi';
 
   @override

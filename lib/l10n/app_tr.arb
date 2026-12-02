@@ -852,6 +852,87 @@
   "@settingAppearanceHapticsDescription": {
     "description": "Setting description."
   },
+  "settingTasksShrinkPhotosTitle": "Fotoğrafları küçült",
+  "@settingTasksShrinkPhotosTitle": {
+    "description": "Setting title."
+  },
+  "settingTasksShrinkPhotosDescription": "Eklenen fotoğrafların uzun kenarı 1920 pikseli geçmesin",
+  "@settingTasksShrinkPhotosDescription": {
+    "description": "Setting description."
+  },
+  "fieldAttachments": "Ek",
+  "@fieldAttachments": {
+    "description": "Field chip and card title for attachments."
+  },
+  "attachmentAdd": "Ek ekle",
+  "@attachmentAdd": {
+    "description": "Button that opens the attachment source sheet."
+  },
+  "attachmentCamera": "Kamera",
+  "@attachmentCamera": {
+    "description": "Attachment source."
+  },
+  "attachmentGallery": "Galeri",
+  "@attachmentGallery": {
+    "description": "Attachment source."
+  },
+  "attachmentFile": "Dosya seç",
+  "@attachmentFile": {
+    "description": "Attachment source."
+  },
+  "attachmentAddFailed": "Ek eklenemedi",
+  "@attachmentAddFailed": {
+    "description": "Shown when attaching a file failed."
+  },
+  "attachmentDeleted": "Ek silindi",
+  "@attachmentDeleted": {
+    "description": "Shown after an attachment was deleted; has an undo action."
+  },
+  "attachmentOpenExternal": "Başka uygulamada aç",
+  "@attachmentOpenExternal": {
+    "description": "Button in the attachment viewer."
+  },
+  "attachmentOpenFailed": "Bu dosyayı açabilecek bir uygulama yok",
+  "@attachmentOpenFailed": {
+    "description": "Shown when no app can open the file."
+  },
+  "attachmentDelete": "Eki sil",
+  "@attachmentDelete": {
+    "description": "Button in the attachment viewer."
+  },
+  "attachmentMissingTitle": "Dosya bulunamadı",
+  "@attachmentMissingTitle": {
+    "description": "Viewer text when the file is gone from the device."
+  },
+  "attachmentMissingHint": "Dosya cihazda yok. Yeniden ekleyebilirsin.",
+  "@attachmentMissingHint": {
+    "description": "Viewer hint when the file is gone."
+  },
+  "attachmentReattach": "Yeniden ekle",
+  "@attachmentReattach": {
+    "description": "Button that replaces a lost file."
+  },
+  "attachmentTileLabel": "Ek: {name}",
+  "@attachmentTileLabel": {
+    "description": "Accessibility label of one attachment tile.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentViewerTitle": "Ek",
+  "@attachmentViewerTitle": {
+    "description": "Title of the attachment viewer page."
+  },
+  "attachmentNotFound": "Bu ek bulunamadı",
+  "@attachmentNotFound": {
+    "description": "Viewer text when the attachment does not exist."
+  },
+  "linkCopiedNoBrowser": "Tarayıcı bulunamadı, bağlantı kopyalandı",
+  "@linkCopiedNoBrowser": {
+    "description": "Shown when a link could not be opened and was copied instead."
+  },
   "settingTasksPrioritySystemTitle": "Öncelik sistemi",
   "@settingTasksPrioritySystemTitle": {
     "description": "Setting title."

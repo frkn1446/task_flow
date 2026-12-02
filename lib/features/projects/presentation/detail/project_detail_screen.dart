@@ -106,6 +106,7 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
         ref.watch(projectCollapsedProvider(widget.projectId)).value ?? false;
     final today = ref.watch(todayProvider);
     final stats = value == null ? null : _stats(value);
+    final flowLine = stats == null ? null : l10n.projectFlowLine(stats);
 
     final Widget body;
     if (project.isLoading) {
@@ -151,7 +152,6 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
                             ? value.name
                             : '${value.emoji} ${value.name}',
                         colorIndex: value.color ?? 0,
-                        meta: l10n.projectFlowLine(stats),
                         progress: stats.isEmpty ? null : stats.progress,
                         collapsed: collapsed,
                         onTap: _editing
@@ -182,7 +182,9 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
               ),
             ),
             if (value != null)
-              _FactsLine(facts: l10n.projectFacts(value, today)),
+              _FactsLine(
+                facts: [?flowLine, ...l10n.projectFacts(value, today)],
+              ),
             Expanded(child: body),
           ],
         ),
@@ -208,7 +210,12 @@ class _FactsLine extends StatelessWidget {
         tokens.space.pageGutter,
         tokens.space.xs,
       ),
-      child: Text(facts.join(' · '), style: tokens.typography.caption),
+      child: Text(
+        facts.join(' · '),
+        style: tokens.typography.caption,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 }

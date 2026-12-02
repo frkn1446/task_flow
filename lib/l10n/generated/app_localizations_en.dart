@@ -651,6 +651,67 @@ class AppLocalizationsEn extends AppLocalizations {
       'A short vibration when a task is done';
 
   @override
+  String get settingTasksShrinkPhotosTitle => 'Shrink photos';
+
+  @override
+  String get settingTasksShrinkPhotosDescription =>
+      'Keep the long side of attached photos within 1920 pixels';
+
+  @override
+  String get fieldAttachments => 'Attachment';
+
+  @override
+  String get attachmentAdd => 'Add attachment';
+
+  @override
+  String get attachmentCamera => 'Camera';
+
+  @override
+  String get attachmentGallery => 'Gallery';
+
+  @override
+  String get attachmentFile => 'Choose file';
+
+  @override
+  String get attachmentAddFailed => 'Could not attach';
+
+  @override
+  String get attachmentDeleted => 'Attachment deleted';
+
+  @override
+  String get attachmentOpenExternal => 'Open in another app';
+
+  @override
+  String get attachmentOpenFailed => 'No app can open this file';
+
+  @override
+  String get attachmentDelete => 'Delete attachment';
+
+  @override
+  String get attachmentMissingTitle => 'File not found';
+
+  @override
+  String get attachmentMissingHint =>
+      'The file is not on this device. You can attach it again.';
+
+  @override
+  String get attachmentReattach => 'Attach again';
+
+  @override
+  String attachmentTileLabel(String name) {
+    return 'Attachment: $name';
+  }
+
+  @override
+  String get attachmentViewerTitle => 'Attachment';
+
+  @override
+  String get attachmentNotFound => 'This attachment was not found';
+
+  @override
+  String get linkCopiedNoBrowser => 'No browser found, link copied';
+
+  @override
   String get settingTasksPrioritySystemTitle => 'Priority system';
 
   @override

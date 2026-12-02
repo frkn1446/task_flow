@@ -204,33 +204,41 @@ class ProjectHeader extends StatelessWidget {
           ),
         );
       case HeaderLayout.compact:
-        body = Row(
-          children: [
-            Flexible(
-              child: Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: type.caption.copyWith(
-                  color: colors.text,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            if (meta != null) ...[
-              SizedBox(width: tokens.space.xs),
-              Flexible(
+        // The name takes at most half of the row; the quiet meta gets all the
+        // rest (it used to be cut at half of it with free space beside it).
+        body = LayoutBuilder(
+          builder: (context, box) => Row(
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: box.maxWidth * 0.5),
                 child: Text(
-                  meta!,
+                  name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: type.caption,
+                  style: type.caption.copyWith(
+                    color: colors.text,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
+              if (meta != null) ...[
+                SizedBox(width: tokens.space.xs),
+                Expanded(
+                  child: Text(
+                    meta!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: type.caption,
+                  ),
+                ),
+              ] else
+                const Spacer(),
+              if (trailing != null) ...[
+                SizedBox(width: tokens.space.xs),
+                Text(trailing!, style: type.caption),
+              ],
             ],
-            const Spacer(),
-            if (trailing != null) Text(trailing!, style: type.caption),
-          ],
+          ),
         );
       case HeaderLayout.card:
         final tone = colors.tonals[colorIndex % colors.tonals.length];

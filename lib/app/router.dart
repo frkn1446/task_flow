@@ -10,6 +10,7 @@ import 'package:task_flow/features/projects/presentation/project_edit_screen.dar
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
 import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
+import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
 import 'package:task_flow/features/tasks/presentation/detail/task_detail_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -91,6 +92,11 @@ GoRouter buildRouter({
         path: '/suggest',
         builder: (context, state) =>
             _detailScreen(AppLocalizations.of(context).screenSuggestTitle),
+      ),
+      GoRoute(
+        path: '/attachment/:id',
+        builder: (context, state) =>
+            AttachmentViewerScreen(attachmentId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/task/:id',

@@ -1,12 +1,22 @@
 # Runs a Patrol test on a clean app state: wipes the app data on the device
 # first (DNT-20), so leftovers of earlier runs never leak into a run.
-# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tool/patrol.ps1 -Test integration_test/x.dart [-Device emulator-5554]
+# DNT-21: the run has a time limit; on timeout the whole process tree is
+# killed, and on every exit the app and test runner are stopped on the device
+# (clean shutdown, nothing left running).
+# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tool/patrol.ps1 -Test integration_test/x.dart [-Device emulator-5554] [-TimeoutMinutes 20]
 param(
   [Parameter(Mandatory = $true)][string]$Test,
-  [string]$Device = 'emulator-5554'
+  [string]$Device = 'emulator-5554',
+  [int]$TimeoutMinutes = 20
 )
 $ErrorActionPreference = 'Continue'
 $package = 'com.furkan.task_flow'
+
+function Stop-OnDevice {
+  & adb -s $Device shell am force-stop $package 2>&1 | Out-Null
+  & adb -s $Device shell am force-stop "$package.test" 2>&1 | Out-Null
+}
+
 $installed = & adb -s $Device shell pm list packages $package
 if ($installed -match $package) {
   & adb -s $Device shell pm clear $package | Out-Host
@@ -14,8 +24,27 @@ if ($installed -match $package) {
   Write-Host "$package is not installed on $Device; nothing to clear."
 }
 New-Item -ItemType Directory -Force logs | Out-Null
-$log = "logs/patrol-$(Get-Date -Format yyyyMMdd-HHmmss).log"
-& patrol test -d $Device -t $Test *> $log
-$code = $LASTEXITCODE
+$stamp = Get-Date -Format yyyyMMdd-HHmmss
+$log = "logs/patrol-$stamp.log"
+$err = "logs/patrol-$stamp.err.log"
+
+$patrol = (Get-Command patrol -ErrorAction SilentlyContinue).Source
+if (-not $patrol) {
+  Write-Host 'patrol not found on PATH.'
+  exit 2
+}
+$proc = Start-Process -FilePath $patrol -ArgumentList @('test', '-d', $Device, '-t', $Test) `
+  -RedirectStandardOutput $log -RedirectStandardError $err -NoNewWindow -PassThru
+$finished = $proc.WaitForExit($TimeoutMinutes * 60 * 1000)
+if (-not $finished) {
+  Write-Host "TIMEOUT: patrol exceeded $TimeoutMinutes min; killing process tree."
+  & taskkill /PID $proc.Id /T /F | Out-Null
+  $code = 124
+} else {
+  $proc.WaitForExit()
+  $code = $proc.ExitCode
+}
+Stop-OnDevice
+Get-Content $err -ErrorAction SilentlyContinue | Add-Content $log
 Select-String -Path $log -Pattern 'FAIL|Exception|All tests passed|Test summary' | Select-Object -Last 15 | ForEach-Object { $_.Line }
 exit $code

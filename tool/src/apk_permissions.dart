@@ -13,6 +13,29 @@ List<String> usesPermissions(String aapt2Output) => [
   for (final m in _usesPermission.allMatches(aapt2Output)) m.group(1)!,
 ];
 
+/// Permissions the release APK may request (DNT-21). Anything else breaks the
+/// build. Adding one needs a DECISIONS entry. `INTERNET`,
+/// `REQUEST_INSTALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE` and legacy wide
+/// storage writes are deliberately absent.
+const allowedPermissions = <String>{
+  // Plugin-contributed, scoped media reads (file/photo pickers).
+  'android.permission.READ_EXTERNAL_STORAGE',
+  'android.permission.READ_MEDIA_IMAGES',
+  'android.permission.READ_MEDIA_VIDEO',
+  'android.permission.READ_MEDIA_AUDIO',
+};
+
+/// Permissions in [requested] that are neither on [allowed] nor the app's own
+/// (`<appId>.*`, e.g. the AndroidX dynamic receiver permission).
+List<String> disallowedPermissions(
+  Iterable<String> requested, {
+  required String appId,
+  Set<String> allowed = allowedPermissions,
+}) => [
+  for (final p in requested)
+    if (!allowed.contains(p) && !p.startsWith('$appId.')) p,
+];
+
 /// Build-tools versions (directory names such as `36.1.0`), newest first.
 /// Names that are not dotted numbers (e.g. `37.0.0-rc1`) sort last.
 List<String> newestVersionsFirst(Iterable<String> versions) {

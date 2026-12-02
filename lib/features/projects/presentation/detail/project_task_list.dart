@@ -348,29 +348,19 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     final tokens = context.tokens;
     return Padding(
       padding: EdgeInsets.only(top: tokens.space.md),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: AppTextField(
-              controller: _add,
-              label: l10n.taskAddLabel,
-              hint: l10n.taskAddHint,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => unawaited(_addTask()),
-            ),
-          ),
-          SizedBox(width: tokens.space.xs),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: AppButton(
-              label: l10n.taskAddAction,
-              small: true,
-              icon: AppIcons.add,
-              onPressed: () => unawaited(_addTask()),
-            ),
-          ),
-        ],
+      child: AppTextField(
+        controller: _add,
+        label: l10n.taskAddLabel,
+        hint: l10n.taskAddHint,
+        textInputAction: TextInputAction.done,
+        onSubmitted: (_) => unawaited(_addTask()),
+        trailing: AppButton(
+          label: l10n.taskAddAction,
+          small: true,
+          stretch: true,
+          icon: AppIcons.add,
+          onPressed: () => unawaited(_addTask()),
+        ),
       ),
     );
   }

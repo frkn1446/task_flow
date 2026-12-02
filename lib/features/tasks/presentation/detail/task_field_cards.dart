@@ -5,10 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/format/linkify.dart';
+import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
+import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
+import 'package:task_flow/features/tasks/presentation/attachments/attachment_providers.dart';
+import 'package:task_flow/features/tasks/presentation/attachments/attachments_section.dart';
 import 'package:task_flow/features/tasks/presentation/task_labels.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -27,6 +31,7 @@ enum TaskField {
   context,
   appearance,
   url,
+  attachments,
   devices;
 
   String title(AppLocalizations l10n) => switch (this) {
@@ -41,6 +46,7 @@ enum TaskField {
     context => l10n.fieldContext,
     appearance => l10n.fieldAppearance,
     url => l10n.fieldUrl,
+    attachments => l10n.fieldAttachments,
     devices => l10n.fieldDevices,
   };
 }
@@ -128,23 +134,45 @@ class PickedValueCard extends StatelessWidget {
   }
 }
 
-/// Copies [address] and says so (opening links in a browser comes with the
-/// attachment viewer, ROADMAP 1.3).
-Future<void> copyLink(BuildContext context, String address) async {
+/// Opens [address] in the browser; when nothing can open it, copies it and
+/// says so (ROADMAP 1.3.3).
+Future<void> openLink(
+  BuildContext context,
+  WidgetRef ref,
+  String address,
+) async {
   final l10n = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.maybeOf(context);
-  await Clipboard.setData(ClipboardData(text: linkTarget(address)));
-  messenger?.showSnackBar(SnackBar(content: Text(l10n.linkCopied)));
+  final target = linkTarget(address);
+  var opened = false;
+  try {
+    final uri = Uri.tryParse(target);
+    if (uri != null) {
+      opened = await ref.read(externalOpenerProvider).openUrl(uri);
+    }
+  } on Object catch (error, stack) {
+    ref
+        .read(appLoggerProvider)
+        .warning(
+          'links',
+          'Opening a link failed; copying it instead',
+          error: error,
+          stack: stack,
+        );
+  }
+  if (opened) return;
+  await Clipboard.setData(ClipboardData(text: target));
+  messenger?.showSnackBar(SnackBar(content: Text(l10n.linkCopiedNoBrowser)));
 }
 
 /// The web addresses found in [text], each as a tappable line.
-class LinkList extends StatelessWidget {
+class LinkList extends ConsumerWidget {
   const new({required this.text, super.key});
 
   final String text;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
     final links = [
       for (final part in linkify(text))
@@ -158,7 +186,7 @@ class LinkList extends StatelessWidget {
         children: [
           for (final link in links)
             Tappable(
-              onTap: () => unawaited(copyLink(context, link)),
+              onTap: () => unawaited(openLink(context, ref, link)),
               semanticLabel: link,
               minSize: 32,
               child: Text(
@@ -173,6 +201,32 @@ class LinkList extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The photos and files of a task (ROADMAP 1.3.4).
+class AttachmentsCard extends StatelessWidget {
+  const new({
+    required this.ownerType,
+    required this.ownerId,
+    required this.onClear,
+    this.hasAttachments = false,
+    super.key,
+  });
+
+  final AttachmentOwnerType ownerType;
+  final String ownerId;
+
+  /// The card can only be hidden while it holds nothing; files are removed
+  /// one by one in the viewer.
+  final bool hasAttachments;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) => FieldCard(
+    title: AppLocalizations.of(context).fieldAttachments,
+    onClear: hasAttachments ? null : onClear,
+    child: AttachmentsSection(ownerType: ownerType, ownerId: ownerId),
+  );
 }
 
 /// The sub-steps of a task: tick, rename-free add, delete and drag to order.

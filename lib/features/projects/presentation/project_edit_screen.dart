@@ -11,6 +11,8 @@ import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/features/tasks/domain/attachment.dart';
+import 'package:task_flow/features/tasks/presentation/attachments/attachments_section.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The edit page of one project (ROADMAP 1.1.3): every field, status and
@@ -326,6 +328,12 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
           errorText: _showErrors && _totalInvalid
               ? l10n.projectTargetInvalid
               : null,
+        ),
+        gap,
+        SectionHeader(l10n.fieldAttachments),
+        AttachmentsSection(
+          ownerType: AttachmentOwnerType.project,
+          ownerId: widget.projectId,
         ),
         SizedBox(height: tokens.space.lg),
         AppButton(

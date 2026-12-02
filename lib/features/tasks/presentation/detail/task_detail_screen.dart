@@ -12,7 +12,9 @@ import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
+import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
+import 'package:task_flow/features/tasks/presentation/attachments/attachment_providers.dart';
 import 'package:task_flow/features/tasks/presentation/detail/task_field_cards.dart';
 import 'package:task_flow/features/tasks/presentation/task_actions.dart';
 import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
@@ -142,6 +144,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
         TaskField.context => task.contextMask != null,
         TaskField.appearance => task.color != null || task.emoji != null,
         TaskField.url => (task.url ?? '').isNotEmpty,
+        TaskField.attachments => false,
         TaskField.devices =>
           task.localOnly || task.visibleOn != DeviceVisibility.allDevices,
       };
@@ -166,6 +169,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
           TaskField.context ||
           TaskField.appearance ||
           TaskField.url ||
+          TaskField.attachments ||
           TaskField.devices:
         setState(() => _opened.add(field));
     }
@@ -230,6 +234,8 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
       case TaskField.url:
         _url.clear();
         await _save((t) => t.copyWith(url: null));
+      case TaskField.attachments:
+        break;
       case TaskField.devices:
         await _save(
           (t) => t.copyWith(
@@ -313,6 +319,14 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
     final settings = ref.watch(taskListSettingsProvider);
     final steps = ref.watch(checklistOfProvider(widget.taskId)).value ?? [];
     final tagIds = ref.watch(tagIdsOfProvider(widget.taskId)).value ?? {};
+    final hasFiles =
+        ref
+            .watch(
+              attachmentsOfProvider(AttachmentOwnerType.task, widget.taskId),
+            )
+            .value
+            ?.isNotEmpty ??
+        false;
     final project = task?.projectId == null
         ? null
         : ref.watch(projectByIdProvider(task!.projectId!)).value;
@@ -323,7 +337,15 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
     } else if (task == null) {
       body = EmptyState(title: l10n.taskNotFound);
     } else {
-      body = _form(context, task, settings, steps.isNotEmpty, tagIds, project);
+      body = _form(
+        context,
+        task,
+        settings,
+        steps.isNotEmpty,
+        tagIds,
+        project,
+        hasFiles: hasFiles,
+      );
     }
 
     return PopScope(
@@ -382,14 +404,17 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
     TaskListSettings settings,
     bool hasSteps,
     Set<String> tagIds,
-    Project? project,
-  ) {
+    Project? project, {
+    required bool hasFiles,
+  }) {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     bool shown(TaskField f) =>
         _opened.contains(f) ||
         (f == TaskField.tags
             ? tagIds.isNotEmpty
+            : f == TaskField.attachments
+            ? hasFiles
             : _filled(f, task, hasSteps: hasSteps));
     final hidden = [
       for (final field in TaskField.values)
@@ -477,7 +502,8 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
               children: [
                 AppTextField(
                   controller: _notes,
-                  label: l10n.notesHint,
+                  label: '',
+                  hint: l10n.notesHint,
                   focusNode: _notesFocus,
                   maxLines: 6,
                   autofocus: _opened.contains(TaskField.notes),
@@ -559,6 +585,13 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
                 LinkList(text: _url.text),
               ],
             ),
+          ),
+        if (shown(TaskField.attachments))
+          AttachmentsCard(
+            ownerType: AttachmentOwnerType.task,
+            ownerId: task.id,
+            hasAttachments: hasFiles,
+            onClear: () => unawaited(_clear(TaskField.attachments)),
           ),
         if (shown(TaskField.devices))
           DevicesCard(

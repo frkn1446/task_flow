@@ -1241,6 +1241,120 @@ abstract class AppLocalizations {
   /// Setting title.
   ///
   /// In tr, this message translates to:
+  /// **'Fotoğrafları küçült'**
+  String get settingTasksShrinkPhotosTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eklenen fotoğrafların uzun kenarı 1920 pikseli geçmesin'**
+  String get settingTasksShrinkPhotosDescription;
+
+  /// Field chip and card title for attachments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek'**
+  String get fieldAttachments;
+
+  /// Button that opens the attachment source sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek ekle'**
+  String get attachmentAdd;
+
+  /// Attachment source.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera'**
+  String get attachmentCamera;
+
+  /// Attachment source.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galeri'**
+  String get attachmentGallery;
+
+  /// Attachment source.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya seç'**
+  String get attachmentFile;
+
+  /// Shown when attaching a file failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek eklenemedi'**
+  String get attachmentAddFailed;
+
+  /// Shown after an attachment was deleted; has an undo action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek silindi'**
+  String get attachmentDeleted;
+
+  /// Button in the attachment viewer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka uygulamada aç'**
+  String get attachmentOpenExternal;
+
+  /// Shown when no app can open the file.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dosyayı açabilecek bir uygulama yok'**
+  String get attachmentOpenFailed;
+
+  /// Button in the attachment viewer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eki sil'**
+  String get attachmentDelete;
+
+  /// Viewer text when the file is gone from the device.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya bulunamadı'**
+  String get attachmentMissingTitle;
+
+  /// Viewer hint when the file is gone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya cihazda yok. Yeniden ekleyebilirsin.'**
+  String get attachmentMissingHint;
+
+  /// Button that replaces a lost file.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden ekle'**
+  String get attachmentReattach;
+
+  /// Accessibility label of one attachment tile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek: {name}'**
+  String attachmentTileLabel(String name);
+
+  /// Title of the attachment viewer page.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek'**
+  String get attachmentViewerTitle;
+
+  /// Viewer text when the attachment does not exist.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ek bulunamadı'**
+  String get attachmentNotFound;
+
+  /// Shown when a link could not be opened and was copied instead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarayıcı bulunamadı, bağlantı kopyalandı'**
+  String get linkCopiedNoBrowser;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
   /// **'Öncelik sistemi'**
   String get settingTasksPrioritySystemTitle;
 

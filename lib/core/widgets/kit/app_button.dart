@@ -31,6 +31,7 @@ class AppButton extends StatelessWidget {
     this.small = false,
     this.icon,
     this.expand = false,
+    this.stretch = false,
     super.key,
   });
 
@@ -42,6 +43,9 @@ class AppButton extends StatelessWidget {
 
   /// Fill the available width.
   final bool expand;
+
+  /// Fill the height the parent gives (next to a text field).
+  final bool stretch;
 
   ButtonColors _colors(ThemeTokens tokens) => switch (kind) {
     ButtonKind.primary => tokens.colors.primaryButton,
@@ -111,6 +115,7 @@ class AppButton extends StatelessWidget {
     return Tappable(
       onTap: onPressed,
       semanticLabel: label,
+      stretch: stretch,
       child: expand ? SizedBox(width: double.infinity, child: visual) : visual,
     );
   }

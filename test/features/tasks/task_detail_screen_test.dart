@@ -23,6 +23,7 @@ const _chips = [
   'Bağlam',
   'Renk / emoji',
   'Bağlantı',
+  'Ek',
   'Cihazlar',
 ];
 
@@ -158,9 +159,7 @@ void main() {
       expect(bySpokenLabel('Süre alanını kaldır'), findsNothing);
     });
 
-    testWidgets('notes: typed, saved on leaving, links found and copied', (
-      tester,
-    ) async {
+    testWidgets('a link nobody can open is copied instead', (tester) async {
       String? copied;
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
@@ -178,6 +177,36 @@ void main() {
           null,
         ),
       );
+      final (app, _) = await _open(tester);
+      app.app.harness.opener.result = false;
+      await tester.tap(find.text('Bağlantı'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(EditableText).at(1),
+        'https://ornek.org/a',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('https://ornek.org/a').last);
+      await tester.pumpAndSettle();
+      expect(copied, 'https://ornek.org/a');
+      expect(
+        find.text('Tarayıcı bulunamadı, bağlantı kopyalandı'),
+        findsOneWidget,
+      );
+
+      // A browser that throws is treated the same: copy, never crash.
+      app.app.harness.opener
+        ..result = true
+        ..throwOnOpen = true;
+      copied = null;
+      await tester.tap(find.text('https://ornek.org/a').last);
+      await tester.pumpAndSettle();
+      expect(copied, 'https://ornek.org/a');
+    });
+
+    testWidgets('notes: typed, saved on leaving, links found and opened', (
+      tester,
+    ) async {
       final (app, task) = await _open(tester);
       await tester.tap(find.text('Not'));
       await tester.pumpAndSettle();
@@ -190,8 +219,13 @@ void main() {
 
       await tester.tap(find.text('www.ornek.org/liste'));
       await tester.pumpAndSettle();
-      expect(copied, 'https://www.ornek.org/liste');
-      expect(find.text('Bağlantı kopyalandı'), findsOneWidget);
+      expect(app.app.harness.opener.openedUrls, [
+        Uri.parse('https://www.ornek.org/liste'),
+      ]);
+      expect(
+        find.text('Tarayıcı bulunamadı, bağlantı kopyalandı'),
+        findsNothing,
+      );
 
       await tester.tap(bySpokenLabel('Geri'));
       await _settle(tester);

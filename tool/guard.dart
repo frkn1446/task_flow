@@ -140,8 +140,18 @@ int _apkPermissions(String apkPath) {
   if (permissions.contains(internetPermission)) {
     return _fail('apk permissions', ['$apkPath requests $internetPermission']);
   }
+  final extra = disallowedPermissions(
+    permissions,
+    appId: 'com.furkan.task_flow',
+  );
+  if (extra.isNotEmpty) {
+    final list = extra.join(', ');
+    return _fail('apk permissions', [
+      '$apkPath requests permissions outside the allow-list: $list',
+    ]);
+  }
   stdout.writeln(
-    'OK apk permissions: no INTERNET in ${posixPath(apkPath)} '
+    'OK apk permissions: allow-list only, no INTERNET in ${posixPath(apkPath)} '
     '(${permissions.length} permission(s): ${permissions.join(', ')})',
   );
   return 0;

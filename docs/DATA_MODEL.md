@@ -86,7 +86,9 @@
 | `kind` | `image` \| `file` |
 | `file_name`, `mime`, `size_bytes`, `sha256` | |
 | `rel_path` | Uygulama belgeler klasörüne göre göreli yol (`attachments/<id>.<ext>`) |
-| `sort_key` | |
+| `sort_key` | Sahip içindeki sıra |
+
+Ek satırı SyncColumns taşır; `deleted_at` yalnız kullanıcı eki **kendisi** sildiğinde dolar (dosya çöp süresi boyunca diskte kalır, geri yüklenebilir; kalıcı silme dosyayı da siler). Sahip (görev/proje/rutin/adım) çöpe gidince ek satırlarına dokunulmaz: ekler sahibin görünürlüğünü izler, sahip geri gelince ekler de gelir (alt adımlarla aynı kural). Dizin: `attachments_owner (owner_type, owner_id, sort_key)`. Sürüm 4 (1.3.1).
 
 ## 4. Rutinler
 

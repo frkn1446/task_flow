@@ -106,11 +106,11 @@ Ref: M §3, E §3, D §3.1, §3.9, K 4.1–4.2
 
 ### 1.3 Ekler (dosya/fotoğraf)
 Ref: M §3 `attachments`, K X7
-- [ ] 1.3.1 `attachments` tablosu + dosya deposu (`attachments/<id>.<ext>`), sha256
-- [ ] 1.3.2 Kamera, galeri, dosya seçici; fotoğraf otomatik küçültme (ayar); boyut sınırı yok
-- [ ] 1.3.3 Küçük resim ızgarası, tam ekran görüntüleme, harici uygulamada açma, silme (çöp kutusuyla tutarlı)
-- [ ] 1.3.4 Görev, proje, rutin ve rutin adımına ek bağlama
-- [ ] 1.3.5 Testler (depo, küçültme, silme/geri yükleme bütünlüğü)
+- [x] 1.3.1 `attachments` tablosu + dosya deposu (`attachments/<id>.<ext>`), sha256
+- [x] 1.3.2 Kamera, galeri, dosya seçici; fotoğraf otomatik küçültme (ayar); boyut sınırı yok
+- [x] 1.3.3 Küçük resim ızgarası, tam ekran görüntüleme, harici uygulamada açma, silme (çöp kutusuyla tutarlı)
+- [x] 1.3.4 Görev, proje, rutin ve rutin adımına ek bağlama (rutin arayüzü → 1.5.3, DNT-21)
+- [x] 1.3.5 Testler (depo, küçültme, silme/geri yükleme bütünlüğü)
 **Kabul:** Bir göreve kameradan ve dosyadan ek eklenip görüntülenebiliyor; görev silinip geri yüklenince ek de geri geliyor.
 
 ### 1.4 Inbox, hızlı ekleme, toplu içe aktarma
@@ -128,7 +128,7 @@ Ref: D §3.10, E §13, K M1–M2, T1
 Ref: E §2, §7, M §4, D §3.6, §3.8, K 4.3
 - [ ] 1.5.1 Tekrar motoru (E §2) + %100 test
 - [ ] 1.5.2 `routines`, `routine_steps`, `routine_logs`, `routine_pauses`, `templates` tabloları + repository
-- [ ] 1.5.3 Rutin oluşturma/düzenleme: tür (tekil / zincir / kontrol / spor), kural seçici (tüm tipler), gün dilimi veya kesin saat, süre, proje bağı, devretme, kilitli günde devam, hatırlatma, görsel/ek
+- [ ] 1.5.3 Rutin oluşturma/düzenleme: tür (tekil / zincir / kontrol / spor), kural seçici (tüm tipler), gün dilimi veya kesin saat, süre, proje bağı, devretme, kilitli günde devam, hatırlatma, görsel/ek — 1.3'ten devir: rutin ve rutin adımında Ek bölümü
 - [ ] 1.5.4 Rutinler listesi (tür ve gün dilimine göre), etkin/pasif
 - [ ] 1.5.5 Rutin yürütücü (zincir): adım adım ekran, elle/otomatik geçiş, atla, süre değiştir, adım ekle (o seferlik)
 - [ ] 1.5.6 Kontrol maddesi davranışı (K X5): ✓ Yaptım / — Gerek yok, ikisi de kapatır, sonuç loglanır

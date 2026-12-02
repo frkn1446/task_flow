@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:task_flow/core/db/schema_versions.dart';
 import 'package:task_flow/core/db/tables/app_meta.dart';
+import 'package:task_flow/core/db/tables/attachments.dart';
 import 'package:task_flow/core/db/tables/checklist_items.dart';
 import 'package:task_flow/core/db/tables/projects.dart';
 import 'package:task_flow/core/db/tables/settings.dart';
@@ -24,13 +25,14 @@ part 'app_database.g.dart';
     ChecklistItems,
     Tags,
     TaskTags,
+    Attachments,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -47,6 +49,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(schema.checklistItemsTask);
         await m.createTable(schema.tags);
         await m.createTable(schema.taskTags);
+      },
+      from3To4: (m, schema) async {
+        await m.createTable(schema.attachments);
+        await m.createIndex(schema.attachmentsOwner);
       },
     ),
     beforeOpen: (details) async {

@@ -17,6 +17,7 @@ class AppTextField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.sentences,
     this.autofocus = false,
     this.focusNode,
+    this.trailing,
     this.onChanged,
     this.onSubmitted,
     super.key,
@@ -36,8 +37,25 @@ class AppTextField extends StatelessWidget {
 
   /// Lets the owner see when the field is left.
   final FocusNode? focusNode;
+
+  /// A widget (button) beside the input box, stretched to the box height.
+  final Widget? trailing;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+
+  Widget _withTrailing(ThemeTokens tokens, Widget box) {
+    if (trailing == null) return box;
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: box),
+          SizedBox(width: tokens.space.xs),
+          trailing!,
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,46 +65,52 @@ class AppTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: EdgeInsets.only(bottom: tokens.space.xxs),
-          child: Text(label, style: tokens.typography.caption),
-        ),
-        Container(
-          constraints: BoxConstraints(minHeight: tokens.space.minTouch),
-          padding: EdgeInsets.symmetric(horizontal: tokens.space.sm),
-          decoration: BoxDecoration(
-            color: colors.surfaceMuted,
-            borderRadius: BorderRadius.circular(tokens.radii.control),
-            border: hasError
-                ? Border.all(
-                    color: colors.danger,
-                    width: tokens.borders.hairline,
-                  )
-                : null,
+        if (label.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(bottom: tokens.space.xxs),
+            child: Text(label, style: tokens.typography.caption),
           ),
-          child: TextField(
-            controller: controller,
-            autofocus: autofocus,
-            focusNode: focusNode,
-            minLines: 1,
-            maxLines: maxLines,
-            keyboardType: maxLines > 1 ? TextInputType.multiline : keyboardType,
-            textInputAction: textInputAction,
-            textCapitalization: textCapitalization,
-            onChanged: onChanged,
-            onSubmitted: onSubmitted,
-            style: tokens.typography.body,
-            cursorColor: colors.accentText,
-            decoration: InputDecoration(
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              hintText: hint,
-              hintStyle: tokens.typography.body.copyWith(
-                color: colors.textSecondary,
+        _withTrailing(
+          tokens,
+          Container(
+            constraints: BoxConstraints(minHeight: tokens.space.minTouch),
+            padding: EdgeInsets.symmetric(horizontal: tokens.space.sm),
+            decoration: BoxDecoration(
+              color: colors.surfaceMuted,
+              borderRadius: BorderRadius.circular(tokens.radii.control),
+              border: hasError
+                  ? Border.all(
+                      color: colors.danger,
+                      width: tokens.borders.hairline,
+                    )
+                  : null,
+            ),
+            child: TextField(
+              controller: controller,
+              autofocus: autofocus,
+              focusNode: focusNode,
+              minLines: 1,
+              maxLines: maxLines,
+              keyboardType: maxLines > 1
+                  ? TextInputType.multiline
+                  : keyboardType,
+              textInputAction: textInputAction,
+              textCapitalization: textCapitalization,
+              onChanged: onChanged,
+              onSubmitted: onSubmitted,
+              style: tokens.typography.body,
+              cursorColor: colors.accentText,
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                hintText: hint,
+                hintStyle: tokens.typography.body.copyWith(
+                  color: colors.textSecondary,
+                ),
+                isCollapsed: true,
+                contentPadding: EdgeInsets.symmetric(vertical: tokens.space.sm),
               ),
-              isCollapsed: true,
-              contentPadding: EdgeInsets.symmetric(vertical: tokens.space.sm),
             ),
           ),
         ),

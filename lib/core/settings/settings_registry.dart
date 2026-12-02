@@ -155,6 +155,15 @@ abstract final class AppSettings {
     choices: prioritySystems,
   );
 
+  /// Whether photos are scaled down when attached (DECISIONS X7).
+  static final SettingDef<bool> shrinkPhotos = SettingDef.toggle(
+    key: 'tasks.shrinkPhotos',
+    group: SettingGroup.tasks,
+    scope: SettingScope.device,
+    defaultValue: true,
+    arbKey: 'settingTasksShrinkPhotos',
+  );
+
   /// Every setting, in display order within its group.
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
@@ -171,6 +180,7 @@ abstract final class AppSettings {
     swipeLeft,
     defaultDuration,
     prioritySystem,
+    shrinkPhotos,
   ]);
 
   /// The setting stored under [key], or `null` for unknown keys (e.g. left

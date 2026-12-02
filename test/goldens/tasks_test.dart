@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/theme/theme.dart';
+import 'package:task_flow/features/tasks/domain/attachment.dart';
 
 import '../features/projects/projects_support.dart';
 import '../support/golden.dart';
@@ -107,6 +110,42 @@ void main() {
           dark: dark,
           location: task,
           scale: 1.5,
+        );
+      });
+    }
+  });
+  group('task page with attachments', () {
+    for (final dark in [false, true]) {
+      testWidgets('sade ${dark ? 'dark' : 'light'}', (tester) async {
+        enableBlurredShadows();
+        await pumpScreens(
+          tester,
+          theme: 'sade',
+          specs: [
+            ScreenSpec(dark: dark, location: (d) => '/task/${d.tasks[2].id}'),
+          ],
+          columns: 1,
+          cellSize: const Size(400, 800),
+          withAttachments: (attachments, data) async {
+            final dir = Directory.systemTemp.createTempSync('task_flow_src_');
+            for (final name in ['plan.pdf', 'kaynakca.docx', 'olcumler.xlsx']) {
+              final file = File('${dir.path}/$name')..writeAsBytesSync([1, 2]);
+              await attachments.add(
+                ownerType: AttachmentOwnerType.task,
+                ownerId: data.tasks[2].id,
+                sourcePath: file.path,
+                fileName: name,
+              );
+            }
+            dir.deleteSync(recursive: true);
+          },
+        );
+        expect(tester.takeException(), isNull);
+        await expectLater(
+          find.byKey(screensKey),
+          matchesGoldenFile(
+            'tasks/task_attachments_${dark ? 'dark' : 'light'}.png',
+          ),
         );
       });
     }

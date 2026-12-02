@@ -97,6 +97,9 @@ class SettingLabels {
     'settingAppearanceHapticsTitle': (l) => l.settingAppearanceHapticsTitle,
     'settingAppearanceHapticsDescription': (l) =>
         l.settingAppearanceHapticsDescription,
+    'settingTasksShrinkPhotosTitle': (l) => l.settingTasksShrinkPhotosTitle,
+    'settingTasksShrinkPhotosDescription': (l) =>
+        l.settingTasksShrinkPhotosDescription,
     'settingTasksPrioritySystemTitle': (l) => l.settingTasksPrioritySystemTitle,
     'settingTasksPrioritySystemDescription': (l) =>
         l.settingTasksPrioritySystemDescription,

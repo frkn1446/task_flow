@@ -13,6 +13,7 @@ class Tappable extends StatelessWidget {
     this.semanticLabel,
     this.selected,
     this.minSize,
+    this.stretch = false,
     super.key,
   });
 
@@ -26,6 +27,10 @@ class Tappable extends StatelessWidget {
 
   /// Hit area; defaults to the theme's `minTouch` (44 dp).
   final double? minSize;
+
+  /// The child fills the hit area instead of being centred in it (a button
+  /// that must match the height of its neighbour).
+  final bool stretch;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +47,9 @@ class Tappable extends StatelessWidget {
         onLongPress: onLongPress,
         child: ConstrainedBox(
           constraints: BoxConstraints(minWidth: min, minHeight: min),
-          child: Center(widthFactor: 1, heightFactor: 1, child: child),
+          child: stretch
+              ? child
+              : Center(widthFactor: 1, heightFactor: 1, child: child),
         ),
       ),
     );

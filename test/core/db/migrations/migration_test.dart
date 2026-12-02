@@ -143,4 +143,39 @@ void main() {
     expect((await db.select(db.checklistItems).get()).single.done, isFalse);
     expect(await db.select(db.taskTags).get(), hasLength(1));
   });
+  test('3 → 4 adds attachments and keeps tasks', () async {
+    final schema = await verifier.schemaAt(3);
+    schema.rawDatabase.execute(
+      'INSERT INTO tasks (id, created_at, updated_at, device_id, title, '
+      "sort_key) VALUES ('t1', 1, 1, 'abc', 'Kaynak tara', 'a0')",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 4);
+
+    expect((await db.select(db.tasks).get()).single.title, 'Kaynak tara');
+    expect(await db.select(db.attachments).get(), isEmpty);
+    await db
+        .into(db.attachments)
+        .insert(
+          AttachmentsCompanion.insert(
+            id: 'a1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            ownerType: 'task',
+            ownerId: 't1',
+            kind: 'file',
+            fileName: 'plan.pdf',
+            mime: 'application/pdf',
+            sizeBytes: 12,
+            sha256: 'x',
+            relPath: 'attachments/a1.pdf',
+            sortKey: 'a0',
+          ),
+        );
+    final row = (await db.select(db.attachments).get()).single;
+    expect(row.deletedAt, isNull);
+    expect(row.visibleOn, 15);
+  });
 }

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:task_flow/app/app.dart';
@@ -18,8 +19,10 @@ import 'package:task_flow/core/theme/fonts.dart';
 /// Starts everything the app needs before the first frame and returns the
 /// root widget: log file and error capture, locale data, font licences,
 /// database, device identity and the stored settings (so the chosen theme is
-/// applied from the first frame). `main` and the Patrol tests share it.
-Future<Widget> bootstrapApp() async {
+/// applied from the first frame). `main` and the Patrol tests share it;
+/// a test may pass [overrides] to replace a platform service (the file
+/// picker, whose system screens a test cannot drive reliably).
+Future<Widget> bootstrapApp({List<Override> overrides = const []}) async {
   const clock = SystemClock();
 
   final support = await getApplicationSupportDirectory();
@@ -51,6 +54,7 @@ Future<Widget> bootstrapApp() async {
       appLoggerProvider.overrideWithValue(logger),
       appDatabaseProvider.overrideWithValue(db),
       initialSettingsProvider.overrideWithValue(initialSettings),
+      ...overrides,
     ],
     child: const TaskFlowApp(),
   );
