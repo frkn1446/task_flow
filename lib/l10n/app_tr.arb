@@ -3868,5 +3868,101 @@
   "lockedMinutesPrompt": "Kısmi günde kullanılabilir süre",
   "@lockedMinutesPrompt": {
     "description": "Locked days text."
+  },
+  "paceToday": "Bugün: {quota} {unit} ({done}/{quota})",
+  "@paceToday": {
+    "description": "Pace text.",
+    "placeholders": {
+      "quota": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "paceTodayMet": "Bugünlük tamam: {done} {unit}",
+  "@paceTodayMet": {
+    "description": "Pace text.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "paceLeft": "{left} {unit} kaldı · {days} gün",
+  "@paceLeft": {
+    "description": "Pace text.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "paceEstimate": "≈ {time}",
+  "@paceEstimate": {
+    "description": "Pace text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "paceStatusAhead": "Önde",
+  "@paceStatusAhead": {
+    "description": "Pace text."
+  },
+  "paceStatusOnTrack": "Yolunda",
+  "@paceStatusOnTrack": {
+    "description": "Pace text."
+  },
+  "paceStatusBehind": "Geride",
+  "@paceStatusBehind": {
+    "description": "Pace text."
+  },
+  "paceStatusOverdue": "Gecikmiş",
+  "@paceStatusOverdue": {
+    "description": "Pace text."
+  },
+  "paceStatusDone": "Tamam",
+  "@paceStatusDone": {
+    "description": "Pace text."
+  },
+  "paceAddProgress": "İlerleme ekle",
+  "@paceAddProgress": {
+    "description": "Pace text."
+  },
+  "paceProgressTitle": "Kaç {unit} yaptın?",
+  "@paceProgressTitle": {
+    "description": "Pace text.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "paceProgressCustom": "Başka bir sayı",
+  "@paceProgressCustom": {
+    "description": "Pace text."
+  },
+  "paceProgressSave": "Ekle",
+  "@paceProgressSave": {
+    "description": "Pace text."
+  },
+  "paceProgressInvalid": "Geçerli bir sayı yaz",
+  "@paceProgressInvalid": {
+    "description": "Pace text."
   }
 }

@@ -12,6 +12,7 @@ import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/inbox/presentation/inbox_view.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
+import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_stats.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_edit_list.dart';
@@ -224,6 +225,7 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
                     l10n.lockedDeadlineWarning,
                 ],
               ),
+            if (value != null) PaceLine(project: value, withActions: true),
             if (value != null && !_editing)
               ProjectRoutinesStrip(projectId: value.id),
             Expanded(child: body),

@@ -2780,4 +2780,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockedMinutesPrompt => 'Available time on a reduced day';
+
+  @override
+  String paceToday(String quota, String unit, String done) {
+    return 'Today: $quota $unit ($done/$quota)';
+  }
+
+  @override
+  String paceTodayMet(String done, String unit) {
+    return 'Done for today: $done $unit';
+  }
+
+  @override
+  String paceLeft(String left, String unit, String days) {
+    return '$left $unit left · $days days';
+  }
+
+  @override
+  String paceEstimate(String time) {
+    return '≈ $time';
+  }
+
+  @override
+  String get paceStatusAhead => 'Ahead';
+
+  @override
+  String get paceStatusOnTrack => 'On track';
+
+  @override
+  String get paceStatusBehind => 'Behind';
+
+  @override
+  String get paceStatusOverdue => 'Overdue';
+
+  @override
+  String get paceStatusDone => 'Done';
+
+  @override
+  String get paceAddProgress => 'Add progress';
+
+  @override
+  String paceProgressTitle(String unit) {
+    return 'How many $unit?';
+  }
+
+  @override
+  String get paceProgressCustom => 'Another number';
+
+  @override
+  String get paceProgressSave => 'Add';
+
+  @override
+  String get paceProgressInvalid => 'Enter a valid number';
 }

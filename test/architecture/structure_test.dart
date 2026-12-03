@@ -38,6 +38,7 @@ void main() {
     'logbook',
     'backup',
     'locked_days',
+    'pace',
     'import',
     'planning',
     'weekly_review',

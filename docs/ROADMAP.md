@@ -236,12 +236,12 @@ Ref: K X4, E §2, §6, M §5
 
 ### 2.3 Tempo hedefleri
 Ref: E §6, K X3
-- [ ] 2.3.1 Tempo motoru (E §6) + %100 test
-- [ ] 2.3.2 `progress_logs`; proje ve görevde hedef girişi (birim: hazır liste — sayfa, soru, bölüm, video, ünite, km, adet — + serbest)
-- [ ] 2.3.3 İlerleme girişi: zamanlayıcı bitince "Kaç [birim]?" + elle giriş
-- [ ] 2.3.4 Bugün'de proje başlığı altında "Bugün: 3 sayfa (1/3)"; durum rozetleri (önde/yolunda/geride/gecikmiş)
-- [ ] 2.3.5 Birim başına süre öğrenme → bütçe ve öneri motoruna süre tahmini
-- [ ] 2.3.6 Testler
+- [x] 2.3.1 Tempo motoru (E §6) + %100 test
+- [x] 2.3.2 `progress_logs`; proje ve görevde hedef girişi (birim: hazır liste — sayfa, soru, bölüm, video, ünite, km, adet — + serbest)
+- [x] 2.3.3 İlerleme girişi: zamanlayıcı bitince "Kaç [birim]?" + elle giriş
+- [x] 2.3.4 Bugün'de proje başlığı altında "Bugün: 3 sayfa (1/3)"; durum rozetleri (önde/yolunda/geride/gecikmiş)
+- [x] 2.3.5 Birim başına süre öğrenme → bütçe ve öneri motoruna süre tahmini
+- [x] 2.3.6 Testler
 **Kabul:** "30 sayfa, 10 gün" → günde 3 sayfa; 2 gün kilitlenince günde 4; ilerleme girince kota güncelleniyor.
 
 ### 2.4 Takvim sekmesi

@@ -5,6 +5,7 @@ import 'package:task_flow/core/db/tables/attachments.dart';
 import 'package:task_flow/core/db/tables/checklist_items.dart';
 import 'package:task_flow/core/db/tables/day_plans.dart';
 import 'package:task_flow/core/db/tables/locked_days.dart';
+import 'package:task_flow/core/db/tables/progress_logs.dart';
 import 'package:task_flow/core/db/tables/projects.dart';
 import 'package:task_flow/core/db/tables/routine_logs.dart';
 import 'package:task_flow/core/db/tables/routine_pauses.dart';
@@ -23,7 +24,7 @@ part 'app_database.g.dart';
 
 /// The schema version of this build; must equal [AppDatabase.schemaVersion]
 /// (drift_dev reads that getter literally, a test keeps the two together).
-const int currentSchemaVersion = 9;
+const int currentSchemaVersion = 10;
 
 /// The single local database (DATA_MODEL). Every schema change bumps
 /// [schemaVersion], adds a migration step and a migration test
@@ -48,13 +49,14 @@ const int currentSchemaVersion = 9;
     DayPlans,
     TimerSessions,
     LockedDays,
+    ProgressLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -104,6 +106,10 @@ class AppDatabase extends _$AppDatabase {
       from8To9: (m, schema) async {
         await m.createTable(schema.lockedDays);
         await m.createIndex(schema.lockedDaysRange);
+      },
+      from9To10: (m, schema) async {
+        await m.createTable(schema.progressLogs);
+        await m.createIndex(schema.progressLogsOwner);
       },
     ),
     beforeOpen: (details) async {

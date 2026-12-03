@@ -365,4 +365,27 @@ void main() {
     expect(row.availableMin, isNull);
     expect(row.note, isNull);
   });
+
+  test('9 → 10 adds progress logs and keeps locked days', () async {
+    final schema = await verifier.schemaAt(9);
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 10);
+    expect(await db.select(db.progressLogs).get(), isEmpty);
+    await db
+        .into(db.progressLogs)
+        .insert(
+          ProgressLogsCompanion.insert(
+            id: 'p1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            ownerType: 'project',
+            ownerId: 'x',
+            date: '2026-12-03',
+            amount: 3,
+          ),
+        );
+    expect((await db.select(db.progressLogs).get()).single.sessionId, isNull);
+  });
 }

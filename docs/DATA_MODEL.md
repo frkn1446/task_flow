@@ -171,6 +171,7 @@ Ek satırı SyncColumns taşır; `deleted_at` yalnız kullanıcı eki **kendisi*
 Sürüm 8'de (1.8.2) gelir; satır `SyncColumns` taşır, silme yumuşaktır (elle eklenen oturum çöpe gider). Düz sütunlar, yabancı anahtar yok. `(state)` indeksi tek açık oturum sorgusu içindir; `(target_type, target_id)` ve `(date)` indeksleri geçmiş/toplam süre içindir. Tek çalışan oturum kuralı depoda zorlanır: yeni oturum başlarken (ya da duraklatılmış biri sürdürülürken) çalışan oturum duraklatılır (H2); iki satır `running` olamaz, duraklatılmış oturumlar açık kalır ve sürdürülebilir (C21).
 
 ### `progress_logs` (tempo ilerlemesi)
+Sürüm 10'da (2.3.2) gelir; satır `SyncColumns` taşır, silme yumuşaktır.
 `owner_type` (`project` \| `task`) · `owner_id` · `date` · `amount` REAL · `session_id` TEXT? · `note`
 
 ### `locked_days`

@@ -1,0 +1,309 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'pace_providers.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(progressLogRepository)
+final progressLogRepositoryProvider = ProgressLogRepositoryProvider._();
+
+final class ProgressLogRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ProgressLogRepository,
+          ProgressLogRepository,
+          ProgressLogRepository
+        >
+    with $Provider<ProgressLogRepository> {
+  ProgressLogRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'progressLogRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$progressLogRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ProgressLogRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ProgressLogRepository create(Ref ref) {
+    return progressLogRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ProgressLogRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ProgressLogRepository>(value),
+    );
+  }
+}
+
+String _$progressLogRepositoryHash() =>
+    r'aa88880cac7d743957175e6f8d626f691ab6d80c';
+
+/// The logs of one project, live.
+
+@ProviderFor(projectProgress)
+final projectProgressProvider = ProjectProgressFamily._();
+
+/// The logs of one project, live.
+
+final class ProjectProgressProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<ProgressLog>>,
+          List<ProgressLog>,
+          Stream<List<ProgressLog>>
+        >
+    with
+        $FutureModifier<List<ProgressLog>>,
+        $StreamProvider<List<ProgressLog>> {
+  /// The logs of one project, live.
+  ProjectProgressProvider._({
+    required ProjectProgressFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'projectProgressProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$projectProgressHash();
+
+  @override
+  String toString() {
+    return r'projectProgressProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<ProgressLog>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<ProgressLog>> create(Ref ref) {
+    final argument = this.argument as String;
+    return projectProgress(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ProjectProgressProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$projectProgressHash() => r'59d1682324c3f519c2ab2d12b535cb1be01c15d9';
+
+/// The logs of one project, live.
+
+final class ProjectProgressFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<ProgressLog>>, String> {
+  ProjectProgressFamily._()
+    : super(
+        retry: null,
+        name: r'projectProgressProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The logs of one project, live.
+
+  ProjectProgressProvider call(String projectId) =>
+      ProjectProgressProvider._(argument: projectId, from: this);
+
+  @override
+  String toString() => r'projectProgressProvider';
+}
+
+/// Minutes per unit learned from the sessions progress was entered for.
+
+@ProviderFor(projectMinutesPerUnit)
+final projectMinutesPerUnitProvider = ProjectMinutesPerUnitFamily._();
+
+/// Minutes per unit learned from the sessions progress was entered for.
+
+final class ProjectMinutesPerUnitProvider
+    extends $FunctionalProvider<AsyncValue<double?>, double?, FutureOr<double?>>
+    with $FutureModifier<double?>, $FutureProvider<double?> {
+  /// Minutes per unit learned from the sessions progress was entered for.
+  ProjectMinutesPerUnitProvider._({
+    required ProjectMinutesPerUnitFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'projectMinutesPerUnitProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$projectMinutesPerUnitHash();
+
+  @override
+  String toString() {
+    return r'projectMinutesPerUnitProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<double?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<double?> create(Ref ref) {
+    final argument = this.argument as String;
+    return projectMinutesPerUnit(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ProjectMinutesPerUnitProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$projectMinutesPerUnitHash() =>
+    r'6e59b02f42bf392681586c8ec8331d412e6ba51a';
+
+/// Minutes per unit learned from the sessions progress was entered for.
+
+final class ProjectMinutesPerUnitFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<double?>, String> {
+  ProjectMinutesPerUnitFamily._()
+    : super(
+        retry: null,
+        name: r'projectMinutesPerUnitProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Minutes per unit learned from the sessions progress was entered for.
+
+  ProjectMinutesPerUnitProvider call(String projectId) =>
+      ProjectMinutesPerUnitProvider._(argument: projectId, from: this);
+
+  @override
+  String toString() => r'projectMinutesPerUnitProvider';
+}
+
+/// The pace of a project with a target and a deadline, else `null`.
+
+@ProviderFor(projectPace)
+final projectPaceProvider = ProjectPaceFamily._();
+
+/// The pace of a project with a target and a deadline, else `null`.
+
+final class ProjectPaceProvider
+    extends $FunctionalProvider<PaceResult?, PaceResult?, PaceResult?>
+    with $Provider<PaceResult?> {
+  /// The pace of a project with a target and a deadline, else `null`.
+  ProjectPaceProvider._({
+    required ProjectPaceFamily super.from,
+    required Project super.argument,
+  }) : super(
+         retry: null,
+         name: r'projectPaceProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$projectPaceHash();
+
+  @override
+  String toString() {
+    return r'projectPaceProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<PaceResult?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  PaceResult? create(Ref ref) {
+    final argument = this.argument as Project;
+    return projectPace(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PaceResult? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PaceResult?>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ProjectPaceProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$projectPaceHash() => r'6743255e003e6f874c0f8326de4da4a696a1ea32';
+
+/// The pace of a project with a target and a deadline, else `null`.
+
+final class ProjectPaceFamily extends $Family
+    with $FunctionalFamilyOverride<PaceResult?, Project> {
+  ProjectPaceFamily._()
+    : super(
+        retry: null,
+        name: r'projectPaceProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The pace of a project with a target and a deadline, else `null`.
+
+  ProjectPaceProvider call(Project project) =>
+      ProjectPaceProvider._(argument: project, from: this);
+
+  @override
+  String toString() => r'projectPaceProvider';
+}

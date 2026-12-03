@@ -7,6 +7,7 @@ import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
+import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
@@ -69,13 +70,13 @@ DayBudget dayBudget(Ref ref, int deviceBit) {
     );
   }
 
-  void task(String id, {required bool open}) {
+  void task(String id, {required bool open, int? paceMin}) {
     final t = data.tasks[id];
     if (t == null) return;
     lines.add(
       BudgetLine(
         title: t.title,
-        minutes: t.estimateMin ?? defaultMin,
+        minutes: t.estimateMin ?? paceMin ?? defaultMin,
         isRoutine: false,
         isOpen: open,
       ),
@@ -91,8 +92,17 @@ DayBudget dayBudget(Ref ref, int deviceBit) {
     routine(i.routineId, open: true);
   }
   for (final b in data.view.projects) {
+    // A project with a learned pace: today's quota time stands in for the
+    // estimate of its first task without one (ENGINES §5/§6, ROADMAP 2.3.5).
+    final project = data.projects[b.projectId];
+    final pace = project == null
+        ? null
+        : ref.watch(projectPaceProvider(project));
+    var paceMin = pace != null && !pace.quotaMet ? pace.todayEstimateMin : null;
     for (final id in b.taskIds) {
-      task(id, open: true);
+      final hasOwn = data.tasks[id]?.estimateMin != null;
+      task(id, open: true, paceMin: hasOwn ? null : paceMin);
+      if (!hasOwn) paceMin = null;
     }
   }
   for (final id in data.view.inbox) {

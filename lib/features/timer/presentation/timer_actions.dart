@@ -2,12 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/logging/logging_providers.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/pace/presentation/pace_providers.dart';
+import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
+import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
@@ -130,7 +134,25 @@ class TimerActions {
     if (!context.mounted) return;
     final tasks = _ref.read(taskRepositoryProvider);
     final task = await tasks.get(record.targetId!);
-    if (task == null || !task.isOpen || !context.mounted) return;
+    if (task == null || !context.mounted) return;
+    // "Kaç [birim]?": progress of a project with a pace target (ROADMAP 2.3.3).
+    final projectId = task.projectId;
+    if (projectId != null) {
+      final project = await _ref.read(projectRepositoryProvider).get(projectId);
+      if (project != null &&
+          project.targetTotal != null &&
+          project.targetUnit != null &&
+          context.mounted) {
+        await showProgressSheet(
+          context,
+          _ref.read(progressLogRepositoryProvider),
+          _ref.read(todayProvider),
+          project,
+          sessionId: record.id,
+        );
+      }
+    }
+    if (!task.isOpen || !context.mounted) return;
     final l10n = AppLocalizations.of(context);
     final complete = await showAppBottomSheet<bool>(
       context,

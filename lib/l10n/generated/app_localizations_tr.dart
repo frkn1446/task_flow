@@ -2773,4 +2773,56 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lockedMinutesPrompt => 'Kısmi günde kullanılabilir süre';
+
+  @override
+  String paceToday(String quota, String unit, String done) {
+    return 'Bugün: $quota $unit ($done/$quota)';
+  }
+
+  @override
+  String paceTodayMet(String done, String unit) {
+    return 'Bugünlük tamam: $done $unit';
+  }
+
+  @override
+  String paceLeft(String left, String unit, String days) {
+    return '$left $unit kaldı · $days gün';
+  }
+
+  @override
+  String paceEstimate(String time) {
+    return '≈ $time';
+  }
+
+  @override
+  String get paceStatusAhead => 'Önde';
+
+  @override
+  String get paceStatusOnTrack => 'Yolunda';
+
+  @override
+  String get paceStatusBehind => 'Geride';
+
+  @override
+  String get paceStatusOverdue => 'Gecikmiş';
+
+  @override
+  String get paceStatusDone => 'Tamam';
+
+  @override
+  String get paceAddProgress => 'İlerleme ekle';
+
+  @override
+  String paceProgressTitle(String unit) {
+    return 'Kaç $unit yaptın?';
+  }
+
+  @override
+  String get paceProgressCustom => 'Başka bir sayı';
+
+  @override
+  String get paceProgressSave => 'Ekle';
+
+  @override
+  String get paceProgressInvalid => 'Geçerli bir sayı yaz';
 }

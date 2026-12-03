@@ -1073,5 +1073,74 @@
   "lockedSave": "Lock",
   "lockedTooOld": "A lock can reach back 7 days at most",
   "lockedDeadlineWarning": "The deadline falls on a locked day",
-  "lockedMinutesPrompt": "Available time on a reduced day"
+  "lockedMinutesPrompt": "Available time on a reduced day",
+  "paceToday": "Today: {quota} {unit} ({done}/{quota})",
+  "@paceToday": {
+    "description": "Pace text.",
+    "placeholders": {
+      "quota": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "paceTodayMet": "Done for today: {done} {unit}",
+  "@paceTodayMet": {
+    "description": "Pace text.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "paceLeft": "{left} {unit} left · {days} days",
+  "@paceLeft": {
+    "description": "Pace text.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "paceEstimate": "≈ {time}",
+  "@paceEstimate": {
+    "description": "Pace text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "paceStatusAhead": "Ahead",
+  "paceStatusOnTrack": "On track",
+  "paceStatusBehind": "Behind",
+  "paceStatusOverdue": "Overdue",
+  "paceStatusDone": "Done",
+  "paceAddProgress": "Add progress",
+  "paceProgressTitle": "How many {unit}?",
+  "@paceProgressTitle": {
+    "description": "Pace text.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "paceProgressCustom": "Another number",
+  "paceProgressSave": "Add",
+  "paceProgressInvalid": "Enter a valid number"
 }

@@ -5011,6 +5011,90 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kısmi günde kullanılabilir süre'**
   String get lockedMinutesPrompt;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün: {quota} {unit} ({done}/{quota})'**
+  String paceToday(String quota, String unit, String done);
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünlük tamam: {done} {unit}'**
+  String paceTodayMet(String done, String unit);
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{left} {unit} kaldı · {days} gün'**
+  String paceLeft(String left, String unit, String days);
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'≈ {time}'**
+  String paceEstimate(String time);
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önde'**
+  String get paceStatusAhead;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolunda'**
+  String get paceStatusOnTrack;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geride'**
+  String get paceStatusBehind;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikmiş'**
+  String get paceStatusOverdue;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get paceStatusDone;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlerleme ekle'**
+  String get paceAddProgress;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç {unit} yaptın?'**
+  String paceProgressTitle(String unit);
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir sayı'**
+  String get paceProgressCustom;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get paceProgressSave;
+
+  /// Pace text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir sayı yaz'**
+  String get paceProgressInvalid;
 }
 
 class _AppLocalizationsDelegate

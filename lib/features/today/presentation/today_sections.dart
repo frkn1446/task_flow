@@ -8,6 +8,7 @@ import 'package:task_flow/core/format/duration_format.dart';
 import 'package:task_flow/core/format/minutes.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
 import 'package:task_flow/features/routines/presentation/list/routine_row.dart';
@@ -99,6 +100,7 @@ class _TodayProjectsState extends ConsumerState<TodayProjects> {
                   unawaited(context.push('/projects/${project.id}')),
             ),
             if (!_collapsed.contains(project.id)) ...[
+              PaceLine(project: project),
               for (final id in block.taskIds)
                 if (data.tasks[id] case final Task task)
                   TodayTaskItem(

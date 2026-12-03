@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 2.2 — Kilitli günler **TAMAM** (check.ps1 yeşil)
-- **Sıradaki adım:** 2.3.1 (Tempo motoru)
-- **Genel ilerleme:** %55,6 (140/252 adım)
+- **Alt faz:** 2.3 — Tempo hedefleri **TAMAM** (check.ps1 yeşil)
+- **Sıradaki adım:** 2.4.1 (Takvim ay görünümü)
+- **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
 ### 1.7 Patrol teşhisi (2026-12-03)
@@ -67,6 +67,13 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-03 — 2.3 Tempo hedefleri — TAMAM
+=== RAPOR: 2.3 === Durum: TAMAM · %57,9 (146/252)
+Yapılanlar: tempo motoru (%100; kota, kilitli gün, durum, süre öğrenme) · şema v10 `progress_logs` + depo · proje sayfasında İlerleme ekle, zamanlayıcı bitince «Kaç [birim]?» · Bugün'de «Bugün: 3 sayfa (0/3)» + durum · öğrenilmiş süre bütçeye giriyor.
+Testler: check.ps1 yeşil; patrol yok. Açık: görev düzeyinde hedef yapılmadı (DECISIONS C23).
+Sıradaki: 2.4 Takvim sekmesi
+=== RAPOR SONU ===
 
 ### 2026-12-03 — 2.2 Kilitli günler — TAMAM
 === RAPOR: 2.2 === Durum: TAMAM · %55,6 (140/252)
