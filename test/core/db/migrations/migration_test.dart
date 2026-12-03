@@ -301,4 +301,38 @@ void main() {
       throwsA(isA<Exception>()),
     );
   });
+
+  test('7 → 8 adds timer sessions and keeps day plans', () async {
+    final schema = await verifier.schemaAt(7);
+    schema.rawDatabase.execute(
+      'INSERT INTO day_plans (id, created_at, updated_at, device_id, date) '
+      "VALUES ('d1', 1, 1, 'abc', '2026-12-02')",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 8);
+
+    expect((await db.select(db.dayPlans).get()).single.id, 'd1');
+    expect(await db.select(db.timerSessions).get(), isEmpty);
+    await db
+        .into(db.timerSessions)
+        .insert(
+          TimerSessionsCompanion.insert(
+            id: 't1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            targetType: 'task',
+            state: 'running',
+            startedAt: 5,
+            plannedMs: 60000,
+            date: '2026-12-02',
+          ),
+        );
+    final row = (await db.select(db.timerSessions).get()).single;
+    expect(row.pausedTotalMs, 0);
+    expect(row.mode, 'normal');
+    expect(row.manual, isFalse);
+    expect(row.targetId, isNull);
+  });
 }

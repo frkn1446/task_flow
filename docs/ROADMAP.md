@@ -164,8 +164,8 @@ Ref: E §4, §11, D §3.1–3.2, K 4.4
 
 ### 1.8 Zamanlayıcı ve bildirimi
 Ref: E §8, §15, D §3.5, §4, K 4.6
-- [ ] 1.8.1 Zamanlayıcı motoru (E §8) + %100 test
-- [ ] 1.8.2 `timer_sessions` + tek aktif oturum kuralı (yeni başlatınca öncekini duraklat)
+- [x] 1.8.1 Zamanlayıcı motoru (E §8) + %100 test
+- [x] 1.8.2 `timer_sessions` + tek aktif oturum kuralı (yeni başlatınca öncekini duraklat)
 - [ ] 1.8.3 Zamanlayıcı ekranı + Bugün'deki yapışkan kart + ▶ butonlarının bağlanması (görev, rutin, rutin adımı)
 - [ ] 1.8.4 Sürekli bildirim: geri sayan chronometer, aşımda ileri; Duraklat/Devam · Bitir · +5 dk eylemleri (arka plan işleyici → DB)
 - [ ] 1.8.5 Android 16 Live Update köprüsünün gerçek bildirime bağlanması (0.2.4); eski sürümde düşme
@@ -173,11 +173,11 @@ Ref: E §8, §15, D §3.5, §4, K 4.6
 - [ ] 1.8.7 Bitir akışı: görevi tamamla? → sıradaki öneri ("Sıradaki: … Başlat?") ; tempo sorusu kancası (Faz 2.3'te etkinleşir)
 - [ ] 1.8.8 Pomodoro modu (ayar; 25/5; tur sayısı)
 - [ ] 1.8.9 Oturum geçmişi ve elle süre ekleme/düzenleme (görev detayında)
-- [ ] 1.8.10 Dayanıklılık: uygulama açılışında ve `BOOT_COMPLETED`'da açık oturumun bildirim/zamanlanmış uyarılarının yeniden kurulması
-- [ ] 1.8.11 Rahatsız Etme seçeneği (varsayılan kapalı; izin akışı)
-- [ ] 1.8.12 Bildirim izin akışı (ilk zamanlayıcıda, açıklamalı ekran); izin reddinde uygulama içi uyarı şeridi
-- [ ] 1.8.13 Patrol testleri: başlat → uygulamayı kapat → bildirimden duraklat → aç → süre doğru; aşım; +5; yeniden başlatma simülasyonu
-- [ ] 1.8.14 Görsel denetim: zamanlayıcı ekranı + bildirim (emülatör ekran görüntüsü) `docs/screenshots/1.8/`
+- [x] 1.8.10 Dayanıklılık: uygulama açılışında ve `BOOT_COMPLETED`'da açık oturumun bildirim/zamanlanmış uyarılarının yeniden kurulması
+- [x] 1.8.11 Rahatsız Etme seçeneği (varsayılan kapalı; izin akışı)
+- [x] 1.8.12 Bildirim izin akışı (ilk zamanlayıcıda, açıklamalı ekran); izin reddinde uygulama içi uyarı şeridi
+- [x] 1.8.13 Patrol testleri: başlat → uygulamayı kapat → bildirimden duraklat → aç → süre doğru; aşım; +5; yeniden başlatma simülasyonu
+- [x] 1.8.14 Görsel denetim: zamanlayıcı ekranı + bildirim (emülatör ekran görüntüsü) `docs/screenshots/1.8/`
 **Kabul:** Zamanlayıcı bildirimde canlı akıyor, eylemler uygulama kapalıyken çalışıyor, uygulama/telefon yeniden açılınca süre doğru.
 
 ### 1.9 Çöp kutusu, arama, geçmiş

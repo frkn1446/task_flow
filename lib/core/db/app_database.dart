@@ -13,6 +13,7 @@ import 'package:task_flow/core/db/tables/settings.dart';
 import 'package:task_flow/core/db/tables/tags.dart';
 import 'package:task_flow/core/db/tables/tasks.dart';
 import 'package:task_flow/core/db/tables/templates.dart';
+import 'package:task_flow/core/db/tables/timer_sessions.dart';
 import 'package:task_flow/core/db/tables/ui_state.dart';
 import 'package:task_flow/core/db/tables/workout_set_logs.dart';
 import 'package:task_flow/core/settings/setting_scope.dart';
@@ -40,13 +41,14 @@ part 'app_database.g.dart';
     Templates,
     WorkoutSetLogs,
     DayPlans,
+    TimerSessions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -86,6 +88,12 @@ class AppDatabase extends _$AppDatabase {
       from6To7: (m, schema) async {
         await m.createTable(schema.dayPlans);
         await m.createIndex(schema.dayPlansDate);
+      },
+      from7To8: (m, schema) async {
+        await m.createTable(schema.timerSessions);
+        await m.createIndex(schema.timerSessionsState);
+        await m.createIndex(schema.timerSessionsDate);
+        await m.createIndex(schema.timerSessionsTarget);
       },
     ),
     beforeOpen: (details) async {

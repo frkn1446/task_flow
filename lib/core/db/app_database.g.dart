@@ -11819,6 +11819,1082 @@ class DayPlansCompanion extends UpdateCompanion<DayPlanRow> {
   }
 }
 
+class $TimerSessionsTable extends TimerSessions
+    with TableInfo<$TimerSessionsTable, TimerSessionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TimerSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localOnlyMeta = const VerificationMeta(
+    'localOnly',
+  );
+  @override
+  late final GeneratedColumn<bool> localOnly = GeneratedColumn<bool>(
+    'local_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("local_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _visibleOnMeta = const VerificationMeta(
+    'visibleOn',
+  );
+  @override
+  late final GeneratedColumn<int> visibleOn = GeneratedColumn<int>(
+    'visible_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(15),
+  );
+  static const VerificationMeta _targetTypeMeta = const VerificationMeta(
+    'targetType',
+  );
+  @override
+  late final GeneratedColumn<String> targetType = GeneratedColumn<String>(
+    'target_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetIdMeta = const VerificationMeta(
+    'targetId',
+  );
+  @override
+  late final GeneratedColumn<String> targetId = GeneratedColumn<String>(
+    'target_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pauseStartedAtMeta = const VerificationMeta(
+    'pauseStartedAt',
+  );
+  @override
+  late final GeneratedColumn<int> pauseStartedAt = GeneratedColumn<int>(
+    'pause_started_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pausedTotalMsMeta = const VerificationMeta(
+    'pausedTotalMs',
+  );
+  @override
+  late final GeneratedColumn<int> pausedTotalMs = GeneratedColumn<int>(
+    'paused_total_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _plannedMsMeta = const VerificationMeta(
+    'plannedMs',
+  );
+  @override
+  late final GeneratedColumn<int> plannedMs = GeneratedColumn<int>(
+    'planned_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endedAtMeta = const VerificationMeta(
+    'endedAt',
+  );
+  @override
+  late final GeneratedColumn<int> endedAt = GeneratedColumn<int>(
+    'ended_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _modeMeta = const VerificationMeta('mode');
+  @override
+  late final GeneratedColumn<String> mode = GeneratedColumn<String>(
+    'mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('normal'),
+  );
+  static const VerificationMeta _pomodoroRoundMeta = const VerificationMeta(
+    'pomodoroRound',
+  );
+  @override
+  late final GeneratedColumn<int> pomodoroRound = GeneratedColumn<int>(
+    'pomodoro_round',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _manualMeta = const VerificationMeta('manual');
+  @override
+  late final GeneratedColumn<bool> manual = GeneratedColumn<bool>(
+    'manual',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("manual" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    targetType,
+    targetId,
+    state,
+    startedAt,
+    pauseStartedAt,
+    pausedTotalMs,
+    plannedMs,
+    endedAt,
+    mode,
+    pomodoroRound,
+    manual,
+    date,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'timer_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TimerSessionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('local_only')) {
+      context.handle(
+        _localOnlyMeta,
+        localOnly.isAcceptableOrUnknown(data['local_only']!, _localOnlyMeta),
+      );
+    }
+    if (data.containsKey('visible_on')) {
+      context.handle(
+        _visibleOnMeta,
+        visibleOn.isAcceptableOrUnknown(data['visible_on']!, _visibleOnMeta),
+      );
+    }
+    if (data.containsKey('target_type')) {
+      context.handle(
+        _targetTypeMeta,
+        targetType.isAcceptableOrUnknown(data['target_type']!, _targetTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetTypeMeta);
+    }
+    if (data.containsKey('target_id')) {
+      context.handle(
+        _targetIdMeta,
+        targetId.isAcceptableOrUnknown(data['target_id']!, _targetIdMeta),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('pause_started_at')) {
+      context.handle(
+        _pauseStartedAtMeta,
+        pauseStartedAt.isAcceptableOrUnknown(
+          data['pause_started_at']!,
+          _pauseStartedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('paused_total_ms')) {
+      context.handle(
+        _pausedTotalMsMeta,
+        pausedTotalMs.isAcceptableOrUnknown(
+          data['paused_total_ms']!,
+          _pausedTotalMsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('planned_ms')) {
+      context.handle(
+        _plannedMsMeta,
+        plannedMs.isAcceptableOrUnknown(data['planned_ms']!, _plannedMsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_plannedMsMeta);
+    }
+    if (data.containsKey('ended_at')) {
+      context.handle(
+        _endedAtMeta,
+        endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta),
+      );
+    }
+    if (data.containsKey('mode')) {
+      context.handle(
+        _modeMeta,
+        mode.isAcceptableOrUnknown(data['mode']!, _modeMeta),
+      );
+    }
+    if (data.containsKey('pomodoro_round')) {
+      context.handle(
+        _pomodoroRoundMeta,
+        pomodoroRound.isAcceptableOrUnknown(
+          data['pomodoro_round']!,
+          _pomodoroRoundMeta,
+        ),
+      );
+    }
+    if (data.containsKey('manual')) {
+      context.handle(
+        _manualMeta,
+        manual.isAcceptableOrUnknown(data['manual']!, _manualMeta),
+      );
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TimerSessionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TimerSessionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      localOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}local_only'],
+      )!,
+      visibleOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visible_on'],
+      )!,
+      targetType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_type'],
+      )!,
+      targetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_id'],
+      ),
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}started_at'],
+      )!,
+      pauseStartedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pause_started_at'],
+      ),
+      pausedTotalMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paused_total_ms'],
+      )!,
+      plannedMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}planned_ms'],
+      )!,
+      endedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ended_at'],
+      ),
+      mode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mode'],
+      )!,
+      pomodoroRound: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pomodoro_round'],
+      ),
+      manual: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}manual'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+    );
+  }
+
+  @override
+  $TimerSessionsTable createAlias(String alias) {
+    return $TimerSessionsTable(attachedDatabase, alias);
+  }
+}
+
+class TimerSessionRow extends DataClass implements Insertable<TimerSessionRow> {
+  final String id;
+  final int createdAt;
+
+  /// Set on every write.
+  final int updatedAt;
+
+  /// Soft delete: non-null means "in the trash".
+  final int? deletedAt;
+
+  /// Device that last changed the record (`app_meta.device_id`).
+  final String deviceId;
+
+  /// 1 = never synced ("only this device").
+  final bool localOnly;
+
+  /// Bit mask: 1 phone · 2 tablet · 4 desktop · 8 web (default all = 15).
+  final int visibleOn;
+
+  /// `task` | `routine` | `routine_step` | `free`.
+  final String targetType;
+  final String? targetId;
+
+  /// `running` | `paused` | `finished` | `cancelled`.
+  final String state;
+  final int startedAt;
+  final int? pauseStartedAt;
+  final int pausedTotalMs;
+
+  /// Count-down goal; grows with "+5 dk".
+  final int plannedMs;
+  final int? endedAt;
+
+  /// `normal` | `pomodoro`.
+  final String mode;
+  final int? pomodoroRound;
+
+  /// Typed or edited by hand.
+  final bool manual;
+
+  /// Logical day `YYYY-MM-DD` of the start.
+  final String date;
+  const TimerSessionRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.deviceId,
+    required this.localOnly,
+    required this.visibleOn,
+    required this.targetType,
+    this.targetId,
+    required this.state,
+    required this.startedAt,
+    this.pauseStartedAt,
+    required this.pausedTotalMs,
+    required this.plannedMs,
+    this.endedAt,
+    required this.mode,
+    this.pomodoroRound,
+    required this.manual,
+    required this.date,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['device_id'] = Variable<String>(deviceId);
+    map['local_only'] = Variable<bool>(localOnly);
+    map['visible_on'] = Variable<int>(visibleOn);
+    map['target_type'] = Variable<String>(targetType);
+    if (!nullToAbsent || targetId != null) {
+      map['target_id'] = Variable<String>(targetId);
+    }
+    map['state'] = Variable<String>(state);
+    map['started_at'] = Variable<int>(startedAt);
+    if (!nullToAbsent || pauseStartedAt != null) {
+      map['pause_started_at'] = Variable<int>(pauseStartedAt);
+    }
+    map['paused_total_ms'] = Variable<int>(pausedTotalMs);
+    map['planned_ms'] = Variable<int>(plannedMs);
+    if (!nullToAbsent || endedAt != null) {
+      map['ended_at'] = Variable<int>(endedAt);
+    }
+    map['mode'] = Variable<String>(mode);
+    if (!nullToAbsent || pomodoroRound != null) {
+      map['pomodoro_round'] = Variable<int>(pomodoroRound);
+    }
+    map['manual'] = Variable<bool>(manual);
+    map['date'] = Variable<String>(date);
+    return map;
+  }
+
+  TimerSessionsCompanion toCompanion(bool nullToAbsent) {
+    return TimerSessionsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      deviceId: Value(deviceId),
+      localOnly: Value(localOnly),
+      visibleOn: Value(visibleOn),
+      targetType: Value(targetType),
+      targetId: targetId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetId),
+      state: Value(state),
+      startedAt: Value(startedAt),
+      pauseStartedAt: pauseStartedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pauseStartedAt),
+      pausedTotalMs: Value(pausedTotalMs),
+      plannedMs: Value(plannedMs),
+      endedAt: endedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endedAt),
+      mode: Value(mode),
+      pomodoroRound: pomodoroRound == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pomodoroRound),
+      manual: Value(manual),
+      date: Value(date),
+    );
+  }
+
+  factory TimerSessionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TimerSessionRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      localOnly: serializer.fromJson<bool>(json['localOnly']),
+      visibleOn: serializer.fromJson<int>(json['visibleOn']),
+      targetType: serializer.fromJson<String>(json['targetType']),
+      targetId: serializer.fromJson<String?>(json['targetId']),
+      state: serializer.fromJson<String>(json['state']),
+      startedAt: serializer.fromJson<int>(json['startedAt']),
+      pauseStartedAt: serializer.fromJson<int?>(json['pauseStartedAt']),
+      pausedTotalMs: serializer.fromJson<int>(json['pausedTotalMs']),
+      plannedMs: serializer.fromJson<int>(json['plannedMs']),
+      endedAt: serializer.fromJson<int?>(json['endedAt']),
+      mode: serializer.fromJson<String>(json['mode']),
+      pomodoroRound: serializer.fromJson<int?>(json['pomodoroRound']),
+      manual: serializer.fromJson<bool>(json['manual']),
+      date: serializer.fromJson<String>(json['date']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'localOnly': serializer.toJson<bool>(localOnly),
+      'visibleOn': serializer.toJson<int>(visibleOn),
+      'targetType': serializer.toJson<String>(targetType),
+      'targetId': serializer.toJson<String?>(targetId),
+      'state': serializer.toJson<String>(state),
+      'startedAt': serializer.toJson<int>(startedAt),
+      'pauseStartedAt': serializer.toJson<int?>(pauseStartedAt),
+      'pausedTotalMs': serializer.toJson<int>(pausedTotalMs),
+      'plannedMs': serializer.toJson<int>(plannedMs),
+      'endedAt': serializer.toJson<int?>(endedAt),
+      'mode': serializer.toJson<String>(mode),
+      'pomodoroRound': serializer.toJson<int?>(pomodoroRound),
+      'manual': serializer.toJson<bool>(manual),
+      'date': serializer.toJson<String>(date),
+    };
+  }
+
+  TimerSessionRow copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? deviceId,
+    bool? localOnly,
+    int? visibleOn,
+    String? targetType,
+    Value<String?> targetId = const Value.absent(),
+    String? state,
+    int? startedAt,
+    Value<int?> pauseStartedAt = const Value.absent(),
+    int? pausedTotalMs,
+    int? plannedMs,
+    Value<int?> endedAt = const Value.absent(),
+    String? mode,
+    Value<int?> pomodoroRound = const Value.absent(),
+    bool? manual,
+    String? date,
+  }) => TimerSessionRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    deviceId: deviceId ?? this.deviceId,
+    localOnly: localOnly ?? this.localOnly,
+    visibleOn: visibleOn ?? this.visibleOn,
+    targetType: targetType ?? this.targetType,
+    targetId: targetId.present ? targetId.value : this.targetId,
+    state: state ?? this.state,
+    startedAt: startedAt ?? this.startedAt,
+    pauseStartedAt: pauseStartedAt.present
+        ? pauseStartedAt.value
+        : this.pauseStartedAt,
+    pausedTotalMs: pausedTotalMs ?? this.pausedTotalMs,
+    plannedMs: plannedMs ?? this.plannedMs,
+    endedAt: endedAt.present ? endedAt.value : this.endedAt,
+    mode: mode ?? this.mode,
+    pomodoroRound: pomodoroRound.present
+        ? pomodoroRound.value
+        : this.pomodoroRound,
+    manual: manual ?? this.manual,
+    date: date ?? this.date,
+  );
+  TimerSessionRow copyWithCompanion(TimerSessionsCompanion data) {
+    return TimerSessionRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      localOnly: data.localOnly.present ? data.localOnly.value : this.localOnly,
+      visibleOn: data.visibleOn.present ? data.visibleOn.value : this.visibleOn,
+      targetType: data.targetType.present
+          ? data.targetType.value
+          : this.targetType,
+      targetId: data.targetId.present ? data.targetId.value : this.targetId,
+      state: data.state.present ? data.state.value : this.state,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      pauseStartedAt: data.pauseStartedAt.present
+          ? data.pauseStartedAt.value
+          : this.pauseStartedAt,
+      pausedTotalMs: data.pausedTotalMs.present
+          ? data.pausedTotalMs.value
+          : this.pausedTotalMs,
+      plannedMs: data.plannedMs.present ? data.plannedMs.value : this.plannedMs,
+      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+      mode: data.mode.present ? data.mode.value : this.mode,
+      pomodoroRound: data.pomodoroRound.present
+          ? data.pomodoroRound.value
+          : this.pomodoroRound,
+      manual: data.manual.present ? data.manual.value : this.manual,
+      date: data.date.present ? data.date.value : this.date,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TimerSessionRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('targetType: $targetType, ')
+          ..write('targetId: $targetId, ')
+          ..write('state: $state, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('pauseStartedAt: $pauseStartedAt, ')
+          ..write('pausedTotalMs: $pausedTotalMs, ')
+          ..write('plannedMs: $plannedMs, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('mode: $mode, ')
+          ..write('pomodoroRound: $pomodoroRound, ')
+          ..write('manual: $manual, ')
+          ..write('date: $date')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    deviceId,
+    localOnly,
+    visibleOn,
+    targetType,
+    targetId,
+    state,
+    startedAt,
+    pauseStartedAt,
+    pausedTotalMs,
+    plannedMs,
+    endedAt,
+    mode,
+    pomodoroRound,
+    manual,
+    date,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TimerSessionRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.deviceId == this.deviceId &&
+          other.localOnly == this.localOnly &&
+          other.visibleOn == this.visibleOn &&
+          other.targetType == this.targetType &&
+          other.targetId == this.targetId &&
+          other.state == this.state &&
+          other.startedAt == this.startedAt &&
+          other.pauseStartedAt == this.pauseStartedAt &&
+          other.pausedTotalMs == this.pausedTotalMs &&
+          other.plannedMs == this.plannedMs &&
+          other.endedAt == this.endedAt &&
+          other.mode == this.mode &&
+          other.pomodoroRound == this.pomodoroRound &&
+          other.manual == this.manual &&
+          other.date == this.date);
+}
+
+class TimerSessionsCompanion extends UpdateCompanion<TimerSessionRow> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> deviceId;
+  final Value<bool> localOnly;
+  final Value<int> visibleOn;
+  final Value<String> targetType;
+  final Value<String?> targetId;
+  final Value<String> state;
+  final Value<int> startedAt;
+  final Value<int?> pauseStartedAt;
+  final Value<int> pausedTotalMs;
+  final Value<int> plannedMs;
+  final Value<int?> endedAt;
+  final Value<String> mode;
+  final Value<int?> pomodoroRound;
+  final Value<bool> manual;
+  final Value<String> date;
+  final Value<int> rowid;
+  const TimerSessionsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    this.targetType = const Value.absent(),
+    this.targetId = const Value.absent(),
+    this.state = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.pauseStartedAt = const Value.absent(),
+    this.pausedTotalMs = const Value.absent(),
+    this.plannedMs = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.mode = const Value.absent(),
+    this.pomodoroRound = const Value.absent(),
+    this.manual = const Value.absent(),
+    this.date = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TimerSessionsCompanion.insert({
+    required String id,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String deviceId,
+    this.localOnly = const Value.absent(),
+    this.visibleOn = const Value.absent(),
+    required String targetType,
+    this.targetId = const Value.absent(),
+    required String state,
+    required int startedAt,
+    this.pauseStartedAt = const Value.absent(),
+    this.pausedTotalMs = const Value.absent(),
+    required int plannedMs,
+    this.endedAt = const Value.absent(),
+    this.mode = const Value.absent(),
+    this.pomodoroRound = const Value.absent(),
+    this.manual = const Value.absent(),
+    required String date,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       deviceId = Value(deviceId),
+       targetType = Value(targetType),
+       state = Value(state),
+       startedAt = Value(startedAt),
+       plannedMs = Value(plannedMs),
+       date = Value(date);
+  static Insertable<TimerSessionRow> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? deviceId,
+    Expression<bool>? localOnly,
+    Expression<int>? visibleOn,
+    Expression<String>? targetType,
+    Expression<String>? targetId,
+    Expression<String>? state,
+    Expression<int>? startedAt,
+    Expression<int>? pauseStartedAt,
+    Expression<int>? pausedTotalMs,
+    Expression<int>? plannedMs,
+    Expression<int>? endedAt,
+    Expression<String>? mode,
+    Expression<int>? pomodoroRound,
+    Expression<bool>? manual,
+    Expression<String>? date,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (deviceId != null) 'device_id': deviceId,
+      if (localOnly != null) 'local_only': localOnly,
+      if (visibleOn != null) 'visible_on': visibleOn,
+      if (targetType != null) 'target_type': targetType,
+      if (targetId != null) 'target_id': targetId,
+      if (state != null) 'state': state,
+      if (startedAt != null) 'started_at': startedAt,
+      if (pauseStartedAt != null) 'pause_started_at': pauseStartedAt,
+      if (pausedTotalMs != null) 'paused_total_ms': pausedTotalMs,
+      if (plannedMs != null) 'planned_ms': plannedMs,
+      if (endedAt != null) 'ended_at': endedAt,
+      if (mode != null) 'mode': mode,
+      if (pomodoroRound != null) 'pomodoro_round': pomodoroRound,
+      if (manual != null) 'manual': manual,
+      if (date != null) 'date': date,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TimerSessionsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? deviceId,
+    Value<bool>? localOnly,
+    Value<int>? visibleOn,
+    Value<String>? targetType,
+    Value<String?>? targetId,
+    Value<String>? state,
+    Value<int>? startedAt,
+    Value<int?>? pauseStartedAt,
+    Value<int>? pausedTotalMs,
+    Value<int>? plannedMs,
+    Value<int?>? endedAt,
+    Value<String>? mode,
+    Value<int?>? pomodoroRound,
+    Value<bool>? manual,
+    Value<String>? date,
+    Value<int>? rowid,
+  }) {
+    return TimerSessionsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      deviceId: deviceId ?? this.deviceId,
+      localOnly: localOnly ?? this.localOnly,
+      visibleOn: visibleOn ?? this.visibleOn,
+      targetType: targetType ?? this.targetType,
+      targetId: targetId ?? this.targetId,
+      state: state ?? this.state,
+      startedAt: startedAt ?? this.startedAt,
+      pauseStartedAt: pauseStartedAt ?? this.pauseStartedAt,
+      pausedTotalMs: pausedTotalMs ?? this.pausedTotalMs,
+      plannedMs: plannedMs ?? this.plannedMs,
+      endedAt: endedAt ?? this.endedAt,
+      mode: mode ?? this.mode,
+      pomodoroRound: pomodoroRound ?? this.pomodoroRound,
+      manual: manual ?? this.manual,
+      date: date ?? this.date,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (localOnly.present) {
+      map['local_only'] = Variable<bool>(localOnly.value);
+    }
+    if (visibleOn.present) {
+      map['visible_on'] = Variable<int>(visibleOn.value);
+    }
+    if (targetType.present) {
+      map['target_type'] = Variable<String>(targetType.value);
+    }
+    if (targetId.present) {
+      map['target_id'] = Variable<String>(targetId.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (pauseStartedAt.present) {
+      map['pause_started_at'] = Variable<int>(pauseStartedAt.value);
+    }
+    if (pausedTotalMs.present) {
+      map['paused_total_ms'] = Variable<int>(pausedTotalMs.value);
+    }
+    if (plannedMs.present) {
+      map['planned_ms'] = Variable<int>(plannedMs.value);
+    }
+    if (endedAt.present) {
+      map['ended_at'] = Variable<int>(endedAt.value);
+    }
+    if (mode.present) {
+      map['mode'] = Variable<String>(mode.value);
+    }
+    if (pomodoroRound.present) {
+      map['pomodoro_round'] = Variable<int>(pomodoroRound.value);
+    }
+    if (manual.present) {
+      map['manual'] = Variable<bool>(manual.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TimerSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('localOnly: $localOnly, ')
+          ..write('visibleOn: $visibleOn, ')
+          ..write('targetType: $targetType, ')
+          ..write('targetId: $targetId, ')
+          ..write('state: $state, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('pauseStartedAt: $pauseStartedAt, ')
+          ..write('pausedTotalMs: $pausedTotalMs, ')
+          ..write('plannedMs: $plannedMs, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('mode: $mode, ')
+          ..write('pomodoroRound: $pomodoroRound, ')
+          ..write('manual: $manual, ')
+          ..write('date: $date, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -11838,6 +12914,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TemplatesTable templates = $TemplatesTable(this);
   late final $WorkoutSetLogsTable workoutSetLogs = $WorkoutSetLogsTable(this);
   late final $DayPlansTable dayPlans = $DayPlansTable(this);
+  late final $TimerSessionsTable timerSessions = $TimerSessionsTable(this);
   late final Index projectsStatusOrder = Index(
     'projects_status_order',
     'CREATE INDEX projects_status_order ON projects (deleted_at, status, sort_key)',
@@ -11878,6 +12955,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'day_plans_date',
     'CREATE UNIQUE INDEX day_plans_date ON day_plans (date)',
   );
+  late final Index timerSessionsState = Index(
+    'timer_sessions_state',
+    'CREATE INDEX timer_sessions_state ON timer_sessions (state)',
+  );
+  late final Index timerSessionsDate = Index(
+    'timer_sessions_date',
+    'CREATE INDEX timer_sessions_date ON timer_sessions (date)',
+  );
+  late final Index timerSessionsTarget = Index(
+    'timer_sessions_target',
+    'CREATE INDEX timer_sessions_target ON timer_sessions (target_type, target_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -11899,6 +12988,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     templates,
     workoutSetLogs,
     dayPlans,
+    timerSessions,
     projectsStatusOrder,
     tasksProjectOrder,
     checklistItemsTask,
@@ -11909,6 +12999,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     routineLogsDate,
     workoutSetLogsStepDate,
     dayPlansDate,
+    timerSessionsState,
+    timerSessionsDate,
+    timerSessionsTarget,
   ];
 }
 
@@ -17494,6 +18587,489 @@ typedef $$DayPlansTableProcessedTableManager =
       DayPlanRow,
       PrefetchHooks Function()
     >;
+typedef $$TimerSessionsTableCreateCompanionBuilder =
+    TimerSessionsCompanion Function({
+      required String id,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      required String deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      required String targetType,
+      Value<String?> targetId,
+      required String state,
+      required int startedAt,
+      Value<int?> pauseStartedAt,
+      Value<int> pausedTotalMs,
+      required int plannedMs,
+      Value<int?> endedAt,
+      Value<String> mode,
+      Value<int?> pomodoroRound,
+      Value<bool> manual,
+      required String date,
+      Value<int> rowid,
+    });
+typedef $$TimerSessionsTableUpdateCompanionBuilder =
+    TimerSessionsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> deviceId,
+      Value<bool> localOnly,
+      Value<int> visibleOn,
+      Value<String> targetType,
+      Value<String?> targetId,
+      Value<String> state,
+      Value<int> startedAt,
+      Value<int?> pauseStartedAt,
+      Value<int> pausedTotalMs,
+      Value<int> plannedMs,
+      Value<int?> endedAt,
+      Value<String> mode,
+      Value<int?> pomodoroRound,
+      Value<bool> manual,
+      Value<String> date,
+      Value<int> rowid,
+    });
+
+class $$TimerSessionsTableFilterComposer
+    extends Composer<_$AppDatabase, $TimerSessionsTable> {
+  $$TimerSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetType => $composableBuilder(
+    column: $table.targetType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetId => $composableBuilder(
+    column: $table.targetId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pauseStartedAt => $composableBuilder(
+    column: $table.pauseStartedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pausedTotalMs => $composableBuilder(
+    column: $table.pausedTotalMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get plannedMs => $composableBuilder(
+    column: $table.plannedMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pomodoroRound => $composableBuilder(
+    column: $table.pomodoroRound,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get manual => $composableBuilder(
+    column: $table.manual,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TimerSessionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TimerSessionsTable> {
+  $$TimerSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get localOnly => $composableBuilder(
+    column: $table.localOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visibleOn => $composableBuilder(
+    column: $table.visibleOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetType => $composableBuilder(
+    column: $table.targetType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetId => $composableBuilder(
+    column: $table.targetId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pauseStartedAt => $composableBuilder(
+    column: $table.pauseStartedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pausedTotalMs => $composableBuilder(
+    column: $table.pausedTotalMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get plannedMs => $composableBuilder(
+    column: $table.plannedMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pomodoroRound => $composableBuilder(
+    column: $table.pomodoroRound,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get manual => $composableBuilder(
+    column: $table.manual,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TimerSessionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TimerSessionsTable> {
+  $$TimerSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<bool> get localOnly =>
+      $composableBuilder(column: $table.localOnly, builder: (column) => column);
+
+  GeneratedColumn<int> get visibleOn =>
+      $composableBuilder(column: $table.visibleOn, builder: (column) => column);
+
+  GeneratedColumn<String> get targetType => $composableBuilder(
+    column: $table.targetType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetId =>
+      $composableBuilder(column: $table.targetId, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<int> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get pauseStartedAt => $composableBuilder(
+    column: $table.pauseStartedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get pausedTotalMs => $composableBuilder(
+    column: $table.pausedTotalMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get plannedMs =>
+      $composableBuilder(column: $table.plannedMs, builder: (column) => column);
+
+  GeneratedColumn<int> get endedAt =>
+      $composableBuilder(column: $table.endedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get mode =>
+      $composableBuilder(column: $table.mode, builder: (column) => column);
+
+  GeneratedColumn<int> get pomodoroRound => $composableBuilder(
+    column: $table.pomodoroRound,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get manual =>
+      $composableBuilder(column: $table.manual, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+}
+
+class $$TimerSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TimerSessionsTable,
+          TimerSessionRow,
+          $$TimerSessionsTableFilterComposer,
+          $$TimerSessionsTableOrderingComposer,
+          $$TimerSessionsTableAnnotationComposer,
+          $$TimerSessionsTableCreateCompanionBuilder,
+          $$TimerSessionsTableUpdateCompanionBuilder,
+          (
+            TimerSessionRow,
+            BaseReferences<_$AppDatabase, $TimerSessionsTable, TimerSessionRow>,
+          ),
+          TimerSessionRow,
+          PrefetchHooks Function()
+        > {
+  $$TimerSessionsTableTableManager(_$AppDatabase db, $TimerSessionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TimerSessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TimerSessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TimerSessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                Value<String> targetType = const Value.absent(),
+                Value<String?> targetId = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<int> startedAt = const Value.absent(),
+                Value<int?> pauseStartedAt = const Value.absent(),
+                Value<int> pausedTotalMs = const Value.absent(),
+                Value<int> plannedMs = const Value.absent(),
+                Value<int?> endedAt = const Value.absent(),
+                Value<String> mode = const Value.absent(),
+                Value<int?> pomodoroRound = const Value.absent(),
+                Value<bool> manual = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TimerSessionsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                targetType: targetType,
+                targetId: targetId,
+                state: state,
+                startedAt: startedAt,
+                pauseStartedAt: pauseStartedAt,
+                pausedTotalMs: pausedTotalMs,
+                plannedMs: plannedMs,
+                endedAt: endedAt,
+                mode: mode,
+                pomodoroRound: pomodoroRound,
+                manual: manual,
+                date: date,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required String deviceId,
+                Value<bool> localOnly = const Value.absent(),
+                Value<int> visibleOn = const Value.absent(),
+                required String targetType,
+                Value<String?> targetId = const Value.absent(),
+                required String state,
+                required int startedAt,
+                Value<int?> pauseStartedAt = const Value.absent(),
+                Value<int> pausedTotalMs = const Value.absent(),
+                required int plannedMs,
+                Value<int?> endedAt = const Value.absent(),
+                Value<String> mode = const Value.absent(),
+                Value<int?> pomodoroRound = const Value.absent(),
+                Value<bool> manual = const Value.absent(),
+                required String date,
+                Value<int> rowid = const Value.absent(),
+              }) => TimerSessionsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                deviceId: deviceId,
+                localOnly: localOnly,
+                visibleOn: visibleOn,
+                targetType: targetType,
+                targetId: targetId,
+                state: state,
+                startedAt: startedAt,
+                pauseStartedAt: pauseStartedAt,
+                pausedTotalMs: pausedTotalMs,
+                plannedMs: plannedMs,
+                endedAt: endedAt,
+                mode: mode,
+                pomodoroRound: pomodoroRound,
+                manual: manual,
+                date: date,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TimerSessionsTable, TimerSessionRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $TimerSessionsTable,
+                    TimerSessionRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TimerSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TimerSessionsTable,
+      TimerSessionRow,
+      $$TimerSessionsTableFilterComposer,
+      $$TimerSessionsTableOrderingComposer,
+      $$TimerSessionsTableAnnotationComposer,
+      $$TimerSessionsTableCreateCompanionBuilder,
+      $$TimerSessionsTableUpdateCompanionBuilder,
+      (
+        TimerSessionRow,
+        BaseReferences<_$AppDatabase, $TimerSessionsTable, TimerSessionRow>,
+      ),
+      TimerSessionRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -17529,4 +19105,6 @@ class $AppDatabaseManager {
       $$WorkoutSetLogsTableTableManager(_db, _db.workoutSetLogs);
   $$DayPlansTableTableManager get dayPlans =>
       $$DayPlansTableTableManager(_db, _db.dayPlans);
+  $$TimerSessionsTableTableManager get timerSessions =>
+      $$TimerSessionsTableTableManager(_db, _db.timerSessions);
 }

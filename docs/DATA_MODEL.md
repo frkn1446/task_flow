@@ -157,7 +157,7 @@ Ek satırı SyncColumns taşır; `deleted_at` yalnız kullanıcı eki **kendisi*
 |---|---|
 | `target_type` | `task` \| `routine` \| `routine_step` \| `free` |
 | `target_id` | TEXT? |
-| `state` | `running` \| `paused` \| `finished` \| `cancelled` — **aynı anda en fazla 1 running/paused** (uygulama kuralı + test) |
+| `state` | `running` \| `paused` \| `finished` \| `cancelled` — **aynı anda en fazla 1 running** (uygulama kuralı + test; duraklatılmışlar açık kalır, C21) |
 | `started_at` | INT |
 | `pause_started_at` | INT? |
 | `paused_total_ms` | INT = 0 |
@@ -167,6 +167,8 @@ Ek satırı SyncColumns taşır; `deleted_at` yalnız kullanıcı eki **kendisi*
 | `pomodoro_round` | INT? |
 | `manual` | BOOL = 0 — elle girilmiş/düzenlenmiş |
 | `date` | TEXT — mantıksal gün (başlangıca göre) |
+
+Sürüm 8'de (1.8.2) gelir; satır `SyncColumns` taşır, silme yumuşaktır (elle eklenen oturum çöpe gider). Düz sütunlar, yabancı anahtar yok. `(state)` indeksi tek açık oturum sorgusu içindir; `(target_type, target_id)` ve `(date)` indeksleri geçmiş/toplam süre içindir. Tek çalışan oturum kuralı depoda zorlanır: yeni oturum başlarken (ya da duraklatılmış biri sürdürülürken) çalışan oturum duraklatılır (H2); iki satır `running` olamaz, duraklatılmış oturumlar açık kalır ve sürdürülebilir (C21).
 
 ### `progress_logs` (tempo ilerlemesi)
 `owner_type` (`project` \| `task`) · `owner_id` · `date` · `amount` REAL · `session_id` TEXT? · `note`
