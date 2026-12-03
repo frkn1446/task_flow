@@ -3623,5 +3623,167 @@
   "logsExported": "Günlük kaydedildi",
   "@logsExported": {
     "description": "Backup text."
+  },
+  "settingBudgetAvailMonTitle": "Pazartesi: kullanılabilir süre",
+  "@settingBudgetAvailMonTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetAvailMonDescription": "Pazartesi günü işe ve rutine ayırabileceğin süre",
+  "@settingBudgetAvailMonDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetAvailTueTitle": "Salı: kullanılabilir süre",
+  "@settingBudgetAvailTueTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetAvailTueDescription": "Salı günü işe ve rutine ayırabileceğin süre",
+  "@settingBudgetAvailTueDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetAvailWedTitle": "Çarşamba: kullanılabilir süre",
+  "@settingBudgetAvailWedTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetAvailWedDescription": "Çarşamba günü işe ve rutine ayırabileceğin süre",
+  "@settingBudgetAvailWedDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetAvailThuTitle": "Perşembe: kullanılabilir süre",
+  "@settingBudgetAvailThuTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetAvailThuDescription": "Perşembe günü işe ve rutine ayırabileceğin süre",
+  "@settingBudgetAvailThuDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetAvailFriTitle": "Cuma: kullanılabilir süre",
+  "@settingBudgetAvailFriTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetAvailFriDescription": "Cuma günü işe ve rutine ayırabileceğin süre",
+  "@settingBudgetAvailFriDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetAvailSatTitle": "Cumartesi: kullanılabilir süre",
+  "@settingBudgetAvailSatTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetAvailSatDescription": "Cumartesi günü işe ve rutine ayırabileceğin süre",
+  "@settingBudgetAvailSatDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetAvailSunTitle": "Pazar: kullanılabilir süre",
+  "@settingBudgetAvailSunTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetAvailSunDescription": "Pazar günü işe ve rutine ayırabileceğin süre",
+  "@settingBudgetAvailSunDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetWakeModeTitle": "Uyanık aralığı modu",
+  "@settingBudgetWakeModeTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetWakeModeDescription": "Açıkken kullanılabilir süre, uyanık olduğun saat aralığının uzunluğudur",
+  "@settingBudgetWakeModeDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetWakeStartTitle": "Uyanma saati",
+  "@settingBudgetWakeStartTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetWakeStartDescription": "Uyanık aralığının başı",
+  "@settingBudgetWakeStartDescription": {
+    "description": "Setting description."
+  },
+  "settingBudgetWakeEndTitle": "Uyku saati",
+  "@settingBudgetWakeEndTitle": {
+    "description": "Setting title."
+  },
+  "settingBudgetWakeEndDescription": "Uyanık aralığının sonu",
+  "@settingBudgetWakeEndDescription": {
+    "description": "Setting description."
+  },
+  "budgetTitle": "Günlük süre bütçesi",
+  "@budgetTitle": {
+    "description": "Budget text."
+  },
+  "budgetRemaining": "Kalan zaman {time} · Kalan iş {work}",
+  "@budgetRemaining": {
+    "description": "Budget text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverPlanned": "Aşırı planlama: planlanan {over} fazla",
+  "@budgetOverPlanned": {
+    "description": "Budget text.",
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetMayNotFinish": "Bugün yetişmeyebilir",
+  "@budgetMayNotFinish": {
+    "description": "Budget text."
+  },
+  "budgetJobs": "İşler",
+  "@budgetJobs": {
+    "description": "Budget text."
+  },
+  "budgetUsed": "Kullanılan",
+  "@budgetUsed": {
+    "description": "Budget text."
+  },
+  "budgetWorkLeft": "Kalan iş",
+  "@budgetWorkLeft": {
+    "description": "Budget text."
+  },
+  "budgetTimeLeft": "Kalan zaman",
+  "@budgetTimeLeft": {
+    "description": "Budget text."
+  },
+  "budgetOnlyToday": "Bugün sadece … vaktim var",
+  "@budgetOnlyToday": {
+    "description": "Budget text."
+  },
+  "budgetOverrideSet": "Bugün için {time}",
+  "@budgetOverrideSet": {
+    "description": "Budget text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverrideClear": "Haftalık ayara dön",
+  "@budgetOverrideClear": {
+    "description": "Budget text."
+  },
+  "budgetItems": "Bugünün kalemleri",
+  "@budgetItems": {
+    "description": "Budget text."
+  },
+  "budgetItemsEmpty": "Bugün için kalem yok",
+  "@budgetItemsEmpty": {
+    "description": "Budget text."
+  },
+  "budgetAvailableName": "Kullanılabilir",
+  "@budgetAvailableName": {
+    "description": "Budget text."
+  },
+  "budgetRoutinesName": "Rutinler",
+  "@budgetRoutinesName": {
+    "description": "Budget text."
+  },
+  "budgetFreeName": "Boşta",
+  "@budgetFreeName": {
+    "description": "Budget text."
   }
 }

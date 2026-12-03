@@ -330,6 +330,111 @@ abstract final class AppSettings {
     max: 365,
   );
 
+  static final SettingDef<int> availableMon = SettingDef.duration(
+    key: 'budget.availableMon',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 480,
+    arbKey: 'settingBudgetAvailMon',
+    min: 0,
+    max: 1440,
+  );
+
+  static final SettingDef<int> availableTue = SettingDef.duration(
+    key: 'budget.availableTue',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 480,
+    arbKey: 'settingBudgetAvailTue',
+    min: 0,
+    max: 1440,
+  );
+
+  static final SettingDef<int> availableWed = SettingDef.duration(
+    key: 'budget.availableWed',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 480,
+    arbKey: 'settingBudgetAvailWed',
+    min: 0,
+    max: 1440,
+  );
+
+  static final SettingDef<int> availableThu = SettingDef.duration(
+    key: 'budget.availableThu',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 480,
+    arbKey: 'settingBudgetAvailThu',
+    min: 0,
+    max: 1440,
+  );
+
+  static final SettingDef<int> availableFri = SettingDef.duration(
+    key: 'budget.availableFri',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 480,
+    arbKey: 'settingBudgetAvailFri',
+    min: 0,
+    max: 1440,
+  );
+
+  static final SettingDef<int> availableSat = SettingDef.duration(
+    key: 'budget.availableSat',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 240,
+    arbKey: 'settingBudgetAvailSat',
+    min: 0,
+    max: 1440,
+  );
+
+  static final SettingDef<int> availableSun = SettingDef.duration(
+    key: 'budget.availableSun',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 240,
+    arbKey: 'settingBudgetAvailSun',
+    min: 0,
+    max: 1440,
+  );
+
+  static final SettingDef<bool> wakeMode = SettingDef.toggle(
+    key: 'budget.wakeMode',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: false,
+    arbKey: 'settingBudgetWakeMode',
+  );
+
+  static final SettingDef<int> wakeStart = SettingDef.timeOfDay(
+    key: 'budget.wakeStart',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 420,
+    arbKey: 'settingBudgetWakeStart',
+  );
+
+  static final SettingDef<int> wakeEnd = SettingDef.timeOfDay(
+    key: 'budget.wakeEnd',
+    group: SettingGroup.timeAndBudget,
+    scope: SettingScope.synced,
+    defaultValue: 1380,
+    arbKey: 'settingBudgetWakeEnd',
+  );
+
+  /// The weekday setting of the available time, Monday = 1.
+  static SettingDef<int> availableFor(int weekday) => [
+    availableMon,
+    availableTue,
+    availableWed,
+    availableThu,
+    availableFri,
+    availableSat,
+    availableSun,
+  ][weekday - 1];
+
   /// Every setting, in display order within its group.
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
@@ -351,6 +456,16 @@ abstract final class AppSettings {
     prioritySystem,
     shrinkPhotos,
     trashDays,
+    availableMon,
+    availableTue,
+    availableWed,
+    availableThu,
+    availableFri,
+    availableSat,
+    availableSun,
+    wakeMode,
+    wakeStart,
+    wakeEnd,
     allowedMisses,
     defaultAdvance,
     timerChime,

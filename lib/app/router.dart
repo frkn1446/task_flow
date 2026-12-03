@@ -22,6 +22,8 @@ import 'package:task_flow/features/settings/presentation/settings_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
 import 'package:task_flow/features/tasks/presentation/detail/task_detail_screen.dart';
 import 'package:task_flow/features/timer/presentation/timer_screen.dart';
+import 'package:task_flow/features/today/presentation/budget_screen.dart';
+import 'package:task_flow/features/today/presentation/budget_strip.dart';
 import 'package:task_flow/features/today/presentation/carryover_screen.dart';
 import 'package:task_flow/features/today/presentation/today_screen.dart';
 import 'package:task_flow/features/trash/presentation/trash_screen.dart';
@@ -132,6 +134,10 @@ GoRouter buildRouter({
       GoRoute(
         path: logsLocation,
         builder: (context, state) => const LogsScreen(),
+      ),
+      GoRoute(
+        path: budgetLocation,
+        builder: (context, state) => const BudgetScreen(),
       ),
       GoRoute(
         path: searchLocation,

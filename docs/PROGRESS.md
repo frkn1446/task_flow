@@ -3,10 +3,10 @@
 > Uygulayıcı her alt faz sonunda günceller. En yeni rapor en üstte.
 
 ## Şu an
-- **Faz:** 1 — Çekirdek **TAMAM** (88/88); uzun koşu (DNT-26/27/28) sürüyor
-- **Alt faz:** 1.11 — Yedekleme **TAMAM**; Faz 1 sonu: `check.ps1 -Full` yeşil (release APK + izin denetimi), Patrol 10/10 (36.0)
-- **Sıradaki adım:** 2.1.1 (Faz 2 — Planlama)
-- **Genel ilerleme:** %51,6 (130/252 adım)
+- **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
+- **Alt faz:** 2.1 — Günlük süre bütçesi **TAMAM** (check.ps1 yeşil)
+- **Sıradaki adım:** 2.2.1 (Kilitli günler)
+- **Genel ilerleme:** %53,6 (135/252 adım)
 - **Son güncelleme:** 2026-12-03
 
 ### 1.7 Patrol teşhisi (2026-12-03)
@@ -67,6 +67,14 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-03 — 2.1 Günlük süre bütçesi — TAMAM
+=== RAPOR: 2.1 === Durum: TAMAM · %53,6 (135/252)
+Yapılanlar: `budget` motoru (A/R/J/W/U, uyanık aralığı, kilit parametreleri; %100) · 7 günlük kullanılabilir süre + uyanık modu ayarları · `setAvailableOverride` («bugün sadece X») · Bugün'de bütçe şeridi (tema kiti `BudgetMeter`, kalan zaman/iş, kırmızı aşırı planlama/yetişmeyebilir uyarısı) + `/budget` ayrıntı sayfası; U = oturum süreleri + oturumsuz kapanan öğelerin tahmini.
+Testler: birim 797 · widget 553 · golden 167 (tam set yeniden üretildi) · patrol yok (sistem etkileşimi yok); analyze 0
+Notlar: kilitli gün girdileri 2.2'de motora bağlanır (parametreler hazır).
+Sıradaki: 2.2
+=== RAPOR SONU ===
 
 ### 2026-12-03 — 1.11 Yedekleme ve dışa aktarma + Faz 1 sonu — TAMAM
 === RAPOR: 1.11 — Yedekleme ve dışa aktarma ===

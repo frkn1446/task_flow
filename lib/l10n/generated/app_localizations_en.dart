@@ -2604,4 +2604,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logsExported => 'Log saved';
+
+  @override
+  String get settingBudgetAvailMonTitle => 'Monday: available time';
+
+  @override
+  String get settingBudgetAvailMonDescription =>
+      'Time you can give to jobs and routines on Monday';
+
+  @override
+  String get settingBudgetAvailTueTitle => 'Tuesday: available time';
+
+  @override
+  String get settingBudgetAvailTueDescription =>
+      'Time you can give to jobs and routines on Tuesday';
+
+  @override
+  String get settingBudgetAvailWedTitle => 'Wednesday: available time';
+
+  @override
+  String get settingBudgetAvailWedDescription =>
+      'Time you can give to jobs and routines on Wednesday';
+
+  @override
+  String get settingBudgetAvailThuTitle => 'Thursday: available time';
+
+  @override
+  String get settingBudgetAvailThuDescription =>
+      'Time you can give to jobs and routines on Thursday';
+
+  @override
+  String get settingBudgetAvailFriTitle => 'Friday: available time';
+
+  @override
+  String get settingBudgetAvailFriDescription =>
+      'Time you can give to jobs and routines on Friday';
+
+  @override
+  String get settingBudgetAvailSatTitle => 'Saturday: available time';
+
+  @override
+  String get settingBudgetAvailSatDescription =>
+      'Time you can give to jobs and routines on Saturday';
+
+  @override
+  String get settingBudgetAvailSunTitle => 'Sunday: available time';
+
+  @override
+  String get settingBudgetAvailSunDescription =>
+      'Time you can give to jobs and routines on Sunday';
+
+  @override
+  String get settingBudgetWakeModeTitle => 'Wake window mode';
+
+  @override
+  String get settingBudgetWakeModeDescription =>
+      'When on, the available time is the length of your waking hours';
+
+  @override
+  String get settingBudgetWakeStartTitle => 'Wake-up time';
+
+  @override
+  String get settingBudgetWakeStartDescription => 'Start of the wake window';
+
+  @override
+  String get settingBudgetWakeEndTitle => 'Bedtime';
+
+  @override
+  String get settingBudgetWakeEndDescription => 'End of the wake window';
+
+  @override
+  String get budgetTitle => 'Daily time budget';
+
+  @override
+  String budgetRemaining(String time, String work) {
+    return 'Time left $time · Work left $work';
+  }
+
+  @override
+  String budgetOverPlanned(String over) {
+    return 'Over-planned by $over';
+  }
+
+  @override
+  String get budgetMayNotFinish => 'You may not finish today';
+
+  @override
+  String get budgetJobs => 'Jobs';
+
+  @override
+  String get budgetUsed => 'Used';
+
+  @override
+  String get budgetWorkLeft => 'Work left';
+
+  @override
+  String get budgetTimeLeft => 'Time left';
+
+  @override
+  String get budgetOnlyToday => 'Today I only have … time';
+
+  @override
+  String budgetOverrideSet(String time) {
+    return '$time for today';
+  }
+
+  @override
+  String get budgetOverrideClear => 'Back to the weekly setting';
+
+  @override
+  String get budgetItems => 'Today\'s items';
+
+  @override
+  String get budgetItemsEmpty => 'No items for today';
+
+  @override
+  String get budgetAvailableName => 'Available';
+
+  @override
+  String get budgetRoutinesName => 'Routines';
+
+  @override
+  String get budgetFreeName => 'Free';
 }

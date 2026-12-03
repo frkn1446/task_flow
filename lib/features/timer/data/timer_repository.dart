@@ -83,6 +83,15 @@ class TimerRepository {
           .watch()
           .map((rows) => rows.map(_toRecord).toList());
 
+  /// Every session of the logical [date] except cancelled ones, live.
+  Stream<List<TimerRecord>> watchDay(LogicalDate date) =>
+      (_live()..where(
+            (t) =>
+                t.date.equals(date.toIso()) & t.state.equals('cancelled').not(),
+          ))
+          .watch()
+          .map((rows) => rows.map(_toRecord).toList());
+
   /// Starts a running session; the session that ran is paused first.
   Future<TimerRecord> start({
     required TimerTargetType targetType,

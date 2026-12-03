@@ -2596,4 +2596,126 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get logsExported => 'Günlük kaydedildi';
+
+  @override
+  String get settingBudgetAvailMonTitle => 'Pazartesi: kullanılabilir süre';
+
+  @override
+  String get settingBudgetAvailMonDescription =>
+      'Pazartesi günü işe ve rutine ayırabileceğin süre';
+
+  @override
+  String get settingBudgetAvailTueTitle => 'Salı: kullanılabilir süre';
+
+  @override
+  String get settingBudgetAvailTueDescription =>
+      'Salı günü işe ve rutine ayırabileceğin süre';
+
+  @override
+  String get settingBudgetAvailWedTitle => 'Çarşamba: kullanılabilir süre';
+
+  @override
+  String get settingBudgetAvailWedDescription =>
+      'Çarşamba günü işe ve rutine ayırabileceğin süre';
+
+  @override
+  String get settingBudgetAvailThuTitle => 'Perşembe: kullanılabilir süre';
+
+  @override
+  String get settingBudgetAvailThuDescription =>
+      'Perşembe günü işe ve rutine ayırabileceğin süre';
+
+  @override
+  String get settingBudgetAvailFriTitle => 'Cuma: kullanılabilir süre';
+
+  @override
+  String get settingBudgetAvailFriDescription =>
+      'Cuma günü işe ve rutine ayırabileceğin süre';
+
+  @override
+  String get settingBudgetAvailSatTitle => 'Cumartesi: kullanılabilir süre';
+
+  @override
+  String get settingBudgetAvailSatDescription =>
+      'Cumartesi günü işe ve rutine ayırabileceğin süre';
+
+  @override
+  String get settingBudgetAvailSunTitle => 'Pazar: kullanılabilir süre';
+
+  @override
+  String get settingBudgetAvailSunDescription =>
+      'Pazar günü işe ve rutine ayırabileceğin süre';
+
+  @override
+  String get settingBudgetWakeModeTitle => 'Uyanık aralığı modu';
+
+  @override
+  String get settingBudgetWakeModeDescription =>
+      'Açıkken kullanılabilir süre, uyanık olduğun saat aralığının uzunluğudur';
+
+  @override
+  String get settingBudgetWakeStartTitle => 'Uyanma saati';
+
+  @override
+  String get settingBudgetWakeStartDescription => 'Uyanık aralığının başı';
+
+  @override
+  String get settingBudgetWakeEndTitle => 'Uyku saati';
+
+  @override
+  String get settingBudgetWakeEndDescription => 'Uyanık aralığının sonu';
+
+  @override
+  String get budgetTitle => 'Günlük süre bütçesi';
+
+  @override
+  String budgetRemaining(String time, String work) {
+    return 'Kalan zaman $time · Kalan iş $work';
+  }
+
+  @override
+  String budgetOverPlanned(String over) {
+    return 'Aşırı planlama: planlanan $over fazla';
+  }
+
+  @override
+  String get budgetMayNotFinish => 'Bugün yetişmeyebilir';
+
+  @override
+  String get budgetJobs => 'İşler';
+
+  @override
+  String get budgetUsed => 'Kullanılan';
+
+  @override
+  String get budgetWorkLeft => 'Kalan iş';
+
+  @override
+  String get budgetTimeLeft => 'Kalan zaman';
+
+  @override
+  String get budgetOnlyToday => 'Bugün sadece … vaktim var';
+
+  @override
+  String budgetOverrideSet(String time) {
+    return 'Bugün için $time';
+  }
+
+  @override
+  String get budgetOverrideClear => 'Haftalık ayara dön';
+
+  @override
+  String get budgetItems => 'Bugünün kalemleri';
+
+  @override
+  String get budgetItemsEmpty => 'Bugün için kalem yok';
+
+  @override
+  String get budgetAvailableName => 'Kullanılabilir';
+
+  @override
+  String get budgetRoutinesName => 'Rutinler';
+
+  @override
+  String get budgetFreeName => 'Boşta';
 }

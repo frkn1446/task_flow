@@ -4705,6 +4705,222 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Günlük kaydedildi'**
   String get logsExported;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazartesi: kullanılabilir süre'**
+  String get settingBudgetAvailMonTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazartesi günü işe ve rutine ayırabileceğin süre'**
+  String get settingBudgetAvailMonDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Salı: kullanılabilir süre'**
+  String get settingBudgetAvailTueTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Salı günü işe ve rutine ayırabileceğin süre'**
+  String get settingBudgetAvailTueDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çarşamba: kullanılabilir süre'**
+  String get settingBudgetAvailWedTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çarşamba günü işe ve rutine ayırabileceğin süre'**
+  String get settingBudgetAvailWedDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Perşembe: kullanılabilir süre'**
+  String get settingBudgetAvailThuTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Perşembe günü işe ve rutine ayırabileceğin süre'**
+  String get settingBudgetAvailThuDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cuma: kullanılabilir süre'**
+  String get settingBudgetAvailFriTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cuma günü işe ve rutine ayırabileceğin süre'**
+  String get settingBudgetAvailFriDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cumartesi: kullanılabilir süre'**
+  String get settingBudgetAvailSatTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cumartesi günü işe ve rutine ayırabileceğin süre'**
+  String get settingBudgetAvailSatDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazar: kullanılabilir süre'**
+  String get settingBudgetAvailSunTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazar günü işe ve rutine ayırabileceğin süre'**
+  String get settingBudgetAvailSunDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyanık aralığı modu'**
+  String get settingBudgetWakeModeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıkken kullanılabilir süre, uyanık olduğun saat aralığının uzunluğudur'**
+  String get settingBudgetWakeModeDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyanma saati'**
+  String get settingBudgetWakeStartTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyanık aralığının başı'**
+  String get settingBudgetWakeStartDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyku saati'**
+  String get settingBudgetWakeEndTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyanık aralığının sonu'**
+  String get settingBudgetWakeEndDescription;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük süre bütçesi'**
+  String get budgetTitle;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan zaman {time} · Kalan iş {work}'**
+  String budgetRemaining(String time, String work);
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşırı planlama: planlanan {over} fazla'**
+  String budgetOverPlanned(String over);
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün yetişmeyebilir'**
+  String get budgetMayNotFinish;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşler'**
+  String get budgetJobs;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanılan'**
+  String get budgetUsed;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan iş'**
+  String get budgetWorkLeft;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan zaman'**
+  String get budgetTimeLeft;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün sadece … vaktim var'**
+  String get budgetOnlyToday;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün için {time}'**
+  String budgetOverrideSet(String time);
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık ayara dön'**
+  String get budgetOverrideClear;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün kalemleri'**
+  String get budgetItems;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün için kalem yok'**
+  String get budgetItemsEmpty;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanılabilir'**
+  String get budgetAvailableName;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler'**
+  String get budgetRoutinesName;
+
+  /// Budget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta'**
+  String get budgetFreeName;
 }
 
 class _AppLocalizationsDelegate

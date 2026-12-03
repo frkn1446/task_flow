@@ -613,3 +613,89 @@ final class TimerResyncEnabledProvider
 
 String _$timerResyncEnabledHash() =>
     r'a8270f1ae6fa7f19c6a0014f8386ad4d22c81f6d';
+
+/// The sessions of one logical day (not cancelled), live.
+
+@ProviderFor(daySessions)
+final daySessionsProvider = DaySessionsFamily._();
+
+/// The sessions of one logical day (not cancelled), live.
+
+final class DaySessionsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<TimerRecord>>,
+          List<TimerRecord>,
+          Stream<List<TimerRecord>>
+        >
+    with
+        $FutureModifier<List<TimerRecord>>,
+        $StreamProvider<List<TimerRecord>> {
+  /// The sessions of one logical day (not cancelled), live.
+  DaySessionsProvider._({
+    required DaySessionsFamily super.from,
+    required LogicalDate super.argument,
+  }) : super(
+         retry: null,
+         name: r'daySessionsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$daySessionsHash();
+
+  @override
+  String toString() {
+    return r'daySessionsProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<TimerRecord>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<TimerRecord>> create(Ref ref) {
+    final argument = this.argument as LogicalDate;
+    return daySessions(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is DaySessionsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$daySessionsHash() => r'e871baf549f1313233c52737c24c08487502c950';
+
+/// The sessions of one logical day (not cancelled), live.
+
+final class DaySessionsFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<TimerRecord>>, LogicalDate> {
+  DaySessionsFamily._()
+    : super(
+        retry: null,
+        name: r'daySessionsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The sessions of one logical day (not cancelled), live.
+
+  DaySessionsProvider call(LogicalDate date) =>
+      DaySessionsProvider._(argument: date, from: this);
+
+  @override
+  String toString() => r'daySessionsProvider';
+}

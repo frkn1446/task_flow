@@ -166,6 +166,35 @@ class SettingLabels {
     'settingTimerLiveUpdateTitle': (l) => l.settingTimerLiveUpdateTitle,
     'settingTimerLiveUpdateDescription': (l) =>
         l.settingTimerLiveUpdateDescription,
+    'settingBudgetAvailMonTitle': (l) => l.settingBudgetAvailMonTitle,
+    'settingBudgetAvailMonDescription': (l) =>
+        l.settingBudgetAvailMonDescription,
+    'settingBudgetAvailTueTitle': (l) => l.settingBudgetAvailTueTitle,
+    'settingBudgetAvailTueDescription': (l) =>
+        l.settingBudgetAvailTueDescription,
+    'settingBudgetAvailWedTitle': (l) => l.settingBudgetAvailWedTitle,
+    'settingBudgetAvailWedDescription': (l) =>
+        l.settingBudgetAvailWedDescription,
+    'settingBudgetAvailThuTitle': (l) => l.settingBudgetAvailThuTitle,
+    'settingBudgetAvailThuDescription': (l) =>
+        l.settingBudgetAvailThuDescription,
+    'settingBudgetAvailFriTitle': (l) => l.settingBudgetAvailFriTitle,
+    'settingBudgetAvailFriDescription': (l) =>
+        l.settingBudgetAvailFriDescription,
+    'settingBudgetAvailSatTitle': (l) => l.settingBudgetAvailSatTitle,
+    'settingBudgetAvailSatDescription': (l) =>
+        l.settingBudgetAvailSatDescription,
+    'settingBudgetAvailSunTitle': (l) => l.settingBudgetAvailSunTitle,
+    'settingBudgetAvailSunDescription': (l) =>
+        l.settingBudgetAvailSunDescription,
+    'settingBudgetWakeModeTitle': (l) => l.settingBudgetWakeModeTitle,
+    'settingBudgetWakeModeDescription': (l) =>
+        l.settingBudgetWakeModeDescription,
+    'settingBudgetWakeStartTitle': (l) => l.settingBudgetWakeStartTitle,
+    'settingBudgetWakeStartDescription': (l) =>
+        l.settingBudgetWakeStartDescription,
+    'settingBudgetWakeEndTitle': (l) => l.settingBudgetWakeEndTitle,
+    'settingBudgetWakeEndDescription': (l) => l.settingBudgetWakeEndDescription,
   };
 
   /// ARB keys that can be resolved (used by tests).

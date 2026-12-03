@@ -960,5 +960,68 @@
   "logsTitle": "Error log",
   "logsEmpty": "The log is empty",
   "logsExport": "Export",
-  "logsExported": "Log saved"
+  "logsExported": "Log saved",
+  "settingBudgetAvailMonTitle": "Monday: available time",
+  "settingBudgetAvailMonDescription": "Time you can give to jobs and routines on Monday",
+  "settingBudgetAvailTueTitle": "Tuesday: available time",
+  "settingBudgetAvailTueDescription": "Time you can give to jobs and routines on Tuesday",
+  "settingBudgetAvailWedTitle": "Wednesday: available time",
+  "settingBudgetAvailWedDescription": "Time you can give to jobs and routines on Wednesday",
+  "settingBudgetAvailThuTitle": "Thursday: available time",
+  "settingBudgetAvailThuDescription": "Time you can give to jobs and routines on Thursday",
+  "settingBudgetAvailFriTitle": "Friday: available time",
+  "settingBudgetAvailFriDescription": "Time you can give to jobs and routines on Friday",
+  "settingBudgetAvailSatTitle": "Saturday: available time",
+  "settingBudgetAvailSatDescription": "Time you can give to jobs and routines on Saturday",
+  "settingBudgetAvailSunTitle": "Sunday: available time",
+  "settingBudgetAvailSunDescription": "Time you can give to jobs and routines on Sunday",
+  "settingBudgetWakeModeTitle": "Wake window mode",
+  "settingBudgetWakeModeDescription": "When on, the available time is the length of your waking hours",
+  "settingBudgetWakeStartTitle": "Wake-up time",
+  "settingBudgetWakeStartDescription": "Start of the wake window",
+  "settingBudgetWakeEndTitle": "Bedtime",
+  "settingBudgetWakeEndDescription": "End of the wake window",
+  "budgetTitle": "Daily time budget",
+  "budgetRemaining": "Time left {time} · Work left {work}",
+  "@budgetRemaining": {
+    "description": "Budget text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverPlanned": "Over-planned by {over}",
+  "@budgetOverPlanned": {
+    "description": "Budget text.",
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetMayNotFinish": "You may not finish today",
+  "budgetJobs": "Jobs",
+  "budgetUsed": "Used",
+  "budgetWorkLeft": "Work left",
+  "budgetTimeLeft": "Time left",
+  "budgetOnlyToday": "Today I only have … time",
+  "budgetOverrideSet": "{time} for today",
+  "@budgetOverrideSet": {
+    "description": "Budget text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverrideClear": "Back to the weekly setting",
+  "budgetItems": "Today's items",
+  "budgetItemsEmpty": "No items for today",
+  "budgetAvailableName": "Available",
+  "budgetRoutinesName": "Routines",
+  "budgetFreeName": "Free"
 }

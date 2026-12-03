@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
+import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
@@ -117,3 +118,8 @@ Map<String, TimerRecord> openTaskTimers(Ref ref) {
 /// Only Android has one; tests override it to check the wiring.
 @Riverpod(keepAlive: true)
 bool timerResyncEnabled(Ref ref) => Platform.isAndroid;
+
+/// The sessions of one logical day (not cancelled), live.
+@riverpod
+Stream<List<TimerRecord>> daySessions(Ref ref, LogicalDate date) =>
+    ref.watch(timerRepositoryProvider).watchDay(date);

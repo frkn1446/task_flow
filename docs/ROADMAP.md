@@ -218,11 +218,11 @@ Ref: M §10, K P2–P5
 
 ### 2.1 Günlük süre bütçesi
 Ref: E §5, D §3.1, K X2
-- [ ] 2.1.1 Bütçe motoru (E §5) + %100 test
-- [ ] 2.1.2 Ayarlar: haftanın her günü kullanılabilir süre; uyanık aralığı modu (isteğe bağlı)
-- [ ] 2.1.3 `day_plans` + "bugün sadece X saatim var" tek seferlik değiştirme
-- [ ] 2.1.4 Bugün üst şeridi: Kullanılabilir · Rutinler · İşler · Boşta; Kalan zaman · Kalan iş; aşırı planlama uyarısı; ayrıntı sayfası
-- [ ] 2.1.5 Testler (kontrol maddesinin iki butonunun eşit etkisi dahil)
+- [x] 2.1.1 Bütçe motoru (E §5) + %100 test
+- [x] 2.1.2 Ayarlar: haftanın her günü kullanılabilir süre; uyanık aralığı modu (isteğe bağlı)
+- [x] 2.1.3 `day_plans` + "bugün sadece X saatim var" tek seferlik değiştirme
+- [x] 2.1.4 Bugün üst şeridi: Kullanılabilir · Rutinler · İşler · Boşta; Kalan zaman · Kalan iş; aşırı planlama uyarısı; ayrıntı sayfası
+- [x] 2.1.5 Testler (kontrol maddesinin iki butonunun eşit etkisi dahil)
 **Kabul:** Rutin ve iş süreleri toplanıyor, bitirdikçe kalan düşüyor, aşımda kırmızı uyarı.
 
 ### 2.2 Kilitli günler

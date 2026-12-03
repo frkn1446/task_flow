@@ -44,4 +44,4 @@ final class LogTextProvider
   }
 }
 
-String _$logTextHash() => r'eef1ec1892f826f0f6133cb6e02d3e9a267f9071';
+String _$logTextHash() => r'5c6a3966c5c60dcef42426a3694d012a01d9484c';
