@@ -1,12 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
+import 'package:task_flow/features/search/presentation/search_screen.dart';
 import 'package:task_flow/features/settings/domain/settings_search.dart';
 import 'package:task_flow/features/settings/presentation/setting_labels.dart';
 import 'package:task_flow/features/settings/presentation/setting_row.dart';
+import 'package:task_flow/features/trash/presentation/trash_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the component gallery (developer menu).
@@ -50,7 +55,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               .toList(),
         ),
     ].where((section) => section.$2.isNotEmpty).toList();
-    final showGallery = matchesSearch([l10n.settingsGallery], _query);
+    final links = [
+      (l10n.settingsSearchLink, searchLocation),
+      (l10n.settingsLogbookLink, logbookLocation),
+      (l10n.settingsTrashLink, trashLocation),
+      (l10n.settingsGallery, galleryLocation),
+    ].where((link) => matchesSearch([link.$1], _query)).toList();
 
     return SafeArea(
       bottom: false,
@@ -76,7 +86,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           SizedBox(height: tokens.space.xs),
           Expanded(
-            child: sections.isEmpty && !showGallery
+            child: sections.isEmpty && links.isEmpty
                 ? EmptyState(title: l10n.settingsSearchEmpty)
                 : ListView(
                     padding: EdgeInsets.fromLTRB(
@@ -91,36 +101,48 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         for (final def in defs)
                           SettingRow(key: ValueKey(def.key), def: def),
                       ],
-                      if (showGallery)
-                        Padding(
-                          padding: EdgeInsets.only(top: tokens.space.lg),
-                          child: Tappable(
-                            onTap: () => context.push(galleryLocation),
-                            semanticLabel: l10n.settingsGallery,
-                            child: SizedBox(
-                              width: double.infinity,
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      l10n.settingsGallery,
-                                      style: tokens.typography.bodyStrong,
-                                    ),
-                                  ),
-                                  AppIcon(
-                                    AppIcons.chevronRight,
-                                    size: 18,
-                                    color: tokens.colors.textSecondary,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
+                      if (links.isNotEmpty) ...[
+                        SectionHeader(l10n.settingsTools),
+                        for (final (label, location) in links)
+                          _LinkRow(label: label, location: location),
+                      ],
                     ],
                   ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A line of the tools list that opens another screen.
+class _LinkRow extends StatelessWidget {
+  const new({required this.label, required this.location});
+
+  final String label;
+  final String location;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return Tappable(
+      onTap: () => unawaited(context.push(location)),
+      semanticLabel: label,
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: tokens.space.sm),
+        child: SizedBox(
+          width: double.infinity,
+          child: Row(
+            children: [
+              Expanded(child: Text(label, style: tokens.typography.bodyStrong)),
+              AppIcon(
+                AppIcons.chevronRight,
+                size: 18,
+                color: tokens.colors.textSecondary,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

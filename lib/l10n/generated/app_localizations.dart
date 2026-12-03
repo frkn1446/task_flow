@@ -4093,6 +4093,306 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bildirimde de say'**
   String get runStartTimer;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çöp kutusu süresi'**
+  String get settingTasksTrashDaysTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silinenler bu kadar gün geri yüklenebilir, sonra kalıcı silinir'**
+  String get settingTasksTrashDaysDescription;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çöp kutusu'**
+  String get trashTitle;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çöp kutusu boş'**
+  String get trashEmptyTitle;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sildiğin her şey burada {days} gün bekler.'**
+  String trashEmptyMessage(int days);
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşalt'**
+  String get trashEmpty;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çöp kutusu boşaltılsın mı?'**
+  String get trashEmptyConfirmTitle;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} öğe kalıcı olarak silinecek. Bu geri alınamaz.'**
+  String trashEmptyConfirmMessage(int count);
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri yükle'**
+  String get trashRestore;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalıcı sil'**
+  String get trashPurge;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalıcı silinsin mi?'**
+  String get trashPurgeConfirmTitle;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{title}\" geri getirilemez.'**
+  String trashPurgeConfirmMessage(String title);
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri yüklendi'**
+  String get trashRestored;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{when} silindi'**
+  String trashDeletedAgo(String when);
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje'**
+  String get trashKindProject;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev'**
+  String get trashKindTask;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin'**
+  String get trashKindRoutine;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek'**
+  String get trashKindAttachment;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alt adım'**
+  String get trashKindChecklistItem;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün kaldı'**
+  String trashDaysLeft(int days);
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'bugün'**
+  String get trashToday;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'dün'**
+  String get trashYesterday;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün önce'**
+  String trashDaysAgo(int days);
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araçlar'**
+  String get settingsTools;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get settingsSearchLink;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş'**
+  String get settingsLogbookLink;
+
+  /// Trash text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çöp kutusu'**
+  String get settingsTrashLink;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get searchTitle;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev, proje, rutin ve notlarda ara'**
+  String get searchHint;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir şey yaz ya da süz'**
+  String get searchEmptyTitle;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevlerde, projelerde, rutinlerde ve notlarda arar.'**
+  String get searchEmptyMessage;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşen bir şey yok'**
+  String get searchNoResults;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} sonuç'**
+  String searchResultCount(int count);
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev'**
+  String get searchKindTask;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje'**
+  String get searchKindProject;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin'**
+  String get searchKindRoutine;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alt adım'**
+  String get searchKindChecklistItem;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get searchFilterStatusOpen;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlanan'**
+  String get searchFilterStatusDone;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklemede'**
+  String get searchFilterStatusWaiting;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'≤ {minutes} dk'**
+  String searchFilterMaxMinutes(int minutes);
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikmiş'**
+  String get searchFilterDueOverdue;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün bitiyor'**
+  String get searchFilterDueToday;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'7 gün içinde'**
+  String get searchFilterDueWeek;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarihsiz'**
+  String get searchFilterDueNone;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süzgeçleri temizle'**
+  String get searchFilterClear;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş'**
+  String get logbookTitle;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz biten bir şey yok'**
+  String get logbookEmptyTitle;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamladıkların burada günlere göre toplanır.'**
+  String get logbookEmptyMessage;
+
+  /// Search text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} tamamlandı'**
+  String logbookDayCount(int count);
 }
 
 class _AppLocalizationsDelegate

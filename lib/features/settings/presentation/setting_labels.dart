@@ -122,6 +122,9 @@ class SettingLabels {
         l.settingTasksPrioritySystemOptionFour,
     'settingTasksPrioritySystemOptionEisenhower': (l) =>
         l.settingTasksPrioritySystemOptionEisenhower,
+    'settingTasksTrashDaysTitle': (l) => l.settingTasksTrashDaysTitle,
+    'settingTasksTrashDaysDescription': (l) =>
+        l.settingTasksTrashDaysDescription,
     'settingRoutinesAllowedMissesTitle': (l) =>
         l.settingRoutinesAllowedMissesTitle,
     'settingRoutinesAllowedMissesDescription': (l) =>

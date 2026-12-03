@@ -3144,5 +3144,250 @@
   "runStartTimer": "Bildirimde de say",
   "@runStartTimer": {
     "description": "Executor button."
+  },
+  "settingTasksTrashDaysTitle": "Çöp kutusu süresi",
+  "@settingTasksTrashDaysTitle": {
+    "description": "Setting title."
+  },
+  "settingTasksTrashDaysDescription": "Silinenler bu kadar gün geri yüklenebilir, sonra kalıcı silinir",
+  "@settingTasksTrashDaysDescription": {
+    "description": "Setting description."
+  },
+  "trashTitle": "Çöp kutusu",
+  "@trashTitle": {
+    "description": "Trash text."
+  },
+  "trashEmptyTitle": "Çöp kutusu boş",
+  "@trashEmptyTitle": {
+    "description": "Trash text."
+  },
+  "trashEmptyMessage": "Sildiğin her şey burada {days} gün bekler.",
+  "@trashEmptyMessage": {
+    "description": "Trash text.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashEmpty": "Boşalt",
+  "@trashEmpty": {
+    "description": "Trash text."
+  },
+  "trashEmptyConfirmTitle": "Çöp kutusu boşaltılsın mı?",
+  "@trashEmptyConfirmTitle": {
+    "description": "Trash text."
+  },
+  "trashEmptyConfirmMessage": "{count} öğe kalıcı olarak silinecek. Bu geri alınamaz.",
+  "@trashEmptyConfirmMessage": {
+    "description": "Trash text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashRestore": "Geri yükle",
+  "@trashRestore": {
+    "description": "Trash text."
+  },
+  "trashPurge": "Kalıcı sil",
+  "@trashPurge": {
+    "description": "Trash text."
+  },
+  "trashPurgeConfirmTitle": "Kalıcı silinsin mi?",
+  "@trashPurgeConfirmTitle": {
+    "description": "Trash text."
+  },
+  "trashPurgeConfirmMessage": "\"{title}\" geri getirilemez.",
+  "@trashPurgeConfirmMessage": {
+    "description": "Trash text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRestored": "Geri yüklendi",
+  "@trashRestored": {
+    "description": "Trash text."
+  },
+  "trashDeletedAgo": "{when} silindi",
+  "@trashDeletedAgo": {
+    "description": "Trash text.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "trashKindProject": "Proje",
+  "@trashKindProject": {
+    "description": "Trash text."
+  },
+  "trashKindTask": "Görev",
+  "@trashKindTask": {
+    "description": "Trash text."
+  },
+  "trashKindRoutine": "Rutin",
+  "@trashKindRoutine": {
+    "description": "Trash text."
+  },
+  "trashKindAttachment": "Ek",
+  "@trashKindAttachment": {
+    "description": "Trash text."
+  },
+  "trashKindChecklistItem": "Alt adım",
+  "@trashKindChecklistItem": {
+    "description": "Trash text."
+  },
+  "trashDaysLeft": "{days} gün kaldı",
+  "@trashDaysLeft": {
+    "description": "Trash text.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashToday": "bugün",
+  "@trashToday": {
+    "description": "Trash text."
+  },
+  "trashYesterday": "dün",
+  "@trashYesterday": {
+    "description": "Trash text."
+  },
+  "trashDaysAgo": "{days} gün önce",
+  "@trashDaysAgo": {
+    "description": "Trash text.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTools": "Araçlar",
+  "@settingsTools": {
+    "description": "Trash text."
+  },
+  "settingsSearchLink": "Ara",
+  "@settingsSearchLink": {
+    "description": "Trash text."
+  },
+  "settingsLogbookLink": "Geçmiş",
+  "@settingsLogbookLink": {
+    "description": "Trash text."
+  },
+  "settingsTrashLink": "Çöp kutusu",
+  "@settingsTrashLink": {
+    "description": "Trash text."
+  },
+  "searchTitle": "Ara",
+  "@searchTitle": {
+    "description": "Search text."
+  },
+  "searchHint": "Görev, proje, rutin ve notlarda ara",
+  "@searchHint": {
+    "description": "Search text."
+  },
+  "searchEmptyTitle": "Bir şey yaz ya da süz",
+  "@searchEmptyTitle": {
+    "description": "Search text."
+  },
+  "searchEmptyMessage": "Görevlerde, projelerde, rutinlerde ve notlarda arar.",
+  "@searchEmptyMessage": {
+    "description": "Search text."
+  },
+  "searchNoResults": "Eşleşen bir şey yok",
+  "@searchNoResults": {
+    "description": "Search text."
+  },
+  "searchResultCount": "{count} sonuç",
+  "@searchResultCount": {
+    "description": "Search text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchKindTask": "Görev",
+  "@searchKindTask": {
+    "description": "Search text."
+  },
+  "searchKindProject": "Proje",
+  "@searchKindProject": {
+    "description": "Search text."
+  },
+  "searchKindRoutine": "Rutin",
+  "@searchKindRoutine": {
+    "description": "Search text."
+  },
+  "searchKindChecklistItem": "Alt adım",
+  "@searchKindChecklistItem": {
+    "description": "Search text."
+  },
+  "searchFilterStatusOpen": "Açık",
+  "@searchFilterStatusOpen": {
+    "description": "Search text."
+  },
+  "searchFilterStatusDone": "Tamamlanan",
+  "@searchFilterStatusDone": {
+    "description": "Search text."
+  },
+  "searchFilterStatusWaiting": "Beklemede",
+  "@searchFilterStatusWaiting": {
+    "description": "Search text."
+  },
+  "searchFilterMaxMinutes": "≤ {minutes} dk",
+  "@searchFilterMaxMinutes": {
+    "description": "Search text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "searchFilterDueOverdue": "Gecikmiş",
+  "@searchFilterDueOverdue": {
+    "description": "Search text."
+  },
+  "searchFilterDueToday": "Bugün bitiyor",
+  "@searchFilterDueToday": {
+    "description": "Search text."
+  },
+  "searchFilterDueWeek": "7 gün içinde",
+  "@searchFilterDueWeek": {
+    "description": "Search text."
+  },
+  "searchFilterDueNone": "Tarihsiz",
+  "@searchFilterDueNone": {
+    "description": "Search text."
+  },
+  "searchFilterClear": "Süzgeçleri temizle",
+  "@searchFilterClear": {
+    "description": "Search text."
+  },
+  "logbookTitle": "Geçmiş",
+  "@logbookTitle": {
+    "description": "Search text."
+  },
+  "logbookEmptyTitle": "Henüz biten bir şey yok",
+  "@logbookEmptyTitle": {
+    "description": "Search text."
+  },
+  "logbookEmptyMessage": "Tamamladıkların burada günlere göre toplanır.",
+  "@logbookEmptyMessage": {
+    "description": "Search text."
+  },
+  "logbookDayCount": "{count} tamamlandı",
+  "@logbookDayCount": {
+    "description": "Search text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

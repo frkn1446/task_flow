@@ -2256,4 +2256,174 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runStartTimer => 'Also count in the notification';
+
+  @override
+  String get settingTasksTrashDaysTitle => 'Trash keeps items for';
+
+  @override
+  String get settingTasksTrashDaysDescription =>
+      'Deleted items can be restored for this many days, then are removed for good';
+
+  @override
+  String get trashTitle => 'Trash';
+
+  @override
+  String get trashEmptyTitle => 'The trash is empty';
+
+  @override
+  String trashEmptyMessage(int days) {
+    return 'Everything you delete waits here for $days days.';
+  }
+
+  @override
+  String get trashEmpty => 'Empty';
+
+  @override
+  String get trashEmptyConfirmTitle => 'Empty the trash?';
+
+  @override
+  String trashEmptyConfirmMessage(int count) {
+    return '$count items will be deleted for good. This cannot be undone.';
+  }
+
+  @override
+  String get trashRestore => 'Restore';
+
+  @override
+  String get trashPurge => 'Delete for good';
+
+  @override
+  String get trashPurgeConfirmTitle => 'Delete for good?';
+
+  @override
+  String trashPurgeConfirmMessage(String title) {
+    return '\"$title\" cannot be brought back.';
+  }
+
+  @override
+  String get trashRestored => 'Restored';
+
+  @override
+  String trashDeletedAgo(String when) {
+    return 'Deleted $when';
+  }
+
+  @override
+  String get trashKindProject => 'Project';
+
+  @override
+  String get trashKindTask => 'Task';
+
+  @override
+  String get trashKindRoutine => 'Routine';
+
+  @override
+  String get trashKindAttachment => 'Attachment';
+
+  @override
+  String get trashKindChecklistItem => 'Step';
+
+  @override
+  String trashDaysLeft(int days) {
+    return '$days days left';
+  }
+
+  @override
+  String get trashToday => 'today';
+
+  @override
+  String get trashYesterday => 'yesterday';
+
+  @override
+  String trashDaysAgo(int days) {
+    return '$days days ago';
+  }
+
+  @override
+  String get settingsTools => 'Tools';
+
+  @override
+  String get settingsSearchLink => 'Search';
+
+  @override
+  String get settingsLogbookLink => 'History';
+
+  @override
+  String get settingsTrashLink => 'Trash';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchHint => 'Search tasks, projects, routines and notes';
+
+  @override
+  String get searchEmptyTitle => 'Type something or filter';
+
+  @override
+  String get searchEmptyMessage =>
+      'Searches tasks, projects, routines and notes.';
+
+  @override
+  String get searchNoResults => 'Nothing matches';
+
+  @override
+  String searchResultCount(int count) {
+    return '$count results';
+  }
+
+  @override
+  String get searchKindTask => 'Task';
+
+  @override
+  String get searchKindProject => 'Project';
+
+  @override
+  String get searchKindRoutine => 'Routine';
+
+  @override
+  String get searchKindChecklistItem => 'Step';
+
+  @override
+  String get searchFilterStatusOpen => 'Open';
+
+  @override
+  String get searchFilterStatusDone => 'Done';
+
+  @override
+  String get searchFilterStatusWaiting => 'Waiting';
+
+  @override
+  String searchFilterMaxMinutes(int minutes) {
+    return '≤ $minutes min';
+  }
+
+  @override
+  String get searchFilterDueOverdue => 'Overdue';
+
+  @override
+  String get searchFilterDueToday => 'Due today';
+
+  @override
+  String get searchFilterDueWeek => 'Within 7 days';
+
+  @override
+  String get searchFilterDueNone => 'No date';
+
+  @override
+  String get searchFilterClear => 'Clear filters';
+
+  @override
+  String get logbookTitle => 'History';
+
+  @override
+  String get logbookEmptyTitle => 'Nothing finished yet';
+
+  @override
+  String get logbookEmptyMessage => 'What you finish is collected here by day.';
+
+  @override
+  String logbookDayCount(int count) {
+    return '$count done';
+  }
 }

@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı); uzun koşu (DNT-26) sürüyor
-- **Alt faz:** 1.8 — Zamanlayıcı ve bildirimi **TAMAM**: `check.ps1 -Full` yeşil; Patrol 9/9 (timer_test hem 36.0 hem 36.1'de; Live Update 36.1'de `promoted`).
-- **Sıradaki adım:** 1.9.1 (Çöp kutusu ekranı)
-- **Genel ilerleme:** %44,8 (113/252 adım)
+- **Alt faz:** 1.9 — Çöp kutusu, arama, geçmiş **TAMAM**: `check.ps1` yeşil (Patrol bu alt fazda koşulmadı: yeni ekranlar widget testli; toplu Patrol Faz 1 sonunda).
+- **Sıradaki adım:** 1.10.1 (3 ekranlık tanıtım)
+- **Genel ilerleme:** %47,2 (119/252 adım)
 - **Son güncelleme:** 2026-12-03
 
 ### 1.7 Patrol teşhisi (2026-12-03)
@@ -66,6 +66,32 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-03 — 1.9 Çöp kutusu, arama, geçmiş — TAMAM
+=== RAPOR: 1.9 — Çöp kutusu, arama, geçmiş ===
+Durum: TAMAM
+Genel ilerleme: %47,2 (119/252 adım)
+Yapılanlar:
+- 1.9.1 Çöp kutusu (`/trash`): proje/görev/rutin/ek/alt adım; Geri yükle (projesi hâlâ çöpteki görev Inbox'a gelir), Kalıcı sil (onaylı; ek dosyaları, alt adımlar, süre kayıtları, rutin adımı/kayıtları dahil), Boşalt, «N gün kaldı»; ayar `tasks.trashDays` (30); açılışta/ön plana dönüşte otomatik temizlik (`trashCleanupProvider`)
+- 1.9.2 Geri al kapsamı doğrulandı (yeni kod yok): silme (görev, proje, rutin, ek), tamamlama, atlama, taşıma (Inbox), erteleme hepsi «Geri al» çubuklu; ilgili testler mevcut (task_repository, project_delete_cascade, today/carryover, inbox)
+- 1.9.3 Arama (`/search`, `search` motoru %100): görev/proje/rutin/alt adım, başlık + not + üst ad; Türkçe harf duyarlı (`istanbul` → `İstanbul`; `I/ı` ve `İ/i` ayrı harf); en iyi eşleşme önde
+- 1.9.4 Hızlı filtreler: durum, süre ≤ 15/30/60, bağlam, öncelik (Yüksek/Orta/Düşük), son tarih (gecikmiş/bugün/7 gün/tarihsiz)
+- 1.9.5 Geçmiş (`/logbook`): biten görevler + rutin sonuçları, gün başlığıyla (mantıksal gün sınırına uyar)
+- 1.9.6 Testler (aşağıda); girişler: Ayarlar → Araçlar listesi (Ara · Geçmiş · Çöp kutusu · galeri), Bugün başlığında arama simgesi
+Değişen/eklenen önemli dosyalar:
+- lib/core/engines/search/ — arama motoru
+- lib/features/{trash,search,logbook}/ — depo, sağlayıcı, ekran
+- lib/features/settings/presentation/settings_screen.dart — Araçlar listesi
+Testler: birim/widget/golden `check.ps1` yeşil (yeni: search motoru 15, trash depo 14 + ekran 6 + temizlik 4, arama ekranı 7, geçmiş 4, golden 12) · patrol: koşulmadı (yeni ekranlar için akış gerekmedi; Faz 1 sonunda toplu)
+flutter analyze: 0 sorun
+Kabul kriterleri:
+- [x] «istanbul» araması «İstanbul»u buluyor
+- [x] Silinen her şey ayarlanan süre boyunca geri yüklenebiliyor (görev/proje/rutin/ek/alt adım)
+Yeni paketler: yok
+Karar notları: C22 (aşağıda)
+Riskler / açık sorular: Arama sonuçları basit alt dize eşleşmesi (bulanık eşleşme yok); tarih aralığı filtresi 2.x'e bırakıldı.
+Sıradaki: 1.10 — İlk açılış, örnek veri, Samsung rehberi
+=== RAPOR SONU ===
 
 ### 2026-12-03 — 1.8 Zamanlayıcı ve bildirimi — TAMAM
 === RAPOR: 1.8 — Zamanlayıcı ve bildirimi ===

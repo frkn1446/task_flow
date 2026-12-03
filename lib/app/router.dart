@@ -6,11 +6,13 @@ import 'package:task_flow/app/shell/shell.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/widgets/placeholder_screen.dart';
 import 'package:task_flow/features/import/presentation/bulk_import_screen.dart';
+import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_detail_screen.dart';
 import 'package:task_flow/features/projects/presentation/project_edit_screen.dart';
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
 import 'package:task_flow/features/routines/presentation/form/routine_edit_screen.dart';
 import 'package:task_flow/features/routines/presentation/run/routine_run_screen.dart';
+import 'package:task_flow/features/search/presentation/search_screen.dart';
 import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
@@ -18,6 +20,7 @@ import 'package:task_flow/features/tasks/presentation/detail/task_detail_screen.
 import 'package:task_flow/features/timer/presentation/timer_screen.dart';
 import 'package:task_flow/features/today/presentation/carryover_screen.dart';
 import 'package:task_flow/features/today/presentation/today_screen.dart';
+import 'package:task_flow/features/trash/presentation/trash_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 part 'router.g.dart';
@@ -110,6 +113,18 @@ GoRouter buildRouter({
             BulkImportScreen(projectId: state.uri.queryParameters['project']),
       ),
       GoRoute(path: '/timer', builder: (context, state) => const TimerScreen()),
+      GoRoute(
+        path: searchLocation,
+        builder: (context, state) => const SearchScreen(),
+      ),
+      GoRoute(
+        path: logbookLocation,
+        builder: (context, state) => const LogbookScreen(),
+      ),
+      GoRoute(
+        path: trashLocation,
+        builder: (context, state) => const TrashScreen(),
+      ),
       GoRoute(
         path: '/suggest',
         builder: (context, state) =>

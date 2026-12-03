@@ -319,6 +319,17 @@ abstract final class AppSettings {
     arbKey: 'settingTimerLiveUpdate',
   );
 
+  /// How long deleted things stay in the trash (DECISIONS C10).
+  static final SettingDef<int> trashDays = SettingDef.integer(
+    key: 'tasks.trashDays',
+    group: SettingGroup.tasks,
+    scope: SettingScope.synced,
+    defaultValue: 30,
+    arbKey: 'settingTasksTrashDays',
+    min: 1,
+    max: 365,
+  );
+
   /// Every setting, in display order within its group.
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
@@ -339,6 +350,7 @@ abstract final class AppSettings {
     defaultDuration,
     prioritySystem,
     shrinkPhotos,
+    trashDays,
     allowedMisses,
     defaultAdvance,
     timerChime,

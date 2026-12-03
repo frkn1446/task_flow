@@ -7,6 +7,7 @@ import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
+import 'package:task_flow/features/trash/presentation/trash_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Root widget: MaterialApp.router, theme and localization wiring
@@ -26,6 +27,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _resyncTimer();
+    _housekeeping();
   }
 
   @override
@@ -36,7 +38,10 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _resyncTimer();
+    if (state == AppLifecycleState.resumed) {
+      _resyncTimer();
+      _housekeeping();
+    }
   }
 
   /// At start and when the app comes back to the front the notification, its
@@ -47,6 +52,13 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     if (!ref.read(timerResyncEnabledProvider)) return;
     unawaited(ref.read(timerServiceProvider).sync());
     ref.invalidate(notificationStatusProvider);
+  }
+
+  /// The trash is cleaned of what outlived its retention period when the app
+  /// starts (ROADMAP 1.9.1).
+  void _housekeeping() {
+    if (!ref.read(maintenanceEnabledProvider)) return;
+    unawaited(ref.read(trashCleanupProvider.future));
   }
 
   @override

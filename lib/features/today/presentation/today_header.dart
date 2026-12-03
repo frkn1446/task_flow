@@ -8,6 +8,7 @@ import 'package:task_flow/core/format/minutes.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
+import 'package:task_flow/features/search/presentation/search_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// "Çarşamba, 2 Aralık".
@@ -55,6 +56,13 @@ class TodayHeader extends StatelessWidget {
               ],
             ),
           ),
+          AppIconButton(
+            icon: AppIcons.search,
+            onPressed: () => unawaited(context.push(searchLocation)),
+            semanticLabel: l10n.searchTitle,
+            size: 36,
+          ),
+          SizedBox(width: tokens.space.xxs),
           AppButton(
             label: l10n.todayWhatNow,
             kind: ButtonKind.soft,

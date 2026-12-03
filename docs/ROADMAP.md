@@ -182,12 +182,12 @@ Ref: E §8, §15, D §3.5, §4, K 4.6
 
 ### 1.9 Çöp kutusu, arama, geçmiş
 Ref: D §3.13, K J4–J5, C10
-- [ ] 1.9.1 Çöp kutusu ekranı (geri yükle / kalıcı sil / boşalt) + 30 gün otomatik temizlik işi
-- [ ] 1.9.2 Global "Geri al" kapsamı: silme, tamamlama, taşıma, erteleme
-- [ ] 1.9.3 Arama: tüm görev/proje/rutin/not metinleri (Türkçe büyük-küçük harf ve İ/ı duyarlı eşleme)
-- [ ] 1.9.4 Hızlı filtreler (durum, süre ≤ X, bağlam, öncelik, son tarih)
-- [ ] 1.9.5 Geçmiş (Logbook): tarih gruplu tamamlananlar
-- [ ] 1.9.6 Testler
+- [x] 1.9.1 Çöp kutusu ekranı (geri yükle / kalıcı sil / boşalt) + 30 gün otomatik temizlik işi
+- [x] 1.9.2 Global "Geri al" kapsamı: silme, tamamlama, taşıma, erteleme
+- [x] 1.9.3 Arama: tüm görev/proje/rutin/not metinleri (Türkçe büyük-küçük harf ve İ/ı duyarlı eşleme)
+- [x] 1.9.4 Hızlı filtreler (durum, süre ≤ X, bağlam, öncelik, son tarih)
+- [x] 1.9.5 Geçmiş (Logbook): tarih gruplu tamamlananlar
+- [x] 1.9.6 Testler
 **Kabul:** "istanbul" araması "İstanbul"u buluyor; silinen her şey 30 gün geri yüklenebiliyor.
 
 ### 1.10 İlk açılış, örnek veri, Samsung rehberi

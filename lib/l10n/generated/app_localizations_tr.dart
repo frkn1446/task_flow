@@ -2248,4 +2248,175 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runStartTimer => 'Bildirimde de say';
+
+  @override
+  String get settingTasksTrashDaysTitle => 'Çöp kutusu süresi';
+
+  @override
+  String get settingTasksTrashDaysDescription =>
+      'Silinenler bu kadar gün geri yüklenebilir, sonra kalıcı silinir';
+
+  @override
+  String get trashTitle => 'Çöp kutusu';
+
+  @override
+  String get trashEmptyTitle => 'Çöp kutusu boş';
+
+  @override
+  String trashEmptyMessage(int days) {
+    return 'Sildiğin her şey burada $days gün bekler.';
+  }
+
+  @override
+  String get trashEmpty => 'Boşalt';
+
+  @override
+  String get trashEmptyConfirmTitle => 'Çöp kutusu boşaltılsın mı?';
+
+  @override
+  String trashEmptyConfirmMessage(int count) {
+    return '$count öğe kalıcı olarak silinecek. Bu geri alınamaz.';
+  }
+
+  @override
+  String get trashRestore => 'Geri yükle';
+
+  @override
+  String get trashPurge => 'Kalıcı sil';
+
+  @override
+  String get trashPurgeConfirmTitle => 'Kalıcı silinsin mi?';
+
+  @override
+  String trashPurgeConfirmMessage(String title) {
+    return '\"$title\" geri getirilemez.';
+  }
+
+  @override
+  String get trashRestored => 'Geri yüklendi';
+
+  @override
+  String trashDeletedAgo(String when) {
+    return '$when silindi';
+  }
+
+  @override
+  String get trashKindProject => 'Proje';
+
+  @override
+  String get trashKindTask => 'Görev';
+
+  @override
+  String get trashKindRoutine => 'Rutin';
+
+  @override
+  String get trashKindAttachment => 'Ek';
+
+  @override
+  String get trashKindChecklistItem => 'Alt adım';
+
+  @override
+  String trashDaysLeft(int days) {
+    return '$days gün kaldı';
+  }
+
+  @override
+  String get trashToday => 'bugün';
+
+  @override
+  String get trashYesterday => 'dün';
+
+  @override
+  String trashDaysAgo(int days) {
+    return '$days gün önce';
+  }
+
+  @override
+  String get settingsTools => 'Araçlar';
+
+  @override
+  String get settingsSearchLink => 'Ara';
+
+  @override
+  String get settingsLogbookLink => 'Geçmiş';
+
+  @override
+  String get settingsTrashLink => 'Çöp kutusu';
+
+  @override
+  String get searchTitle => 'Ara';
+
+  @override
+  String get searchHint => 'Görev, proje, rutin ve notlarda ara';
+
+  @override
+  String get searchEmptyTitle => 'Bir şey yaz ya da süz';
+
+  @override
+  String get searchEmptyMessage =>
+      'Görevlerde, projelerde, rutinlerde ve notlarda arar.';
+
+  @override
+  String get searchNoResults => 'Eşleşen bir şey yok';
+
+  @override
+  String searchResultCount(int count) {
+    return '$count sonuç';
+  }
+
+  @override
+  String get searchKindTask => 'Görev';
+
+  @override
+  String get searchKindProject => 'Proje';
+
+  @override
+  String get searchKindRoutine => 'Rutin';
+
+  @override
+  String get searchKindChecklistItem => 'Alt adım';
+
+  @override
+  String get searchFilterStatusOpen => 'Açık';
+
+  @override
+  String get searchFilterStatusDone => 'Tamamlanan';
+
+  @override
+  String get searchFilterStatusWaiting => 'Beklemede';
+
+  @override
+  String searchFilterMaxMinutes(int minutes) {
+    return '≤ $minutes dk';
+  }
+
+  @override
+  String get searchFilterDueOverdue => 'Gecikmiş';
+
+  @override
+  String get searchFilterDueToday => 'Bugün bitiyor';
+
+  @override
+  String get searchFilterDueWeek => '7 gün içinde';
+
+  @override
+  String get searchFilterDueNone => 'Tarihsiz';
+
+  @override
+  String get searchFilterClear => 'Süzgeçleri temizle';
+
+  @override
+  String get logbookTitle => 'Geçmiş';
+
+  @override
+  String get logbookEmptyTitle => 'Henüz biten bir şey yok';
+
+  @override
+  String get logbookEmptyMessage =>
+      'Tamamladıkların burada günlere göre toplanır.';
+
+  @override
+  String logbookDayCount(int count) {
+    return '$count tamamlandı';
+  }
 }

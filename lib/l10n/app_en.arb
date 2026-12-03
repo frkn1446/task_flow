@@ -748,5 +748,127 @@
     }
   },
   "timerPomodoroPhaseChange": "Pomodoro: phase changed",
-  "runStartTimer": "Also count in the notification"
+  "runStartTimer": "Also count in the notification",
+  "settingTasksTrashDaysTitle": "Trash keeps items for",
+  "settingTasksTrashDaysDescription": "Deleted items can be restored for this many days, then are removed for good",
+  "trashTitle": "Trash",
+  "trashEmptyTitle": "The trash is empty",
+  "trashEmptyMessage": "Everything you delete waits here for {days} days.",
+  "@trashEmptyMessage": {
+    "description": "Trash text.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashEmpty": "Empty",
+  "trashEmptyConfirmTitle": "Empty the trash?",
+  "trashEmptyConfirmMessage": "{count} items will be deleted for good. This cannot be undone.",
+  "@trashEmptyConfirmMessage": {
+    "description": "Trash text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashRestore": "Restore",
+  "trashPurge": "Delete for good",
+  "trashPurgeConfirmTitle": "Delete for good?",
+  "trashPurgeConfirmMessage": "\"{title}\" cannot be brought back.",
+  "@trashPurgeConfirmMessage": {
+    "description": "Trash text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRestored": "Restored",
+  "trashDeletedAgo": "Deleted {when}",
+  "@trashDeletedAgo": {
+    "description": "Trash text.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "trashKindProject": "Project",
+  "trashKindTask": "Task",
+  "trashKindRoutine": "Routine",
+  "trashKindAttachment": "Attachment",
+  "trashKindChecklistItem": "Step",
+  "trashDaysLeft": "{days} days left",
+  "@trashDaysLeft": {
+    "description": "Trash text.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashToday": "today",
+  "trashYesterday": "yesterday",
+  "trashDaysAgo": "{days} days ago",
+  "@trashDaysAgo": {
+    "description": "Trash text.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTools": "Tools",
+  "settingsSearchLink": "Search",
+  "settingsLogbookLink": "History",
+  "settingsTrashLink": "Trash",
+  "searchTitle": "Search",
+  "searchHint": "Search tasks, projects, routines and notes",
+  "searchEmptyTitle": "Type something or filter",
+  "searchEmptyMessage": "Searches tasks, projects, routines and notes.",
+  "searchNoResults": "Nothing matches",
+  "searchResultCount": "{count} results",
+  "@searchResultCount": {
+    "description": "Search text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchKindTask": "Task",
+  "searchKindProject": "Project",
+  "searchKindRoutine": "Routine",
+  "searchKindChecklistItem": "Step",
+  "searchFilterStatusOpen": "Open",
+  "searchFilterStatusDone": "Done",
+  "searchFilterStatusWaiting": "Waiting",
+  "searchFilterMaxMinutes": "≤ {minutes} min",
+  "@searchFilterMaxMinutes": {
+    "description": "Search text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "searchFilterDueOverdue": "Overdue",
+  "searchFilterDueToday": "Due today",
+  "searchFilterDueWeek": "Within 7 days",
+  "searchFilterDueNone": "No date",
+  "searchFilterClear": "Clear filters",
+  "logbookTitle": "History",
+  "logbookEmptyTitle": "Nothing finished yet",
+  "logbookEmptyMessage": "What you finish is collected here by day.",
+  "logbookDayCount": "{count} done",
+  "@logbookDayCount": {
+    "description": "Search text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
