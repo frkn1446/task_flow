@@ -16,6 +16,7 @@ void main() {
     'platform',
     'notifications',
     'backup',
+    'locked_days',
     'theme',
     'widgets',
   ];
@@ -37,6 +38,7 @@ void main() {
     'trash',
     'logbook',
     'backup',
+    'locked_days',
     'import',
     'planning',
     'weekly_review',

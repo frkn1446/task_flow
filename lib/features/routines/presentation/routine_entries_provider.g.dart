@@ -158,7 +158,7 @@ final class RoutineEntriesProvider
   }
 }
 
-String _$routineEntriesHash() => r'db59035154e1325e9d4121c952ec4ba651ce894f';
+String _$routineEntriesHash() => r'19cac0b5ce7986c3ce97cee5bc29ec6b341e3623';
 
 /// Today's open routines that count as "done" in progress (used by the
 /// header of the list).
@@ -280,7 +280,7 @@ final class RoutineStreakProvider
   }
 }
 
-String _$routineStreakHash() => r'b93a0e096ba16fdd4a857a75975e5a05560b6f6a';
+String _$routineStreakHash() => r'9c6a1971d0d605bd452970d2df79f8912420685d';
 
 /// The streak of one routine today (ROADMAP 1.5.8); `null` for an unknown
 /// routine.

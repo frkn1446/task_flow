@@ -3507,6 +3507,567 @@ i1.GeneratedColumn<int> _column_91(String aliasedName) =>
       $customConstraints: 'NOT NULL DEFAULT 0 CHECK (manual IN (0, 1))',
       defaultValue: const i1.CustomExpression('0'),
     );
+
+final class Schema9 extends i0.VersionedSchema {
+  Schema9({required super.database}) : super(version: 9);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    appMeta,
+    settings,
+    uiState,
+    projects,
+    tasks,
+    checklistItems,
+    tags,
+    taskTags,
+    attachments,
+    routines,
+    routineSteps,
+    routineLogs,
+    routinePauses,
+    templates,
+    workoutSetLogs,
+    dayPlans,
+    timerSessions,
+    lockedDays,
+    projectsStatusOrder,
+    tasksProjectOrder,
+    checklistItemsTask,
+    attachmentsOwner,
+    routinesActive,
+    routineStepsRoutine,
+    routineLogsRoutineDate,
+    routineLogsDate,
+    workoutSetLogsStepDate,
+    dayPlansDate,
+    timerSessionsState,
+    timerSessionsDate,
+    timerSessionsTarget,
+    lockedDaysRange,
+  ];
+  late final Shape0 appMeta = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'app_meta',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_0, _column_1],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 settings = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'settings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_0, _column_1, _column_2, _column_3],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape0 uiState = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'ui_state',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_0, _column_1],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 projects = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'projects',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_20,
+        _column_21,
+        _column_22,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 tasks = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'tasks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_18,
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_13,
+        _column_14,
+        _column_32,
+        _column_33,
+        _column_21,
+        _column_19,
+        _column_20,
+        _column_34,
+        _column_35,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 checklistItems = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'checklist_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_36,
+        _column_24,
+        _column_37,
+        _column_33,
+        _column_21,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 tags = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'tags',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_13,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 taskTags = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'task_tags',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(task_id, tag_id)'],
+      columns: [_column_36, _column_38, _column_5, _column_2, _column_6],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 attachments = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'attachments',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_39,
+        _column_40,
+        _column_41,
+        _column_42,
+        _column_43,
+        _column_44,
+        _column_45,
+        _column_46,
+        _column_21,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 routines = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'routines',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_24,
+        _column_41,
+        _column_25,
+        _column_14,
+        _column_13,
+        _column_23,
+        _column_27,
+        _column_28,
+        _column_47,
+        _column_48,
+        _column_49,
+        _column_50,
+        _column_51,
+        _column_52,
+        _column_53,
+        _column_54,
+        _column_55,
+        _column_56,
+        _column_57,
+        _column_21,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape9 routineSteps = Shape9(
+    source: i0.VersionedTable(
+      entityName: 'routine_steps',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_58,
+        _column_24,
+        _column_59,
+        _column_60,
+        _column_61,
+        _column_62,
+        _column_63,
+        _column_64,
+        _column_21,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape10 routineLogs = Shape10(
+    source: i0.VersionedTable(
+      entityName: 'routine_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_58,
+        _column_65,
+        _column_66,
+        _column_22,
+        _column_67,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape11 routinePauses = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'routine_pauses',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_68,
+        _column_48,
+        _column_69,
+        _column_70,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape12 templates = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'templates',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_41,
+        _column_71,
+        _column_72,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape13 workoutSetLogs = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'workout_set_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_58,
+        _column_73,
+        _column_65,
+        _column_74,
+        _column_75,
+        _column_63,
+        _column_76,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 dayPlans = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'day_plans',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_65,
+        _column_77,
+        _column_78,
+        _column_79,
+        _column_80,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 timerSessions = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'timer_sessions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_81,
+        _column_82,
+        _column_83,
+        _column_84,
+        _column_85,
+        _column_86,
+        _column_87,
+        _column_88,
+        _column_89,
+        _column_90,
+        _column_91,
+        _column_65,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 lockedDays = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'locked_days',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_4,
+        _column_5,
+        _column_2,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_48,
+        _column_69,
+        _column_41,
+        _column_92,
+        _column_70,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index projectsStatusOrder = i1.Index(
+    'projects_status_order',
+    'CREATE INDEX projects_status_order ON projects (deleted_at, status, sort_key)',
+  );
+  final i1.Index tasksProjectOrder = i1.Index(
+    'tasks_project_order',
+    'CREATE INDEX tasks_project_order ON tasks (project_id, deleted_at, status, sort_key)',
+  );
+  final i1.Index checklistItemsTask = i1.Index(
+    'checklist_items_task',
+    'CREATE INDEX checklist_items_task ON checklist_items (task_id, sort_key)',
+  );
+  final i1.Index attachmentsOwner = i1.Index(
+    'attachments_owner',
+    'CREATE INDEX attachments_owner ON attachments (owner_type, owner_id, sort_key)',
+  );
+  final i1.Index routinesActive = i1.Index(
+    'routines_active',
+    'CREATE INDEX routines_active ON routines (active, deleted_at)',
+  );
+  final i1.Index routineStepsRoutine = i1.Index(
+    'routine_steps_routine',
+    'CREATE INDEX routine_steps_routine ON routine_steps (routine_id, sort_key)',
+  );
+  final i1.Index routineLogsRoutineDate = i1.Index(
+    'routine_logs_routine_date',
+    'CREATE UNIQUE INDEX routine_logs_routine_date ON routine_logs (routine_id, date)',
+  );
+  final i1.Index routineLogsDate = i1.Index(
+    'routine_logs_date',
+    'CREATE INDEX routine_logs_date ON routine_logs (date)',
+  );
+  final i1.Index workoutSetLogsStepDate = i1.Index(
+    'workout_set_logs_step_date',
+    'CREATE INDEX workout_set_logs_step_date ON workout_set_logs (step_id, date)',
+  );
+  final i1.Index dayPlansDate = i1.Index(
+    'day_plans_date',
+    'CREATE UNIQUE INDEX day_plans_date ON day_plans (date)',
+  );
+  final i1.Index timerSessionsState = i1.Index(
+    'timer_sessions_state',
+    'CREATE INDEX timer_sessions_state ON timer_sessions (state)',
+  );
+  final i1.Index timerSessionsDate = i1.Index(
+    'timer_sessions_date',
+    'CREATE INDEX timer_sessions_date ON timer_sessions (date)',
+  );
+  final i1.Index timerSessionsTarget = i1.Index(
+    'timer_sessions_target',
+    'CREATE INDEX timer_sessions_target ON timer_sessions (target_type, target_id)',
+  );
+  final i1.Index lockedDaysRange = i1.Index(
+    'locked_days_range',
+    'CREATE INDEX locked_days_range ON locked_days (start_date, end_date)',
+  );
+}
+
+class Shape16 extends i0.VersionedTable {
+  Shape16({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get deviceId =>
+      columnsByName['device_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get localOnly =>
+      columnsByName['local_only']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get visibleOn =>
+      columnsByName['visible_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get startDate =>
+      columnsByName['start_date']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get endDate =>
+      columnsByName['end_date']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get kind =>
+      columnsByName['kind']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get availableMin =>
+      columnsByName['available_min']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get note =>
+      columnsByName['note']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_92(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'available_min',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
@@ -3515,6 +4076,7 @@ i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema6 schema) from5To6,
   required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
+  required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -3553,6 +4115,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from7To8(migrator, schema);
         return 8;
+      case 8:
+        final schema = Schema9(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from8To9(migrator, schema);
+        return 9;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -3567,6 +4134,7 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema6 schema) from5To6,
   required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
+  required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
@@ -3576,5 +4144,6 @@ i1.OnUpgrade stepByStep({
     from5To6: from5To6,
     from6To7: from6To7,
     from7To8: from7To8,
+    from8To9: from8To9,
   ),
 );

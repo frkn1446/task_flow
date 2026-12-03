@@ -3,6 +3,7 @@ import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence_rule.dart';
 import 'package:task_flow/core/ids/ids.dart';
+import 'package:task_flow/features/locked_days/data/locked_day_repository.dart';
 import 'package:task_flow/features/routines/data/routine_log_repository.dart';
 import 'package:task_flow/features/routines/data/routine_pause_repository.dart';
 import 'package:task_flow/features/routines/data/routine_repository.dart';
@@ -31,7 +32,13 @@ void main() {
     logs = RoutineLogRepository(harness.db, harness.clock, ids, device);
     pauses = RoutinePauseRepository(harness.db, harness.clock, ids, device);
     plans = DayPlanRepository(harness.db, harness.clock, ids, device);
-    service = DayCloseService(routines, logs, pauses, plans);
+    service = DayCloseService(
+      routines,
+      logs,
+      pauses,
+      plans,
+      LockedDayRepository(harness.db, harness.clock, ids, device),
+    );
   });
 
   Future<Routine> make(

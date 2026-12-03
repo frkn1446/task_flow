@@ -12,6 +12,7 @@ import 'package:task_flow/core/engines/project_flow/project_flow.dart';
 import 'package:task_flow/core/engines/today_builder/today_builder.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/settings/settings.dart';
+import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
@@ -52,6 +53,7 @@ DayCloseService dayCloseService(Ref ref) => DayCloseService(
   ref.watch(routineLogRepositoryProvider),
   ref.watch(routinePauseRepositoryProvider),
   ref.watch(dayPlanRepositoryProvider),
+  ref.watch(lockedDayRepositoryProvider),
 );
 
 /// Runs the closing run for the current day (ENGINES §11): once when the
@@ -176,6 +178,7 @@ TodayData todayData(Ref ref, int deviceBit) {
   final routines = ref.watch(routinesProvider).value ?? const <Routine>[];
   final outcomes = ref.watch(routineOutcomesProvider);
   final pauses = ref.watch(routinePausesProvider).value ?? const [];
+  final locked = ref.watch(lockedDaySetProvider);
   final upcoming = ref.watch(settingProvider(AppSettings.upcomingMode));
   final show = ref.watch(settingProvider(AppSettings.ifTimeShow));
 
@@ -228,6 +231,7 @@ TodayData todayData(Ref ref, int deviceBit) {
           visibleOn: r.visibleOn,
         ),
     ],
+    lockedDays: locked,
     settings: TodaySettings(
       upcoming: switch (upcoming) {
         'compact' => UpcomingMode.activeOnly,

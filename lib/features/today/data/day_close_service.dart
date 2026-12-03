@@ -1,6 +1,8 @@
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/day_close/day_close.dart';
+import 'package:task_flow/core/engines/locked_days/locked_days.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
+import 'package:task_flow/features/locked_days/data/locked_day_repository.dart';
 import 'package:task_flow/features/routines/data/routine_log_repository.dart';
 import 'package:task_flow/features/routines/data/routine_pause_repository.dart';
 import 'package:task_flow/features/routines/data/routine_repository.dart';
@@ -11,12 +13,13 @@ import 'package:task_flow/features/today/data/day_plan_repository.dart';
 /// routine that was due and has no result, and are marked closed so the next
 /// run skips them.
 class DayCloseService {
-  new(this._routines, this._logs, this._pauses, this._plans);
+  new(this._routines, this._logs, this._pauses, this._plans, this._locked);
 
   final RoutineRepository _routines;
   final RoutineLogRepository _logs;
   final RoutinePauseRepository _pauses;
   final DayPlanRepository _plans;
+  final LockedDayRepository _locked;
 
   /// Closes every open day before [today]. Returns the days it went
   /// through (empty when there was nothing to do).
@@ -59,7 +62,14 @@ class DayCloseService {
         ),
       );
     }
-    for (final miss in missedToWrite(days: days, routines: close)) {
+    final lockedDays = fullyLockedDays([
+      for (final l in await _locked.getAll()) l.range,
+    ]);
+    for (final miss in missedToWrite(
+      days: days,
+      routines: close,
+      lockedDays: lockedDays,
+    )) {
       await _logs.setOutcome(miss.routineId, miss.date, RoutineOutcome.missed);
     }
     await _plans.markClosed(days);

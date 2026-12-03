@@ -21,6 +21,12 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
+  test('the version constant equals the database class', () {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    expect(currentSchemaVersion, db.schemaVersion);
+  });
+
   test('a fresh database matches the committed latest schema', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -334,5 +340,29 @@ void main() {
     expect(row.mode, 'normal');
     expect(row.manual, isFalse);
     expect(row.targetId, isNull);
+  });
+
+  test('8 → 9 adds locked days and keeps timer sessions', () async {
+    final schema = await verifier.schemaAt(8);
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 9);
+    expect(await db.select(db.lockedDays).get(), isEmpty);
+    await db
+        .into(db.lockedDays)
+        .insert(
+          LockedDaysCompanion.insert(
+            id: 'l1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            startDate: '2026-12-24',
+            endDate: '2026-12-26',
+            kind: 'full',
+          ),
+        );
+    final row = (await db.select(db.lockedDays).get()).single;
+    expect(row.availableMin, isNull);
+    expect(row.note, isNull);
   });
 }

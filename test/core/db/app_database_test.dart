@@ -25,6 +25,7 @@ void main() {
         'attachments',
         'checklist_items',
         'day_plans',
+        'locked_days',
         'projects',
         'routine_logs',
         'routine_pauses',

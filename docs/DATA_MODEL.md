@@ -174,6 +174,7 @@ Sürüm 8'de (1.8.2) gelir; satır `SyncColumns` taşır, silme yumuşaktır (el
 `owner_type` (`project` \| `task`) · `owner_id` · `date` · `amount` REAL · `session_id` TEXT? · `note`
 
 ### `locked_days`
+Sürüm 9'da (2.2.1) gelir; satır `SyncColumns` taşır, silme yumuşaktır. Yalnız `full` aralıklar rutinleri durdurur; `partial` yalnız o günlerin kullanılabilir süresini azaltır.
 `start_date` · `end_date` · `kind` (`full` \| `partial`) · `available_min` INT? (kısmi gün için o günlerin kullanılabilir süresi) · `note`
 
 ### `day_plans` (gün bazlı durum)

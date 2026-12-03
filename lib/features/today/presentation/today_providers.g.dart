@@ -184,7 +184,7 @@ final class DayCloseServiceProvider
   }
 }
 
-String _$dayCloseServiceHash() => r'7b82282c692537ef24a3919e377c45d3fa9756cd';
+String _$dayCloseServiceHash() => r'd59a0b7ba1d86be1b0aed3b3faaef7872e3e973a';
 
 /// Runs the closing run for the current day (ENGINES §11): once when the
 /// app opens and again whenever the logical day changes. Failures are
@@ -425,7 +425,7 @@ final class TodayDataProvider
   }
 }
 
-String _$todayDataHash() => r'cc8e5f0b9d1f8ba07ad12fceed8efbac1c1d683c';
+String _$todayDataHash() => r'8a8551d8cff845757fcfe1164c8a26784e59cc22';
 
 /// Everything the Today screen shows, worked out by the builder (ENGINES
 /// §4, ROADMAP 1.7.1–1.7.4) for the device whose `visible_on` bit is

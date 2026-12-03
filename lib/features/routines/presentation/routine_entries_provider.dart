@@ -4,6 +4,7 @@ import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/streak/streak.dart';
 import 'package:task_flow/core/settings/settings.dart';
+import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
 import 'package:task_flow/features/routines/domain/routine_log.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
@@ -42,6 +43,7 @@ List<RoutineEntry> routineEntries(Ref ref) {
   final outcomes = ref.watch(routineOutcomesProvider);
   final pauses = ref.watch(routinePausesProvider).value ?? const [];
   final today = ref.watch(todayProvider);
+  final locked = ref.watch(lockedDaySetProvider);
   return sortedEntries([
     for (final routine in routines)
       buildEntry(
@@ -49,6 +51,7 @@ List<RoutineEntry> routineEntries(Ref ref) {
         today: today,
         steps: steps[routine.id] ?? const [],
         logs: outcomes[routine.id] ?? const {},
+        lockedDays: locked,
         pauses: [
           for (final pause in pauses)
             if (pause.isForAll || pause.routineId == routine.id) pause.span,
@@ -93,6 +96,7 @@ StreakResult? routineStreak(Ref ref, String routineId) {
     routine.schedule,
     today: ref.watch(todayProvider),
     logs: ref.watch(routineOutcomesProvider)[routineId] ?? const {},
+    lockedDays: ref.watch(lockedDaySetProvider),
     pauses: [
       for (final p in pauses)
         if (p.isForAll || p.routineId == routineId) p.span,
