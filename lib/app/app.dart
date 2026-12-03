@@ -7,6 +7,7 @@ import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
+import 'package:task_flow/features/backup/presentation/backup_providers.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
@@ -74,6 +75,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
   void _housekeeping() {
     if (!ref.read(maintenanceEnabledProvider)) return;
     unawaited(ref.read(trashCleanupProvider.future));
+    unawaited(ref.read(autoBackupProvider).runIfDue());
   }
 
   @override

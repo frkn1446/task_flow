@@ -1,5 +1,6 @@
 # task_flow — Yol Haritası (ROADMAP)
 
+> **Yürütme sırası (DNT-27):** Faz 1 → 2 → 3 → 4 (tek cihazda tam uygulama; Faz 4 sonunda nihai release APK + `nihai.md`, DUR) → Faz 6 (senkron) → Faz 5 (Windows) → Faz 7 (web). Numaralar değişmez.
 > **İş listesi budur.** uygulayıcı adımları sırayla yapar, bitince `- [ ]` → `- [x]` işaretler.
 > İlerleme % = işaretli adım / toplam adım (`dart run tool/progress.dart`).
 > Her **alt faz** sonunda RAPOR + DUR (çalışma yönergesi §4, §6). Her **faz** sonunda `docs/manual_checks/faz-N.md`.
@@ -200,13 +201,13 @@ Ref: D §3.13, K J3, §3
 
 ### 1.11 Yedekleme ve dışa aktarma
 Ref: M §10, K P2–P5
-- [ ] 1.11.1 Tam yedek zip (manifest + tablolar + ekler) dışa aktarma
-- [ ] 1.11.2 İçe aktarma: doğrulama, eski şema dönüştürme, "tam değiştir" / "birleştir" seçenekleri
-- [ ] 1.11.3 Otomatik günlük yedek (son 14), yedek klasörü seçimi
-- [ ] 1.11.4 CSV dışa aktarma (görevler, oturumlar, rutin logları)
-- [ ] 1.11.5 Hata günlüğü görüntüleyici ve dışa aktarma
-- [ ] 1.11.6 Migration öncesi otomatik yedek
-- [ ] 1.11.7 Testler: yedek → sil → geri yükle → tüm tablolar ve ekler birebir aynı (gidiş-dönüş testi)
+- [x] 1.11.1 Tam yedek zip (manifest + tablolar + ekler) dışa aktarma
+- [x] 1.11.2 İçe aktarma: doğrulama, eski şema dönüştürme, "tam değiştir" / "birleştir" seçenekleri
+- [x] 1.11.3 Otomatik günlük yedek (son 14), yedek klasörü seçimi
+- [x] 1.11.4 CSV dışa aktarma (görevler, oturumlar, rutin logları)
+- [x] 1.11.5 Hata günlüğü görüntüleyici ve dışa aktarma
+- [x] 1.11.6 Migration öncesi otomatik yedek
+- [x] 1.11.7 Testler: yedek → sil → geri yükle → tüm tablolar ve ekler birebir aynı (gidiş-dönüş testi)
 **Kabul:** Gidiş-dönüş testi geçiyor; telefondan alınan yedek tablete aktarılabiliyor.
 
 **→ Faz 1 sonu:** `flutter build apk --release` doğrulanır (teslim yok, DNT-26); maddeler `docs/manual_checks/nihai.md`.

@@ -36,6 +36,7 @@ void main() {
     'search',
     'trash',
     'logbook',
+    'backup',
     'import',
     'planning',
     'weekly_review',

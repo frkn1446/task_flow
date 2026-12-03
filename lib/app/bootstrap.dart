@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:task_flow/app/app.dart';
 import 'package:task_flow/app/locale.dart';
+import 'package:task_flow/core/backup/backup.dart';
 import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/db/db.dart';
 import 'package:task_flow/core/db/db_providers.dart';
@@ -44,6 +45,26 @@ Future<Widget> bootstrapApp({
 
   await initializeAppLocale();
   registerFontLicenses();
+
+  // A database from an older schema is copied before it is upgraded
+  // (ROADMAP 1.11.6).
+  final docs = await getApplicationDocumentsDirectory();
+  try {
+    final copy = await backupBeforeMigration(
+      dbFile: File('${docs.path}${Platform.pathSeparator}task_flow.sqlite'),
+      targetVersion: currentSchemaVersion,
+      dir: Directory('${docs.path}${Platform.pathSeparator}backups'),
+      clock: clock,
+    );
+    if (copy != null) logger.info('app', 'Copied the database to ${copy.path}');
+  } on Object catch (error, stack) {
+    logger.error(
+      'app',
+      'The pre-migration copy failed',
+      error: error,
+      stackTrace: stack,
+    );
+  }
 
   final db = openAppDatabase();
   final identity = await ensureDeviceIdentity(

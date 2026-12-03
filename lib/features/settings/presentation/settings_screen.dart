@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/backup/presentation/backup_screen.dart';
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/battery_guide_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
@@ -61,6 +62,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       (l10n.settingsSearchLink, searchLocation),
       (l10n.settingsLogbookLink, logbookLocation),
       (l10n.settingsTrashLink, trashLocation),
+      (l10n.backupTitle, backupLocation),
       (l10n.batteryGuideLink, batteryGuideLocation),
       (l10n.settingsGallery, galleryLocation),
     ].where((link) => matchesSearch([link.$1], _query)).toList();

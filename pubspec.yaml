@@ -10,6 +10,7 @@ environment:
 # Feature packages (notifications, attachments, charts, ...) are added in the
 # roadmap step that first uses them (DECISIONS §9 C1).
 dependencies:
+  archive: 4.7.1
   crypto: ^3.0.8
   drift: ^2.35.4
   drift_flutter: ^0.3.1

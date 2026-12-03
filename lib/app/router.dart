@@ -5,6 +5,8 @@ import 'package:task_flow/app/shell/app_tab.dart';
 import 'package:task_flow/app/shell/shell.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/widgets/placeholder_screen.dart';
+import 'package:task_flow/features/backup/presentation/backup_screen.dart';
+import 'package:task_flow/features/backup/presentation/logs_screen.dart';
 import 'package:task_flow/features/import/presentation/bulk_import_screen.dart';
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/battery_guide_screen.dart';
@@ -122,6 +124,14 @@ GoRouter buildRouter({
       GoRoute(
         path: batteryGuideLocation,
         builder: (context, state) => const BatteryGuideScreen(),
+      ),
+      GoRoute(
+        path: backupLocation,
+        builder: (context, state) => const BackupScreen(),
+      ),
+      GoRoute(
+        path: logsLocation,
+        builder: (context, state) => const LogsScreen(),
       ),
       GoRoute(
         path: searchLocation,

@@ -2499,4 +2499,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batteryOpenNotifications => 'Open notification settings';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupExport => 'Make a backup';
+
+  @override
+  String get backupExportHint =>
+      'All your data and attachments go into one zip file; you choose where it is saved.';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupImport => 'Restore from a backup';
+
+  @override
+  String get backupImportHint =>
+      'Choose a backup zip you made earlier. A backup from the phone can be loaded on the tablet too.';
+
+  @override
+  String get backupInvalid => 'This file is not a valid backup';
+
+  @override
+  String get backupNewer =>
+      'This backup is from a newer version of the app; update the app first';
+
+  @override
+  String get backupImportTitle => 'Backup found';
+
+  @override
+  String backupImportInfo(String date, int count) {
+    return 'From $date, $count records';
+  }
+
+  @override
+  String get backupModeReplace => 'Replace everything';
+
+  @override
+  String get backupModeMerge => 'Merge';
+
+  @override
+  String get backupModeReplaceHint =>
+      'Everything on this device is replaced by the backup.';
+
+  @override
+  String get backupModeMergeHint =>
+      'Both are combined; for the same record the newer one wins.';
+
+  @override
+  String get backupReplaceConfirm =>
+      'All data on this device will be erased and replaced by the backup. Continue?';
+
+  @override
+  String backupImported(int rows, int files) {
+    return '$rows records and $files files loaded';
+  }
+
+  @override
+  String get backupAutoTitle => 'Automatic daily backup';
+
+  @override
+  String backupAutoLast(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get backupAutoNever => 'No backup yet';
+
+  @override
+  String backupAutoFolder(String path) {
+    return 'Folder: $path';
+  }
+
+  @override
+  String get backupAutoNow => 'Back up now';
+
+  @override
+  String get backupAutoChoose => 'Choose folder';
+
+  @override
+  String get backupAutoDefault => 'Back to the default folder';
+
+  @override
+  String get backupCsv => 'Export CSV';
+
+  @override
+  String get backupCsvHint =>
+      'Tasks, timer sessions and routine results; opens in Excel.';
+
+  @override
+  String get backupLogs => 'Error log';
+
+  @override
+  String get logsTitle => 'Error log';
+
+  @override
+  String get logsEmpty => 'The log is empty';
+
+  @override
+  String get logsExport => 'Export';
+
+  @override
+  String get logsExported => 'Log saved';
 }

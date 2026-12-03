@@ -14,3 +14,6 @@
 7. **Süre doldu.** 1 dakikalık bir görev başlat, uygulamayı kapat. Süre bitince ses/titreşimli uyarı gelmeli; bildirimdeki sayaç artı yönde (aşım) saymaya devam etmeli.
 8. **Süre kayıtları.** Görev sayfasında **Süre kayıtları**: biten oturumlar ve toplam görünmeli; **Süre ekle** ile elle süre yaz, bir kayda dokunup değiştir ya da kaldır.
 9. **Yeniden başlatma.** Zamanlayıcı çalışırken telefonu yeniden başlat; açılınca bildirim geri gelmeli ve süre doğru olmalı.
+10. **İlk açılış (1.10).** Uygulamayı temiz kur: 3 ekranlık tanıtım çıkmalı; **Örnek verilerle başla** de, Bugün dolu gelmeli. Ayarlar → Araçlar → **Örnek verileri sil** ile hepsi gitmeli (kendi eklediklerin kalır). **Samsung pil rehberi**ndeki iki düğme ilgili sistem ekranını açmalı.
+11. **Yedekleme (1.11).** Ayarlar → **Yedekleme** → **Yedek al**: zip'i bir klasöre kaydet. Birkaç görevi sil, sonra **Yedekten geri yükle** → **Birleştir** ya da **Tam değiştir**; her şey geri gelmeli (ekler dahil). Yedeği tablete atıp orada da yükle.
+12. **Çöp kutusu ve arama (1.9).** Bir görevi sil → Ayarlar → **Çöp kutusu**'ndan geri yükle. **Ara**'ya «istanbul» yaz, «İstanbul» geçen kayıtlar gelmeli.

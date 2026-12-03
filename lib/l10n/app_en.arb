@@ -892,5 +892,73 @@
   "batteryStep2": "2. Settings → Battery → Background usage limits → remove task_flow from \"Never sleeping/Deep sleeping apps\".",
   "batteryStep3": "3. Make sure notifications are on.",
   "batteryOpenApp": "Open app info",
-  "batteryOpenNotifications": "Open notification settings"
+  "batteryOpenNotifications": "Open notification settings",
+  "backupTitle": "Backup",
+  "backupExport": "Make a backup",
+  "backupExportHint": "All your data and attachments go into one zip file; you choose where it is saved.",
+  "backupSaved": "Backup saved",
+  "backupImport": "Restore from a backup",
+  "backupImportHint": "Choose a backup zip you made earlier. A backup from the phone can be loaded on the tablet too.",
+  "backupInvalid": "This file is not a valid backup",
+  "backupNewer": "This backup is from a newer version of the app; update the app first",
+  "backupImportTitle": "Backup found",
+  "backupImportInfo": "From {date}, {count} records",
+  "@backupImportInfo": {
+    "description": "Backup text.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupModeReplace": "Replace everything",
+  "backupModeMerge": "Merge",
+  "backupModeReplaceHint": "Everything on this device is replaced by the backup.",
+  "backupModeMergeHint": "Both are combined; for the same record the newer one wins.",
+  "backupReplaceConfirm": "All data on this device will be erased and replaced by the backup. Continue?",
+  "backupImported": "{rows} records and {files} files loaded",
+  "@backupImported": {
+    "description": "Backup text.",
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "backupAutoTitle": "Automatic daily backup",
+  "backupAutoLast": "Last backup: {date}",
+  "@backupAutoLast": {
+    "description": "Backup text.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAutoNever": "No backup yet",
+  "backupAutoFolder": "Folder: {path}",
+  "@backupAutoFolder": {
+    "description": "Backup text.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAutoNow": "Back up now",
+  "backupAutoChoose": "Choose folder",
+  "backupAutoDefault": "Back to the default folder",
+  "backupCsv": "Export CSV",
+  "backupCsvHint": "Tasks, timer sessions and routine results; opens in Excel.",
+  "backupLogs": "Error log",
+  "logsTitle": "Error log",
+  "logsEmpty": "The log is empty",
+  "logsExport": "Export",
+  "logsExported": "Log saved"
 }

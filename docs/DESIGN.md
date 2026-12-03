@@ -27,7 +27,7 @@ lib/
   features/
     today/  calendar/  projects/  tasks/  inbox/  routines/  workout/
     timer/  suggest/  stats/  gamification/  settings/  onboarding/
-    search/  trash/  logbook/  import/  planning/  weekly_review/
+    search/  trash/  logbook/  backup/  import/  planning/  weekly_review/
     <feature>/
       data/          # repository (Drift DAO kullanır)
       domain/        # freezed modeller, kullanım senaryoları

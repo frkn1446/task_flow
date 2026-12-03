@@ -3,10 +3,10 @@
 > Uygulayıcı her alt faz sonunda günceller. En yeni rapor en üstte.
 
 ## Şu an
-- **Faz:** 1 — Çekirdek (başladı); uzun koşu (DNT-26) sürüyor
-- **Alt faz:** 1.10 — İlk açılış, örnek veri, Samsung rehberi **TAMAM**: `check.ps1` yeşil; Patrol onboarding_test yeşil (36.0).
-- **Sıradaki adım:** 1.11.1 (Tam yedek zip)
-- **Genel ilerleme:** %48,8 (123/252 adım)
+- **Faz:** 1 — Çekirdek **TAMAM** (88/88); uzun koşu (DNT-26/27/28) sürüyor
+- **Alt faz:** 1.11 — Yedekleme **TAMAM**; Faz 1 sonu: `check.ps1 -Full` yeşil (release APK + izin denetimi), Patrol 10/10 (36.0)
+- **Sıradaki adım:** 2.1.1 (Faz 2 — Planlama)
+- **Genel ilerleme:** %51,6 (130/252 adım)
 - **Son güncelleme:** 2026-12-03
 
 ### 1.7 Patrol teşhisi (2026-12-03)
@@ -47,6 +47,7 @@
 | drift_flutter | 0.3.1 | Drift'in Flutter'da veritabanı açma/izolat paylaşımı yardımcıları | Hayır (çalışma zamanı) | 0.1.2 |
 | sqlite3 (geçişli) | 3.9.2 | Drift'in SQLite bağlayıcısı. **Not:** derleme sırasında (build hook) GitHub'dan önceden derlenmiş SQLite ikilisini indirir; ikililer pakette sabitlenmiş sha256 ile doğrulanır. Uygulama çalışırken ağ kullanılmaz. İnternetsiz derleme gerekirse hook ayarıyla kaynaktan derlemeye geçilebilir. | Yalnızca derleme anında | 0.1.2 |
 | go_router | 18.1.4 | Yönlendirme, StatefulShellRoute, derin bağlantı (K R6) | Hayır | 0.1.2 |
+| archive | 4.7.1 | Yedek ve CSV zip'i yazmak/okumak (Dart'ta yerleşik zip yok); alternatif: elle zip yazıcı (hata riskli) | Hayır (saf Dart) | 1.11.1 |
 | freezed / freezed_annotation | 4.0.3 / 3.1.0 | Değişmez modeller (K R7) | Hayır | 0.1.2 |
 | json_serializable / json_annotation | 6.15.2 / 4.12.0 | JSON alanları (tekrar kuralı, ayarlar, yedek) | Hayır | 0.1.2 |
 | ~~uuid~~ | — | DNT-12: kaldırıldı; UUID v7 kendi üretecimizle (`lib/core/ids`) | — | 0.1.2 → kaldırıldı 0.4 |
@@ -66,6 +67,16 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-03 — 1.11 Yedekleme ve dışa aktarma + Faz 1 sonu — TAMAM
+=== RAPOR: 1.11 — Yedekleme ve dışa aktarma ===
+Durum: TAMAM · Genel ilerleme: %51,6 (130/252) · Faz 1: 88/88
+Yapılanlar: zip yedek (manifest + tablo JSON + ekler, sha256 doğrulama), içe aktarma (Tam değiştir / Birleştir, eski şema dönüştürme, yeni sürüm reddi), günlük otomatik yedek (son 14; Android'de klasör seçimi yok, uygulama klasörü), CSV zip, hata günlüğü görüntüleyici + dışa aktarma, migration öncesi dosya kopyası (SQLite başlığından sürüm), Ayarlar → Yedekleme; gidiş-dönüş testi (tüm tablolar + ek dosyası birebir)
+Testler: birim 785 · widget 547 · golden 167 · patrol 10/10 (app_smoke, project_tasks, routines 2, today, attachments, system_picker 2, timer, onboarding); `-Full` yeşil; analyze 0
+Yeni paket: archive 4.7.1 (zip; saf Dart, ağ yok) — Paket gerekçeleri tablosunda
+Notlar: Android'de SAF klasörü düz dosya erişimine açık olmadığından klasör seçimi yalnız masaüstünde etkin (C22 notu); elle yedek sistem kaydet penceresiyle her yere yazılır.
+Sıradaki: Faz 2 — 2.1
+=== RAPOR SONU ===
 
 ### 2026-12-03 — 1.10 İlk açılış, örnek veri, Samsung rehberi — TAMAM
 === RAPOR: 1.10 — İlk açılış, örnek veri, Samsung rehberi ===

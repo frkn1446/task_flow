@@ -2492,4 +2492,108 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get batteryOpenNotifications => 'Bildirim ayarlarını aç';
+
+  @override
+  String get backupTitle => 'Yedekleme';
+
+  @override
+  String get backupExport => 'Yedek al';
+
+  @override
+  String get backupExportHint =>
+      'Tüm verin ve eklerin tek bir zip dosyasına yazılır; nereye kaydedeceğini sen seçersin.';
+
+  @override
+  String get backupSaved => 'Yedek kaydedildi';
+
+  @override
+  String get backupImport => 'Yedekten geri yükle';
+
+  @override
+  String get backupImportHint =>
+      'Daha önce aldığın bir yedek zip\'ini seç. Telefondan alınan yedek tablete de yüklenebilir.';
+
+  @override
+  String get backupInvalid => 'Bu dosya geçerli bir yedek değil';
+
+  @override
+  String get backupNewer =>
+      'Bu yedek uygulamanın daha yeni bir sürümünden; önce uygulamayı güncelle';
+
+  @override
+  String get backupImportTitle => 'Yedek bulundu';
+
+  @override
+  String backupImportInfo(String date, int count) {
+    return '$date tarihli, $count kayıt';
+  }
+
+  @override
+  String get backupModeReplace => 'Tam değiştir';
+
+  @override
+  String get backupModeMerge => 'Birleştir';
+
+  @override
+  String get backupModeReplaceHint => 'Bu cihazdaki her şey yedekle değişir.';
+
+  @override
+  String get backupModeMergeHint =>
+      'İkisi birleşir; aynı kayıtta daha yeni olan kazanır.';
+
+  @override
+  String get backupReplaceConfirm =>
+      'Bu cihazdaki tüm veri silinip yedekle değiştirilecek. Devam edilsin mi?';
+
+  @override
+  String backupImported(int rows, int files) {
+    return '$rows kayıt, $files dosya yüklendi';
+  }
+
+  @override
+  String get backupAutoTitle => 'Otomatik günlük yedek';
+
+  @override
+  String backupAutoLast(String date) {
+    return 'Son yedek: $date';
+  }
+
+  @override
+  String get backupAutoNever => 'Henüz yedek alınmadı';
+
+  @override
+  String backupAutoFolder(String path) {
+    return 'Klasör: $path';
+  }
+
+  @override
+  String get backupAutoNow => 'Şimdi yedekle';
+
+  @override
+  String get backupAutoChoose => 'Klasör seç';
+
+  @override
+  String get backupAutoDefault => 'Varsayılan klasöre dön';
+
+  @override
+  String get backupCsv => 'CSV dışa aktar';
+
+  @override
+  String get backupCsvHint =>
+      'Görevler, zamanlayıcı oturumları ve rutin sonuçları; Excel\'de açılır.';
+
+  @override
+  String get backupLogs => 'Hata günlüğü';
+
+  @override
+  String get logsTitle => 'Hata günlüğü';
+
+  @override
+  String get logsEmpty => 'Günlük boş';
+
+  @override
+  String get logsExport => 'Dışa aktar';
+
+  @override
+  String get logsExported => 'Günlük kaydedildi';
 }

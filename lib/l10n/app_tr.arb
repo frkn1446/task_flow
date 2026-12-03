@@ -3477,5 +3477,151 @@
   "batteryOpenNotifications": "Bildirim ayarlarını aç",
   "@batteryOpenNotifications": {
     "description": "Onboarding text."
+  },
+  "backupTitle": "Yedekleme",
+  "@backupTitle": {
+    "description": "Backup text."
+  },
+  "backupExport": "Yedek al",
+  "@backupExport": {
+    "description": "Backup text."
+  },
+  "backupExportHint": "Tüm verin ve eklerin tek bir zip dosyasına yazılır; nereye kaydedeceğini sen seçersin.",
+  "@backupExportHint": {
+    "description": "Backup text."
+  },
+  "backupSaved": "Yedek kaydedildi",
+  "@backupSaved": {
+    "description": "Backup text."
+  },
+  "backupImport": "Yedekten geri yükle",
+  "@backupImport": {
+    "description": "Backup text."
+  },
+  "backupImportHint": "Daha önce aldığın bir yedek zip'ini seç. Telefondan alınan yedek tablete de yüklenebilir.",
+  "@backupImportHint": {
+    "description": "Backup text."
+  },
+  "backupInvalid": "Bu dosya geçerli bir yedek değil",
+  "@backupInvalid": {
+    "description": "Backup text."
+  },
+  "backupNewer": "Bu yedek uygulamanın daha yeni bir sürümünden; önce uygulamayı güncelle",
+  "@backupNewer": {
+    "description": "Backup text."
+  },
+  "backupImportTitle": "Yedek bulundu",
+  "@backupImportTitle": {
+    "description": "Backup text."
+  },
+  "backupImportInfo": "{date} tarihli, {count} kayıt",
+  "@backupImportInfo": {
+    "description": "Backup text.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupModeReplace": "Tam değiştir",
+  "@backupModeReplace": {
+    "description": "Backup text."
+  },
+  "backupModeMerge": "Birleştir",
+  "@backupModeMerge": {
+    "description": "Backup text."
+  },
+  "backupModeReplaceHint": "Bu cihazdaki her şey yedekle değişir.",
+  "@backupModeReplaceHint": {
+    "description": "Backup text."
+  },
+  "backupModeMergeHint": "İkisi birleşir; aynı kayıtta daha yeni olan kazanır.",
+  "@backupModeMergeHint": {
+    "description": "Backup text."
+  },
+  "backupReplaceConfirm": "Bu cihazdaki tüm veri silinip yedekle değiştirilecek. Devam edilsin mi?",
+  "@backupReplaceConfirm": {
+    "description": "Backup text."
+  },
+  "backupImported": "{rows} kayıt, {files} dosya yüklendi",
+  "@backupImported": {
+    "description": "Backup text.",
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "backupAutoTitle": "Otomatik günlük yedek",
+  "@backupAutoTitle": {
+    "description": "Backup text."
+  },
+  "backupAutoLast": "Son yedek: {date}",
+  "@backupAutoLast": {
+    "description": "Backup text.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAutoNever": "Henüz yedek alınmadı",
+  "@backupAutoNever": {
+    "description": "Backup text."
+  },
+  "backupAutoFolder": "Klasör: {path}",
+  "@backupAutoFolder": {
+    "description": "Backup text.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAutoNow": "Şimdi yedekle",
+  "@backupAutoNow": {
+    "description": "Backup text."
+  },
+  "backupAutoChoose": "Klasör seç",
+  "@backupAutoChoose": {
+    "description": "Backup text."
+  },
+  "backupAutoDefault": "Varsayılan klasöre dön",
+  "@backupAutoDefault": {
+    "description": "Backup text."
+  },
+  "backupCsv": "CSV dışa aktar",
+  "@backupCsv": {
+    "description": "Backup text."
+  },
+  "backupCsvHint": "Görevler, zamanlayıcı oturumları ve rutin sonuçları; Excel'de açılır.",
+  "@backupCsvHint": {
+    "description": "Backup text."
+  },
+  "backupLogs": "Hata günlüğü",
+  "@backupLogs": {
+    "description": "Backup text."
+  },
+  "logsTitle": "Hata günlüğü",
+  "@logsTitle": {
+    "description": "Backup text."
+  },
+  "logsEmpty": "Günlük boş",
+  "@logsEmpty": {
+    "description": "Backup text."
+  },
+  "logsExport": "Dışa aktar",
+  "@logsExport": {
+    "description": "Backup text."
+  },
+  "logsExported": "Günlük kaydedildi",
+  "@logsExported": {
+    "description": "Backup text."
   }
 }

@@ -4525,6 +4525,186 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bildirim ayarlarını aç'**
   String get batteryOpenNotifications;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedekleme'**
+  String get backupTitle;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedek al'**
+  String get backupExport;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm verin ve eklerin tek bir zip dosyasına yazılır; nereye kaydedeceğini sen seçersin.'**
+  String get backupExportHint;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedek kaydedildi'**
+  String get backupSaved;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedekten geri yükle'**
+  String get backupImport;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha önce aldığın bir yedek zip\'ini seç. Telefondan alınan yedek tablete de yüklenebilir.'**
+  String get backupImportHint;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dosya geçerli bir yedek değil'**
+  String get backupInvalid;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yedek uygulamanın daha yeni bir sürümünden; önce uygulamayı güncelle'**
+  String get backupNewer;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedek bulundu'**
+  String get backupImportTitle;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} tarihli, {count} kayıt'**
+  String backupImportInfo(String date, int count);
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam değiştir'**
+  String get backupModeReplace;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birleştir'**
+  String get backupModeMerge;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazdaki her şey yedekle değişir.'**
+  String get backupModeReplaceHint;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkisi birleşir; aynı kayıtta daha yeni olan kazanır.'**
+  String get backupModeMergeHint;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazdaki tüm veri silinip yedekle değiştirilecek. Devam edilsin mi?'**
+  String get backupReplaceConfirm;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rows} kayıt, {files} dosya yüklendi'**
+  String backupImported(int rows, int files);
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik günlük yedek'**
+  String get backupAutoTitle;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son yedek: {date}'**
+  String backupAutoLast(String date);
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz yedek alınmadı'**
+  String get backupAutoNever;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klasör: {path}'**
+  String backupAutoFolder(String path);
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi yedekle'**
+  String get backupAutoNow;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klasör seç'**
+  String get backupAutoChoose;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan klasöre dön'**
+  String get backupAutoDefault;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'CSV dışa aktar'**
+  String get backupCsv;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevler, zamanlayıcı oturumları ve rutin sonuçları; Excel\'de açılır.'**
+  String get backupCsvHint;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata günlüğü'**
+  String get backupLogs;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata günlüğü'**
+  String get logsTitle;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük boş'**
+  String get logsEmpty;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışa aktar'**
+  String get logsExport;
+
+  /// Backup text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük kaydedildi'**
+  String get logsExported;
 }
 
 class _AppLocalizationsDelegate
