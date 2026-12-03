@@ -24,6 +24,7 @@ import 'package:task_flow/features/tasks/data/tag_repository.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_providers.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
 import 'attachment_fakes.dart';
 
@@ -218,6 +219,12 @@ Future<void> pumpScreens(
               clockProvider.overrideWithValue(clock),
               appLoggerProvider.overrideWithValue(MemoryLogger()),
               initialSettingsProvider.overrideWithValue(stored),
+              // The timer display reads this instant; it does not tick here,
+              // so a screenshot never waits for the next second.
+              timerNowProvider.overrideWith(
+                (ref) =>
+                    Stream.value(clock.now().toUtc().millisecondsSinceEpoch),
+              ),
               attachmentsRootProvider.overrideWithValue(() async => root),
             ],
             child: const TaskFlowApp(),

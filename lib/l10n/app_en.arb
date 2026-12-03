@@ -597,5 +597,156 @@
   "settingTodayIfTimeShowOptionAfterPlan": "Only when the plan is done",
   "settingTodayFreeFirstTitle": "First task of free projects",
   "settingTodayFreeFirstDescription": "Show the first open task of free projects on Today too",
-  "todaySectionProjects": "Projects"
+  "todaySectionProjects": "Projects",
+  "settingTimerChimeTitle": "Reminder chime",
+  "settingTimerChimeDescription": "A soft sound at intervals while you work",
+  "settingTimerChimeIntervalTitle": "Chime interval",
+  "settingTimerChimeIntervalDescription": "Minutes between chimes",
+  "settingTimerAlertSoundTitle": "Sound when time is up",
+  "settingTimerAlertSoundDescription": "Plays a notification sound when the time runs out",
+  "settingTimerVibrateTitle": "Vibration when time is up",
+  "settingTimerVibrateDescription": "The phone vibrates when the time runs out",
+  "settingTimerPomodoroTitle": "Pomodoro",
+  "settingTimerPomodoroDescription": "The timer works in work and break rounds",
+  "settingTimerPomodoroWorkTitle": "Pomodoro work time",
+  "settingTimerPomodoroWorkDescription": "Minutes of work in one round",
+  "settingTimerPomodoroBreakTitle": "Pomodoro break time",
+  "settingTimerPomodoroBreakDescription": "Minutes of break between rounds",
+  "settingTimerPomodoroRoundsTitle": "Pomodoro rounds",
+  "settingTimerPomodoroRoundsDescription": "Work rounds in one session",
+  "settingTimerSuggestNextTitle": "Suggest the next one",
+  "settingTimerSuggestNextDescription": "Offers to start the next job when the timer ends",
+  "settingTimerDndTitle": "Do Not Disturb",
+  "settingTimerDndDescription": "Turns Do Not Disturb on while the timer runs (needs access)",
+  "settingTimerLiveUpdateTitle": "Live notification",
+  "settingTimerLiveUpdateDescription": "On Android 16 the timer shows live on the lock screen and status bar",
+  "actionFinish": "Finish",
+  "actionPlusFive": "+5 min",
+  "timerNotifPaused": "Paused",
+  "timerNotifOvertime": "over time",
+  "timerTimeUpTitle": "Time is up",
+  "timerTimeUpText": "The planned time for {title} is over",
+  "@timerTimeUpText": {
+    "description": "Timer text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timerChimeText": "Still going",
+  "timerFreeTitle": "Free work",
+  "timerCaptionRunning": "{where} · running",
+  "@timerCaptionRunning": {
+    "description": "Timer text.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "timerCaptionPaused": "{where} · paused",
+  "@timerCaptionPaused": {
+    "description": "Timer text.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "timerOvertime": "{time} over",
+  "@timerOvertime": {
+    "description": "Timer text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerElapsed": "{time} worked",
+  "@timerElapsed": {
+    "description": "Timer text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPlanned": "Planned {time}",
+  "@timerPlanned": {
+    "description": "Timer text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPomodoroRound": "Round {round} / {total}",
+  "@timerPomodoroRound": {
+    "description": "Timer text.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timerPomodoroBreak": "Break",
+  "timerPomodoroWork": "Work",
+  "timerNothingRunning": "No timer is running",
+  "timerStartFree": "Start a free timer",
+  "timerOtherPaused": "Paused timers",
+  "timerFinishTitle": "Timer finished",
+  "timerFinishCompleteTask": "Also complete the task",
+  "timerFinishKeepOpen": "Keep it open",
+  "timerNextTitle": "Next: {title}",
+  "@timerNextTitle": {
+    "description": "Timer text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timerNextStart": "Start",
+  "timerNextLater": "Not now",
+  "timerPermTitle": "Allow notifications",
+  "timerPermBody": "The timer runs live in a notification; you can pause, finish or add 5 minutes even with the app closed. It also warns you when time is up.",
+  "timerPermAllow": "Allow",
+  "timerPermLater": "Not now",
+  "timerPermBanner": "Notifications are off: the timer only shows while the app is open.",
+  "timerPermOpenSettings": "Settings",
+  "timerSessionsTitle": "Time records",
+  "timerSessionsEmpty": "No time records yet",
+  "timerSessionsTotal": "Total {time}",
+  "@timerSessionsTotal": {
+    "description": "Timer text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerSessionManual": "by hand",
+  "timerSessionAdd": "Add time",
+  "timerSessionEdit": "Edit time",
+  "timerSessionStart": "Start",
+  "timerSessionEnd": "End",
+  "timerSessionSave": "Save",
+  "timerSessionDeleted": "Time record deleted",
+  "timerAddedMinutes": "Time added",
+  "timerForTask": "Time",
+  "timerStartedFor": "Started for {title}",
+  "@timerStartedFor": {
+    "description": "Timer text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPomodoroPhaseChange": "Pomodoro: phase changed",
+  "runStartTimer": "Also count in the notification"
 }

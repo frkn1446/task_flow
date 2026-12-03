@@ -7,7 +7,7 @@ import 'package:task_flow/features/timer/domain/timer_record.dart';
 
 import '../../support/harness.dart';
 
-const _min = minuteMs;
+const int _min = minuteMs;
 const _dayStart = 240;
 
 void main() {

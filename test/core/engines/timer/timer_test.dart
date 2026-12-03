@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 
-const _min = minuteMs;
+const int _min = minuteMs;
 
 void main() {
   final base = DateTime(2026, 12, 1, 10).millisecondsSinceEpoch;
@@ -233,10 +233,7 @@ void main() {
     test('a session belongs to the day it started', () {
       // 23:50 on 1 Dec, ends after midnight: still 1 Dec (day start 04:00).
       final late = DateTime(2026, 12, 1, 23, 50).millisecondsSinceEpoch;
-      expect(
-        sessionDate(late, dayStartMinutes: 240),
-        LogicalDate(2026, 12, 1),
-      );
+      expect(sessionDate(late, dayStartMinutes: 240), LogicalDate(2026, 12, 1));
       final early = DateTime(2026, 12, 2, 3, 59).millisecondsSinceEpoch;
       expect(
         sessionDate(early, dayStartMinutes: 240),

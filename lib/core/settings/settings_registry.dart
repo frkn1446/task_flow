@@ -223,6 +223,102 @@ abstract final class AppSettings {
     choices: advanceModes,
   );
 
+  static final SettingDef<bool> timerChime = SettingDef.toggle(
+    key: 'timer.chime',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingTimerChime',
+  );
+
+  static final SettingDef<int> timerChimeInterval = SettingDef.integer(
+    key: 'timer.chimeInterval',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: 10,
+    arbKey: 'settingTimerChimeInterval',
+    min: 1,
+    max: 60,
+  );
+
+  static final SettingDef<bool> timerAlertSound = SettingDef.toggle(
+    key: 'timer.alertSound',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingTimerAlertSound',
+  );
+
+  static final SettingDef<bool> timerVibrate = SettingDef.toggle(
+    key: 'timer.vibrate',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingTimerVibrate',
+  );
+
+  static final SettingDef<bool> timerPomodoro = SettingDef.toggle(
+    key: 'timer.pomodoro',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: false,
+    arbKey: 'settingTimerPomodoro',
+  );
+
+  static final SettingDef<int> pomodoroWork = SettingDef.integer(
+    key: 'timer.pomodoroWork',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: 25,
+    arbKey: 'settingTimerPomodoroWork',
+    min: 5,
+    max: 90,
+  );
+
+  static final SettingDef<int> pomodoroBreak = SettingDef.integer(
+    key: 'timer.pomodoroBreak',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: 5,
+    arbKey: 'settingTimerPomodoroBreak',
+    min: 1,
+    max: 30,
+  );
+
+  static final SettingDef<int> pomodoroRounds = SettingDef.integer(
+    key: 'timer.pomodoroRounds',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: 4,
+    arbKey: 'settingTimerPomodoroRounds',
+    min: 1,
+    max: 8,
+  );
+
+  static final SettingDef<bool> timerSuggestNext = SettingDef.toggle(
+    key: 'timer.suggestNext',
+    group: SettingGroup.timer,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingTimerSuggestNext',
+  );
+
+  static final SettingDef<bool> timerDnd = SettingDef.toggle(
+    key: 'timer.dnd',
+    group: SettingGroup.timer,
+    scope: SettingScope.device,
+    defaultValue: false,
+    arbKey: 'settingTimerDnd',
+  );
+
+  static final SettingDef<bool> timerLiveUpdate = SettingDef.toggle(
+    key: 'timer.liveUpdate',
+    group: SettingGroup.timer,
+    scope: SettingScope.device,
+    defaultValue: true,
+    arbKey: 'settingTimerLiveUpdate',
+  );
+
   /// Every setting, in display order within its group.
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
@@ -245,6 +341,17 @@ abstract final class AppSettings {
     shrinkPhotos,
     allowedMisses,
     defaultAdvance,
+    timerChime,
+    timerChimeInterval,
+    timerAlertSound,
+    timerVibrate,
+    timerPomodoro,
+    pomodoroWork,
+    pomodoroBreak,
+    pomodoroRounds,
+    timerSuggestNext,
+    timerDnd,
+    timerLiveUpdate,
   ]);
 
   /// The setting stored under [key], or `null` for unknown keys (e.g. left

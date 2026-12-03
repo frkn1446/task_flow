@@ -11,6 +11,7 @@ import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
+import 'package:task_flow/features/timer/presentation/active_timer_card.dart';
 import 'package:task_flow/features/today/domain/today_data.dart';
 import 'package:task_flow/features/today/presentation/today_header.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
@@ -78,6 +79,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     return Column(
       children: [
         TodayHeader(date: today, plannedMin: planned),
+        const ActiveTimerCard(),
         if (pending)
           Padding(
             padding: EdgeInsets.fromLTRB(

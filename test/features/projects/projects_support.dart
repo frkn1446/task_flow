@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +17,7 @@ import '../../support/harness.dart';
 
 /// A screen with no live queries (a placeholder): the place a test stands on
 /// while it seeds data.
-const neutralLocation = '/timer';
+const neutralLocation = '/suggest';
 
 /// The running app for a projects test: the router, the provider container
 /// and helpers that talk to the database in real async time.
@@ -40,6 +41,7 @@ class ProjectsApp {
     String theme = 'sade',
     bool dark = false,
     double textScale = 1,
+    List<Override> extraOverrides = const [],
   }) async {
     tester.view
       ..physicalSize = size
@@ -59,6 +61,7 @@ class ProjectsApp {
       ProviderScope(
         overrides: [
           ...harness.overrides(initialSettings: stored),
+          ...extraOverrides,
           // Start on a screen without live queries: data is seeded in real
           // async time, which would wait forever on the queries of an open
           // tab page (Bugün, Projeler, ...). The test then goes to

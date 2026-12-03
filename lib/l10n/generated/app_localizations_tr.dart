@@ -2013,4 +2013,239 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todaySectionProjects => 'Projeler';
+
+  @override
+  String get settingTimerChimeTitle => 'Hatırlatma çanı';
+
+  @override
+  String get settingTimerChimeDescription =>
+      'Çalışırken belirli aralıklarla hafif bir ses çalar';
+
+  @override
+  String get settingTimerChimeIntervalTitle => 'Çan aralığı';
+
+  @override
+  String get settingTimerChimeIntervalDescription => 'Çanlar arasındaki dakika';
+
+  @override
+  String get settingTimerAlertSoundTitle => 'Süre dolunca ses';
+
+  @override
+  String get settingTimerAlertSoundDescription =>
+      'Süre dolduğunda bildirim sesi çalar';
+
+  @override
+  String get settingTimerVibrateTitle => 'Süre dolunca titreşim';
+
+  @override
+  String get settingTimerVibrateDescription => 'Süre dolduğunda telefon titrer';
+
+  @override
+  String get settingTimerPomodoroTitle => 'Pomodoro';
+
+  @override
+  String get settingTimerPomodoroDescription =>
+      'Zamanlayıcı çalışma ve mola turlarıyla işler';
+
+  @override
+  String get settingTimerPomodoroWorkTitle => 'Pomodoro çalışma süresi';
+
+  @override
+  String get settingTimerPomodoroWorkDescription =>
+      'Bir turda çalışılan dakika';
+
+  @override
+  String get settingTimerPomodoroBreakTitle => 'Pomodoro mola süresi';
+
+  @override
+  String get settingTimerPomodoroBreakDescription =>
+      'Turlar arasındaki mola dakikası';
+
+  @override
+  String get settingTimerPomodoroRoundsTitle => 'Pomodoro tur sayısı';
+
+  @override
+  String get settingTimerPomodoroRoundsDescription =>
+      'Bir oturumdaki çalışma turu';
+
+  @override
+  String get settingTimerSuggestNextTitle => 'Bitince sıradakini öner';
+
+  @override
+  String get settingTimerSuggestNextDescription =>
+      'Zamanlayıcı bitince sıradaki işi başlatmayı önerir';
+
+  @override
+  String get settingTimerDndTitle => 'Rahatsız Etme';
+
+  @override
+  String get settingTimerDndDescription =>
+      'Zamanlayıcı çalışırken Rahatsız Etme açılır (izin gerekir)';
+
+  @override
+  String get settingTimerLiveUpdateTitle => 'Canlı bildirim';
+
+  @override
+  String get settingTimerLiveUpdateDescription =>
+      'Android 16\'da zamanlayıcı kilit ekranında ve durum çubuğunda canlı görünür';
+
+  @override
+  String get actionFinish => 'Bitir';
+
+  @override
+  String get actionPlusFive => '+5 dk';
+
+  @override
+  String get timerNotifPaused => 'Duraklatıldı';
+
+  @override
+  String get timerNotifOvertime => 'süre aştı';
+
+  @override
+  String get timerTimeUpTitle => 'Süre doldu';
+
+  @override
+  String timerTimeUpText(String title) {
+    return '$title için planlanan süre bitti';
+  }
+
+  @override
+  String get timerChimeText => 'Çalışmaya devam';
+
+  @override
+  String get timerFreeTitle => 'Serbest çalışma';
+
+  @override
+  String timerCaptionRunning(String where) {
+    return '$where · çalışıyor';
+  }
+
+  @override
+  String timerCaptionPaused(String where) {
+    return '$where · duraklatıldı';
+  }
+
+  @override
+  String timerOvertime(String time) {
+    return '$time aştı';
+  }
+
+  @override
+  String timerElapsed(String time) {
+    return '$time çalışıldı';
+  }
+
+  @override
+  String timerPlanned(String time) {
+    return 'Planlanan $time';
+  }
+
+  @override
+  String timerPomodoroRound(int round, int total) {
+    return 'Tur $round / $total';
+  }
+
+  @override
+  String get timerPomodoroBreak => 'Mola';
+
+  @override
+  String get timerPomodoroWork => 'Çalışma';
+
+  @override
+  String get timerNothingRunning => 'Çalışan zamanlayıcı yok';
+
+  @override
+  String get timerStartFree => 'Serbest zamanlayıcı başlat';
+
+  @override
+  String get timerOtherPaused => 'Duraklatılmış zamanlayıcılar';
+
+  @override
+  String get timerFinishTitle => 'Süreyi bitirdin';
+
+  @override
+  String get timerFinishCompleteTask => 'Görevi de tamamla';
+
+  @override
+  String get timerFinishKeepOpen => 'Açık kalsın';
+
+  @override
+  String timerNextTitle(String title) {
+    return 'Sıradaki: $title';
+  }
+
+  @override
+  String get timerNextStart => 'Başlat';
+
+  @override
+  String get timerNextLater => 'Şimdi değil';
+
+  @override
+  String get timerPermTitle => 'Bildirimlere izin ver';
+
+  @override
+  String get timerPermBody =>
+      'Zamanlayıcı bildirimde canlı akar; uygulamayı kapatsan da duraklatabilir, bitirebilir ya da 5 dk ekleyebilirsin. Süre dolunca da seni uyarır.';
+
+  @override
+  String get timerPermAllow => 'İzin ver';
+
+  @override
+  String get timerPermLater => 'Şimdi değil';
+
+  @override
+  String get timerPermBanner =>
+      'Bildirimler kapalı: zamanlayıcı yalnızca uygulama açıkken görünür.';
+
+  @override
+  String get timerPermOpenSettings => 'Ayarlar';
+
+  @override
+  String get timerSessionsTitle => 'Süre kayıtları';
+
+  @override
+  String get timerSessionsEmpty => 'Henüz süre kaydı yok';
+
+  @override
+  String timerSessionsTotal(String time) {
+    return 'Toplam $time';
+  }
+
+  @override
+  String get timerSessionManual => 'elle';
+
+  @override
+  String get timerSessionAdd => 'Süre ekle';
+
+  @override
+  String get timerSessionEdit => 'Süreyi düzenle';
+
+  @override
+  String get timerSessionStart => 'Başlangıç';
+
+  @override
+  String get timerSessionEnd => 'Bitiş';
+
+  @override
+  String get timerSessionSave => 'Kaydet';
+
+  @override
+  String get timerSessionDeleted => 'Süre kaydı silindi';
+
+  @override
+  String get timerAddedMinutes => 'Süre eklendi';
+
+  @override
+  String get timerForTask => 'Süre';
+
+  @override
+  String timerStartedFor(String title) {
+    return '$title için başladı';
+  }
+
+  @override
+  String get timerPomodoroPhaseChange => 'Pomodoro: faz değişti';
+
+  @override
+  String get runStartTimer => 'Bildirimde de say';
 }

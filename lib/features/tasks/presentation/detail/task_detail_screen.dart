@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/format/duration_format.dart';
 import 'package:task_flow/core/format/minutes.dart';
 import 'package:task_flow/core/logging/logging.dart';
@@ -20,6 +21,7 @@ import 'package:task_flow/features/tasks/presentation/task_actions.dart';
 import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
+import 'package:task_flow/features/timer/presentation/time_records_card.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The page of one task (DESIGN §3.9, ROADMAP 1.2.4): a title and a row of
@@ -515,6 +517,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
               ],
             ),
           ),
+        TimeRecordsCard(targetType: TimerTargetType.task, targetId: task.id),
         if (shown(TaskField.checklist))
           ChecklistCard(
             taskId: task.id,

@@ -15,6 +15,7 @@ import 'package:task_flow/features/settings/presentation/gallery/component_galle
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
 import 'package:task_flow/features/tasks/presentation/detail/task_detail_screen.dart';
+import 'package:task_flow/features/timer/presentation/timer_screen.dart';
 import 'package:task_flow/features/today/presentation/carryover_screen.dart';
 import 'package:task_flow/features/today/presentation/today_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -108,11 +109,7 @@ GoRouter buildRouter({
         builder: (context, state) =>
             BulkImportScreen(projectId: state.uri.queryParameters['project']),
       ),
-      GoRoute(
-        path: '/timer',
-        builder: (context, state) =>
-            _detailScreen(AppLocalizations.of(context).screenTimerTitle),
-      ),
+      GoRoute(path: '/timer', builder: (context, state) => const TimerScreen()),
       GoRoute(
         path: '/suggest',
         builder: (context, state) =>

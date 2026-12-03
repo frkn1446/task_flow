@@ -554,9 +554,7 @@ void main() {
       expect(find.text('Başlık'), findsOneWidget);
     });
 
-    testWidgets('the setting makes a tap start the timer (placeholder)', (
-      tester,
-    ) async {
+    testWidgets('the setting makes a tap start the timer', (tester) async {
       await TasksApp.open(
         tester,
         titles: five,
@@ -565,8 +563,8 @@ void main() {
       await tester.tap(find.text('Bir'));
       await tester.pumpAndSettle();
       expect(find.text('Başlık'), findsNothing);
-      expect(find.text('Zamanlayıcı yakında bağlanacak'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 5));
+      // The row now offers to pause the timer that runs on it.
+      expect(bySpokenLabel('Duraklat'), findsOneWidget);
     });
 
     testWidgets('the play button is there on the active task only', (
@@ -576,8 +574,8 @@ void main() {
       expect(bySpokenLabel('Başlat'), findsOneWidget);
       await tester.tap(bySpokenLabel('Başlat'));
       await tester.pumpAndSettle();
-      expect(find.text('Zamanlayıcı yakında bağlanacak'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 5));
+      expect(bySpokenLabel('Duraklat'), findsOneWidget);
+      expect(bySpokenLabel('Başlat'), findsNothing);
     });
   });
 

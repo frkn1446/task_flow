@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Size;
 import 'package:task_flow/core/clock/logical_date.dart';
@@ -44,6 +45,7 @@ class TodayApp {
     String theme = 'sade',
     bool dark = false,
     double textScale = 1,
+    List<Override> extraOverrides = const [],
   }) async {
     final app = await ProjectsApp.launch(
       tester,
@@ -52,6 +54,7 @@ class TodayApp {
       theme: theme,
       dark: dark,
       textScale: textScale,
+      extraOverrides: extraOverrides,
     );
     final today = TodayApp._(app);
     if (seed != null) await app.run(() => seed(today));

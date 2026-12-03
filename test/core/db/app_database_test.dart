@@ -35,6 +35,7 @@ void main() {
         'task_tags',
         'tasks',
         'templates',
+        'timer_sessions',
         'ui_state',
         'workout_set_logs',
       ]);

@@ -1,19 +1,56 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Root widget: MaterialApp.router, theme and localization wiring
 /// (DESIGN §1.1). The theme (chosen theme, light/dark/system) comes from the
 /// settings through the theme providers.
-class TaskFlowApp extends ConsumerWidget {
+class TaskFlowApp extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TaskFlowApp> createState() => _TaskFlowAppState();
+}
+
+class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _resyncTimer();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _resyncTimer();
+  }
+
+  /// At start and when the app comes back to the front the notification, its
+  /// alarms and the permission state are rebuilt from the database, so an
+  /// action taken while the app was closed shows up and nothing is stale
+  /// (ROADMAP 1.8.10, ENGINES §8 H9).
+  void _resyncTimer() {
+    if (!ref.read(timerResyncEnabledProvider)) return;
+    unawaited(ref.read(timerServiceProvider).sync());
+    ref.invalidate(notificationStatusProvider);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

@@ -2819,5 +2819,330 @@
   "todaySectionProjects": "Projeler",
   "@todaySectionProjects": {
     "description": "Today section."
+  },
+  "settingTimerChimeTitle": "Hatırlatma çanı",
+  "@settingTimerChimeTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerChimeDescription": "Çalışırken belirli aralıklarla hafif bir ses çalar",
+  "@settingTimerChimeDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerChimeIntervalTitle": "Çan aralığı",
+  "@settingTimerChimeIntervalTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerChimeIntervalDescription": "Çanlar arasındaki dakika",
+  "@settingTimerChimeIntervalDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerAlertSoundTitle": "Süre dolunca ses",
+  "@settingTimerAlertSoundTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerAlertSoundDescription": "Süre dolduğunda bildirim sesi çalar",
+  "@settingTimerAlertSoundDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerVibrateTitle": "Süre dolunca titreşim",
+  "@settingTimerVibrateTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerVibrateDescription": "Süre dolduğunda telefon titrer",
+  "@settingTimerVibrateDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerPomodoroTitle": "Pomodoro",
+  "@settingTimerPomodoroTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerPomodoroDescription": "Zamanlayıcı çalışma ve mola turlarıyla işler",
+  "@settingTimerPomodoroDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerPomodoroWorkTitle": "Pomodoro çalışma süresi",
+  "@settingTimerPomodoroWorkTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerPomodoroWorkDescription": "Bir turda çalışılan dakika",
+  "@settingTimerPomodoroWorkDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerPomodoroBreakTitle": "Pomodoro mola süresi",
+  "@settingTimerPomodoroBreakTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerPomodoroBreakDescription": "Turlar arasındaki mola dakikası",
+  "@settingTimerPomodoroBreakDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerPomodoroRoundsTitle": "Pomodoro tur sayısı",
+  "@settingTimerPomodoroRoundsTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerPomodoroRoundsDescription": "Bir oturumdaki çalışma turu",
+  "@settingTimerPomodoroRoundsDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerSuggestNextTitle": "Bitince sıradakini öner",
+  "@settingTimerSuggestNextTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerSuggestNextDescription": "Zamanlayıcı bitince sıradaki işi başlatmayı önerir",
+  "@settingTimerSuggestNextDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerDndTitle": "Rahatsız Etme",
+  "@settingTimerDndTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerDndDescription": "Zamanlayıcı çalışırken Rahatsız Etme açılır (izin gerekir)",
+  "@settingTimerDndDescription": {
+    "description": "Setting description."
+  },
+  "settingTimerLiveUpdateTitle": "Canlı bildirim",
+  "@settingTimerLiveUpdateTitle": {
+    "description": "Setting title."
+  },
+  "settingTimerLiveUpdateDescription": "Android 16'da zamanlayıcı kilit ekranında ve durum çubuğunda canlı görünür",
+  "@settingTimerLiveUpdateDescription": {
+    "description": "Setting description."
+  },
+  "actionFinish": "Bitir",
+  "@actionFinish": {
+    "description": "Timer text."
+  },
+  "actionPlusFive": "+5 dk",
+  "@actionPlusFive": {
+    "description": "Timer text."
+  },
+  "timerNotifPaused": "Duraklatıldı",
+  "@timerNotifPaused": {
+    "description": "Timer text."
+  },
+  "timerNotifOvertime": "süre aştı",
+  "@timerNotifOvertime": {
+    "description": "Timer text."
+  },
+  "timerTimeUpTitle": "Süre doldu",
+  "@timerTimeUpTitle": {
+    "description": "Timer text."
+  },
+  "timerTimeUpText": "{title} için planlanan süre bitti",
+  "@timerTimeUpText": {
+    "description": "Timer text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timerChimeText": "Çalışmaya devam",
+  "@timerChimeText": {
+    "description": "Timer text."
+  },
+  "timerFreeTitle": "Serbest çalışma",
+  "@timerFreeTitle": {
+    "description": "Timer text."
+  },
+  "timerCaptionRunning": "{where} · çalışıyor",
+  "@timerCaptionRunning": {
+    "description": "Timer text.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "timerCaptionPaused": "{where} · duraklatıldı",
+  "@timerCaptionPaused": {
+    "description": "Timer text.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "timerOvertime": "{time} aştı",
+  "@timerOvertime": {
+    "description": "Timer text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerElapsed": "{time} çalışıldı",
+  "@timerElapsed": {
+    "description": "Timer text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPlanned": "Planlanan {time}",
+  "@timerPlanned": {
+    "description": "Timer text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPomodoroRound": "Tur {round} / {total}",
+  "@timerPomodoroRound": {
+    "description": "Timer text.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timerPomodoroBreak": "Mola",
+  "@timerPomodoroBreak": {
+    "description": "Timer text."
+  },
+  "timerPomodoroWork": "Çalışma",
+  "@timerPomodoroWork": {
+    "description": "Timer text."
+  },
+  "timerNothingRunning": "Çalışan zamanlayıcı yok",
+  "@timerNothingRunning": {
+    "description": "Timer text."
+  },
+  "timerStartFree": "Serbest zamanlayıcı başlat",
+  "@timerStartFree": {
+    "description": "Timer text."
+  },
+  "timerOtherPaused": "Duraklatılmış zamanlayıcılar",
+  "@timerOtherPaused": {
+    "description": "Timer text."
+  },
+  "timerFinishTitle": "Süreyi bitirdin",
+  "@timerFinishTitle": {
+    "description": "Timer text."
+  },
+  "timerFinishCompleteTask": "Görevi de tamamla",
+  "@timerFinishCompleteTask": {
+    "description": "Timer text."
+  },
+  "timerFinishKeepOpen": "Açık kalsın",
+  "@timerFinishKeepOpen": {
+    "description": "Timer text."
+  },
+  "timerNextTitle": "Sıradaki: {title}",
+  "@timerNextTitle": {
+    "description": "Timer text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timerNextStart": "Başlat",
+  "@timerNextStart": {
+    "description": "Timer text."
+  },
+  "timerNextLater": "Şimdi değil",
+  "@timerNextLater": {
+    "description": "Timer text."
+  },
+  "timerPermTitle": "Bildirimlere izin ver",
+  "@timerPermTitle": {
+    "description": "Timer text."
+  },
+  "timerPermBody": "Zamanlayıcı bildirimde canlı akar; uygulamayı kapatsan da duraklatabilir, bitirebilir ya da 5 dk ekleyebilirsin. Süre dolunca da seni uyarır.",
+  "@timerPermBody": {
+    "description": "Timer text."
+  },
+  "timerPermAllow": "İzin ver",
+  "@timerPermAllow": {
+    "description": "Timer text."
+  },
+  "timerPermLater": "Şimdi değil",
+  "@timerPermLater": {
+    "description": "Timer text."
+  },
+  "timerPermBanner": "Bildirimler kapalı: zamanlayıcı yalnızca uygulama açıkken görünür.",
+  "@timerPermBanner": {
+    "description": "Timer text."
+  },
+  "timerPermOpenSettings": "Ayarlar",
+  "@timerPermOpenSettings": {
+    "description": "Timer text."
+  },
+  "timerSessionsTitle": "Süre kayıtları",
+  "@timerSessionsTitle": {
+    "description": "Timer text."
+  },
+  "timerSessionsEmpty": "Henüz süre kaydı yok",
+  "@timerSessionsEmpty": {
+    "description": "Timer text."
+  },
+  "timerSessionsTotal": "Toplam {time}",
+  "@timerSessionsTotal": {
+    "description": "Timer text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerSessionManual": "elle",
+  "@timerSessionManual": {
+    "description": "Timer text."
+  },
+  "timerSessionAdd": "Süre ekle",
+  "@timerSessionAdd": {
+    "description": "Timer text."
+  },
+  "timerSessionEdit": "Süreyi düzenle",
+  "@timerSessionEdit": {
+    "description": "Timer text."
+  },
+  "timerSessionStart": "Başlangıç",
+  "@timerSessionStart": {
+    "description": "Timer text."
+  },
+  "timerSessionEnd": "Bitiş",
+  "@timerSessionEnd": {
+    "description": "Timer text."
+  },
+  "timerSessionSave": "Kaydet",
+  "@timerSessionSave": {
+    "description": "Timer text."
+  },
+  "timerSessionDeleted": "Süre kaydı silindi",
+  "@timerSessionDeleted": {
+    "description": "Timer text."
+  },
+  "timerAddedMinutes": "Süre eklendi",
+  "@timerAddedMinutes": {
+    "description": "Timer text."
+  },
+  "timerForTask": "Süre",
+  "@timerForTask": {
+    "description": "Timer text."
+  },
+  "timerStartedFor": "{title} için başladı",
+  "@timerStartedFor": {
+    "description": "Timer text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPomodoroPhaseChange": "Pomodoro: faz değişti",
+  "@timerPomodoroPhaseChange": {
+    "description": "Timer text."
+  },
+  "runStartTimer": "Bildirimde de say",
+  "@runStartTimer": {
+    "description": "Executor button."
   }
 }

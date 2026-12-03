@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/project_flow/project_flow.dart';
+import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -15,6 +16,9 @@ import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
 import 'package:task_flow/features/tasks/presentation/task_tile.dart';
+import 'package:task_flow/features/timer/domain/timer_record.dart';
+import 'package:task_flow/features/timer/presentation/timer_actions.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/today/presentation/today_actions.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -97,17 +101,16 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
 
   void _open(Task task, TaskListSettings settings) {
     if (settings.tapStarts) {
-      unawaited(_startPlaceholder());
+      unawaited(_start(task));
       return;
     }
     unawaited(context.push(taskLocation(task.id)));
   }
 
-  /// The timer arrives with ROADMAP 1.8; until then ▶ says so.
-  Future<void> _startPlaceholder() async {
-    final l10n = AppLocalizations.of(context);
-    unawaited(ref.read(undoSnackbarServiceProvider).show(l10n.taskStartSoon));
-  }
+  /// ▶ on a row: starts the task's timer, or pauses/resumes it.
+  Future<void> _start(Task task) => ref
+      .read(timerActionsProvider)
+      .startOrToggle(context, TimerTargetType.task, task.id);
 
   Future<void> _swipe(
     Task task,
@@ -231,9 +234,14 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     FlowView flow,
     TaskListSettings settings,
     AppLocalizations l10n,
+    Map<String, TimerRecord> timers,
   ) => TaskTile(
     task: task,
-    state: task.isDone ? TaskRowState.done : state,
+    state: task.isDone
+        ? TaskRowState.done
+        : (timers[task.id]?.isRunning ?? false)
+        ? TaskRowState.running
+        : state,
     swipeRight: settings.swipeRight,
     swipeLeft: settings.swipeLeft,
     completing: _completing.contains(task.id),
@@ -242,9 +250,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     onTap: () => _open(task, settings),
     onLongPress: () => unawaited(_showActions(task, flow, settings)),
     onSwipe: (action) => unawaited(_swipe(task, action, l10n)),
-    onStart: state == TaskRowState.open
-        ? () => unawaited(_startPlaceholder())
-        : null,
+    onStart: state == TaskRowState.open ? () => unawaited(_start(task)) : null,
   );
 
   @override
@@ -254,6 +260,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     final l10n = AppLocalizations.of(context);
     final tasks = ref.watch(projectTasksProvider(widget.project.id)).value;
     final settings = ref.watch(taskListSettingsProvider);
+    final timers = ref.watch(openTaskTimersProvider);
     if (tasks == null) return const SizedBox.shrink();
 
     final flow = _flow(tasks, settings);
@@ -263,7 +270,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
       TaskRowState state, {
       Widget Function(Widget tile)? wrap,
     }) {
-      final tile = _tile(byId[id]!, state, flow, settings, l10n);
+      final tile = _tile(byId[id]!, state, flow, settings, l10n, timers);
       return AnimatedEntry('t:$id', wrap == null ? tile : wrap(tile));
     }
 

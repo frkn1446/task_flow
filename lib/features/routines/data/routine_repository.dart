@@ -203,6 +203,14 @@ class RoutineRepository {
   Stream<List<RoutineStep>> watchSteps(String routineId) =>
       _stepQuery(routineId).watch().map((rows) => rows.map(_toStep).toList());
 
+  /// One live step by id, or `null`.
+  Future<RoutineStep?> getStep(String id) async {
+    final row = await (_db.select(
+      _db.routineSteps,
+    )..where((t) => t.id.equals(id) & t.deletedAt.isNull())).getSingleOrNull();
+    return row == null ? null : _toStep(row);
+  }
+
   Future<List<RoutineStep>> getSteps(String routineId) async =>
       (await _stepQuery(routineId).get()).map(_toStep).toList();
 

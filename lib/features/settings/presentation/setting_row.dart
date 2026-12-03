@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/settings/presentation/setting_editor_sheet.dart';
 import 'package:task_flow/features/settings/presentation/setting_labels.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// One line of the settings list: name, short description, current value
@@ -25,8 +27,19 @@ class SettingRow extends ConsumerWidget {
     final value = ref.watch(settingProvider<Object>(def));
     final modified = value != def.defaultValue;
 
-    void write(Object next) =>
-        unawaited(ref.read(settingsStoreProvider).write<Object>(def, next));
+    Future<void> writeThen(Object next) async {
+      await ref.read(settingsStoreProvider).write<Object>(def, next);
+      // Do Not Disturb needs the user's access: send them to the system
+      // screen that grants it (ROADMAP 1.8.11).
+      if (def.key == AppSettings.timerDnd.key && next == true) {
+        final port = ref.read(timerNotificationPortProvider);
+        if (!await port.dndAccess()) {
+          await port.openSettings(SystemSettingsPage.dnd);
+        }
+      }
+    }
+
+    void write(Object next) => unawaited(writeThen(next));
 
     void edit() {
       if (def.type == SettingType.toggle) {

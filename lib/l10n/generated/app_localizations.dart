@@ -3685,6 +3685,414 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Projeler'**
   String get todaySectionProjects;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma çanı'**
+  String get settingTimerChimeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışırken belirli aralıklarla hafif bir ses çalar'**
+  String get settingTimerChimeDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çan aralığı'**
+  String get settingTimerChimeIntervalTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çanlar arasındaki dakika'**
+  String get settingTimerChimeIntervalDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolunca ses'**
+  String get settingTimerAlertSoundTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolduğunda bildirim sesi çalar'**
+  String get settingTimerAlertSoundDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolunca titreşim'**
+  String get settingTimerVibrateTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolduğunda telefon titrer'**
+  String get settingTimerVibrateDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pomodoro'**
+  String get settingTimerPomodoroTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcı çalışma ve mola turlarıyla işler'**
+  String get settingTimerPomodoroDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pomodoro çalışma süresi'**
+  String get settingTimerPomodoroWorkTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir turda çalışılan dakika'**
+  String get settingTimerPomodoroWorkDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pomodoro mola süresi'**
+  String get settingTimerPomodoroBreakTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Turlar arasındaki mola dakikası'**
+  String get settingTimerPomodoroBreakDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pomodoro tur sayısı'**
+  String get settingTimerPomodoroRoundsTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir oturumdaki çalışma turu'**
+  String get settingTimerPomodoroRoundsDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitince sıradakini öner'**
+  String get settingTimerSuggestNextTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcı bitince sıradaki işi başlatmayı önerir'**
+  String get settingTimerSuggestNextDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rahatsız Etme'**
+  String get settingTimerDndTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcı çalışırken Rahatsız Etme açılır (izin gerekir)'**
+  String get settingTimerDndDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Canlı bildirim'**
+  String get settingTimerLiveUpdateTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Android 16\'da zamanlayıcı kilit ekranında ve durum çubuğunda canlı görünür'**
+  String get settingTimerLiveUpdateDescription;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitir'**
+  String get actionFinish;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'+5 dk'**
+  String get actionPlusFive;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklatıldı'**
+  String get timerNotifPaused;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'süre aştı'**
+  String get timerNotifOvertime;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre doldu'**
+  String get timerTimeUpTitle;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title} için planlanan süre bitti'**
+  String timerTimeUpText(String title);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışmaya devam'**
+  String get timerChimeText;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest çalışma'**
+  String get timerFreeTitle;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{where} · çalışıyor'**
+  String timerCaptionRunning(String where);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{where} · duraklatıldı'**
+  String timerCaptionPaused(String where);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} aştı'**
+  String timerOvertime(String time);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} çalışıldı'**
+  String timerElapsed(String time);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan {time}'**
+  String timerPlanned(String time);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur {round} / {total}'**
+  String timerPomodoroRound(int round, int total);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola'**
+  String get timerPomodoroBreak;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma'**
+  String get timerPomodoroWork;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışan zamanlayıcı yok'**
+  String get timerNothingRunning;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest zamanlayıcı başlat'**
+  String get timerStartFree;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklatılmış zamanlayıcılar'**
+  String get timerOtherPaused;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreyi bitirdin'**
+  String get timerFinishTitle;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevi de tamamla'**
+  String get timerFinishCompleteTask;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık kalsın'**
+  String get timerFinishKeepOpen;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki: {title}'**
+  String timerNextTitle(String title);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlat'**
+  String get timerNextStart;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi değil'**
+  String get timerNextLater;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimlere izin ver'**
+  String get timerPermTitle;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcı bildirimde canlı akar; uygulamayı kapatsan da duraklatabilir, bitirebilir ya da 5 dk ekleyebilirsin. Süre dolunca da seni uyarır.'**
+  String get timerPermBody;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin ver'**
+  String get timerPermAllow;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi değil'**
+  String get timerPermLater;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler kapalı: zamanlayıcı yalnızca uygulama açıkken görünür.'**
+  String get timerPermBanner;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get timerPermOpenSettings;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre kayıtları'**
+  String get timerSessionsTitle;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz süre kaydı yok'**
+  String get timerSessionsEmpty;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam {time}'**
+  String timerSessionsTotal(String time);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'elle'**
+  String get timerSessionManual;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre ekle'**
+  String get timerSessionAdd;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreyi düzenle'**
+  String get timerSessionEdit;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç'**
+  String get timerSessionStart;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş'**
+  String get timerSessionEnd;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get timerSessionSave;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre kaydı silindi'**
+  String get timerSessionDeleted;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre eklendi'**
+  String get timerAddedMinutes;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get timerForTask;
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title} için başladı'**
+  String timerStartedFor(String title);
+
+  /// Timer text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pomodoro: faz değişti'**
+  String get timerPomodoroPhaseChange;
+
+  /// Executor button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimde de say'**
+  String get runStartTimer;
 }
 
 class _AppLocalizationsDelegate

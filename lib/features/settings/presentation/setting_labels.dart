@@ -134,6 +134,35 @@ class SettingLabels {
         l.settingRoutinesDefaultAdvanceOptionManual,
     'settingRoutinesDefaultAdvanceOptionAuto': (l) =>
         l.settingRoutinesDefaultAdvanceOptionAuto,
+    'settingTimerChimeTitle': (l) => l.settingTimerChimeTitle,
+    'settingTimerChimeDescription': (l) => l.settingTimerChimeDescription,
+    'settingTimerChimeIntervalTitle': (l) => l.settingTimerChimeIntervalTitle,
+    'settingTimerChimeIntervalDescription': (l) =>
+        l.settingTimerChimeIntervalDescription,
+    'settingTimerAlertSoundTitle': (l) => l.settingTimerAlertSoundTitle,
+    'settingTimerAlertSoundDescription': (l) =>
+        l.settingTimerAlertSoundDescription,
+    'settingTimerVibrateTitle': (l) => l.settingTimerVibrateTitle,
+    'settingTimerVibrateDescription': (l) => l.settingTimerVibrateDescription,
+    'settingTimerPomodoroTitle': (l) => l.settingTimerPomodoroTitle,
+    'settingTimerPomodoroDescription': (l) => l.settingTimerPomodoroDescription,
+    'settingTimerPomodoroWorkTitle': (l) => l.settingTimerPomodoroWorkTitle,
+    'settingTimerPomodoroWorkDescription': (l) =>
+        l.settingTimerPomodoroWorkDescription,
+    'settingTimerPomodoroBreakTitle': (l) => l.settingTimerPomodoroBreakTitle,
+    'settingTimerPomodoroBreakDescription': (l) =>
+        l.settingTimerPomodoroBreakDescription,
+    'settingTimerPomodoroRoundsTitle': (l) => l.settingTimerPomodoroRoundsTitle,
+    'settingTimerPomodoroRoundsDescription': (l) =>
+        l.settingTimerPomodoroRoundsDescription,
+    'settingTimerSuggestNextTitle': (l) => l.settingTimerSuggestNextTitle,
+    'settingTimerSuggestNextDescription': (l) =>
+        l.settingTimerSuggestNextDescription,
+    'settingTimerDndTitle': (l) => l.settingTimerDndTitle,
+    'settingTimerDndDescription': (l) => l.settingTimerDndDescription,
+    'settingTimerLiveUpdateTitle': (l) => l.settingTimerLiveUpdateTitle,
+    'settingTimerLiveUpdateDescription': (l) =>
+        l.settingTimerLiveUpdateDescription,
   };
 
   /// ARB keys that can be resolved (used by tests).

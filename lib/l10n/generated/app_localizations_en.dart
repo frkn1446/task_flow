@@ -2020,4 +2020,240 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todaySectionProjects => 'Projects';
+
+  @override
+  String get settingTimerChimeTitle => 'Reminder chime';
+
+  @override
+  String get settingTimerChimeDescription =>
+      'A soft sound at intervals while you work';
+
+  @override
+  String get settingTimerChimeIntervalTitle => 'Chime interval';
+
+  @override
+  String get settingTimerChimeIntervalDescription => 'Minutes between chimes';
+
+  @override
+  String get settingTimerAlertSoundTitle => 'Sound when time is up';
+
+  @override
+  String get settingTimerAlertSoundDescription =>
+      'Plays a notification sound when the time runs out';
+
+  @override
+  String get settingTimerVibrateTitle => 'Vibration when time is up';
+
+  @override
+  String get settingTimerVibrateDescription =>
+      'The phone vibrates when the time runs out';
+
+  @override
+  String get settingTimerPomodoroTitle => 'Pomodoro';
+
+  @override
+  String get settingTimerPomodoroDescription =>
+      'The timer works in work and break rounds';
+
+  @override
+  String get settingTimerPomodoroWorkTitle => 'Pomodoro work time';
+
+  @override
+  String get settingTimerPomodoroWorkDescription =>
+      'Minutes of work in one round';
+
+  @override
+  String get settingTimerPomodoroBreakTitle => 'Pomodoro break time';
+
+  @override
+  String get settingTimerPomodoroBreakDescription =>
+      'Minutes of break between rounds';
+
+  @override
+  String get settingTimerPomodoroRoundsTitle => 'Pomodoro rounds';
+
+  @override
+  String get settingTimerPomodoroRoundsDescription =>
+      'Work rounds in one session';
+
+  @override
+  String get settingTimerSuggestNextTitle => 'Suggest the next one';
+
+  @override
+  String get settingTimerSuggestNextDescription =>
+      'Offers to start the next job when the timer ends';
+
+  @override
+  String get settingTimerDndTitle => 'Do Not Disturb';
+
+  @override
+  String get settingTimerDndDescription =>
+      'Turns Do Not Disturb on while the timer runs (needs access)';
+
+  @override
+  String get settingTimerLiveUpdateTitle => 'Live notification';
+
+  @override
+  String get settingTimerLiveUpdateDescription =>
+      'On Android 16 the timer shows live on the lock screen and status bar';
+
+  @override
+  String get actionFinish => 'Finish';
+
+  @override
+  String get actionPlusFive => '+5 min';
+
+  @override
+  String get timerNotifPaused => 'Paused';
+
+  @override
+  String get timerNotifOvertime => 'over time';
+
+  @override
+  String get timerTimeUpTitle => 'Time is up';
+
+  @override
+  String timerTimeUpText(String title) {
+    return 'The planned time for $title is over';
+  }
+
+  @override
+  String get timerChimeText => 'Still going';
+
+  @override
+  String get timerFreeTitle => 'Free work';
+
+  @override
+  String timerCaptionRunning(String where) {
+    return '$where · running';
+  }
+
+  @override
+  String timerCaptionPaused(String where) {
+    return '$where · paused';
+  }
+
+  @override
+  String timerOvertime(String time) {
+    return '$time over';
+  }
+
+  @override
+  String timerElapsed(String time) {
+    return '$time worked';
+  }
+
+  @override
+  String timerPlanned(String time) {
+    return 'Planned $time';
+  }
+
+  @override
+  String timerPomodoroRound(int round, int total) {
+    return 'Round $round / $total';
+  }
+
+  @override
+  String get timerPomodoroBreak => 'Break';
+
+  @override
+  String get timerPomodoroWork => 'Work';
+
+  @override
+  String get timerNothingRunning => 'No timer is running';
+
+  @override
+  String get timerStartFree => 'Start a free timer';
+
+  @override
+  String get timerOtherPaused => 'Paused timers';
+
+  @override
+  String get timerFinishTitle => 'Timer finished';
+
+  @override
+  String get timerFinishCompleteTask => 'Also complete the task';
+
+  @override
+  String get timerFinishKeepOpen => 'Keep it open';
+
+  @override
+  String timerNextTitle(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get timerNextStart => 'Start';
+
+  @override
+  String get timerNextLater => 'Not now';
+
+  @override
+  String get timerPermTitle => 'Allow notifications';
+
+  @override
+  String get timerPermBody =>
+      'The timer runs live in a notification; you can pause, finish or add 5 minutes even with the app closed. It also warns you when time is up.';
+
+  @override
+  String get timerPermAllow => 'Allow';
+
+  @override
+  String get timerPermLater => 'Not now';
+
+  @override
+  String get timerPermBanner =>
+      'Notifications are off: the timer only shows while the app is open.';
+
+  @override
+  String get timerPermOpenSettings => 'Settings';
+
+  @override
+  String get timerSessionsTitle => 'Time records';
+
+  @override
+  String get timerSessionsEmpty => 'No time records yet';
+
+  @override
+  String timerSessionsTotal(String time) {
+    return 'Total $time';
+  }
+
+  @override
+  String get timerSessionManual => 'by hand';
+
+  @override
+  String get timerSessionAdd => 'Add time';
+
+  @override
+  String get timerSessionEdit => 'Edit time';
+
+  @override
+  String get timerSessionStart => 'Start';
+
+  @override
+  String get timerSessionEnd => 'End';
+
+  @override
+  String get timerSessionSave => 'Save';
+
+  @override
+  String get timerSessionDeleted => 'Time record deleted';
+
+  @override
+  String get timerAddedMinutes => 'Time added';
+
+  @override
+  String get timerForTask => 'Time';
+
+  @override
+  String timerStartedFor(String title) {
+    return 'Started for $title';
+  }
+
+  @override
+  String get timerPomodoroPhaseChange => 'Pomodoro: phase changed';
+
+  @override
+  String get runStartTimer => 'Also count in the notification';
 }

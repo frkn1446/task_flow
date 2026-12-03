@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
+import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/format/duration_format.dart';
 import 'package:task_flow/core/format/minutes.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
@@ -15,6 +16,7 @@ import 'package:task_flow/features/routines/presentation/form/routine_edit_scree
 import 'package:task_flow/features/routines/presentation/routine_actions.dart';
 import 'package:task_flow/features/routines/presentation/routine_labels.dart';
 import 'package:task_flow/features/routines/presentation/streak/streak_badge.dart';
+import 'package:task_flow/features/timer/presentation/timer_actions.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the executor of routine [id].
@@ -91,7 +93,17 @@ class RoutineRow extends ConsumerWidget {
           subtitle: meta,
           badge: StreakBadge(routineId: routine.id),
           onToggle: onToggle,
-          onStart: steps && open
+          onStart: open && routine.kind == RoutineKind.single
+              ? () => unawaited(
+                  ref
+                      .read(timerActionsProvider)
+                      .startOrToggle(
+                        context,
+                        TimerTargetType.routine,
+                        routine.id,
+                      ),
+                )
+              : steps && open
               ? () => unawaited(context.push(routineRunLocation(routine.id)))
               : null,
           onTap: () => unawaited(context.push(routineEditLocation(routine.id))),

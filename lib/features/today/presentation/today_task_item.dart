@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
@@ -11,6 +12,8 @@ import 'package:task_flow/features/tasks/presentation/task_actions.dart';
 import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
 import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
 import 'package:task_flow/features/tasks/presentation/task_tile.dart';
+import 'package:task_flow/features/timer/presentation/timer_actions.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/today/presentation/today_actions.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -57,13 +60,13 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
     if (mounted) setState(() => _completing = false);
   }
 
+  Future<void> _start() => ref
+      .read(timerActionsProvider)
+      .startOrToggle(context, TimerTargetType.task, widget.task.id);
+
   void _open(TaskListSettings settings) {
     if (settings.tapStarts) {
-      unawaited(
-        ref
-            .read(undoSnackbarServiceProvider)
-            .show(AppLocalizations.of(context).taskStartSoon),
-      );
+      unawaited(_start());
       return;
     }
     unawaited(context.push(todayTaskLocation(widget.task.id)));
@@ -148,10 +151,18 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
     final settings = ref.watch(taskListSettingsProvider);
     final task = widget.task;
     final today = ref.watch(todayProvider);
+    final timers = ref.watch(openTaskTimersProvider);
     return TaskTile(
       key: ValueKey('today:${task.id}'),
       task: task,
-      state: task.isDone ? TaskRowState.done : widget.state,
+      state: task.isDone
+          ? TaskRowState.done
+          : (timers[task.id]?.isRunning ?? false)
+          ? TaskRowState.running
+          : widget.state,
+      onStart: widget.state == TaskRowState.open && !task.isDone
+          ? () => unawaited(_start())
+          : null,
       swipeRight: settings.swipeRight,
       swipeLeft: settings.swipeLeft,
       completing: _completing,

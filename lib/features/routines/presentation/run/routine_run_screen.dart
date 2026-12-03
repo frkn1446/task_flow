@@ -7,6 +7,7 @@ import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
+import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -19,6 +20,7 @@ import 'package:task_flow/features/routines/presentation/run/run_clock.dart';
 import 'package:task_flow/features/routines/presentation/run/run_providers.dart';
 import 'package:task_flow/features/routines/presentation/run/run_sheets.dart';
 import 'package:task_flow/features/routines/presentation/run/workout_sets_panel.dart';
+import 'package:task_flow/features/timer/presentation/timer_actions.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Where the unfinished run of a routine on a day is kept (per device).
@@ -368,6 +370,21 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
               kind: ButtonKind.soft,
               onPressed: () => unawaited(_changeDuration(step)),
             ),
+            if (!step.isExtra)
+              AppButton(
+                label: l10n.runStartTimer,
+                kind: ButtonKind.soft,
+                icon: AppIcons.play,
+                onPressed: () => unawaited(
+                  ref
+                      .read(timerActionsProvider)
+                      .startOrToggle(
+                        context,
+                        TimerTargetType.routineStep,
+                        step.id,
+                      ),
+                ),
+              ),
             AppButton(
               label: l10n.runAddStep,
               kind: ButtonKind.soft,

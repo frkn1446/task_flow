@@ -5,10 +5,10 @@ import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 
 /// One minute in milliseconds.
-const minuteMs = 60000;
+const int minuteMs = 60000;
 
 /// The `+5 dk` step.
-const plusFiveMs = 5 * minuteMs;
+const int plusFiveMs = 5 * minuteMs;
 
 /// `running ⇄ paused → finished | cancelled` (ENGINES §8).
 enum TimerState {
@@ -183,7 +183,7 @@ int? endAt(TimerSession s) => s.state == TimerState.running
     : null;
 
 /// How many reminder chimes are scheduled ahead (ENGINES §8).
-const chimeLookahead = 12;
+const int chimeLookahead = 12;
 
 /// The next reminder chimes of a running session: one for every
 /// [intervalMs] of worked time, after [now]. Empty while paused, closed or
@@ -215,7 +215,7 @@ final class PomodoroPhase {
   final bool onBreak;
   final int phaseRemainingMs;
 
-  /// All [rounds] are done (the last break is not waited for).
+  /// All rounds are done (the last break is not waited for).
   final bool finishedAll;
 
   @override

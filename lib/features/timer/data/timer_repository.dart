@@ -125,35 +125,33 @@ class TimerRepository {
   }
 
   /// Pauses session [id] (no-op unless running).
-  Future<TimerRecord?> pause(String id) =>
-      _change(id, (s, now) => pauseSession(s, now));
+  Future<TimerRecord?> pause(String id) => _change(id, pauseSession);
 
   /// Resumes [id]; another running session is paused first.
   Future<TimerRecord?> resume(String id) => _db.transaction(() async {
     final now = _nowMs;
     final row = await _row(id);
-    if (row == null || row.state != 'paused')
-      return row == null ? null : _toRecord(row);
-    await _pauseRunning(now);
-    await _write(id, resumeSession(_session(row), now));
-    return get(id);
+    if (row == null) return null;
+    if (row.state == 'paused') {
+      await _pauseRunning(now);
+      await _write(id, resumeSession(_session(row), now));
+    }
+    return await get(id);
   });
 
   /// Pauses a running session, resumes a paused one.
   Future<TimerRecord?> togglePause(String id) async {
     final record = await get(id);
     if (record == null) return null;
-    return record.isRunning ? pause(id) : resume(id);
+    return await (record.isRunning ? pause(id) : resume(id));
   }
 
   Future<TimerRecord?> plusFiveMinutes(String id) =>
       _change(id, (s, now) => plusFive(s));
 
-  Future<TimerRecord?> finish(String id) =>
-      _change(id, (s, now) => finishSession(s, now));
+  Future<TimerRecord?> finish(String id) => _change(id, finishSession);
 
-  Future<TimerRecord?> cancel(String id) =>
-      _change(id, (s, now) => cancelSession(s, now));
+  Future<TimerRecord?> cancel(String id) => _change(id, cancelSession);
 
   /// A hand-typed finished session (H8).
   Future<TimerRecord> addManual({
@@ -225,7 +223,7 @@ class TimerRepository {
         ),
       ),
     );
-    return get(id);
+    return await get(id);
   }
 
   /// Removes a session (soft delete).
@@ -250,7 +248,7 @@ class TimerRepository {
     final row = await _row(id);
     if (row == null) return null;
     await _write(id, apply(_session(row), _nowMs));
-    return get(id);
+    return await get(id);
   }
 
   Future<void> _write(String id, TimerSession s) async {
