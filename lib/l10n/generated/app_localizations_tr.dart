@@ -2718,4 +2718,59 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get budgetFreeName => 'Boşta';
+
+  @override
+  String get lockedTitle => 'Kilitli günler';
+
+  @override
+  String get lockedEmpty => 'Kilitli gün yok';
+
+  @override
+  String get lockedEmptyMessage =>
+      'Tatil ya da sınav haftası gibi günleri kilitle: rutinler durur, seri bozulmaz.';
+
+  @override
+  String get lockedAdd => 'Gün kilitle';
+
+  @override
+  String get lockedFull => 'Tam gün';
+
+  @override
+  String get lockedPartial => 'Kısmi gün';
+
+  @override
+  String lockedFrom(String date) {
+    return 'Başlangıç: $date';
+  }
+
+  @override
+  String lockedTo(String date) {
+    return 'Bitiş: $date';
+  }
+
+  @override
+  String lockedRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String lockedPartialMinutes(String time) {
+    return '$time kullanılabilir';
+  }
+
+  @override
+  String get lockedRemove => 'Kilidi kaldır';
+
+  @override
+  String get lockedSave => 'Kilitle';
+
+  @override
+  String get lockedTooOld => 'En çok 7 gün öncesine kilit konabilir';
+
+  @override
+  String get lockedDeadlineWarning =>
+      'Bitiş tarihi kilitli bir güne denk geliyor';
+
+  @override
+  String get lockedMinutesPrompt => 'Kısmi günde kullanılabilir süre';
 }

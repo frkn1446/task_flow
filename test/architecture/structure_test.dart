@@ -16,7 +16,6 @@ void main() {
     'platform',
     'notifications',
     'backup',
-    'locked_days',
     'theme',
     'widgets',
   ];

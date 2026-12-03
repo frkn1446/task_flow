@@ -6,10 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/db/ui_state_store.dart';
+import 'package:task_flow/core/engines/locked_days/locked_days.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/inbox/presentation/inbox_view.dart';
+import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_stats.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_edit_list.dart';
@@ -212,7 +214,15 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
             ),
             if (value != null)
               _FactsLine(
-                facts: [?flowLine, ...l10n.projectFacts(value, today)],
+                facts: [
+                  ?flowLine,
+                  ...l10n.projectFacts(value, today),
+                  if (deadlineIsLocked(
+                    ref.watch(lockedRangesProvider),
+                    value.deadline,
+                  ))
+                    l10n.lockedDeadlineWarning,
+                ],
               ),
             if (value != null && !_editing)
               ProjectRoutinesStrip(projectId: value.id),

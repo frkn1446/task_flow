@@ -2,9 +2,11 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/budget/budget.dart';
+import 'package:task_flow/core/engines/locked_days/locked_days.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/settings/settings.dart';
+import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
@@ -125,6 +127,7 @@ DayBudget dayBudget(Ref ref, int deviceBit) {
     used += minutes;
   }
 
+  final ranges = ref.watch(lockedRangesProvider);
   final wakeOn = ref.watch(settingProvider(AppSettings.wakeMode));
   final wake = wakeOn
       ? WakeWindow(
@@ -137,6 +140,8 @@ DayBudget dayBudget(Ref ref, int deviceBit) {
       settingProvider(AppSettings.availableFor(today.weekday)),
     ),
     override: plan?.availableMinOverride,
+    partialLock: partialMinutes(ranges, today),
+    fullyLocked: isFullyLocked(ranges, today),
     wake: wake,
   );
   final result = computeBudget(

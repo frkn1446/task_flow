@@ -227,11 +227,11 @@ Ref: E §5, D §3.1, K X2
 
 ### 2.2 Kilitli günler
 Ref: K X4, E §2, §6, M §5
-- [ ] 2.2.1 `locked_days` + motor entegrasyonları (tekrar, tempo, bütçe, seri, bildirim)
-- [ ] 2.2.2 Kilitleme arayüzü (takvimden uzun basma ve ayarlardan): tam/kısmi gün, aralık, not, geriye dönük ≤ 7 gün
-- [ ] 2.2.3 Rutin başına "kilitli günde de devam"
-- [ ] 2.2.4 Proje bitiş tarihi kilitli güne denk gelirse uyarı
-- [ ] 2.2.5 Testler
+- [x] 2.2.1 `locked_days` + motor entegrasyonları (tekrar, tempo, bütçe, seri, bildirim)
+- [x] 2.2.2 Kilitleme arayüzü (takvimden uzun basma ve ayarlardan): tam/kısmi gün, aralık, not, geriye dönük ≤ 7 gün
+- [x] 2.2.3 Rutin başına "kilitli günde de devam"
+- [x] 2.2.4 Proje bitiş tarihi kilitli güne denk gelirse uyarı
+- [x] 2.2.5 Testler
 **Kabul:** 3 günlük tatil kilitlenince o günlerde rutinler yok, seri bozulmuyor, tempo kalan günlere dağılıyor.
 
 ### 2.3 Tempo hedefleri

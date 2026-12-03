@@ -4921,6 +4921,96 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Boşta'**
   String get budgetFreeName;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitli günler'**
+  String get lockedTitle;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitli gün yok'**
+  String get lockedEmpty;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tatil ya da sınav haftası gibi günleri kilitle: rutinler durur, seri bozulmaz.'**
+  String get lockedEmptyMessage;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün kilitle'**
+  String get lockedAdd;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam gün'**
+  String get lockedFull;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısmi gün'**
+  String get lockedPartial;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç: {date}'**
+  String lockedFrom(String date);
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş: {date}'**
+  String lockedTo(String date);
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{from} – {to}'**
+  String lockedRange(String from, String to);
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} kullanılabilir'**
+  String lockedPartialMinutes(String time);
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilidi kaldır'**
+  String get lockedRemove;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitle'**
+  String get lockedSave;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok 7 gün öncesine kilit konabilir'**
+  String get lockedTooOld;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş tarihi kilitli bir güne denk geliyor'**
+  String get lockedDeadlineWarning;
+
+  /// Locked days text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısmi günde kullanılabilir süre'**
+  String get lockedMinutesPrompt;
 }
 
 class _AppLocalizationsDelegate

@@ -3785,5 +3785,88 @@
   "budgetFreeName": "Boşta",
   "@budgetFreeName": {
     "description": "Budget text."
+  },
+  "lockedTitle": "Kilitli günler",
+  "@lockedTitle": {
+    "description": "Locked days text."
+  },
+  "lockedEmpty": "Kilitli gün yok",
+  "@lockedEmpty": {
+    "description": "Locked days text."
+  },
+  "lockedEmptyMessage": "Tatil ya da sınav haftası gibi günleri kilitle: rutinler durur, seri bozulmaz.",
+  "@lockedEmptyMessage": {
+    "description": "Locked days text."
+  },
+  "lockedAdd": "Gün kilitle",
+  "@lockedAdd": {
+    "description": "Locked days text."
+  },
+  "lockedFull": "Tam gün",
+  "@lockedFull": {
+    "description": "Locked days text."
+  },
+  "lockedPartial": "Kısmi gün",
+  "@lockedPartial": {
+    "description": "Locked days text."
+  },
+  "lockedFrom": "Başlangıç: {date}",
+  "@lockedFrom": {
+    "description": "Locked days text.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedTo": "Bitiş: {date}",
+  "@lockedTo": {
+    "description": "Locked days text.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedRange": "{from} – {to}",
+  "@lockedRange": {
+    "description": "Locked days text.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedPartialMinutes": "{time} kullanılabilir",
+  "@lockedPartialMinutes": {
+    "description": "Locked days text.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedRemove": "Kilidi kaldır",
+  "@lockedRemove": {
+    "description": "Locked days text."
+  },
+  "lockedSave": "Kilitle",
+  "@lockedSave": {
+    "description": "Locked days text."
+  },
+  "lockedTooOld": "En çok 7 gün öncesine kilit konabilir",
+  "@lockedTooOld": {
+    "description": "Locked days text."
+  },
+  "lockedDeadlineWarning": "Bitiş tarihi kilitli bir güne denk geliyor",
+  "@lockedDeadlineWarning": {
+    "description": "Locked days text."
+  },
+  "lockedMinutesPrompt": "Kısmi günde kullanılabilir süre",
+  "@lockedMinutesPrompt": {
+    "description": "Locked days text."
   }
 }

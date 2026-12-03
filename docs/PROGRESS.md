@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 2.1 — Günlük süre bütçesi **TAMAM** (check.ps1 yeşil)
-- **Sıradaki adım:** 2.2.1 (Kilitli günler)
-- **Genel ilerleme:** %53,6 (135/252 adım)
+- **Alt faz:** 2.2 — Kilitli günler **TAMAM** (check.ps1 yeşil)
+- **Sıradaki adım:** 2.3.1 (Tempo motoru)
+- **Genel ilerleme:** %55,6 (140/252 adım)
 - **Son güncelleme:** 2026-12-03
 
 ### 1.7 Patrol teşhisi (2026-12-03)
@@ -67,6 +67,13 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-03 — 2.2 Kilitli günler — TAMAM
+=== RAPOR: 2.2 === Durum: TAMAM · %55,6 (140/252)
+Yapılanlar: şema v9 `locked_days` + migration testi · `locked_days` motoru (%100; yalnız tam aralık rutini durdurur, kısmi gün süreyi azaltır, geriye ≤7 gün, bitiş kilitli mi) · depo · bağlantılar: Bugün, rutin listesi/seri, gün kapanışı (missed yazılmaz), bütçe (tam kilit 0, kısmi azaltır) · Ayarlar → Kilitli günler (liste, tam/kısmi aralık ekle, kaldır) · proje sayfasında kilitli bitiş uyarısı · 2.2.3 zaten 1.5'te (rutin formu).
+Testler: widget/birim yeşil (check.ps1), golden seti yeniden üretildi; patrol yok. Not: kilit notu alanı arayüzde yok (şemada var); takvimden uzun basma 2.4'te.
+Sıradaki: 2.3 Tempo hedefleri
+=== RAPOR SONU ===
 
 ### 2026-12-03 — 2.1 Günlük süre bütçesi — TAMAM
 === RAPOR: 2.1 === Durum: TAMAM · %53,6 (135/252)

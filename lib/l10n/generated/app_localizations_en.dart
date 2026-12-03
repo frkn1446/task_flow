@@ -2726,4 +2726,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetFreeName => 'Free';
+
+  @override
+  String get lockedTitle => 'Locked days';
+
+  @override
+  String get lockedEmpty => 'No locked days';
+
+  @override
+  String get lockedEmptyMessage =>
+      'Lock days like a holiday or exam week: routines stop and streaks stay safe.';
+
+  @override
+  String get lockedAdd => 'Lock days';
+
+  @override
+  String get lockedFull => 'Whole day';
+
+  @override
+  String get lockedPartial => 'Reduced day';
+
+  @override
+  String lockedFrom(String date) {
+    return 'From: $date';
+  }
+
+  @override
+  String lockedTo(String date) {
+    return 'To: $date';
+  }
+
+  @override
+  String lockedRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String lockedPartialMinutes(String time) {
+    return '$time available';
+  }
+
+  @override
+  String get lockedRemove => 'Remove lock';
+
+  @override
+  String get lockedSave => 'Lock';
+
+  @override
+  String get lockedTooOld => 'A lock can reach back 7 days at most';
+
+  @override
+  String get lockedDeadlineWarning => 'The deadline falls on a locked day';
+
+  @override
+  String get lockedMinutesPrompt => 'Available time on a reduced day';
 }

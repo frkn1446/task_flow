@@ -8,6 +8,7 @@ import 'package:task_flow/core/widgets/placeholder_screen.dart';
 import 'package:task_flow/features/backup/presentation/backup_screen.dart';
 import 'package:task_flow/features/backup/presentation/logs_screen.dart';
 import 'package:task_flow/features/import/presentation/bulk_import_screen.dart';
+import 'package:task_flow/features/locked_days/presentation/locked_days_screen.dart';
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/battery_guide_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
@@ -138,6 +139,10 @@ GoRouter buildRouter({
       GoRoute(
         path: budgetLocation,
         builder: (context, state) => const BudgetScreen(),
+      ),
+      GoRoute(
+        path: lockedDaysLocation,
+        builder: (context, state) => const LockedDaysScreen(),
       ),
       GoRoute(
         path: searchLocation,
