@@ -7,7 +7,8 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 /// A streak shorter than this shows no badge.
 const minStreakShown = 2;
 
-/// The streak of a routine as a small chip; hidden while it is short
+/// The streak of a routine as a small neutral chip (red is only for
+/// errors and overdue); hidden while it is short
 /// (ROADMAP 1.5.8).
 class StreakBadge extends ConsumerWidget {
   const new({required this.routineId, super.key});
@@ -25,7 +26,6 @@ class StreakBadge extends ConsumerWidget {
       streak.weekly
           ? l10n.streakWeeks(streak.current)
           : l10n.streakDays(streak.current),
-      tonalIndex: 1,
     );
   }
 }

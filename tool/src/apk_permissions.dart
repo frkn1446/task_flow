@@ -15,11 +15,19 @@ List<String> usesPermissions(String aapt2Output) => [
 
 /// Permissions the release APK may request (DNT-21, narrowed by DNT-22).
 /// Anything else breaks the build. Adding one needs a DECISIONS entry (the
-/// notification and alarm permissions arrive with 1.8). `INTERNET`,
+/// notification and alarm permissions are approved in DNT-26). `INTERNET`,
 /// `REQUEST_INSTALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE` and every storage or
 /// media read permission are deliberately absent: the system photo picker and
 /// the document picker need none.
-const allowedPermissions = <String>{};
+const allowedPermissions = <String>{
+  'android.permission.POST_NOTIFICATIONS', // timer / reminder notifications
+  'android.permission.USE_EXACT_ALARM', // exact timer-end and routine alarms
+  'android.permission.RECEIVE_BOOT_COMPLETED', // re-arm alarms after reboot
+  'android.permission.VIBRATE', // timer-done vibration
+  'android.permission.WAKE_LOCK', // notification / alarm handlers
+  'android.permission.POST_PROMOTED_NOTIFICATIONS', // Android 16 Live Update
+  'android.permission.ACCESS_NOTIFICATION_POLICY', // optional Do Not Disturb
+};
 
 /// Permissions in [requested] that are neither on [allowed] nor the app's own
 /// (`<appId>.*`, e.g. the AndroidX dynamic receiver permission).

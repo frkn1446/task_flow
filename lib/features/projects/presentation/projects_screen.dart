@@ -190,7 +190,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
         tokens.space.pageGutter,
         0,
         tokens.space.pageGutter,
-        tokens.space.xxl * 3,
+        fabClearance(tokens),
       ),
       children: [
         for (final MapEntry(key: group, value: items) in groups.entries) ...[

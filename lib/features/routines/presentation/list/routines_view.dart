@@ -50,7 +50,7 @@ class _RoutinesViewState extends ConsumerState<RoutinesView> {
         tokens.space.pageGutter,
         0,
         tokens.space.pageGutter,
-        tokens.space.xxl * 3,
+        fabClearance(tokens),
       ),
       children: [
         Row(

@@ -1,6 +1,6 @@
-# Faz 1 — Kullanım kontrolü (beğendin mi?) — TASLAK
+# Nihai kullanım kontrolü (beğendin mi?) — TASLAK
 
-> Faz 1 bitince en fazla 10 maddeye tamamlanır. Şimdilik 1.3'ten gelen gerçek cihaz maddeleri (DNT-21).
+> DNT-26: ara kullanım sürümü yok; faz sonu kontrol listeleri ve release APK teslimi bu tek nihai listede toplanır. Faz 1'den taşınan maddeler aşağıdadır; sonraki fazların maddeleri eklenir.
 > **APK:** `task_flow\build\app\outputs\flutter-apk\app-release.apk`
 
 1. **Kamera.** Bir görevi aç → **Ek ekle** → **Kamera**. Gerçek kamera açılsın, fotoğraf çek, onayla. Görevde küçük resim görünmeli; dokununca tam ekran açılmalı, iki parmakla yakınlaşmalı.

@@ -316,6 +316,7 @@ class ProjectHeader extends StatelessWidget {
   }
 }
 
+/// The full-width track with the filled part from the start edge.
 class _ProgressBar extends StatelessWidget {
   const new({required this.value, required this.color});
 
@@ -329,12 +330,18 @@ class _ProgressBar extends StatelessWidget {
       borderRadius: BorderRadius.circular(3),
       child: SizedBox(
         height: 6,
+        width: double.infinity,
         child: Stack(
+          fit: StackFit.expand,
           children: [
-            Positioned.fill(child: ColoredBox(color: tokens.colors.budgetFree)),
-            FractionallySizedBox(
-              widthFactor: value.clamp(0, 1).toDouble(),
-              child: ColoredBox(color: color),
+            ColoredBox(color: tokens.colors.budgetFree),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FractionallySizedBox(
+                widthFactor: value.clamp(0, 1).toDouble(),
+                heightFactor: 1,
+                child: ColoredBox(color: color),
+              ),
             ),
           ],
         ),

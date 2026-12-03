@@ -48,6 +48,8 @@ class TaskRow extends StatelessWidget {
     this.rangeLabel,
     this.capsuleMinutes,
     this.tonalIndex = 0,
+    this.subtitle,
+    this.badge,
     this.onToggle,
     this.onStart,
     this.onTap,
@@ -75,6 +77,12 @@ class TaskRow extends StatelessWidget {
 
   /// Akış: capsule colour family.
   final int tonalIndex;
+
+  /// A quiet extra line under the title, inside the row (or card).
+  final String? subtitle;
+
+  /// A small widget (e.g. a streak chip) at the end of the row, inside it.
+  final Widget? badge;
 
   /// Tick or untick.
   final VoidCallback? onToggle;
@@ -155,7 +163,14 @@ class _StandardRow extends StatelessWidget {
           top: tokens.space.xxs,
           bottom: tokens.space.xxs,
         ),
-        child: Text(row.title, style: _titleStyle(tokens, state)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(row.title, style: _titleStyle(tokens, state)),
+            if (row.subtitle != null)
+              Text(row.subtitle!, style: tokens.typography.meta),
+          ],
+        ),
       );
     }
 
@@ -189,18 +204,23 @@ class _StandardRow extends StatelessWidget {
     ];
 
     final Widget middle;
-    if (twoLine) {
+    if (twoLine || row.subtitle != null) {
       middle = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           titleWidget,
-          if (metaParts.isNotEmpty)
+          if (twoLine && metaParts.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Text(
                 metaParts.join(' · '),
                 style: tokens.typography.caption,
               ),
+            ),
+          if (row.subtitle != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(row.subtitle!, style: tokens.typography.meta),
             ),
         ],
       );
@@ -218,6 +238,11 @@ class _StandardRow extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(left: tokens.space.xs),
           child: AppChip(priorityText, tonalIndex: 3),
+        ),
+      if (row.badge != null)
+        Padding(
+          padding: EdgeInsets.only(left: tokens.space.xs),
+          child: row.badge,
         ),
       if (row.onStart != null &&
           (state == TaskRowState.open || state == TaskRowState.running))
@@ -393,6 +418,8 @@ class _TimelineRow extends StatelessWidget {
         ),
         if (row.duration != null)
           Text(row.duration!, style: tokens.typography.caption),
+        if (row.subtitle != null)
+          Text(row.subtitle!, style: tokens.typography.meta),
       ],
     );
     return GestureDetector(
@@ -424,6 +451,11 @@ class _TimelineRow extends StatelessWidget {
                 child: text,
               ),
             ),
+            if (row.badge != null)
+              Padding(
+                padding: EdgeInsets.only(left: tokens.space.xs, top: 6),
+                child: row.badge,
+              ),
             if (row.onStart != null &&
                 (state == TaskRowState.open || state == TaskRowState.running))
               AppIconButton(

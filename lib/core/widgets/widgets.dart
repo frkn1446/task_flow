@@ -6,6 +6,7 @@ export 'animated_entry_list.dart';
 export 'app_bottom_sheet.dart';
 export 'confirm_dialog.dart';
 export 'empty_state.dart';
+export 'fab_clearance.dart';
 export 'icons/app_icon.dart';
 export 'icons/app_icons.dart';
 export 'kit/add_fab.dart';

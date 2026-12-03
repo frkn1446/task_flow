@@ -209,7 +209,7 @@ Ref: M §10, K P2–P5
 - [ ] 1.11.7 Testler: yedek → sil → geri yükle → tüm tablolar ve ekler birebir aynı (gidiş-dönüş testi)
 **Kabul:** Gidiş-dönüş testi geçiyor; telefondan alınan yedek tablete aktarılabiliyor.
 
-**→ Faz 1 sonu:** `flutter build apk --release` + `docs/manual_checks/faz-1.md`.
+**→ Faz 1 sonu:** `flutter build apk --release` doğrulanır (teslim yok, DNT-26); maddeler `docs/manual_checks/nihai.md`.
 
 ---
 
@@ -279,7 +279,7 @@ Ref: K L4
 - [ ] 2.7.2 Pazar 20:00 bildirimi (ayar)
 - [ ] 2.7.3 Testler
 
-**→ Faz 2 sonu:** release APK + `docs/manual_checks/faz-2.md`.
+**→ Faz 2 sonu:** maddeler `docs/manual_checks/nihai.md` (DNT-26).
 
 ---
 
@@ -334,7 +334,7 @@ Ref: D §4, K O2
 - [ ] 3.6.2 Zamanlayıcı kutucuğu (durum gösterir, duraklat/devam; çalışmıyorsa son görevi öner)
 - [ ] 3.6.3 Patrol testleri
 
-**→ Faz 3 sonu:** release APK + `docs/manual_checks/faz-3.md`.
+**→ Faz 3 sonu:** maddeler `docs/manual_checks/nihai.md` (DNT-26).
 
 ---
 
@@ -386,7 +386,7 @@ Ref: D §9
 - [ ] 4.7.2 Metin ölçeği 1.0/1.5/2.0 golden'ları; taşma olmaması
 - [ ] 4.7.3 Dokunma alanı ≥ 48 dp testi
 
-**→ Faz 4 sonu:** release APK + `docs/manual_checks/faz-4.md` (tema seçimi dahil).
+**→ Faz 4 sonu:** maddeler `docs/manual_checks/nihai.md` (DNT-26) (tema seçimi dahil).
 
 ---
 

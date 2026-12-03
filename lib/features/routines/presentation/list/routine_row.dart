@@ -88,23 +88,13 @@ class RoutineRow extends ConsumerWidget {
               ? l10n.routineTimeText(routine)
               : null,
           tonalIndex: (routine.color ?? 0) % 4,
+          subtitle: meta,
+          badge: StreakBadge(routineId: routine.id),
           onToggle: onToggle,
           onStart: steps && open
               ? () => unawaited(context.push(routineRunLocation(routine.id)))
               : null,
           onTap: () => unawaited(context.push(routineEditLocation(routine.id))),
-        ),
-        Padding(
-          padding: EdgeInsets.only(
-            left: tokens.space.xs,
-            bottom: tokens.space.xs,
-          ),
-          child: Row(
-            children: [
-              Expanded(child: Text(meta, style: tokens.typography.meta)),
-              StreakBadge(routineId: routine.id),
-            ],
-          ),
         ),
         if (routine.kind == RoutineKind.check && open)
           Padding(

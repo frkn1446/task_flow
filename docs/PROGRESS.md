@@ -67,6 +67,14 @@
 
 ## Rapor geçmişi
 
+### 2026-12-03 — 1.7 görsel düzeltmeleri (DNT-26 B) — TAMAM
+- (1) Rutin satırının meta satırı ve seri rozeti artık `TaskRow`'un içinde (`subtitle`/`badge`): kart/kapsül dışına düşmüyor, başlıkla aynı hizada.
+- (2) Seri rozeti nötr (kırmızı yalnız hata/gecikme).
+- (3) Bugün, Rutinler, Projeler, Inbox listelerinin alt dolgusu `fabClearance` (düğme + kenar + boşluk).
+- (4) Teşhis: `_ProgressBar`'da `Stack` yalnız `FractionallySizedBox`'a göre daraldığı için iz de dolgu da değerin genişliğinde kalıyordu (1/7'de kısa soluk çubuk). Düzeltme: tam genişlikli iz + baştan dolgu.
+- Regresyon: `test/core/widgets/dnt26_visual_fixes_test.dart` (16 test); golden'lar ve `docs/screenshots/1.7` yeniden üretildi. check.ps1 yeşil.
+
+
 ### 2026-12-03 — 1.7 Bugün ekranı (liste görünümü) — KISMEN
 === RAPOR: 1.7 — Bugün ekranı (liste görünümü) ===
 Durum: KISMEN
@@ -166,7 +174,7 @@ Sıradaki: 1.7 — Bugün ekranı (liste görünümü)
 ### 2026-12-02 — DNT-21 düzeltmeleri (1.3 onayı + 1.2 görsel denetimi)
 - (a) `tool/src/apk_permissions.dart`: release APK izin beyaz listesi (`allowedPermissions`) + uygulamanın kendi `com.furkan.task_flow.*` izinleri; dışındaki izin (INTERNET, REQUEST_INSTALL_PACKAGES, MANAGE/WRITE_EXTERNAL_STORAGE…) `check.ps1 -Full`'u kırar (birim testli). Release APK izinleri: READ_EXTERNAL_STORAGE (maxSdk 32), READ_MEDIA_IMAGES/VIDEO/AUDIO (dosya/foto seçici eklentilerinden, kapsamlı medya okuma) + uygulamanın dinamik alıcı izni. INTERNET, CAMERA, geniş depolama yok.
 - (b) `tool/patrol.ps1`: süre sınırı (`-TimeoutMinutes`, 20), aşımda süreç ağacı öldürülür (kod 124); her çıkışta uygulama ve test koşucusu cihazda durdurulur.
-- (c) `docs/manual_checks/faz-1.md` taslağı: gerçek kamera/dosya seçici maddesi (Faz 1 sonunda tamamlanır).
+- (c) `docs/manual_checks/nihai.md` taslağı: gerçek kamera/dosya seçici maddesi (Faz 1 sonunda tamamlanır).
 - 1.2 görsel düzeltmeleri, her biri için regresyon testi (`test/features/tasks/dnt21_visual_fixes_test.dart`): (1) proje sayfası başlığında yalnız ad; ilerleme metni olgu satırıyla tek satır; (2) Gece başlığında meta kalan genişliği kullanır (ad en çok yarım); (3) Not ipucu yalnız boşken (`AppTextField` boş `label` etiketi gizler); (4) «Yeni görev» alanı ile «Ekle» aynı yükseklikte (`AppTextField.trailing` + `AppButton.stretch`). Golden'lar ve `docs/screenshots/1.2/` yeniden üretildi.
 
 ### 2026-12-02 — 1.3 Ekler (dosya/fotoğraf) — TAMAM

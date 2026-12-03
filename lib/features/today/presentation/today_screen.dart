@@ -120,7 +120,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         tokens.space.pageGutter,
         0,
         tokens.space.pageGutter,
-        tokens.space.xxl * 3,
+        fabClearance(tokens),
       ),
       children: [
         ...todayRoutineWidgets(l10n, data, entries),

@@ -83,7 +83,7 @@ class InboxView extends ConsumerWidget {
         tokens.space.pageGutter,
         0,
         tokens.space.pageGutter,
-        tokens.space.xxl * 3,
+        fabClearance(tokens),
       ),
       children: [
         for (final task in open)
