@@ -3,10 +3,10 @@
 > Uygulayıcı her alt faz sonunda günceller. En yeni rapor en üstte.
 
 ## Şu an
-- **Faz:** 1 — Çekirdek (başladı)
-- **Alt faz:** 1.7 — Bugün ekranı **TAMAM**: `check.ps1 -Full` yeşil; Patrol 8/8 yeşil (today_test dahil); push edildi (DNT-25). Denetçi onayı (1.7.9 görselleri, C20) bekleniyor.
-- **Sıradaki adım:** denetçi onayından sonra 1.8 (zamanlayıcı)
-- **Genel ilerleme:** %39,3 (99/252 adım)
+- **Faz:** 1 — Çekirdek (başladı); uzun koşu (DNT-26) sürüyor
+- **Alt faz:** 1.8 — Zamanlayıcı ve bildirimi **TAMAM**: `check.ps1 -Full` yeşil; Patrol 9/9 (timer_test hem 36.0 hem 36.1'de; Live Update 36.1'de `promoted`).
+- **Sıradaki adım:** 1.9.1 (Çöp kutusu ekranı)
+- **Genel ilerleme:** %44,8 (113/252 adım)
 - **Son güncelleme:** 2026-12-03
 
 ### 1.7 Patrol teşhisi (2026-12-03)
@@ -66,6 +66,44 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-03 — 1.8 Zamanlayıcı ve bildirimi — TAMAM
+=== RAPOR: 1.8 — Zamanlayıcı ve bildirimi ===
+Durum: TAMAM
+Genel ilerleme: %44,8 (113/252 adım)
+Yapılanlar:
+- (DNT-26 A/B) belgeler, izin beyaz listesi (7 izin), 1.7 görsel düzeltmeleri (satır içi meta/rozet, nötr seri rozeti, FAB dolgusu, ilerleme çubuğu — ayrıntı yukarıdaki kayıtta)
+- 1.8.1 `timer` motoru (`lib/core/engines/timer/`): durum makinesi, geçen/kalan/aşım, +5, duraklat/devam, çan listesi, Pomodoro fazı, oturum günü, elle oturum; %100 kapsam
+- 1.8.2 `timer_sessions` (şema v8) + `TimerRepository` (tek çalışan oturum: başlatma/sürdürme çalışanı duraklatır)
+- 1.8.3 Zamanlayıcı ekranı, Bugün'de yapışkan kart, ▶ bağlama (görev: proje+Bugün, tek işli rutin, rutin adımı: yürütücüde «Bildirimde de say»)
+- 1.8.4 Sürekli bildirim: geri sayan kronometre, aşımda ileri; Duraklat/Devam · Bitir · +5 dk; eylemler başsız motorda DB'ye yazar
+- 1.8.5 Android 16 Live Update (ProgressStyle + kısa kritik metin + terfi isteği); 36.0'da düz bildirim
+- 1.8.6 Süre doldu uyarısı (4 kanal: ses/titreşim ayarına göre), hatırlatma çanı (ayar, 10 dk)
+- 1.8.7 Bitir akışı: görevi tamamla? → sıradaki öneri (ayar)
+- 1.8.8 Pomodoro (ayar 25/5/4 tur): ekranda tur/faz, faz geçişlerinde çan
+- 1.8.9 Görev sayfasında süre kayıtları: toplam, liste, elle ekleme, süre değiştirme/silme
+- 1.8.10 Dayanıklılık: açılışta ve ön plana dönüşte DB'den yeniden kurulum; `TimerBootReceiver` kayıtlı bildirimi yeniden kurar
+- 1.8.11 Rahatsız Etme (varsayılan kapalı; erişim yoksa sistem ekranı açılır; çalışan oturum yokken önceki filtre geri konur)
+- 1.8.12 İzin akışı (ilk zamanlayıcıda açıklamalı sayfa, reddedilirse uyarı şeridi + ayar kısayolu)
+- 1.8.13 Patrol: başlat → bildirimden duraklat/devam/+5/bitir (headless motor) → 1 dk'lık oturumda çan + süre doldu + aşım → bildirim kaybı/yeniden başlatma simülasyonu → açılış yeniden kurulumu; ayrıca Live Update terfisi 36.1'de
+- 1.8.14 Görsel denetim: `docs/screenshots/1.8/genel_*.png` (zamanlayıcı ekranı), `bugun_*.png` (Bugün + kart), `bildirim_36_1.png` (36.1 emülatöründe gerçek bildirim)
+Değişen/eklenen önemli dosyalar:
+- android/app/src/main/kotlin/com/furkan/task_flow/Timer*.kt, MainActivity.kt, AndroidManifest.xml — yerel bildirim katmanı, alıcılar, izinler
+- lib/core/engines/timer/, lib/core/notifications/, lib/features/timer/ — motor, köprü, servis, depo, ekranlar
+- lib/core/db/tables/timer_sessions.dart, drift_schemas/drift_schema_v8.json — şema v8
+- lib/core/settings/settings_registry.dart — 11 zamanlayıcı ayarı; lib/l10n/*.arb
+- tool/src/apk_permissions.dart — izin beyaz listesi; tool/timer_shot.ps1 — bildirim ekran görüntüsü
+Testler: birim 733/733 · widget 510/510 · golden 155/155 · patrol 9/9 (app_smoke 1, attachments 1, project_tasks 1, routines 2, today 1, system_picker 2, timer 1; timer ayrıca 36.1'de) — not: project_tasks ilk koşuda Gradle yürütme hatasıyla başlamadı, ikinci temiz koşuda geçti; system_picker 36.1 imajında iki koşuda zaman aşımına uğradı (sistem seçici arayüzü imaja bağlı), 36.0'da (`task_flow_telefon`) geçti
+flutter analyze: 0 sorun
+Kabul kriterleri:
+- [x] Zamanlayıcı bildirimde canlı akıyor (36.1'de `promoted`, ekran görüntüsü)
+- [x] Eylemler uygulama kapalıyken çalışıyor (başsız motor; Patrol'de PendingIntent ile)
+- [x] Uygulama/telefon yeniden açılınca süre doğru (formül tabanlı; yeniden kurma testi)
+Yeni paketler: yok (flutter_local_notifications kullanılmadı, C21)
+Karar notları (DECISIONS §9'a eklenenler): C21
+Riskler / açık sorular: (1) Uygulama süreci öldürülmüşken gerçek dokunuşla eylem (adb) bu koşuda yeniden doğrulanmadı; başsız motor yolu aynı koddur (0.2.3'te adb ile doğrulandı). (2) Pomodoro fazları bildirimde ayrıca sayılmaz (C21-6). (3) Başlangıç/bitiş saat seçicisi 2.x'e bırakıldı. (4) system_picker 36.1 imajında koşmuyor; ana emülatör 36.0'da geçiyor.
+Sıradaki: 1.9 — Çöp kutusu, arama, geçmiş
+=== RAPOR SONU ===
 
 ### 2026-12-03 — 1.7 görsel düzeltmeleri (DNT-26 B) — TAMAM
 - (1) Rutin satırının meta satırı ve seri rozeti artık `TaskRow`'un içinde (`subtitle`/`badge`): kart/kapsül dışına düşmüyor, başlıkla aynı hizada.

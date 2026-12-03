@@ -34,6 +34,16 @@ object TimerChannel {
                     "fireAction" -> result.success(
                         TimerNotifications.fireAction(app, call.argument<String>("title")!!),
                     )
+                    // Test hooks: what a reboot does, and a notification the
+                    // system lost (swiped away by a vendor tweak, say).
+                    "testRestore" -> {
+                        TimerNotifications.restore(app)
+                        result.success(null)
+                    }
+                    "testDismiss" -> {
+                        TimerNotifications.dismissOngoing(app)
+                        result.success(null)
+                    }
                     "dndAccess" -> result.success(TimerNotifications.dndAccessGranted(app))
                     "dndOn" -> result.success(TimerNotifications.dndOn(app))
                     "dndOff" -> {

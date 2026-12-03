@@ -9,3 +9,8 @@
 
 4. **Rutin (1.5).** Projeler → **Rutinler** → **Yeni rutin** → «Sabah» adı, **Zincir**; açılan sayfada 3 adım ekle (süreli), gün dilimi Sabah. Listede ▶'e dokun: adımlar tek tek gelsin, **Tamam / Atla / Süre değiştir / Adım ekle** çalışsın; uygulamayı arka plana alıp dön, kaldığın adımdan devam etsin.
 5. **Kontrol maddesi.** **Kontrol** türünde rutin ekle; listede **Yaptım** ve **Gerek yok** aynı şekilde kapatsın, **Geri al** açsın.
+
+6. **Zamanlayıcı (1.8).** Bugün'de bir görevin yanındaki ▶'e dokun. İlk seferde bildirim izni açıklaması çıkar, **İzin ver**. Üstte koyu zamanlayıcı kartı belirir. Telefonu kilitle: kilit ekranında ve durum çubuğunda canlı süre görünmeli (Android 16). Bildirimden **Duraklat**, **+5 dk**, **Bitir** düğmelerini dene; uygulama kapalıyken de çalışmalı.
+7. **Süre doldu.** 1 dakikalık bir görev başlat, uygulamayı kapat. Süre bitince ses/titreşimli uyarı gelmeli; bildirimdeki sayaç artı yönde (aşım) saymaya devam etmeli.
+8. **Süre kayıtları.** Görev sayfasında **Süre kayıtları**: biten oturumlar ve toplam görünmeli; **Süre ekle** ile elle süre yaz, bir kayda dokunup değiştir ya da kaldır.
+9. **Yeniden başlatma.** Zamanlayıcı çalışırken telefonu yeniden başlat; açılınca bildirim geri gelmeli ve süre doğru olmalı.

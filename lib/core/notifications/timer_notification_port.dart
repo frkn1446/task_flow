@@ -174,6 +174,12 @@ class ChannelTimerNotificationPort implements TimerNotificationPort {
   @override
   Future<void> done() => _channel.invokeMethod<void>('done');
 
+  /// Test hook: what the boot receiver does.
+  Future<void> testRestore() => _channel.invokeMethod<void>('testRestore');
+
+  /// Test hook: removes the posted notification, keeps the stored one.
+  Future<void> testDismiss() => _channel.invokeMethod<void>('testDismiss');
+
   /// Test hook: fires a notification action like System UI does.
   Future<bool> fireAction(String title) async =>
       await _channel.invokeMethod<bool>('fireAction', {'title': title}) ??

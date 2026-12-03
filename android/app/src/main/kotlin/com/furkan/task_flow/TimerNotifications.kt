@@ -226,6 +226,9 @@ object TimerNotifications {
         }
     }
 
+    /** Removes only the posted notification (the stored spec stays). */
+    fun dismissOngoing(c: Context) = manager(c).cancel(ONGOING_ID)
+
     /** After a reboot the stored notification is posted again. */
     fun restore(c: Context) {
         val spec = TimerSpec.load(c) ?: return
