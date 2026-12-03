@@ -4393,6 +4393,138 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{count} tamamlandı'**
   String logbookDayCount(int count);
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gün ne yapacağını bil'**
+  String get onbTitle1;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projelerin adım adım ilerler, rutinlerin her gün otomatik önüne gelir.'**
+  String get onbBody1;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş anında «şimdi şunu yap»'**
+  String get onbTitle2;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanlayıcıyla süreyi ölç; bildirimden duraklat, bitir ya da 5 dk ekle.'**
+  String get onbBody2;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her şey bu telefonda'**
+  String get onbTitle3;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yok, hesap yok. Verin yalnızca cihazında durur; yedeği sen alırsın.'**
+  String get onbBody3;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'İleri'**
+  String get onbNext;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get onbSkip;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek verilerle başla'**
+  String get onbStartSamples;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş başla'**
+  String get onbStartEmpty;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek verileri sil'**
+  String get sampleRemove;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek veriler silinsin mi?'**
+  String get sampleRemoveConfirmTitle;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca örnek projeler, rutinler ve görevler kalıcı silinir; senin eklediklerin kalır.'**
+  String get sampleRemoveConfirmMessage;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek veriler silindi'**
+  String get sampleRemoved;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Samsung pil rehberi'**
+  String get batteryGuideLink;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Samsung pil rehberi'**
+  String get batteryGuideTitle;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Samsung telefonlar arka plandaki uygulamaları uyutabilir; zamanlayıcı ve hatırlatmalar geç kalabilir. Aşağıdaki adımlar bunu önler. Uygulama hiçbir ayarı kendisi değiştirmez; yalnızca ilgili ekranı açar.'**
+  String get batteryGuideIntro;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'1. Uygulama bilgisini aç: Pil → «Kısıtlama yok» seç.'**
+  String get batteryStep1;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'2. Ayarlar → Pil → Arka plan kullanım sınırları → «Hiç kullanılmayan uygulamalar»dan task_flow\'u çıkar.'**
+  String get batteryStep2;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'3. Bildirimlerin açık olduğundan emin ol.'**
+  String get batteryStep3;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama bilgisini aç'**
+  String get batteryOpenApp;
+
+  /// Onboarding text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim ayarlarını aç'**
+  String get batteryOpenNotifications;
 }
 
 class _AppLocalizationsDelegate

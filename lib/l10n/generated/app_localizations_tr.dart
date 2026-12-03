@@ -2419,4 +2419,77 @@ class AppLocalizationsTr extends AppLocalizations {
   String logbookDayCount(int count) {
     return '$count tamamlandı';
   }
+
+  @override
+  String get onbTitle1 => 'Her gün ne yapacağını bil';
+
+  @override
+  String get onbBody1 =>
+      'Projelerin adım adım ilerler, rutinlerin her gün otomatik önüne gelir.';
+
+  @override
+  String get onbTitle2 => 'Boş anında «şimdi şunu yap»';
+
+  @override
+  String get onbBody2 =>
+      'Zamanlayıcıyla süreyi ölç; bildirimden duraklat, bitir ya da 5 dk ekle.';
+
+  @override
+  String get onbTitle3 => 'Her şey bu telefonda';
+
+  @override
+  String get onbBody3 =>
+      'İnternet yok, hesap yok. Verin yalnızca cihazında durur; yedeği sen alırsın.';
+
+  @override
+  String get onbNext => 'İleri';
+
+  @override
+  String get onbSkip => 'Atla';
+
+  @override
+  String get onbStartSamples => 'Örnek verilerle başla';
+
+  @override
+  String get onbStartEmpty => 'Boş başla';
+
+  @override
+  String get sampleRemove => 'Örnek verileri sil';
+
+  @override
+  String get sampleRemoveConfirmTitle => 'Örnek veriler silinsin mi?';
+
+  @override
+  String get sampleRemoveConfirmMessage =>
+      'Yalnızca örnek projeler, rutinler ve görevler kalıcı silinir; senin eklediklerin kalır.';
+
+  @override
+  String get sampleRemoved => 'Örnek veriler silindi';
+
+  @override
+  String get batteryGuideLink => 'Samsung pil rehberi';
+
+  @override
+  String get batteryGuideTitle => 'Samsung pil rehberi';
+
+  @override
+  String get batteryGuideIntro =>
+      'Samsung telefonlar arka plandaki uygulamaları uyutabilir; zamanlayıcı ve hatırlatmalar geç kalabilir. Aşağıdaki adımlar bunu önler. Uygulama hiçbir ayarı kendisi değiştirmez; yalnızca ilgili ekranı açar.';
+
+  @override
+  String get batteryStep1 =>
+      '1. Uygulama bilgisini aç: Pil → «Kısıtlama yok» seç.';
+
+  @override
+  String get batteryStep2 =>
+      '2. Ayarlar → Pil → Arka plan kullanım sınırları → «Hiç kullanılmayan uygulamalar»dan task_flow\'u çıkar.';
+
+  @override
+  String get batteryStep3 => '3. Bildirimlerin açık olduğundan emin ol.';
+
+  @override
+  String get batteryOpenApp => 'Uygulama bilgisini aç';
+
+  @override
+  String get batteryOpenNotifications => 'Bildirim ayarlarını aç';
 }

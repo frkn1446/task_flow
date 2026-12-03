@@ -2426,4 +2426,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String logbookDayCount(int count) {
     return '$count done';
   }
+
+  @override
+  String get onbTitle1 => 'Know what to do each day';
+
+  @override
+  String get onbBody1 =>
+      'Your projects move step by step and your routines come to you every day.';
+
+  @override
+  String get onbTitle2 => '\"Do this now\" for free moments';
+
+  @override
+  String get onbBody2 =>
+      'Measure time with the timer; pause, finish or add 5 minutes from the notification.';
+
+  @override
+  String get onbTitle3 => 'Everything stays on this phone';
+
+  @override
+  String get onbBody3 =>
+      'No internet, no account. Your data stays on the device; you make the backups.';
+
+  @override
+  String get onbNext => 'Next';
+
+  @override
+  String get onbSkip => 'Skip';
+
+  @override
+  String get onbStartSamples => 'Start with sample data';
+
+  @override
+  String get onbStartEmpty => 'Start empty';
+
+  @override
+  String get sampleRemove => 'Remove sample data';
+
+  @override
+  String get sampleRemoveConfirmTitle => 'Remove the sample data?';
+
+  @override
+  String get sampleRemoveConfirmMessage =>
+      'Only the sample projects, routines and tasks are deleted for good; what you added stays.';
+
+  @override
+  String get sampleRemoved => 'Sample data removed';
+
+  @override
+  String get batteryGuideLink => 'Samsung battery guide';
+
+  @override
+  String get batteryGuideTitle => 'Samsung battery guide';
+
+  @override
+  String get batteryGuideIntro =>
+      'Samsung phones may put background apps to sleep, which can delay the timer and reminders. The steps below prevent that. The app never changes a setting itself; it only opens the screen.';
+
+  @override
+  String get batteryStep1 =>
+      '1. Open app info: Battery → choose \"Unrestricted\".';
+
+  @override
+  String get batteryStep2 =>
+      '2. Settings → Battery → Background usage limits → remove task_flow from \"Never sleeping/Deep sleeping apps\".';
+
+  @override
+  String get batteryStep3 => '3. Make sure notifications are on.';
+
+  @override
+  String get batteryOpenApp => 'Open app info';
+
+  @override
+  String get batteryOpenNotifications => 'Open notification settings';
 }

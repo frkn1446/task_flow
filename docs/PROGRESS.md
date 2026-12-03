@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 1 — Çekirdek (başladı); uzun koşu (DNT-26) sürüyor
-- **Alt faz:** 1.9 — Çöp kutusu, arama, geçmiş **TAMAM**: `check.ps1` yeşil (Patrol bu alt fazda koşulmadı: yeni ekranlar widget testli; toplu Patrol Faz 1 sonunda).
-- **Sıradaki adım:** 1.10.1 (3 ekranlık tanıtım)
-- **Genel ilerleme:** %47,2 (119/252 adım)
+- **Alt faz:** 1.10 — İlk açılış, örnek veri, Samsung rehberi **TAMAM**: `check.ps1` yeşil; Patrol onboarding_test yeşil (36.0).
+- **Sıradaki adım:** 1.11.1 (Tam yedek zip)
+- **Genel ilerleme:** %48,8 (123/252 adım)
 - **Son güncelleme:** 2026-12-03
 
 ### 1.7 Patrol teşhisi (2026-12-03)
@@ -66,6 +66,30 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-03 — 1.10 İlk açılış, örnek veri, Samsung rehberi — TAMAM
+=== RAPOR: 1.10 — İlk açılış, örnek veri, Samsung rehberi ===
+Durum: TAMAM
+Genel ilerleme: %48,8 (123/252 adım)
+Yapılanlar:
+- 1.10.1 3 ekranlık tanıtım (`/onboarding`, Atla, son ekranda «Örnek verilerle başla» / «Boş başla»); ilk açılışta `app_meta.onboarding_done` yoksa açılır (`main` açar; testler ve Patrol kapalı)
+- 1.10.2 Örnek veri: 2 proje (sıralı + serbest), 3 rutin (tek işli, kontrol, spor), Inbox işleri; id'ler `app_meta.sample_data_ids`; Ayarlar → «Örnek verileri sil» tek tuşla yalnız bunları kalıcı siler
+- 1.10.3 Samsung pil rehberi (`/battery-guide`): adım adım metin + «Uygulama bilgisini aç» / «Bildirim ayarlarını aç» kısayolları (uygulama ayar değiştirmez; REQUEST_IGNORE_BATTERY_OPTIMIZATIONS kullanılmadı)
+- 1.10.4 Testler
+Değişen/eklenen önemli dosyalar:
+- lib/features/onboarding/ — örnek veri servisi, tanıtım, pil rehberi
+- lib/app/{app,bootstrap,router}.dart; lib/features/settings/presentation/settings_screen.dart — bağlantılar
+- integration_test/onboarding_test.dart
+Testler: birim 766/766 · widget 533/533 · golden 167/167 · patrol onboarding_test 1/1 (36.0; tam Patrol takımı Faz 1 sonunda)
+flutter analyze: 0 sorun
+Kabul kriterleri:
+- [x] Temiz kurulumda tanıtım → örnek verilerle dolu Bugün (Patrol)
+- [x] Örnekler tek tuşla siliniyor (widget + Patrol)
+Yeni paketler: yok
+Karar notları: yok (C21/C22 kapsamında)
+Riskler / açık sorular: Örnek veri metinleri sabit Türkçe veri olarak koda gömülü (kullanıcı verisi sayılır, ARB dışı). Patrol'de bir kez Gradle yürütme hatası ve tanıtım testinde zamanlama düzeltmeleri yapıldı (üretim kodu: ayar satırı önbelleği geçersizleştirme).
+Sıradaki: 1.11 — Yedekleme ve dışa aktarma
+=== RAPOR SONU ===
 
 ### 2026-12-03 — 1.9 Çöp kutusu, arama, geçmiş — TAMAM
 === RAPOR: 1.9 — Çöp kutusu, arama, geçmiş ===

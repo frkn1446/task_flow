@@ -7,6 +7,8 @@ import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
+import 'package:task_flow/features/onboarding/presentation/battery_guide_screen.dart';
+import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:task_flow/features/search/presentation/search_screen.dart';
 import 'package:task_flow/features/settings/domain/settings_search.dart';
 import 'package:task_flow/features/settings/presentation/setting_labels.dart';
@@ -59,6 +61,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       (l10n.settingsSearchLink, searchLocation),
       (l10n.settingsLogbookLink, logbookLocation),
       (l10n.settingsTrashLink, trashLocation),
+      (l10n.batteryGuideLink, batteryGuideLocation),
       (l10n.settingsGallery, galleryLocation),
     ].where((link) => matchesSearch([link.$1], _query)).toList();
 
@@ -105,6 +108,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         SectionHeader(l10n.settingsTools),
                         for (final (label, location) in links)
                           _LinkRow(label: label, location: location),
+                        if (ref.watch(sampleDataExistsProvider).value ?? false)
+                          _SampleRemoveRow(label: l10n.sampleRemove),
                       ],
                     ],
                   ),
@@ -145,5 +150,52 @@ class _LinkRow extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// "Örnek verileri sil": one button that removes exactly the sample data.
+class _SampleRemoveRow extends ConsumerWidget {
+  const new({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
+    return Tappable(
+      onTap: () => unawaited(_remove(context, ref, l10n)),
+      semanticLabel: label,
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: tokens.space.sm),
+        child: SizedBox(
+          width: double.infinity,
+          child: Text(
+            label,
+            style: tokens.typography.bodyStrong.copyWith(
+              color: tokens.colors.danger,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _remove(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    final ok = await showConfirmDialog(
+      context,
+      title: l10n.sampleRemoveConfirmTitle,
+      message: l10n.sampleRemoveConfirmMessage,
+      confirmLabel: l10n.sampleRemove,
+      destructive: true,
+    );
+    if (!ok) return;
+    await ref.read(sampleDataServiceProvider).remove();
+    ref.invalidate(sampleDataExistsProvider);
+    unawaited(ref.read(undoSnackbarServiceProvider).show(l10n.sampleRemoved));
   }
 }

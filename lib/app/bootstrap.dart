@@ -19,6 +19,7 @@ import 'package:task_flow/core/notifications/background_entry.dart';
 import 'package:task_flow/core/platform/platform.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/fonts.dart';
+import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
 
 /// Starts everything the app needs before the first frame and returns the
 /// root widget: log file and error capture, locale data, font licences,
@@ -26,7 +27,10 @@ import 'package:task_flow/core/theme/fonts.dart';
 /// applied from the first frame). `main` and the Patrol tests share it;
 /// a test may pass [overrides] to replace a platform service (the file
 /// picker, whose system screens a test cannot drive reliably).
-Future<Widget> bootstrapApp({List<Override> overrides = const []}) async {
+Future<Widget> bootstrapApp({
+  List<Override> overrides = const [],
+  bool showOnboarding = false,
+}) async {
   const clock = SystemClock();
 
   final support = await getApplicationSupportDirectory();
@@ -58,6 +62,7 @@ Future<Widget> bootstrapApp({List<Override> overrides = const []}) async {
       appLoggerProvider.overrideWithValue(logger),
       appDatabaseProvider.overrideWithValue(db),
       initialSettingsProvider.overrideWithValue(initialSettings),
+      onboardingEnabledProvider.overrideWithValue(showOnboarding),
       ...overrides,
     ],
     child: const TaskFlowApp(),

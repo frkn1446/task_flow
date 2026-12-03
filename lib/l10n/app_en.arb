@@ -870,5 +870,27 @@
         "type": "int"
       }
     }
-  }
+  },
+  "onbTitle1": "Know what to do each day",
+  "onbBody1": "Your projects move step by step and your routines come to you every day.",
+  "onbTitle2": "\"Do this now\" for free moments",
+  "onbBody2": "Measure time with the timer; pause, finish or add 5 minutes from the notification.",
+  "onbTitle3": "Everything stays on this phone",
+  "onbBody3": "No internet, no account. Your data stays on the device; you make the backups.",
+  "onbNext": "Next",
+  "onbSkip": "Skip",
+  "onbStartSamples": "Start with sample data",
+  "onbStartEmpty": "Start empty",
+  "sampleRemove": "Remove sample data",
+  "sampleRemoveConfirmTitle": "Remove the sample data?",
+  "sampleRemoveConfirmMessage": "Only the sample projects, routines and tasks are deleted for good; what you added stays.",
+  "sampleRemoved": "Sample data removed",
+  "batteryGuideLink": "Samsung battery guide",
+  "batteryGuideTitle": "Samsung battery guide",
+  "batteryGuideIntro": "Samsung phones may put background apps to sleep, which can delay the timer and reminders. The steps below prevent that. The app never changes a setting itself; it only opens the screen.",
+  "batteryStep1": "1. Open app info: Battery → choose \"Unrestricted\".",
+  "batteryStep2": "2. Settings → Battery → Background usage limits → remove task_flow from \"Never sleeping/Deep sleeping apps\".",
+  "batteryStep3": "3. Make sure notifications are on.",
+  "batteryOpenApp": "Open app info",
+  "batteryOpenNotifications": "Open notification settings"
 }

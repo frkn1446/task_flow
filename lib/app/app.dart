@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
+import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
+import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
+import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/trash/presentation/trash_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -28,6 +31,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     WidgetsBinding.instance.addObserver(this);
     _resyncTimer();
     _housekeeping();
+    unawaited(_firstStart());
   }
 
   @override
@@ -52,6 +56,17 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     if (!ref.read(timerResyncEnabledProvider)) return;
     unawaited(ref.read(timerServiceProvider).sync());
     ref.invalidate(notificationStatusProvider);
+  }
+
+  /// The first start shows the introduction (ROADMAP 1.10.1).
+  Future<void> _firstStart() async {
+    if (!ref.read(onboardingEnabledProvider)) return;
+    final done = await ref
+        .read(appMetaStoreProvider)
+        .get(AppMetaKeys.onboardingDone);
+    if (done == null && mounted) {
+      ref.read(appRouterProvider).go(onboardingLocation);
+    }
   }
 
   /// The trash is cleaned of what outlived its retention period when the app

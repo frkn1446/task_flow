@@ -3389,5 +3389,93 @@
         "type": "int"
       }
     }
+  },
+  "onbTitle1": "Her gün ne yapacağını bil",
+  "@onbTitle1": {
+    "description": "Onboarding text."
+  },
+  "onbBody1": "Projelerin adım adım ilerler, rutinlerin her gün otomatik önüne gelir.",
+  "@onbBody1": {
+    "description": "Onboarding text."
+  },
+  "onbTitle2": "Boş anında «şimdi şunu yap»",
+  "@onbTitle2": {
+    "description": "Onboarding text."
+  },
+  "onbBody2": "Zamanlayıcıyla süreyi ölç; bildirimden duraklat, bitir ya da 5 dk ekle.",
+  "@onbBody2": {
+    "description": "Onboarding text."
+  },
+  "onbTitle3": "Her şey bu telefonda",
+  "@onbTitle3": {
+    "description": "Onboarding text."
+  },
+  "onbBody3": "İnternet yok, hesap yok. Verin yalnızca cihazında durur; yedeği sen alırsın.",
+  "@onbBody3": {
+    "description": "Onboarding text."
+  },
+  "onbNext": "İleri",
+  "@onbNext": {
+    "description": "Onboarding text."
+  },
+  "onbSkip": "Atla",
+  "@onbSkip": {
+    "description": "Onboarding text."
+  },
+  "onbStartSamples": "Örnek verilerle başla",
+  "@onbStartSamples": {
+    "description": "Onboarding text."
+  },
+  "onbStartEmpty": "Boş başla",
+  "@onbStartEmpty": {
+    "description": "Onboarding text."
+  },
+  "sampleRemove": "Örnek verileri sil",
+  "@sampleRemove": {
+    "description": "Onboarding text."
+  },
+  "sampleRemoveConfirmTitle": "Örnek veriler silinsin mi?",
+  "@sampleRemoveConfirmTitle": {
+    "description": "Onboarding text."
+  },
+  "sampleRemoveConfirmMessage": "Yalnızca örnek projeler, rutinler ve görevler kalıcı silinir; senin eklediklerin kalır.",
+  "@sampleRemoveConfirmMessage": {
+    "description": "Onboarding text."
+  },
+  "sampleRemoved": "Örnek veriler silindi",
+  "@sampleRemoved": {
+    "description": "Onboarding text."
+  },
+  "batteryGuideLink": "Samsung pil rehberi",
+  "@batteryGuideLink": {
+    "description": "Onboarding text."
+  },
+  "batteryGuideTitle": "Samsung pil rehberi",
+  "@batteryGuideTitle": {
+    "description": "Onboarding text."
+  },
+  "batteryGuideIntro": "Samsung telefonlar arka plandaki uygulamaları uyutabilir; zamanlayıcı ve hatırlatmalar geç kalabilir. Aşağıdaki adımlar bunu önler. Uygulama hiçbir ayarı kendisi değiştirmez; yalnızca ilgili ekranı açar.",
+  "@batteryGuideIntro": {
+    "description": "Onboarding text."
+  },
+  "batteryStep1": "1. Uygulama bilgisini aç: Pil → «Kısıtlama yok» seç.",
+  "@batteryStep1": {
+    "description": "Onboarding text."
+  },
+  "batteryStep2": "2. Ayarlar → Pil → Arka plan kullanım sınırları → «Hiç kullanılmayan uygulamalar»dan task_flow'u çıkar.",
+  "@batteryStep2": {
+    "description": "Onboarding text."
+  },
+  "batteryStep3": "3. Bildirimlerin açık olduğundan emin ol.",
+  "@batteryStep3": {
+    "description": "Onboarding text."
+  },
+  "batteryOpenApp": "Uygulama bilgisini aç",
+  "@batteryOpenApp": {
+    "description": "Onboarding text."
+  },
+  "batteryOpenNotifications": "Bildirim ayarlarını aç",
+  "@batteryOpenNotifications": {
+    "description": "Onboarding text."
   }
 }

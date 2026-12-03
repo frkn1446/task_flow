@@ -3,5 +3,5 @@ import 'package:task_flow/app/bootstrap.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(await bootstrapApp());
+  runApp(await bootstrapApp(showOnboarding: true));
 }

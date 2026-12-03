@@ -143,7 +143,7 @@ final class MaintenanceEnabledProvider
 }
 
 String _$maintenanceEnabledHash() =>
-    r'a3cf14f194addf3f84f6377671ad56570924c19e';
+    r'54fce070a6875742e8804fe5cefc2b9dc2683a29';
 
 /// Removes what outlived the retention period; logs what went.
 
@@ -181,4 +181,4 @@ final class TrashCleanupProvider
   }
 }
 
-String _$trashCleanupHash() => r'fe8ecadfb5ebd06ad5edc5618d357cf1d69498b6';
+String _$trashCleanupHash() => r'6dcfd16c91ac21a76568b19af8e64e6043ef0f90';

@@ -7,6 +7,8 @@ import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/widgets/placeholder_screen.dart';
 import 'package:task_flow/features/import/presentation/bulk_import_screen.dart';
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
+import 'package:task_flow/features/onboarding/presentation/battery_guide_screen.dart';
+import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_detail_screen.dart';
 import 'package:task_flow/features/projects/presentation/project_edit_screen.dart';
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
@@ -113,6 +115,14 @@ GoRouter buildRouter({
             BulkImportScreen(projectId: state.uri.queryParameters['project']),
       ),
       GoRoute(path: '/timer', builder: (context, state) => const TimerScreen()),
+      GoRoute(
+        path: onboardingLocation,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: batteryGuideLocation,
+        builder: (context, state) => const BatteryGuideScreen(),
+      ),
       GoRoute(
         path: searchLocation,
         builder: (context, state) => const SearchScreen(),

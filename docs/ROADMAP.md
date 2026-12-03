@@ -192,10 +192,10 @@ Ref: D §3.13, K J4–J5, C10
 
 ### 1.10 İlk açılış, örnek veri, Samsung rehberi
 Ref: D §3.13, K J3, §3
-- [ ] 1.10.1 3 ekranlık tanıtım
-- [ ] 1.10.2 Örnek veri (2 proje — biri sıralı biri serbest, 3 rutin — biri kontrol biri spor, Inbox işleri) + "örnek verileri sil" (tek tuş, `app_meta.sample_data_ids`)
-- [ ] 1.10.3 Samsung pil optimizasyonu rehberi ekranı (adım adım, ayarları açan kısayollarla)
-- [ ] 1.10.4 Testler
+- [x] 1.10.1 3 ekranlık tanıtım
+- [x] 1.10.2 Örnek veri (2 proje — biri sıralı biri serbest, 3 rutin — biri kontrol biri spor, Inbox işleri) + "örnek verileri sil" (tek tuş, `app_meta.sample_data_ids`)
+- [x] 1.10.3 Samsung pil optimizasyonu rehberi ekranı (adım adım, ayarları açan kısayollarla)
+- [x] 1.10.4 Testler
 **Kabul:** Temiz kurulumda tanıtım → örnek verilerle dolu Bugün ekranı; örnekler tek tuşla siliniyor.
 
 ### 1.11 Yedekleme ve dışa aktarma
