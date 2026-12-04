@@ -2832,4 +2832,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paceProgressInvalid => 'Enter a valid number';
+
+  @override
+  String get fieldTarget => 'Target';
+
+  @override
+  String get taskTargetNoDeadline => 'Add a deadline to get a pace';
+
+  @override
+  String paceProgressOnly(String done, String total, String unit) {
+    return '$done/$total $unit';
+  }
 }

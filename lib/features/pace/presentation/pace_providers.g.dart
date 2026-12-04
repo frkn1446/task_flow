@@ -198,7 +198,7 @@ final class ProjectMinutesPerUnitProvider
 }
 
 String _$projectMinutesPerUnitHash() =>
-    r'6e59b02f42bf392681586c8ec8331d412e6ba51a';
+    r'b495ed67fe7d24275ddbfc5562b159303df67c7f';
 
 /// Minutes per unit learned from the sessions progress was entered for.
 
@@ -306,4 +306,260 @@ final class ProjectPaceFamily extends $Family
 
   @override
   String toString() => r'projectPaceProvider';
+}
+
+/// The logs of one task, live.
+
+@ProviderFor(taskProgress)
+final taskProgressProvider = TaskProgressFamily._();
+
+/// The logs of one task, live.
+
+final class TaskProgressProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<ProgressLog>>,
+          List<ProgressLog>,
+          Stream<List<ProgressLog>>
+        >
+    with
+        $FutureModifier<List<ProgressLog>>,
+        $StreamProvider<List<ProgressLog>> {
+  /// The logs of one task, live.
+  TaskProgressProvider._({
+    required TaskProgressFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'taskProgressProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$taskProgressHash();
+
+  @override
+  String toString() {
+    return r'taskProgressProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<ProgressLog>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<ProgressLog>> create(Ref ref) {
+    final argument = this.argument as String;
+    return taskProgress(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is TaskProgressProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$taskProgressHash() => r'aab7c23e65798bdb6d2f7eed7e72f4cc8d39d799';
+
+/// The logs of one task, live.
+
+final class TaskProgressFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<ProgressLog>>, String> {
+  TaskProgressFamily._()
+    : super(
+        retry: null,
+        name: r'taskProgressProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The logs of one task, live.
+
+  TaskProgressProvider call(String taskId) =>
+      TaskProgressProvider._(argument: taskId, from: this);
+
+  @override
+  String toString() => r'taskProgressProvider';
+}
+
+/// Minutes per unit learned from the sessions of a task.
+
+@ProviderFor(taskMinutesPerUnit)
+final taskMinutesPerUnitProvider = TaskMinutesPerUnitFamily._();
+
+/// Minutes per unit learned from the sessions of a task.
+
+final class TaskMinutesPerUnitProvider
+    extends $FunctionalProvider<AsyncValue<double?>, double?, FutureOr<double?>>
+    with $FutureModifier<double?>, $FutureProvider<double?> {
+  /// Minutes per unit learned from the sessions of a task.
+  TaskMinutesPerUnitProvider._({
+    required TaskMinutesPerUnitFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'taskMinutesPerUnitProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$taskMinutesPerUnitHash();
+
+  @override
+  String toString() {
+    return r'taskMinutesPerUnitProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<double?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<double?> create(Ref ref) {
+    final argument = this.argument as String;
+    return taskMinutesPerUnit(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is TaskMinutesPerUnitProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$taskMinutesPerUnitHash() =>
+    r'e5261045b2d37b13efa9fabde27f90ac1aae7609';
+
+/// Minutes per unit learned from the sessions of a task.
+
+final class TaskMinutesPerUnitFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<double?>, String> {
+  TaskMinutesPerUnitFamily._()
+    : super(
+        retry: null,
+        name: r'taskMinutesPerUnitProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Minutes per unit learned from the sessions of a task.
+
+  TaskMinutesPerUnitProvider call(String taskId) =>
+      TaskMinutesPerUnitProvider._(argument: taskId, from: this);
+
+  @override
+  String toString() => r'taskMinutesPerUnitProvider';
+}
+
+/// The pace of a task with a target and a deadline (DNT-29): starts the
+/// day the target was entered; without a deadline there is no pace.
+
+@ProviderFor(taskPace)
+final taskPaceProvider = TaskPaceFamily._();
+
+/// The pace of a task with a target and a deadline (DNT-29): starts the
+/// day the target was entered; without a deadline there is no pace.
+
+final class TaskPaceProvider
+    extends $FunctionalProvider<PaceResult?, PaceResult?, PaceResult?>
+    with $Provider<PaceResult?> {
+  /// The pace of a task with a target and a deadline (DNT-29): starts the
+  /// day the target was entered; without a deadline there is no pace.
+  TaskPaceProvider._({
+    required TaskPaceFamily super.from,
+    required Task super.argument,
+  }) : super(
+         retry: null,
+         name: r'taskPaceProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$taskPaceHash();
+
+  @override
+  String toString() {
+    return r'taskPaceProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<PaceResult?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  PaceResult? create(Ref ref) {
+    final argument = this.argument as Task;
+    return taskPace(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PaceResult? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PaceResult?>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is TaskPaceProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$taskPaceHash() => r'80e306ba24f0b69f65357ce06ed9fce00150f7b9';
+
+/// The pace of a task with a target and a deadline (DNT-29): starts the
+/// day the target was entered; without a deadline there is no pace.
+
+final class TaskPaceFamily extends $Family
+    with $FunctionalFamilyOverride<PaceResult?, Task> {
+  TaskPaceFamily._()
+    : super(
+        retry: null,
+        name: r'taskPaceProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The pace of a task with a target and a deadline (DNT-29): starts the
+  /// day the target was entered; without a deadline there is no pace.
+
+  TaskPaceProvider call(Task task) =>
+      TaskPaceProvider._(argument: task, from: this);
+
+  @override
+  String toString() => r'taskPaceProvider';
 }

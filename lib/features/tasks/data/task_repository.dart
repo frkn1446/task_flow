@@ -92,6 +92,7 @@ class TaskRepository {
     int? contextMask,
     String? targetUnit,
     double? targetTotal,
+    LogicalDate? targetStart,
   }) async {
     final trimmed = _validTitle(title);
     final siblings = await _query(
@@ -123,6 +124,9 @@ class TaskRepository {
             contextMask: Value(contextMask == 0 ? null : contextMask),
             targetUnit: Value(_blankToNull(targetUnit)),
             targetTotal: Value(targetTotal),
+            targetStart: Value(
+              targetTotal == null ? null : targetStart?.toIso(),
+            ),
             repeatable: Value(await _mayRepeat(projectId, repeatable)),
           ),
         );
@@ -182,6 +186,9 @@ class TaskRepository {
         emoji: Value(_blankToNull(task.emoji)),
         targetUnit: Value(_blankToNull(task.targetUnit)),
         targetTotal: Value(task.targetTotal),
+        targetStart: Value(
+          task.targetTotal == null ? null : task.targetStart?.toIso(),
+        ),
         repeatable: Value(await _mayRepeat(current.projectId, task.repeatable)),
         localOnly: Value(task.localOnly),
         visibleOn: Value(
@@ -433,6 +440,9 @@ class TaskRepository {
         : DateTime.fromMillisecondsSinceEpoch(row.doneAt!, isUtc: true),
     targetUnit: row.targetUnit,
     targetTotal: row.targetTotal,
+    targetStart: row.targetStart == null
+        ? null
+        : LogicalDate.parse(row.targetStart!),
     postponeCount: row.postponeCount,
     repeatable: row.repeatable,
     localOnly: row.localOnly,

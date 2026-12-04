@@ -3964,5 +3964,22 @@
   "paceProgressInvalid": "Geçerli bir sayı yaz",
   "@paceProgressInvalid": {
     "description": "Pace text."
+  },
+  "fieldTarget": "Hedef",
+  "@fieldTarget": {
+    "description": "Title of the task pace target field."
+  },
+  "taskTargetNoDeadline": "Tempo için son tarih ekle",
+  "@taskTargetNoDeadline": {
+    "description": "Hint on a task target without deadline."
+  },
+  "paceProgressOnly": "{done}/{total} {unit}",
+  "@paceProgressOnly": {
+    "description": "Progress of a target without pace.",
+    "placeholders": {
+      "done": {"type": "String"},
+      "total": {"type": "String"},
+      "unit": {"type": "String"}
+    }
   }
 }

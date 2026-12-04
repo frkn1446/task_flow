@@ -5095,6 +5095,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçerli bir sayı yaz'**
   String get paceProgressInvalid;
+
+  /// Title of the task pace target field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef'**
+  String get fieldTarget;
+
+  /// Hint on a task target without deadline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tempo için son tarih ekle'**
+  String get taskTargetNoDeadline;
+
+  /// Progress of a target without pace.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} {unit}'**
+  String paceProgressOnly(String done, String total, String unit);
 }
 
 class _AppLocalizationsDelegate

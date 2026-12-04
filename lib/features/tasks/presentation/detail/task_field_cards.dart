@@ -32,7 +32,8 @@ enum TaskField {
   appearance,
   url,
   attachments,
-  devices;
+  devices,
+  target;
 
   String title(AppLocalizations l10n) => switch (this) {
     duration => l10n.fieldDuration,
@@ -48,6 +49,7 @@ enum TaskField {
     url => l10n.fieldUrl,
     attachments => l10n.fieldAttachments,
     devices => l10n.fieldDevices,
+    target => l10n.fieldTarget,
   };
 }
 

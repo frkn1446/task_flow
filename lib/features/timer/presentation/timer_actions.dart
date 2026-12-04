@@ -135,7 +135,18 @@ class TimerActions {
     final tasks = _ref.read(taskRepositoryProvider);
     final task = await tasks.get(record.targetId!);
     if (task == null || !context.mounted) return;
-    // "Kaç [birim]?": progress of a project with a pace target (ROADMAP 2.3.3).
+    // "Kaç [birim]?": progress of the task's own target (DNT-29) and of its
+    // project's pace target (ROADMAP 2.3.3).
+    if (task.targetTotal != null && task.targetUnit != null) {
+      await showTaskProgressSheet(
+        context,
+        _ref.read(progressLogRepositoryProvider),
+        _ref.read(todayProvider),
+        task,
+        sessionId: record.id,
+      );
+      if (!context.mounted) return;
+    }
     final projectId = task.projectId;
     if (projectId != null) {
       final project = await _ref.read(projectRepositoryProvider).get(projectId);

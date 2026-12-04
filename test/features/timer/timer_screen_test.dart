@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
+import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
 import '../../support/fake_timer_port.dart';
@@ -116,6 +117,42 @@ void main() {
       await settle(tester);
       expect(find.text('+05:00'), findsOneWidget);
       expect(find.text('süre aştı'), findsOneWidget);
+    });
+
+    testWidgets('finishing a task timer asks how much of its target (DNT-29)', (
+      tester,
+    ) async {
+      late String taskId;
+      final app = await open(
+        tester,
+        seed: (a) async {
+          final p = await a.project('Düz');
+          taskId = (await a.tasks.create(
+            title: 'Soru çöz',
+            projectId: p.id,
+            deadline: testDay.addDays(3),
+            targetUnit: 'soru',
+            targetTotal: 12,
+            targetStart: testDay,
+          )).id;
+        },
+      );
+      unawaited(
+        app.app.container
+            .read(timerServiceProvider)
+            .start(TimerTargetType.task, targetId: taskId, plannedMin: 25),
+      );
+      await settle(tester);
+      await tester.tap(find.text('Bitir'));
+      await settle(tester);
+      expect(find.text('Kaç soru yaptın?'), findsOneWidget);
+      await tester.tap(find.text('5'));
+      await settle(tester);
+      final logs = await app.app.container
+          .read(progressLogRepositoryProvider)
+          .getFor('task', taskId);
+      expect(logs.single.amount, 5);
+      expect(logs.single.sessionId, isNotNull);
     });
 
     testWidgets('pause, resume, +5 and finish buttons', (tester) async {

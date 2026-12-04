@@ -388,4 +388,19 @@ void main() {
         );
     expect((await db.select(db.progressLogs).get()).single.sessionId, isNull);
   });
+
+  test('10 → 11 adds the task target start and keeps tasks', () async {
+    final schema = await verifier.schemaAt(10);
+    schema.rawDatabase.execute(
+      'INSERT INTO tasks (id, created_at, updated_at, device_id, title, '
+      'status, sort_key, postpone_count, repeatable, local_only, visible_on) '
+      "VALUES ('t1', 1, 1, 'abc', 'x', 'open', 'a', 0, 0, 0, 3)",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 11);
+    final row = (await db.select(db.tasks).get()).single;
+    expect(row.title, 'x');
+    expect(row.targetStart, isNull);
+  });
 }

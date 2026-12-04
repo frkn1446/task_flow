@@ -124,6 +124,9 @@ abstract class Task with _$Task {
     DateTime? doneAt,
     String? targetUnit,
     double? targetTotal,
+
+    /// The logical day the target was entered (pace start, DNT-29).
+    LogicalDate? targetStart,
     @Default(0) int postponeCount,
     @Default(false) bool repeatable,
     @Default(false) bool localOnly,

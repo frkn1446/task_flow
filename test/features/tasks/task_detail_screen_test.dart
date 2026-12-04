@@ -26,6 +26,7 @@ const _chips = [
   'Bağlantı',
   'Ek',
   'Cihazlar',
+  'Hedef',
 ];
 
 /// Opens the page of the first task of a project holding "Kaynak tara".

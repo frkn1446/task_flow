@@ -19,7 +19,8 @@ mixin _$Task {
  String? get projectId; TaskStatus get status; String? get notes; String? get url;/// Minutes; blank means the default duration applies.
  int? get estimateMin;/// Canonical 1–4 (ENGINES §9).
  int? get priority; LogicalDate? get deadline; LogicalDate? get plannedDate; TaskEnergy? get energy; int? get contextMask;/// Index into the project palette.
- int? get color; String? get emoji; DateTime? get doneAt; String? get targetUnit; double? get targetTotal; int get postponeCount; bool get repeatable; bool get localOnly; int get visibleOn;
+ int? get color; String? get emoji; DateTime? get doneAt; String? get targetUnit; double? get targetTotal;/// The logical day the target was entered (pace start, DNT-29).
+ LogicalDate? get targetStart; int get postponeCount; bool get repeatable; bool get localOnly; int get visibleOn;
 /// Create a copy of Task
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,20 +32,20 @@ $TaskCopyWith<Task> get copyWith => _$TaskCopyWithImpl<Task>(this as Task, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Task;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Task&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.sortKey, _this.sortKey) || other.sortKey == _this.sortKey)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.projectId, _this.projectId) || other.projectId == _this.projectId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.estimateMin, _this.estimateMin) || other.estimateMin == _this.estimateMin)&&(identical(other.priority, _this.priority) || other.priority == _this.priority)&&(identical(other.deadline, _this.deadline) || other.deadline == _this.deadline)&&(identical(other.plannedDate, _this.plannedDate) || other.plannedDate == _this.plannedDate)&&(identical(other.energy, _this.energy) || other.energy == _this.energy)&&(identical(other.contextMask, _this.contextMask) || other.contextMask == _this.contextMask)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.emoji, _this.emoji) || other.emoji == _this.emoji)&&(identical(other.doneAt, _this.doneAt) || other.doneAt == _this.doneAt)&&(identical(other.targetUnit, _this.targetUnit) || other.targetUnit == _this.targetUnit)&&(identical(other.targetTotal, _this.targetTotal) || other.targetTotal == _this.targetTotal)&&(identical(other.postponeCount, _this.postponeCount) || other.postponeCount == _this.postponeCount)&&(identical(other.repeatable, _this.repeatable) || other.repeatable == _this.repeatable)&&(identical(other.localOnly, _this.localOnly) || other.localOnly == _this.localOnly)&&(identical(other.visibleOn, _this.visibleOn) || other.visibleOn == _this.visibleOn));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Task&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.sortKey, _this.sortKey) || other.sortKey == _this.sortKey)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.projectId, _this.projectId) || other.projectId == _this.projectId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.estimateMin, _this.estimateMin) || other.estimateMin == _this.estimateMin)&&(identical(other.priority, _this.priority) || other.priority == _this.priority)&&(identical(other.deadline, _this.deadline) || other.deadline == _this.deadline)&&(identical(other.plannedDate, _this.plannedDate) || other.plannedDate == _this.plannedDate)&&(identical(other.energy, _this.energy) || other.energy == _this.energy)&&(identical(other.contextMask, _this.contextMask) || other.contextMask == _this.contextMask)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.emoji, _this.emoji) || other.emoji == _this.emoji)&&(identical(other.doneAt, _this.doneAt) || other.doneAt == _this.doneAt)&&(identical(other.targetUnit, _this.targetUnit) || other.targetUnit == _this.targetUnit)&&(identical(other.targetTotal, _this.targetTotal) || other.targetTotal == _this.targetTotal)&&(identical(other.targetStart, _this.targetStart) || other.targetStart == _this.targetStart)&&(identical(other.postponeCount, _this.postponeCount) || other.postponeCount == _this.postponeCount)&&(identical(other.repeatable, _this.repeatable) || other.repeatable == _this.repeatable)&&(identical(other.localOnly, _this.localOnly) || other.localOnly == _this.localOnly)&&(identical(other.visibleOn, _this.visibleOn) || other.visibleOn == _this.visibleOn));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Task;
-  return Object.hashAll([runtimeType,_this.id,_this.title,_this.sortKey,_this.createdAt,_this.updatedAt,_this.projectId,_this.status,_this.notes,_this.url,_this.estimateMin,_this.priority,_this.deadline,_this.plannedDate,_this.energy,_this.contextMask,_this.color,_this.emoji,_this.doneAt,_this.targetUnit,_this.targetTotal,_this.postponeCount,_this.repeatable,_this.localOnly,_this.visibleOn]);
+  return Object.hashAll([runtimeType,_this.id,_this.title,_this.sortKey,_this.createdAt,_this.updatedAt,_this.projectId,_this.status,_this.notes,_this.url,_this.estimateMin,_this.priority,_this.deadline,_this.plannedDate,_this.energy,_this.contextMask,_this.color,_this.emoji,_this.doneAt,_this.targetUnit,_this.targetTotal,_this.targetStart,_this.postponeCount,_this.repeatable,_this.localOnly,_this.visibleOn]);
 }
 
 @override
 String toString() {
   final _this = this as Task;
-  return 'Task(id: ${_this.id}, title: ${_this.title}, sortKey: ${_this.sortKey}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, projectId: ${_this.projectId}, status: ${_this.status}, notes: ${_this.notes}, url: ${_this.url}, estimateMin: ${_this.estimateMin}, priority: ${_this.priority}, deadline: ${_this.deadline}, plannedDate: ${_this.plannedDate}, energy: ${_this.energy}, contextMask: ${_this.contextMask}, color: ${_this.color}, emoji: ${_this.emoji}, doneAt: ${_this.doneAt}, targetUnit: ${_this.targetUnit}, targetTotal: ${_this.targetTotal}, postponeCount: ${_this.postponeCount}, repeatable: ${_this.repeatable}, localOnly: ${_this.localOnly}, visibleOn: ${_this.visibleOn})';
+  return 'Task(id: ${_this.id}, title: ${_this.title}, sortKey: ${_this.sortKey}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, projectId: ${_this.projectId}, status: ${_this.status}, notes: ${_this.notes}, url: ${_this.url}, estimateMin: ${_this.estimateMin}, priority: ${_this.priority}, deadline: ${_this.deadline}, plannedDate: ${_this.plannedDate}, energy: ${_this.energy}, contextMask: ${_this.contextMask}, color: ${_this.color}, emoji: ${_this.emoji}, doneAt: ${_this.doneAt}, targetUnit: ${_this.targetUnit}, targetTotal: ${_this.targetTotal}, targetStart: ${_this.targetStart}, postponeCount: ${_this.postponeCount}, repeatable: ${_this.repeatable}, localOnly: ${_this.localOnly}, visibleOn: ${_this.visibleOn})';
 }
 
 
@@ -55,7 +56,7 @@ abstract mixin class $TaskCopyWith<$Res>  {
   factory $TaskCopyWith(Task value, $Res Function(Task) _then) = _$TaskCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String sortKey, DateTime createdAt, DateTime updatedAt, String? projectId, TaskStatus status, String? notes, String? url, int? estimateMin, int? priority, LogicalDate? deadline, LogicalDate? plannedDate, TaskEnergy? energy, int? contextMask, int? color, String? emoji, DateTime? doneAt, String? targetUnit, double? targetTotal, int postponeCount, bool repeatable, bool localOnly, int visibleOn
+ String id, String title, String sortKey, DateTime createdAt, DateTime updatedAt, String? projectId, TaskStatus status, String? notes, String? url, int? estimateMin, int? priority, LogicalDate? deadline, LogicalDate? plannedDate, TaskEnergy? energy, int? contextMask, int? color, String? emoji, DateTime? doneAt, String? targetUnit, double? targetTotal, LogicalDate? targetStart, int postponeCount, bool repeatable, bool localOnly, int visibleOn
 });
 
 
@@ -72,7 +73,7 @@ class _$TaskCopyWithImpl<$Res>
 
 /// Create a copy of Task
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? sortKey = null,Object? createdAt = null,Object? updatedAt = null,Object? projectId = freezed,Object? status = null,Object? notes = freezed,Object? url = freezed,Object? estimateMin = freezed,Object? priority = freezed,Object? deadline = freezed,Object? plannedDate = freezed,Object? energy = freezed,Object? contextMask = freezed,Object? color = freezed,Object? emoji = freezed,Object? doneAt = freezed,Object? targetUnit = freezed,Object? targetTotal = freezed,Object? postponeCount = null,Object? repeatable = null,Object? localOnly = null,Object? visibleOn = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? sortKey = null,Object? createdAt = null,Object? updatedAt = null,Object? projectId = freezed,Object? status = null,Object? notes = freezed,Object? url = freezed,Object? estimateMin = freezed,Object? priority = freezed,Object? deadline = freezed,Object? plannedDate = freezed,Object? energy = freezed,Object? contextMask = freezed,Object? color = freezed,Object? emoji = freezed,Object? doneAt = freezed,Object? targetUnit = freezed,Object? targetTotal = freezed,Object? targetStart = freezed,Object? postponeCount = null,Object? repeatable = null,Object? localOnly = null,Object? visibleOn = null,}) {
   return _then(Task(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -94,7 +95,8 @@ as int?,emoji: freezed == emoji ? _self.emoji : emoji // ignore: cast_nullable_t
 as String?,doneAt: freezed == doneAt ? _self.doneAt : doneAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,targetUnit: freezed == targetUnit ? _self.targetUnit : targetUnit // ignore: cast_nullable_to_non_nullable
 as String?,targetTotal: freezed == targetTotal ? _self.targetTotal : targetTotal // ignore: cast_nullable_to_non_nullable
-as double?,postponeCount: null == postponeCount ? _self.postponeCount : postponeCount // ignore: cast_nullable_to_non_nullable
+as double?,targetStart: freezed == targetStart ? _self.targetStart : targetStart // ignore: cast_nullable_to_non_nullable
+as LogicalDate?,postponeCount: null == postponeCount ? _self.postponeCount : postponeCount // ignore: cast_nullable_to_non_nullable
 as int,repeatable: null == repeatable ? _self.repeatable : repeatable // ignore: cast_nullable_to_non_nullable
 as bool,localOnly: null == localOnly ? _self.localOnly : localOnly // ignore: cast_nullable_to_non_nullable
 as bool,visibleOn: null == visibleOn ? _self.visibleOn : visibleOn // ignore: cast_nullable_to_non_nullable
@@ -183,10 +185,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String sortKey,  DateTime createdAt,  DateTime updatedAt,  String? projectId,  TaskStatus status,  String? notes,  String? url,  int? estimateMin,  int? priority,  LogicalDate? deadline,  LogicalDate? plannedDate,  TaskEnergy? energy,  int? contextMask,  int? color,  String? emoji,  DateTime? doneAt,  String? targetUnit,  double? targetTotal,  int postponeCount,  bool repeatable,  bool localOnly,  int visibleOn)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String sortKey,  DateTime createdAt,  DateTime updatedAt,  String? projectId,  TaskStatus status,  String? notes,  String? url,  int? estimateMin,  int? priority,  LogicalDate? deadline,  LogicalDate? plannedDate,  TaskEnergy? energy,  int? contextMask,  int? color,  String? emoji,  DateTime? doneAt,  String? targetUnit,  double? targetTotal,  LogicalDate? targetStart,  int postponeCount,  bool repeatable,  bool localOnly,  int visibleOn)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Task() when $default != null:
-return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updatedAt,_that.projectId,_that.status,_that.notes,_that.url,_that.estimateMin,_that.priority,_that.deadline,_that.plannedDate,_that.energy,_that.contextMask,_that.color,_that.emoji,_that.doneAt,_that.targetUnit,_that.targetTotal,_that.postponeCount,_that.repeatable,_that.localOnly,_that.visibleOn);case _:
+return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updatedAt,_that.projectId,_that.status,_that.notes,_that.url,_that.estimateMin,_that.priority,_that.deadline,_that.plannedDate,_that.energy,_that.contextMask,_that.color,_that.emoji,_that.doneAt,_that.targetUnit,_that.targetTotal,_that.targetStart,_that.postponeCount,_that.repeatable,_that.localOnly,_that.visibleOn);case _:
   return orElse();
 
 }
@@ -204,10 +206,10 @@ return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updated
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String sortKey,  DateTime createdAt,  DateTime updatedAt,  String? projectId,  TaskStatus status,  String? notes,  String? url,  int? estimateMin,  int? priority,  LogicalDate? deadline,  LogicalDate? plannedDate,  TaskEnergy? energy,  int? contextMask,  int? color,  String? emoji,  DateTime? doneAt,  String? targetUnit,  double? targetTotal,  int postponeCount,  bool repeatable,  bool localOnly,  int visibleOn)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String sortKey,  DateTime createdAt,  DateTime updatedAt,  String? projectId,  TaskStatus status,  String? notes,  String? url,  int? estimateMin,  int? priority,  LogicalDate? deadline,  LogicalDate? plannedDate,  TaskEnergy? energy,  int? contextMask,  int? color,  String? emoji,  DateTime? doneAt,  String? targetUnit,  double? targetTotal,  LogicalDate? targetStart,  int postponeCount,  bool repeatable,  bool localOnly,  int visibleOn)  $default,) {final _that = this;
 switch (_that) {
 case _Task():
-return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updatedAt,_that.projectId,_that.status,_that.notes,_that.url,_that.estimateMin,_that.priority,_that.deadline,_that.plannedDate,_that.energy,_that.contextMask,_that.color,_that.emoji,_that.doneAt,_that.targetUnit,_that.targetTotal,_that.postponeCount,_that.repeatable,_that.localOnly,_that.visibleOn);case _:
+return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updatedAt,_that.projectId,_that.status,_that.notes,_that.url,_that.estimateMin,_that.priority,_that.deadline,_that.plannedDate,_that.energy,_that.contextMask,_that.color,_that.emoji,_that.doneAt,_that.targetUnit,_that.targetTotal,_that.targetStart,_that.postponeCount,_that.repeatable,_that.localOnly,_that.visibleOn);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -224,10 +226,10 @@ return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updated
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String sortKey,  DateTime createdAt,  DateTime updatedAt,  String? projectId,  TaskStatus status,  String? notes,  String? url,  int? estimateMin,  int? priority,  LogicalDate? deadline,  LogicalDate? plannedDate,  TaskEnergy? energy,  int? contextMask,  int? color,  String? emoji,  DateTime? doneAt,  String? targetUnit,  double? targetTotal,  int postponeCount,  bool repeatable,  bool localOnly,  int visibleOn)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String sortKey,  DateTime createdAt,  DateTime updatedAt,  String? projectId,  TaskStatus status,  String? notes,  String? url,  int? estimateMin,  int? priority,  LogicalDate? deadline,  LogicalDate? plannedDate,  TaskEnergy? energy,  int? contextMask,  int? color,  String? emoji,  DateTime? doneAt,  String? targetUnit,  double? targetTotal,  LogicalDate? targetStart,  int postponeCount,  bool repeatable,  bool localOnly,  int visibleOn)?  $default,) {final _that = this;
 switch (_that) {
 case _Task() when $default != null:
-return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updatedAt,_that.projectId,_that.status,_that.notes,_that.url,_that.estimateMin,_that.priority,_that.deadline,_that.plannedDate,_that.energy,_that.contextMask,_that.color,_that.emoji,_that.doneAt,_that.targetUnit,_that.targetTotal,_that.postponeCount,_that.repeatable,_that.localOnly,_that.visibleOn);case _:
+return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updatedAt,_that.projectId,_that.status,_that.notes,_that.url,_that.estimateMin,_that.priority,_that.deadline,_that.plannedDate,_that.energy,_that.contextMask,_that.color,_that.emoji,_that.doneAt,_that.targetUnit,_that.targetTotal,_that.targetStart,_that.postponeCount,_that.repeatable,_that.localOnly,_that.visibleOn);case _:
   return null;
 
 }
@@ -239,7 +241,7 @@ return $default(_that.id,_that.title,_that.sortKey,_that.createdAt,_that.updated
 
 
 class _Task extends Task {
-  const _Task({required this.id, required this.title, required this.sortKey, required this.createdAt, required this.updatedAt, this.projectId, this.status = TaskStatus.open, this.notes, this.url, this.estimateMin, this.priority, this.deadline, this.plannedDate, this.energy, this.contextMask, this.color, this.emoji, this.doneAt, this.targetUnit, this.targetTotal, this.postponeCount = 0, this.repeatable = false, this.localOnly = false, this.visibleOn = DeviceVisibility.allDevices}): super._();
+  const _Task({required this.id, required this.title, required this.sortKey, required this.createdAt, required this.updatedAt, this.projectId, this.status = TaskStatus.open, this.notes, this.url, this.estimateMin, this.priority, this.deadline, this.plannedDate, this.energy, this.contextMask, this.color, this.emoji, this.doneAt, this.targetUnit, this.targetTotal, this.targetStart, this.postponeCount = 0, this.repeatable = false, this.localOnly = false, this.visibleOn = DeviceVisibility.allDevices}): super._();
   
 
 @override final  String id;
@@ -266,6 +268,8 @@ class _Task extends Task {
 @override final  DateTime? doneAt;
 @override final  String? targetUnit;
 @override final  double? targetTotal;
+/// The logical day the target was entered (pace start, DNT-29).
+@override final  LogicalDate? targetStart;
 @override@JsonKey() final  int postponeCount;
 @override@JsonKey() final  bool repeatable;
 @override@JsonKey() final  bool localOnly;
@@ -281,18 +285,18 @@ _$TaskCopyWith<_Task> get copyWith => __$TaskCopyWithImpl<_Task>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Task&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.sortKey, sortKey) || other.sortKey == sortKey)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.projectId, projectId) || other.projectId == projectId)&&(identical(other.status, status) || other.status == status)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.url, url) || other.url == url)&&(identical(other.estimateMin, estimateMin) || other.estimateMin == estimateMin)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.deadline, deadline) || other.deadline == deadline)&&(identical(other.plannedDate, plannedDate) || other.plannedDate == plannedDate)&&(identical(other.energy, energy) || other.energy == energy)&&(identical(other.contextMask, contextMask) || other.contextMask == contextMask)&&(identical(other.color, color) || other.color == color)&&(identical(other.emoji, emoji) || other.emoji == emoji)&&(identical(other.doneAt, doneAt) || other.doneAt == doneAt)&&(identical(other.targetUnit, targetUnit) || other.targetUnit == targetUnit)&&(identical(other.targetTotal, targetTotal) || other.targetTotal == targetTotal)&&(identical(other.postponeCount, postponeCount) || other.postponeCount == postponeCount)&&(identical(other.repeatable, repeatable) || other.repeatable == repeatable)&&(identical(other.localOnly, localOnly) || other.localOnly == localOnly)&&(identical(other.visibleOn, visibleOn) || other.visibleOn == visibleOn));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Task&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.sortKey, sortKey) || other.sortKey == sortKey)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.projectId, projectId) || other.projectId == projectId)&&(identical(other.status, status) || other.status == status)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.url, url) || other.url == url)&&(identical(other.estimateMin, estimateMin) || other.estimateMin == estimateMin)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.deadline, deadline) || other.deadline == deadline)&&(identical(other.plannedDate, plannedDate) || other.plannedDate == plannedDate)&&(identical(other.energy, energy) || other.energy == energy)&&(identical(other.contextMask, contextMask) || other.contextMask == contextMask)&&(identical(other.color, color) || other.color == color)&&(identical(other.emoji, emoji) || other.emoji == emoji)&&(identical(other.doneAt, doneAt) || other.doneAt == doneAt)&&(identical(other.targetUnit, targetUnit) || other.targetUnit == targetUnit)&&(identical(other.targetTotal, targetTotal) || other.targetTotal == targetTotal)&&(identical(other.targetStart, targetStart) || other.targetStart == targetStart)&&(identical(other.postponeCount, postponeCount) || other.postponeCount == postponeCount)&&(identical(other.repeatable, repeatable) || other.repeatable == repeatable)&&(identical(other.localOnly, localOnly) || other.localOnly == localOnly)&&(identical(other.visibleOn, visibleOn) || other.visibleOn == visibleOn));
 }
 
 
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,title,sortKey,createdAt,updatedAt,projectId,status,notes,url,estimateMin,priority,deadline,plannedDate,energy,contextMask,color,emoji,doneAt,targetUnit,targetTotal,postponeCount,repeatable,localOnly,visibleOn]);
+    return Object.hashAll([runtimeType,id,title,sortKey,createdAt,updatedAt,projectId,status,notes,url,estimateMin,priority,deadline,plannedDate,energy,contextMask,color,emoji,doneAt,targetUnit,targetTotal,targetStart,postponeCount,repeatable,localOnly,visibleOn]);
 }
 
 @override
 String toString() {
-    return 'Task(id: $id, title: $title, sortKey: $sortKey, createdAt: $createdAt, updatedAt: $updatedAt, projectId: $projectId, status: $status, notes: $notes, url: $url, estimateMin: $estimateMin, priority: $priority, deadline: $deadline, plannedDate: $plannedDate, energy: $energy, contextMask: $contextMask, color: $color, emoji: $emoji, doneAt: $doneAt, targetUnit: $targetUnit, targetTotal: $targetTotal, postponeCount: $postponeCount, repeatable: $repeatable, localOnly: $localOnly, visibleOn: $visibleOn)';
+    return 'Task(id: $id, title: $title, sortKey: $sortKey, createdAt: $createdAt, updatedAt: $updatedAt, projectId: $projectId, status: $status, notes: $notes, url: $url, estimateMin: $estimateMin, priority: $priority, deadline: $deadline, plannedDate: $plannedDate, energy: $energy, contextMask: $contextMask, color: $color, emoji: $emoji, doneAt: $doneAt, targetUnit: $targetUnit, targetTotal: $targetTotal, targetStart: $targetStart, postponeCount: $postponeCount, repeatable: $repeatable, localOnly: $localOnly, visibleOn: $visibleOn)';
 }
 
 
@@ -303,7 +307,7 @@ abstract mixin class _$TaskCopyWith<$Res> implements $TaskCopyWith<$Res> {
   factory _$TaskCopyWith(_Task value, $Res Function(_Task) _then) = __$TaskCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String sortKey, DateTime createdAt, DateTime updatedAt, String? projectId, TaskStatus status, String? notes, String? url, int? estimateMin, int? priority, LogicalDate? deadline, LogicalDate? plannedDate, TaskEnergy? energy, int? contextMask, int? color, String? emoji, DateTime? doneAt, String? targetUnit, double? targetTotal, int postponeCount, bool repeatable, bool localOnly, int visibleOn
+ String id, String title, String sortKey, DateTime createdAt, DateTime updatedAt, String? projectId, TaskStatus status, String? notes, String? url, int? estimateMin, int? priority, LogicalDate? deadline, LogicalDate? plannedDate, TaskEnergy? energy, int? contextMask, int? color, String? emoji, DateTime? doneAt, String? targetUnit, double? targetTotal, LogicalDate? targetStart, int postponeCount, bool repeatable, bool localOnly, int visibleOn
 });
 
 
@@ -320,7 +324,7 @@ class __$TaskCopyWithImpl<$Res>
 
 /// Create a copy of Task
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? sortKey = null,Object? createdAt = null,Object? updatedAt = null,Object? projectId = freezed,Object? status = null,Object? notes = freezed,Object? url = freezed,Object? estimateMin = freezed,Object? priority = freezed,Object? deadline = freezed,Object? plannedDate = freezed,Object? energy = freezed,Object? contextMask = freezed,Object? color = freezed,Object? emoji = freezed,Object? doneAt = freezed,Object? targetUnit = freezed,Object? targetTotal = freezed,Object? postponeCount = null,Object? repeatable = null,Object? localOnly = null,Object? visibleOn = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? sortKey = null,Object? createdAt = null,Object? updatedAt = null,Object? projectId = freezed,Object? status = null,Object? notes = freezed,Object? url = freezed,Object? estimateMin = freezed,Object? priority = freezed,Object? deadline = freezed,Object? plannedDate = freezed,Object? energy = freezed,Object? contextMask = freezed,Object? color = freezed,Object? emoji = freezed,Object? doneAt = freezed,Object? targetUnit = freezed,Object? targetTotal = freezed,Object? targetStart = freezed,Object? postponeCount = null,Object? repeatable = null,Object? localOnly = null,Object? visibleOn = null,}) {
   return _then(_Task(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -342,7 +346,8 @@ as int?,emoji: freezed == emoji ? _self.emoji : emoji // ignore: cast_nullable_t
 as String?,doneAt: freezed == doneAt ? _self.doneAt : doneAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,targetUnit: freezed == targetUnit ? _self.targetUnit : targetUnit // ignore: cast_nullable_to_non_nullable
 as String?,targetTotal: freezed == targetTotal ? _self.targetTotal : targetTotal // ignore: cast_nullable_to_non_nullable
-as double?,postponeCount: null == postponeCount ? _self.postponeCount : postponeCount // ignore: cast_nullable_to_non_nullable
+as double?,targetStart: freezed == targetStart ? _self.targetStart : targetStart // ignore: cast_nullable_to_non_nullable
+as LogicalDate?,postponeCount: null == postponeCount ? _self.postponeCount : postponeCount // ignore: cast_nullable_to_non_nullable
 as int,repeatable: null == repeatable ? _self.repeatable : repeatable // ignore: cast_nullable_to_non_nullable
 as bool,localOnly: null == localOnly ? _self.localOnly : localOnly // ignore: cast_nullable_to_non_nullable
 as bool,visibleOn: null == visibleOn ? _self.visibleOn : visibleOn // ignore: cast_nullable_to_non_nullable

@@ -1142,5 +1142,22 @@
   },
   "paceProgressCustom": "Another number",
   "paceProgressSave": "Add",
-  "paceProgressInvalid": "Enter a valid number"
+  "paceProgressInvalid": "Enter a valid number",
+  "fieldTarget": "Target",
+  "@fieldTarget": {
+    "description": "Title of the task pace target field."
+  },
+  "taskTargetNoDeadline": "Add a deadline to get a pace",
+  "@taskTargetNoDeadline": {
+    "description": "Hint on a task target without deadline."
+  },
+  "paceProgressOnly": "{done}/{total} {unit}",
+  "@paceProgressOnly": {
+    "description": "Progress of a target without pace.",
+    "placeholders": {
+      "done": {"type": "String"},
+      "total": {"type": "String"},
+      "unit": {"type": "String"}
+    }
+  }
 }

@@ -17,6 +17,7 @@ import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_providers.dart';
 import 'package:task_flow/features/tasks/presentation/detail/task_field_cards.dart';
+import 'package:task_flow/features/tasks/presentation/detail/task_target_card.dart';
 import 'package:task_flow/features/tasks/presentation/task_actions.dart';
 import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
@@ -147,6 +148,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
         TaskField.appearance => task.color != null || task.emoji != null,
         TaskField.url => (task.url ?? '').isNotEmpty,
         TaskField.attachments => false,
+        TaskField.target => task.targetTotal != null,
         TaskField.devices =>
           task.localOnly || task.visibleOn != DeviceVisibility.allDevices,
       };
@@ -172,6 +174,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
           TaskField.appearance ||
           TaskField.url ||
           TaskField.attachments ||
+          TaskField.target ||
           TaskField.devices:
         setState(() => _opened.add(field));
     }
@@ -238,6 +241,14 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
         await _save((t) => t.copyWith(url: null));
       case TaskField.attachments:
         break;
+      case TaskField.target:
+        await _save(
+          (t) => t.copyWith(
+            targetUnit: null,
+            targetTotal: null,
+            targetStart: null,
+          ),
+        );
       case TaskField.devices:
         await _save(
           (t) => t.copyWith(
@@ -597,6 +608,22 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
             ownerId: task.id,
             hasAttachments: hasFiles,
             onClear: () => unawaited(_clear(TaskField.attachments)),
+          ),
+        if (shown(TaskField.target))
+          TargetCard(
+            task: task,
+            onSave: (unit, total) => unawaited(
+              _save(
+                (t) => t.copyWith(
+                  targetUnit: unit,
+                  targetTotal: total,
+                  targetStart: t.targetTotal == null
+                      ? ref.read(todayProvider)
+                      : t.targetStart,
+                ),
+              ),
+            ),
+            onClear: () => unawaited(_clear(TaskField.target)),
           ),
         if (shown(TaskField.devices))
           DevicesCard(

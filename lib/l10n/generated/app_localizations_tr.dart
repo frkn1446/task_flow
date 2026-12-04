@@ -2825,4 +2825,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paceProgressInvalid => 'Geçerli bir sayı yaz';
+
+  @override
+  String get fieldTarget => 'Hedef';
+
+  @override
+  String get taskTargetNoDeadline => 'Tempo için son tarih ekle';
+
+  @override
+  String paceProgressOnly(String done, String total, String unit) {
+    return '$done/$total $unit';
+  }
 }

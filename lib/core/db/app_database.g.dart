@@ -2114,6 +2114,17 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _targetStartMeta = const VerificationMeta(
+    'targetStart',
+  );
+  @override
+  late final GeneratedColumn<String> targetStart = GeneratedColumn<String>(
+    'target_start',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _postponeCountMeta = const VerificationMeta(
     'postponeCount',
   );
@@ -2167,6 +2178,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
     sortKey,
     targetUnit,
     targetTotal,
+    targetStart,
     postponeCount,
     repeatable,
   ];
@@ -2347,6 +2359,15 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
         ),
       );
     }
+    if (data.containsKey('target_start')) {
+      context.handle(
+        _targetStartMeta,
+        targetStart.isAcceptableOrUnknown(
+          data['target_start']!,
+          _targetStartMeta,
+        ),
+      );
+    }
     if (data.containsKey('postpone_count')) {
       context.handle(
         _postponeCountMeta,
@@ -2467,6 +2488,10 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
         DriftSqlType.double,
         data['${effectivePrefix}target_total'],
       ),
+      targetStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_start'],
+      ),
       postponeCount: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}postpone_count'],
@@ -2542,6 +2567,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   final String sortKey;
   final String? targetUnit;
   final double? targetTotal;
+
+  /// Logical day (`YYYY-MM-DD`) the pace target was entered (DNT-29).
+  final String? targetStart;
   final int postponeCount;
 
   /// Pool items only: done means "to the end of the pool" (DNT-14).
@@ -2571,6 +2599,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     required this.sortKey,
     this.targetUnit,
     this.targetTotal,
+    this.targetStart,
     required this.postponeCount,
     required this.repeatable,
   });
@@ -2631,6 +2660,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     if (!nullToAbsent || targetTotal != null) {
       map['target_total'] = Variable<double>(targetTotal);
     }
+    if (!nullToAbsent || targetStart != null) {
+      map['target_start'] = Variable<String>(targetStart);
+    }
     map['postpone_count'] = Variable<int>(postponeCount);
     map['repeatable'] = Variable<bool>(repeatable);
     return map;
@@ -2690,6 +2722,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       targetTotal: targetTotal == null && nullToAbsent
           ? const Value.absent()
           : Value(targetTotal),
+      targetStart: targetStart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetStart),
       postponeCount: Value(postponeCount),
       repeatable: Value(repeatable),
     );
@@ -2725,6 +2760,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       sortKey: serializer.fromJson<String>(json['sortKey']),
       targetUnit: serializer.fromJson<String?>(json['targetUnit']),
       targetTotal: serializer.fromJson<double?>(json['targetTotal']),
+      targetStart: serializer.fromJson<String?>(json['targetStart']),
       postponeCount: serializer.fromJson<int>(json['postponeCount']),
       repeatable: serializer.fromJson<bool>(json['repeatable']),
     );
@@ -2757,6 +2793,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       'sortKey': serializer.toJson<String>(sortKey),
       'targetUnit': serializer.toJson<String?>(targetUnit),
       'targetTotal': serializer.toJson<double?>(targetTotal),
+      'targetStart': serializer.toJson<String?>(targetStart),
       'postponeCount': serializer.toJson<int>(postponeCount),
       'repeatable': serializer.toJson<bool>(repeatable),
     };
@@ -2787,6 +2824,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     String? sortKey,
     Value<String?> targetUnit = const Value.absent(),
     Value<double?> targetTotal = const Value.absent(),
+    Value<String?> targetStart = const Value.absent(),
     int? postponeCount,
     bool? repeatable,
   }) => TaskRow(
@@ -2814,6 +2852,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     sortKey: sortKey ?? this.sortKey,
     targetUnit: targetUnit.present ? targetUnit.value : this.targetUnit,
     targetTotal: targetTotal.present ? targetTotal.value : this.targetTotal,
+    targetStart: targetStart.present ? targetStart.value : this.targetStart,
     postponeCount: postponeCount ?? this.postponeCount,
     repeatable: repeatable ?? this.repeatable,
   );
@@ -2853,6 +2892,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       targetTotal: data.targetTotal.present
           ? data.targetTotal.value
           : this.targetTotal,
+      targetStart: data.targetStart.present
+          ? data.targetStart.value
+          : this.targetStart,
       postponeCount: data.postponeCount.present
           ? data.postponeCount.value
           : this.postponeCount,
@@ -2889,6 +2931,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           ..write('sortKey: $sortKey, ')
           ..write('targetUnit: $targetUnit, ')
           ..write('targetTotal: $targetTotal, ')
+          ..write('targetStart: $targetStart, ')
           ..write('postponeCount: $postponeCount, ')
           ..write('repeatable: $repeatable')
           ..write(')'))
@@ -2921,6 +2964,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     sortKey,
     targetUnit,
     targetTotal,
+    targetStart,
     postponeCount,
     repeatable,
   ]);
@@ -2952,6 +2996,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           other.sortKey == this.sortKey &&
           other.targetUnit == this.targetUnit &&
           other.targetTotal == this.targetTotal &&
+          other.targetStart == this.targetStart &&
           other.postponeCount == this.postponeCount &&
           other.repeatable == this.repeatable);
 }
@@ -2981,6 +3026,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
   final Value<String> sortKey;
   final Value<String?> targetUnit;
   final Value<double?> targetTotal;
+  final Value<String?> targetStart;
   final Value<int> postponeCount;
   final Value<bool> repeatable;
   final Value<int> rowid;
@@ -3009,6 +3055,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     this.sortKey = const Value.absent(),
     this.targetUnit = const Value.absent(),
     this.targetTotal = const Value.absent(),
+    this.targetStart = const Value.absent(),
     this.postponeCount = const Value.absent(),
     this.repeatable = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -3038,6 +3085,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     required String sortKey,
     this.targetUnit = const Value.absent(),
     this.targetTotal = const Value.absent(),
+    this.targetStart = const Value.absent(),
     this.postponeCount = const Value.absent(),
     this.repeatable = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -3072,6 +3120,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     Expression<String>? sortKey,
     Expression<String>? targetUnit,
     Expression<double>? targetTotal,
+    Expression<String>? targetStart,
     Expression<int>? postponeCount,
     Expression<bool>? repeatable,
     Expression<int>? rowid,
@@ -3101,6 +3150,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
       if (sortKey != null) 'sort_key': sortKey,
       if (targetUnit != null) 'target_unit': targetUnit,
       if (targetTotal != null) 'target_total': targetTotal,
+      if (targetStart != null) 'target_start': targetStart,
       if (postponeCount != null) 'postpone_count': postponeCount,
       if (repeatable != null) 'repeatable': repeatable,
       if (rowid != null) 'rowid': rowid,
@@ -3132,6 +3182,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     Value<String>? sortKey,
     Value<String?>? targetUnit,
     Value<double?>? targetTotal,
+    Value<String?>? targetStart,
     Value<int>? postponeCount,
     Value<bool>? repeatable,
     Value<int>? rowid,
@@ -3161,6 +3212,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
       sortKey: sortKey ?? this.sortKey,
       targetUnit: targetUnit ?? this.targetUnit,
       targetTotal: targetTotal ?? this.targetTotal,
+      targetStart: targetStart ?? this.targetStart,
       postponeCount: postponeCount ?? this.postponeCount,
       repeatable: repeatable ?? this.repeatable,
       rowid: rowid ?? this.rowid,
@@ -3242,6 +3294,9 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     if (targetTotal.present) {
       map['target_total'] = Variable<double>(targetTotal.value);
     }
+    if (targetStart.present) {
+      map['target_start'] = Variable<String>(targetStart.value);
+    }
     if (postponeCount.present) {
       map['postpone_count'] = Variable<int>(postponeCount.value);
     }
@@ -3281,6 +3336,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
           ..write('sortKey: $sortKey, ')
           ..write('targetUnit: $targetUnit, ')
           ..write('targetTotal: $targetTotal, ')
+          ..write('targetStart: $targetStart, ')
           ..write('postponeCount: $postponeCount, ')
           ..write('repeatable: $repeatable, ')
           ..write('rowid: $rowid')
@@ -15486,6 +15542,7 @@ typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
   required String sortKey,
   Value<String?> targetUnit,
   Value<double?> targetTotal,
+  Value<String?> targetStart,
   Value<int> postponeCount,
   Value<bool> repeatable,
   Value<int> rowid,
@@ -15515,6 +15572,7 @@ typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
   Value<String> sortKey,
   Value<String?> targetUnit,
   Value<double?> targetTotal,
+  Value<String?> targetStart,
   Value<int> postponeCount,
   Value<bool> repeatable,
   Value<int> rowid,
@@ -15645,6 +15703,11 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
 
   ColumnFilters<double> get targetTotal => $composableBuilder(
     column: $table.targetTotal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetStart => $composableBuilder(
+    column: $table.targetStart,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15788,6 +15851,11 @@ class $$TasksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get targetStart => $composableBuilder(
+    column: $table.targetStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get postponeCount => $composableBuilder(
     column: $table.postponeCount,
     builder: (column) => ColumnOrderings(column),
@@ -15890,6 +15958,11 @@ class $$TasksTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get targetStart => $composableBuilder(
+    column: $table.targetStart,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get postponeCount => $composableBuilder(
     column: $table.postponeCount,
     builder: (column) => column,
@@ -15953,6 +16026,7 @@ class $$TasksTableTableManager
                 Value<String> sortKey = const Value.absent(),
                 Value<String?> targetUnit = const Value.absent(),
                 Value<double?> targetTotal = const Value.absent(),
+                Value<String?> targetStart = const Value.absent(),
                 Value<int> postponeCount = const Value.absent(),
                 Value<bool> repeatable = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -15981,6 +16055,7 @@ class $$TasksTableTableManager
                 sortKey: sortKey,
                 targetUnit: targetUnit,
                 targetTotal: targetTotal,
+                targetStart: targetStart,
                 postponeCount: postponeCount,
                 repeatable: repeatable,
                 rowid: rowid,
@@ -16011,6 +16086,7 @@ class $$TasksTableTableManager
                 required String sortKey,
                 Value<String?> targetUnit = const Value.absent(),
                 Value<double?> targetTotal = const Value.absent(),
+                Value<String?> targetStart = const Value.absent(),
                 Value<int> postponeCount = const Value.absent(),
                 Value<bool> repeatable = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -16039,6 +16115,7 @@ class $$TasksTableTableManager
                 sortKey: sortKey,
                 targetUnit: targetUnit,
                 targetTotal: targetTotal,
+                targetStart: targetStart,
                 postponeCount: postponeCount,
                 repeatable: repeatable,
                 rowid: rowid,

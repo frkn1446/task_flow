@@ -67,6 +67,7 @@
 | `done_at` | INT? | |
 | `sort_key` | TEXT | Proje (veya Inbox) içi sıra |
 | `target_unit` / `target_total` | TEXT? / REAL? | Görev düzeyi tempo |
+| `target_start` | TEXT? | Hedefin girildiği mantıksal gün = tempo başlangıcı (şema v11, DNT-29) |
 | `postpone_count` | INT = 0 | Erteleme istatistiği |
 | `repeatable` | BOOL = 0 | Sadece havuz öğeleri: yapılınca havuzun sonuna gider, açık kalır (DNT-14). Depo, havuz olmayan projede/Inbox'ta değeri 0'a çeker. |
 

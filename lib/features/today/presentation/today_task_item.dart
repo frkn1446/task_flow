@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_actions.dart';
@@ -152,7 +153,7 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
     final task = widget.task;
     final today = ref.watch(todayProvider);
     final timers = ref.watch(openTaskTimersProvider);
-    return TaskTile(
+    final tile = TaskTile(
       key: ValueKey('today:${task.id}'),
       task: task,
       state: task.isDone
@@ -173,6 +174,14 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
       onTap: () => _open(settings),
       onLongPress: () => unawaited(_showActions(l10n, settings)),
       onSwipe: (action) => unawaited(_swipe(action, l10n)),
+    );
+    if (task.targetTotal == null || task.isDone) return tile;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        tile,
+        TaskPaceLine(task: task),
+      ],
     );
   }
 }

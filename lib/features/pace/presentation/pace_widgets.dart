@@ -11,6 +11,7 @@ import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/pace/data/progress_log_repository.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
+import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Amounts offered as quick choices.
@@ -28,9 +29,44 @@ Future<void> showProgressSheet(
   LogicalDate today,
   Project project, {
   String? sessionId,
+}) => showProgressSheetFor(
+  context,
+  repo,
+  today,
+  ownerType: 'project',
+  ownerId: project.id,
+  unit: project.targetUnit ?? '',
+  sessionId: sessionId,
+);
+
+/// Same for a task with a pace target (DNT-29).
+Future<void> showTaskProgressSheet(
+  BuildContext context,
+  ProgressLogRepository repo,
+  LogicalDate today,
+  Task task, {
+  String? sessionId,
+}) => showProgressSheetFor(
+  context,
+  repo,
+  today,
+  ownerType: 'task',
+  ownerId: task.id,
+  unit: task.targetUnit ?? '',
+  sessionId: sessionId,
+);
+
+/// The shared sheet behind both.
+Future<void> showProgressSheetFor(
+  BuildContext context,
+  ProgressLogRepository repo,
+  LogicalDate today, {
+  required String ownerType,
+  required String ownerId,
+  required String unit,
+  String? sessionId,
 }) async {
   final l10n = AppLocalizations.of(context);
-  final unit = project.targetUnit ?? '';
   final controller = TextEditingController();
   final amount = await showAppBottomSheet<double>(
     context,
@@ -83,8 +119,8 @@ Future<void> showProgressSheet(
   controller.dispose();
   if (amount == null) return;
   await repo.add(
-    ownerType: 'project',
-    ownerId: project.id,
+    ownerType: ownerType,
+    ownerId: ownerId,
     date: today,
     amount: amount,
     sessionId: sessionId,
@@ -102,12 +138,110 @@ class PaceLine extends ConsumerWidget {
   final bool withActions;
 
   @override
+  Widget build(BuildContext context, WidgetRef ref) => PaceView(
+    pace: ref.watch(projectPaceProvider(project)),
+    unit: project.targetUnit ?? '',
+    withActions: withActions,
+    onAdd: () => unawaited(
+      showProgressSheet(
+        context,
+        ref.read(progressLogRepositoryProvider),
+        ref.read(todayProvider),
+        project,
+      ),
+    ),
+  );
+}
+
+/// The pace line of a task with target and deadline (DNT-29).
+class TaskPaceLine extends ConsumerWidget {
+  const new({required this.task, this.withActions = false, super.key});
+
+  final Task task;
+  final bool withActions;
+
+  @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pace = ref.watch(projectPaceProvider(project));
+    void add() => unawaited(
+      showTaskProgressSheet(
+        context,
+        ref.read(progressLogRepositoryProvider),
+        ref.read(todayProvider),
+        task,
+      ),
+    );
+    final total = task.targetTotal;
+    final pace = ref.watch(taskPaceProvider(task));
+    if (pace == null) {
+      // No deadline: no pace, only the progress (DNT-29).
+      if (total == null || total <= 0) return const SizedBox.shrink();
+      final done = (ref.watch(taskProgressProvider(task.id)).value ?? const [])
+          .fold<double>(0, (sum, l) => sum + l.amount);
+      final tokens = context.tokens;
+      final l10n = AppLocalizations.of(context);
+      return Padding(
+        padding: EdgeInsets.fromLTRB(
+          tokens.space.pageGutter + tokens.space.xs,
+          0,
+          tokens.space.pageGutter,
+          tokens.space.xs,
+        ),
+        child: Row(
+          children: [
+            Flexible(
+              child: Text(
+                l10n.paceProgressOnly(
+                  amountText(done),
+                  amountText(total),
+                  task.targetUnit ?? '',
+                ),
+                key: const ValueKey('pace-progress-only'),
+                style: tokens.typography.bodyStrong,
+              ),
+            ),
+            if (withActions) ...[
+              SizedBox(width: tokens.space.xs),
+              AppButton(
+                label: l10n.paceAddProgress,
+                small: true,
+                kind: ButtonKind.soft,
+                onPressed: add,
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+    return PaceView(
+      pace: pace,
+      unit: task.targetUnit ?? '',
+      withActions: withActions,
+      onAdd: add,
+    );
+  }
+}
+
+/// What both lines draw; nothing while [pace] is `null`.
+class PaceView extends StatelessWidget {
+  const new({
+    required this.pace,
+    required this.unit,
+    required this.withActions,
+    required this.onAdd,
+    super.key,
+  });
+
+  final PaceResult? pace;
+  final String unit;
+  final bool withActions;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final pace = this.pace;
     if (pace == null) return const SizedBox.shrink();
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
-    final unit = project.targetUnit ?? '';
     final status = switch (pace.status) {
       PaceStatus.ahead => l10n.paceStatusAhead,
       PaceStatus.onTrack => l10n.paceStatusOnTrack,
@@ -175,14 +309,7 @@ class PaceLine extends ConsumerWidget {
                 label: l10n.paceAddProgress,
                 small: true,
                 kind: ButtonKind.soft,
-                onPressed: () => unawaited(
-                  showProgressSheet(
-                    context,
-                    ref.read(progressLogRepositoryProvider),
-                    ref.read(todayProvider),
-                    project,
-                  ),
-                ),
+                onPressed: onAdd,
               ),
             ),
           ],

@@ -68,6 +68,9 @@
 
 ## Rapor geçmişi
 
+### 2026-12-04 — 2.3 eki: görev düzeyi tempo (DNT-29) — TAMAM
+Görevde «Alan ekle > Hedef» (birim + miktar); şema v11 `tasks.target_start` (hedefin girildiği gün = başlangıç, bitiş = görev son tarihi); `taskPace` motoru aynı `computePace`; son tarih yoksa yalnız «0/12 soru». Bugün'de görev altında «Bugün: 3 soru (0/3)» + aynı rozetler; zamanlayıcı bitince «Kaç [birim]?» görev hedefine de yazar (görev, sonra proje). Testler: migration 10→11, 4 widget testi; motor değişmedi (%100).
+
 ### 2026-12-03 — 2.3 Tempo hedefleri — TAMAM
 === RAPOR: 2.3 === Durum: TAMAM · %57,9 (146/252)
 Yapılanlar: tempo motoru (%100; kota, kilitli gün, durum, süre öğrenme) · şema v10 `progress_logs` + depo · proje sayfasında İlerleme ekle, zamanlayıcı bitince «Kaç [birim]?» · Bugün'de «Bugün: 3 sayfa (0/3)» + durum · öğrenilmiş süre bütçeye giriyor.

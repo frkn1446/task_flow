@@ -11,6 +11,7 @@ import 'package:task_flow/features/pace/data/progress_log_repository.dart';
 import 'package:task_flow/features/pace/domain/progress_log.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
 part 'pace_providers.g.dart';
@@ -32,10 +33,7 @@ ProgressLogRepository progressLogRepository(Ref ref) {
 Stream<List<ProgressLog>> projectProgress(Ref ref, String projectId) =>
     ref.watch(progressLogRepositoryProvider).watchFor('project', projectId);
 
-/// Minutes per unit learned from the sessions progress was entered for.
-@riverpod
-Future<double?> projectMinutesPerUnit(Ref ref, String projectId) async {
-  final logs = ref.watch(projectProgressProvider(projectId)).value ?? const [];
+Future<double?> _learnedMinutes(Ref ref, List<ProgressLog> logs) async {
   final repo = ref.watch(timerRepositoryProvider);
   final samples = <({double minutes, double amount})>[];
   for (final l in logs) {
@@ -51,6 +49,14 @@ Future<double?> projectMinutesPerUnit(Ref ref, String projectId) async {
   return learnMinutesPerUnit(samples);
 }
 
+/// Minutes per unit learned from the sessions progress was entered for.
+@riverpod
+Future<double?> projectMinutesPerUnit(Ref ref, String projectId) =>
+    _learnedMinutes(
+      ref,
+      ref.watch(projectProgressProvider(projectId)).value ?? const [],
+    );
+
 /// The pace of a project with a target and a deadline, else `null`.
 @riverpod
 PaceResult? projectPace(Ref ref, Project project) {
@@ -62,6 +68,38 @@ PaceResult? projectPace(Ref ref, Project project) {
   return computePace(
     total: total,
     start: LogicalDate.fromDateTime(project.createdAt),
+    deadline: deadline,
+    today: ref.watch(todayProvider),
+    logs: [for (final l in logs) PaceLog(date: l.date, amount: l.amount)],
+    locks: ref.watch(lockedRangesProvider),
+    minutesPerUnit: perUnit,
+  );
+}
+
+/// The logs of one task, live.
+@riverpod
+Stream<List<ProgressLog>> taskProgress(Ref ref, String taskId) =>
+    ref.watch(progressLogRepositoryProvider).watchFor('task', taskId);
+
+/// Minutes per unit learned from the sessions of a task.
+@riverpod
+Future<double?> taskMinutesPerUnit(Ref ref, String taskId) => _learnedMinutes(
+  ref,
+  ref.watch(taskProgressProvider(taskId)).value ?? const [],
+);
+
+/// The pace of a task with a target and a deadline (DNT-29): starts the
+/// day the target was entered; without a deadline there is no pace.
+@riverpod
+PaceResult? taskPace(Ref ref, Task task) {
+  final total = task.targetTotal;
+  final deadline = task.deadline;
+  if (total == null || total <= 0 || deadline == null) return null;
+  final logs = ref.watch(taskProgressProvider(task.id)).value ?? const [];
+  final perUnit = ref.watch(taskMinutesPerUnitProvider(task.id)).value;
+  return computePace(
+    total: total,
+    start: task.targetStart ?? LogicalDate.fromDateTime(task.createdAt),
     deadline: deadline,
     today: ref.watch(todayProvider),
     logs: [for (final l in logs) PaceLog(date: l.date, amount: l.amount)],

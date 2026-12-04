@@ -169,6 +169,7 @@ class _FailingTasks implements TaskRepository {
     int? contextMask,
     String? targetUnit,
     double? targetTotal,
+    LogicalDate? targetStart,
   }) {
     if (_shouldFail()) return Future.error(StateError('boom'));
     return _real.create(title: title, projectId: projectId);

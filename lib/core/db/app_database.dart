@@ -24,7 +24,7 @@ part 'app_database.g.dart';
 
 /// The schema version of this build; must equal [AppDatabase.schemaVersion]
 /// (drift_dev reads that getter literally, a test keeps the two together).
-const int currentSchemaVersion = 10;
+const int currentSchemaVersion = 11;
 
 /// The single local database (DATA_MODEL). Every schema change bumps
 /// [schemaVersion], adds a migration step and a migration test
@@ -56,7 +56,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -110,6 +110,9 @@ class AppDatabase extends _$AppDatabase {
       from9To10: (m, schema) async {
         await m.createTable(schema.progressLogs);
         await m.createIndex(schema.progressLogsOwner);
+      },
+      from10To11: (m, schema) async {
+        await m.addColumn(schema.tasks, schema.tasks.targetStart);
       },
     ),
     beforeOpen: (details) async {

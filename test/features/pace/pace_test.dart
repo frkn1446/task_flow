@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
@@ -128,6 +129,91 @@ void main() {
       // 10 min a page -> 30 min for the task without an estimate.
       final budget = c.read(dayBudgetProvider(1));
       expect(budget.lines.single.minutes, 30);
+    });
+
+    group('task level (DNT-29)', () {
+      Future<TodayApp> openTask(WidgetTester tester, {LogicalDate? deadline}) =>
+          TodayApp.open(
+            tester,
+            seed: (a) async {
+              final p = await a.project('Düz');
+              await a.tasks.create(
+                title: 'Soru çöz',
+                projectId: p.id,
+                deadline: deadline,
+                targetUnit: 'soru',
+                targetTotal: 12,
+                targetStart: testDay,
+              );
+            },
+          );
+
+      testWidgets('quota line under the task, like a project', (tester) async {
+        await openTask(tester, deadline: testDay.addDays(3));
+        // 12 questions over 4 days.
+        expect(find.text('Bugün: 3 soru (0/3)'), findsOneWidget);
+        expect(find.text('Yolunda'), findsOneWidget);
+      });
+
+      testWidgets('without a deadline only the progress shows', (tester) async {
+        await openTask(tester);
+        expect(find.textContaining('Bugün:'), findsNothing);
+        expect(find.text('0/12 soru'), findsOneWidget);
+      });
+
+      testWidgets('"Alan ekle" > Hedef saves unit, total and start day', (
+        tester,
+      ) async {
+        final app = await TodayApp.open(
+          tester,
+          seed: (a) async {
+            final p = await a.project('Düz');
+            await a.tasks.create(
+              title: 'Soru çöz',
+              projectId: p.id,
+              deadline: testDay.addDays(3),
+            );
+          },
+        );
+        final repo = app.tasks;
+        final t = (await repo.getForProject((await app.app.byName('Düz')).id))
+            .single;
+        app.app.router.go('/task/${t.id}');
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Hedef'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('soru'));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(EditableText).last, '20');
+        await tester.tap(find.text('Kaydet'));
+        await tester.pumpAndSettle();
+        final saved = (await repo.get(t.id))!;
+        expect(saved.targetUnit, 'soru');
+        expect(saved.targetTotal, 20);
+        expect(saved.targetStart, testDay);
+        expect(find.text('Bugün: 5 soru (0/5)'), findsOneWidget);
+      });
+
+      testWidgets('progress added on the task page updates Bugün', (
+        tester,
+      ) async {
+        final app = await openTask(tester, deadline: testDay.addDays(3));
+        final t = (await app.tasks.getForProject(
+          (await app.app.byName('Düz')).id,
+        )).single;
+        app.app.router.go('/task/${t.id}');
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('İlerleme ekle'));
+        await tester.pumpAndSettle();
+        expect(find.text('Kaç soru yaptın?'), findsOneWidget);
+        await tester.tap(find.text('3'));
+        await tester.pumpAndSettle();
+        expect(find.text('Bugünlük tamam: 3 soru'), findsOneWidget);
+        final logs = await app.app.container
+            .read(progressLogRepositoryProvider)
+            .getFor('task', t.id);
+        expect(logs.single.amount, 3);
+      });
     });
 
     testWidgets('a project without a target shows nothing', (tester) async {

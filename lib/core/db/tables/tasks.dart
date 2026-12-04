@@ -58,6 +58,9 @@ class Tasks extends Table with SyncColumns {
 
   RealColumn get targetTotal => real().nullable()();
 
+  /// Logical day (`YYYY-MM-DD`) the pace target was entered (DNT-29).
+  TextColumn get targetStart => text().nullable()();
+
   IntColumn get postponeCount => integer().withDefault(const Constant(0))();
 
   /// Pool items only: done means "to the end of the pool" (DNT-14).
