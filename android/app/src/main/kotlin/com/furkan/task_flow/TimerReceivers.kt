@@ -62,5 +62,6 @@ class TimerBootReceiver : BroadcastReceiver() {
             intent.action != Intent.ACTION_MY_PACKAGE_REPLACED
         ) return
         TimerNotifications.restore(context.applicationContext)
+        PlanNotifications.restore(context.applicationContext)
     }
 }

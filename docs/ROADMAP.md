@@ -263,15 +263,15 @@ Ref: D §3.1
 
 ### 2.6 Planlama akışı ve bildirimler
 Ref: E §15, D §3.3, §4, K F7, G5, I1–I3
-- [ ] 2.6.1 Bildirim planlayıcı motoru (E §15) + %100 test
-- [ ] 2.6.2 Bildirim katmanı: planı mevcut zamanlanmışlarla karşılaştırıp fark kadar kurma/silme; kanallar
-- [ ] 2.6.3 Günü planla ekranı (D §3.3) + `planned_at`
-- [ ] 2.6.4 Akşam planlama (21:00) ve koşullu sabah planlama (08:00) bildirimleri
-- [ ] 2.6.5 Kalan süre özeti bildirimi (17:00)
-- [ ] 2.6.6 Hatırlatıcılar: görev saati, son tarihten X önce, rutin başlangıcı
-- [ ] 2.6.7 Sessiz saatler
-- [ ] 2.6.8 Bildirim ayarları grubu (saatler, aç/kapa)
-- [ ] 2.6.9 Patrol: planlama bildirimine dokununca planlama ekranı açılıyor; akşam planlanınca sabah bildirimi gelmiyor
+- [x] 2.6.1 Bildirim planlayıcı motoru (E §15) + %100 test
+- [x] 2.6.2 Bildirim katmanı: planı mevcut zamanlanmışlarla karşılaştırıp fark kadar kurma/silme; kanallar
+- [x] 2.6.3 Günü planla ekranı (D §3.3) + `planned_at`
+- [x] 2.6.4 Akşam planlama (21:00) ve koşullu sabah planlama (08:00) bildirimleri
+- [x] 2.6.5 Kalan süre özeti bildirimi (17:00)
+- [x] 2.6.6 Hatırlatıcılar: görev saati, son tarihten X önce, rutin başlangıcı
+- [x] 2.6.7 Sessiz saatler
+- [x] 2.6.8 Bildirim ayarları grubu (saatler, aç/kapa)
+- [x] 2.6.9 Patrol: planlama bildirimine dokununca planlama ekranı açılıyor; akşam planlanınca sabah bildirimi gelmiyor
 **Kabul:** Günde varsayılan 2 bildirim (planlama + kalan süre), saatler ayarlanabilir, sessiz saatlere uyuluyor.
 
 ### 2.7 Haftalık değerlendirme

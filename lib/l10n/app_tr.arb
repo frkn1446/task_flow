@@ -4232,5 +4232,273 @@
         "type": "String"
       }
     }
+  },
+  "settingNotifyEveningTitle": "Akşam planlama",
+  "@settingNotifyEveningTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyEveningDescription": "Her akşam «Yarını planla» bildirimi",
+  "@settingNotifyEveningDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyEveningTimeTitle": "Akşam planlama saati",
+  "@settingNotifyEveningTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyEveningTimeDescription": "Bildirimin geleceği saat",
+  "@settingNotifyEveningTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyMorningTitle": "Sabah planlama",
+  "@settingNotifyMorningTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyMorningDescription": "Akşam planlanmadıysa sabah «Günü planla» bildirimi",
+  "@settingNotifyMorningDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyMorningTimeTitle": "Sabah planlama saati",
+  "@settingNotifyMorningTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyMorningTimeDescription": "Bildirimin geleceği saat",
+  "@settingNotifyMorningTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifySummaryTitle": "Kalan süre özeti",
+  "@settingNotifySummaryTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifySummaryDescription": "Günün kalan boş zamanı ve işi",
+  "@settingNotifySummaryDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifySummaryTimeTitle": "Özet saati",
+  "@settingNotifySummaryTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifySummaryTimeDescription": "Bildirimin geleceği saat",
+  "@settingNotifySummaryTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyWeeklyTitle": "Haftalık değerlendirme",
+  "@settingNotifyWeeklyTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyWeeklyDescription": "Pazar akşamı bildirimi",
+  "@settingNotifyWeeklyDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyWeeklyTimeTitle": "Haftalık değerlendirme saati",
+  "@settingNotifyWeeklyTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyWeeklyTimeDescription": "Pazar günü bildirimin saati",
+  "@settingNotifyWeeklyTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyRemindersTitle": "Hatırlatıcılar",
+  "@settingNotifyRemindersTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyRemindersDescription": "Görev saati, son tarih ve rutin başlangıcı",
+  "@settingNotifyRemindersDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyDeadlineDaysTitle": "Son tarihten önce",
+  "@settingNotifyDeadlineDaysTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyDeadlineDaysDescription": "Son tarihten kaç gün önce hatırlat (0 = kapalı)",
+  "@settingNotifyDeadlineDaysDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyDeadlineTimeTitle": "Son tarih hatırlatma saati",
+  "@settingNotifyDeadlineTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyDeadlineTimeDescription": "Gün boyu hatırlatmaların saati",
+  "@settingNotifyDeadlineTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietTitle": "Sessiz saatler",
+  "@settingNotifyQuietTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyQuietDescription": "Bu saatlerde bildirim gelmez (zamanlayıcı hariç)",
+  "@settingNotifyQuietDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietStartTitle": "Sessiz saat başlangıcı",
+  "@settingNotifyQuietStartTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyQuietStartDescription": "Sessiz saatlerin başladığı saat",
+  "@settingNotifyQuietStartDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietEndTitle": "Sessiz saat bitişi",
+  "@settingNotifyQuietEndTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyQuietEndDescription": "Sessiz saatlerin bittiği saat",
+  "@settingNotifyQuietEndDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietModeTitle": "Sessiz saatte gelen",
+  "@settingNotifyQuietModeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyQuietModeDescription": "Sessiz saate denk gelen bildirim ne olsun",
+  "@settingNotifyQuietModeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietModeOptionShift": "Sessiz saat bitiminde göster",
+  "@settingNotifyQuietModeOptionShift": {
+    "description": "Choice."
+  },
+  "settingNotifyQuietModeOptionSkip": "Atla",
+  "@settingNotifyQuietModeOptionSkip": {
+    "description": "Choice."
+  },
+  "notifPlanEveningTitle": "Yarını planla",
+  "@notifPlanEveningTitle": {
+    "description": "Planning notification."
+  },
+  "notifPlanEveningText": "Yarın için birkaç dakika ayır.",
+  "@notifPlanEveningText": {
+    "description": "Planning notification."
+  },
+  "notifPlanMorningTitle": "Günü planla",
+  "@notifPlanMorningTitle": {
+    "description": "Planning notification."
+  },
+  "notifPlanMorningText": "Bugünü henüz planlamadın.",
+  "@notifPlanMorningText": {
+    "description": "Planning notification."
+  },
+  "notifSummaryTitle": "Kalan süre",
+  "@notifSummaryTitle": {
+    "description": "Summary notification."
+  },
+  "notifSummaryText": "Bugün {free} boş zamanın, {work} işin kaldı",
+  "@notifSummaryText": {
+    "description": "Summary notification.",
+    "placeholders": {
+      "free": {
+        "type": "String"
+      },
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWeeklyTitle": "Haftalık değerlendirme",
+  "@notifWeeklyTitle": {
+    "description": "Weekly notification."
+  },
+  "notifWeeklyText": "Geçen haftaya bir göz at.",
+  "@notifWeeklyText": {
+    "description": "Weekly notification."
+  },
+  "notifReminderText": "Hatırlatma",
+  "@notifReminderText": {
+    "description": "Reminder notification."
+  },
+  "notifDeadlineText": "Son tarih yaklaşıyor",
+  "@notifDeadlineText": {
+    "description": "Deadline notification."
+  },
+  "notifRoutineText": "Rutin zamanı",
+  "@notifRoutineText": {
+    "description": "Routine notification."
+  },
+  "planTitle": "Günü planla",
+  "@planTitle": {
+    "description": "Planning screen title."
+  },
+  "planDayToday": "Bugün",
+  "@planDayToday": {
+    "description": "Planning day switch."
+  },
+  "planDayTomorrow": "Yarın",
+  "@planDayTomorrow": {
+    "description": "Planning day switch."
+  },
+  "planAvailableTitle": "Kullanılabilir süre",
+  "@planAvailableTitle": {
+    "description": "Planning section."
+  },
+  "planAvailableReset": "Varsayılan",
+  "@planAvailableReset": {
+    "description": "Planning: back to the weekday setting."
+  },
+  "planAutoTitle": "Otomatik gelenler",
+  "@planAutoTitle": {
+    "description": "Planning section."
+  },
+  "planAutoEmpty": "Bu güne kendiliğinden gelen bir şey yok",
+  "@planAutoEmpty": {
+    "description": "Planning empty text."
+  },
+  "planPaceLine": "{name}: {quota} {unit}",
+  "@planPaceLine": {
+    "description": "Pace quota line in planning.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quota": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "planAddedTitle": "Bu güne eklenenler",
+  "@planAddedTitle": {
+    "description": "Planning section."
+  },
+  "planAddTask": "Bugün'e ekle",
+  "@planAddTask": {
+    "description": "Planning button."
+  },
+  "planBudgetTitle": "Bütçe",
+  "@planBudgetTitle": {
+    "description": "Planning section."
+  },
+  "planBudgetLine": "Planlanan {planned} / {available}",
+  "@planBudgetLine": {
+    "description": "Planning budget line.",
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "planOver": "Fazla planladın: {over} fazla",
+  "@planOver": {
+    "description": "Planning warning.",
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "planConfirm": "Planı onayla",
+  "@planConfirm": {
+    "description": "Planning button."
+  },
+  "planConfirmed": "Plan onaylandı",
+  "@planConfirmed": {
+    "description": "Planning snackbar."
+  },
+  "planMenu": "Günü planla",
+  "@planMenu": {
+    "description": "Bugün switch row button."
   }
 }

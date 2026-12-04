@@ -2991,4 +2991,201 @@ class AppLocalizationsEn extends AppLocalizations {
   String timelineRange(String from, String to) {
     return '$from–$to';
   }
+
+  @override
+  String get settingNotifyEveningTitle => 'Evening planning';
+
+  @override
+  String get settingNotifyEveningDescription =>
+      '\"Plan tomorrow\" notification every evening';
+
+  @override
+  String get settingNotifyEveningTimeTitle => 'Evening planning time';
+
+  @override
+  String get settingNotifyEveningTimeDescription =>
+      'When the notification arrives';
+
+  @override
+  String get settingNotifyMorningTitle => 'Morning planning';
+
+  @override
+  String get settingNotifyMorningDescription =>
+      '\"Plan the day\" in the morning if the evening was skipped';
+
+  @override
+  String get settingNotifyMorningTimeTitle => 'Morning planning time';
+
+  @override
+  String get settingNotifyMorningTimeDescription =>
+      'When the notification arrives';
+
+  @override
+  String get settingNotifySummaryTitle => 'Time left summary';
+
+  @override
+  String get settingNotifySummaryDescription =>
+      'Free time and work left of the day';
+
+  @override
+  String get settingNotifySummaryTimeTitle => 'Summary time';
+
+  @override
+  String get settingNotifySummaryTimeDescription =>
+      'When the notification arrives';
+
+  @override
+  String get settingNotifyWeeklyTitle => 'Weekly review';
+
+  @override
+  String get settingNotifyWeeklyDescription => 'Sunday evening notification';
+
+  @override
+  String get settingNotifyWeeklyTimeTitle => 'Weekly review time';
+
+  @override
+  String get settingNotifyWeeklyTimeDescription =>
+      'Time of the Sunday notification';
+
+  @override
+  String get settingNotifyRemindersTitle => 'Reminders';
+
+  @override
+  String get settingNotifyRemindersDescription =>
+      'Task time, deadlines and routine starts';
+
+  @override
+  String get settingNotifyDeadlineDaysTitle => 'Before a deadline';
+
+  @override
+  String get settingNotifyDeadlineDaysDescription =>
+      'Days before a deadline to remind (0 = off)';
+
+  @override
+  String get settingNotifyDeadlineTimeTitle => 'Deadline reminder time';
+
+  @override
+  String get settingNotifyDeadlineTimeDescription =>
+      'Time of all-day reminders';
+
+  @override
+  String get settingNotifyQuietTitle => 'Quiet hours';
+
+  @override
+  String get settingNotifyQuietDescription =>
+      'No notifications in these hours (timer excepted)';
+
+  @override
+  String get settingNotifyQuietStartTitle => 'Quiet hours start';
+
+  @override
+  String get settingNotifyQuietStartDescription => 'When quiet hours begin';
+
+  @override
+  String get settingNotifyQuietEndTitle => 'Quiet hours end';
+
+  @override
+  String get settingNotifyQuietEndDescription => 'When quiet hours end';
+
+  @override
+  String get settingNotifyQuietModeTitle => 'Inside quiet hours';
+
+  @override
+  String get settingNotifyQuietModeDescription =>
+      'What happens to a notification that falls in them';
+
+  @override
+  String get settingNotifyQuietModeOptionShift => 'Show when quiet hours end';
+
+  @override
+  String get settingNotifyQuietModeOptionSkip => 'Skip';
+
+  @override
+  String get notifPlanEveningTitle => 'Plan tomorrow';
+
+  @override
+  String get notifPlanEveningText => 'Take a few minutes for tomorrow.';
+
+  @override
+  String get notifPlanMorningTitle => 'Plan the day';
+
+  @override
+  String get notifPlanMorningText => 'You have not planned today yet.';
+
+  @override
+  String get notifSummaryTitle => 'Time left';
+
+  @override
+  String notifSummaryText(String free, String work) {
+    return '$free free today, $work of work left';
+  }
+
+  @override
+  String get notifWeeklyTitle => 'Weekly review';
+
+  @override
+  String get notifWeeklyText => 'Take a look at last week.';
+
+  @override
+  String get notifReminderText => 'Reminder';
+
+  @override
+  String get notifDeadlineText => 'A deadline is near';
+
+  @override
+  String get notifRoutineText => 'Routine time';
+
+  @override
+  String get planTitle => 'Plan the day';
+
+  @override
+  String get planDayToday => 'Today';
+
+  @override
+  String get planDayTomorrow => 'Tomorrow';
+
+  @override
+  String get planAvailableTitle => 'Available time';
+
+  @override
+  String get planAvailableReset => 'Default';
+
+  @override
+  String get planAutoTitle => 'Coming by themselves';
+
+  @override
+  String get planAutoEmpty => 'Nothing comes by itself this day';
+
+  @override
+  String planPaceLine(String name, String quota, String unit) {
+    return '$name: $quota $unit';
+  }
+
+  @override
+  String get planAddedTitle => 'Added to this day';
+
+  @override
+  String get planAddTask => 'Add to the day';
+
+  @override
+  String get planBudgetTitle => 'Budget';
+
+  @override
+  String planBudgetLine(String planned, String available) {
+    return 'Planned $planned / $available';
+  }
+
+  @override
+  String planOver(String over) {
+    return 'Over-planned by $over';
+  }
+
+  @override
+  String get planConfirm => 'Confirm the plan';
+
+  @override
+  String get planConfirmed => 'Plan confirmed';
+
+  @override
+  String get planMenu => 'Plan the day';
 }

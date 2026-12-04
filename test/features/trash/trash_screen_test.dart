@@ -88,7 +88,7 @@ void main() {
       final app = await TodayApp.open(
         tester,
         location: '/settings',
-        size: const Size(400, 4200),
+        size: const Size(400, 7000),
       );
       await tester.tap(find.text('Çöp kutusu'));
       await tester.pumpAndSettle();

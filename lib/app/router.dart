@@ -13,6 +13,7 @@ import 'package:task_flow/features/locked_days/presentation/locked_days_screen.d
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/battery_guide_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:task_flow/features/planning/presentation/plan_screen.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_detail_screen.dart';
 import 'package:task_flow/features/projects/presentation/project_edit_screen.dart';
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
@@ -111,6 +112,16 @@ GoRouter buildRouter({
         path: '/routines/:id',
         builder: (context, state) =>
             RoutineEditScreen(routineId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: planLocation,
+        builder: (context, state) => PlanScreen(
+          tomorrow: switch (state.uri.queryParameters['day']) {
+            'tomorrow' => true,
+            'today' => false,
+            _ => null,
+          },
+        ),
       ),
       GoRoute(
         path: carryoverLocation,

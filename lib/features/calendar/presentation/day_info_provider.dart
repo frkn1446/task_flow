@@ -11,6 +11,7 @@ import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+import 'package:task_flow/features/today/presentation/today_providers.dart';
 
 part 'day_info_provider.g.dart';
 
@@ -54,6 +55,7 @@ DayInfo dayInfo(Ref ref, LogicalDate day) {
     weekdaySetting: ref.watch(
       settingProvider(AppSettings.availableFor(day.weekday)),
     ),
+    override: ref.watch(dayPlanProvider(day)).value?.availableMinOverride,
     partialLock: partial,
     fullyLocked: full,
     wake: wakeOn

@@ -94,7 +94,7 @@ void main() {
       final app = await TodayApp.open(
         tester,
         location: '/settings',
-        size: const Size(400, 4200),
+        size: const Size(400, 7000),
         seed: (a) => a.app.container.read(sampleDataServiceProvider).add(),
       );
       expect(find.text('Örnek verileri sil'), findsOneWidget);
@@ -129,7 +129,7 @@ void main() {
       final app = await TodayApp.open(
         tester,
         location: '/settings',
-        size: const Size(400, 4200),
+        size: const Size(400, 7000),
       );
       await tester.tap(find.text('Samsung pil rehberi'));
       await tester.pumpAndSettle();

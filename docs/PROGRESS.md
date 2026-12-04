@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 2.5 — Zaman çizelgesi **TAMAM**
-- **Sıradaki adım:** 2.6.1 (Bildirim planlayıcı motoru)
+- **Alt faz:** 2.6 — Planlama akışı ve bildirimler **TAMAM**
+- **Sıradaki adım:** 2.7.1 (Haftalık değerlendirme ekranı)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — 2.6 Planlama akışı ve bildirimler — TAMAM
+Motor `notification_plan` (%100: akşam/sabah/özet/haftalık/hatırlatıcı/son tarih/rutin, sessiz saat, fark); `PlanSync` + Kotlin `PlanNotifications` (tam zamanlı alarm, yeniden başlatmada kurulum; manifestte yeni `PlanAlarmReceiver`, yeni izin yok); Günü planla (`/plan`, `planned_at`); 15 bildirim ayarı (Bildirimler grubu). Patrol 2/2 (`integration_test/plan_test.dart`: bildirime dokununca planlama ekranı; akşam onaylanınca sabah bildirimi kaldırılıyor). Karar C26. Not: bildirim izni ilk zamanlayıcıda isteniyor (açık risk).
 
 ### 2026-12-04 — 2.5 Zaman çizelgesi — TAMAM
 Motor `core/engines/timeline` (kesin saatli bloklar + «şimdi»den akış + bitiş saati, %100); Bugün'de Liste | Zaman çizelgesi anahtarı (`ui_state.today_view` ile hatırlanır), blok dokununca görev; tablette liste yanında. Testler: 9 motor, 6 widget, 3 golden. Karar C25.

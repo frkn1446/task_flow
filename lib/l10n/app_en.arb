@@ -1410,5 +1410,273 @@
         "type": "String"
       }
     }
+  },
+  "settingNotifyEveningTitle": "Evening planning",
+  "@settingNotifyEveningTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyEveningDescription": "\"Plan tomorrow\" notification every evening",
+  "@settingNotifyEveningDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyEveningTimeTitle": "Evening planning time",
+  "@settingNotifyEveningTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyEveningTimeDescription": "When the notification arrives",
+  "@settingNotifyEveningTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyMorningTitle": "Morning planning",
+  "@settingNotifyMorningTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyMorningDescription": "\"Plan the day\" in the morning if the evening was skipped",
+  "@settingNotifyMorningDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyMorningTimeTitle": "Morning planning time",
+  "@settingNotifyMorningTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyMorningTimeDescription": "When the notification arrives",
+  "@settingNotifyMorningTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifySummaryTitle": "Time left summary",
+  "@settingNotifySummaryTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifySummaryDescription": "Free time and work left of the day",
+  "@settingNotifySummaryDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifySummaryTimeTitle": "Summary time",
+  "@settingNotifySummaryTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifySummaryTimeDescription": "When the notification arrives",
+  "@settingNotifySummaryTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyWeeklyTitle": "Weekly review",
+  "@settingNotifyWeeklyTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyWeeklyDescription": "Sunday evening notification",
+  "@settingNotifyWeeklyDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyWeeklyTimeTitle": "Weekly review time",
+  "@settingNotifyWeeklyTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyWeeklyTimeDescription": "Time of the Sunday notification",
+  "@settingNotifyWeeklyTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyRemindersTitle": "Reminders",
+  "@settingNotifyRemindersTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyRemindersDescription": "Task time, deadlines and routine starts",
+  "@settingNotifyRemindersDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyDeadlineDaysTitle": "Before a deadline",
+  "@settingNotifyDeadlineDaysTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyDeadlineDaysDescription": "Days before a deadline to remind (0 = off)",
+  "@settingNotifyDeadlineDaysDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyDeadlineTimeTitle": "Deadline reminder time",
+  "@settingNotifyDeadlineTimeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyDeadlineTimeDescription": "Time of all-day reminders",
+  "@settingNotifyDeadlineTimeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietTitle": "Quiet hours",
+  "@settingNotifyQuietTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyQuietDescription": "No notifications in these hours (timer excepted)",
+  "@settingNotifyQuietDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietStartTitle": "Quiet hours start",
+  "@settingNotifyQuietStartTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyQuietStartDescription": "When quiet hours begin",
+  "@settingNotifyQuietStartDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietEndTitle": "Quiet hours end",
+  "@settingNotifyQuietEndTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyQuietEndDescription": "When quiet hours end",
+  "@settingNotifyQuietEndDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietModeTitle": "Inside quiet hours",
+  "@settingNotifyQuietModeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyQuietModeDescription": "What happens to a notification that falls in them",
+  "@settingNotifyQuietModeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyQuietModeOptionShift": "Show when quiet hours end",
+  "@settingNotifyQuietModeOptionShift": {
+    "description": "Choice."
+  },
+  "settingNotifyQuietModeOptionSkip": "Skip",
+  "@settingNotifyQuietModeOptionSkip": {
+    "description": "Choice."
+  },
+  "notifPlanEveningTitle": "Plan tomorrow",
+  "@notifPlanEveningTitle": {
+    "description": "Planning notification."
+  },
+  "notifPlanEveningText": "Take a few minutes for tomorrow.",
+  "@notifPlanEveningText": {
+    "description": "Planning notification."
+  },
+  "notifPlanMorningTitle": "Plan the day",
+  "@notifPlanMorningTitle": {
+    "description": "Planning notification."
+  },
+  "notifPlanMorningText": "You have not planned today yet.",
+  "@notifPlanMorningText": {
+    "description": "Planning notification."
+  },
+  "notifSummaryTitle": "Time left",
+  "@notifSummaryTitle": {
+    "description": "Summary notification."
+  },
+  "notifSummaryText": "{free} free today, {work} of work left",
+  "@notifSummaryText": {
+    "description": "Summary notification.",
+    "placeholders": {
+      "free": {
+        "type": "String"
+      },
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWeeklyTitle": "Weekly review",
+  "@notifWeeklyTitle": {
+    "description": "Weekly notification."
+  },
+  "notifWeeklyText": "Take a look at last week.",
+  "@notifWeeklyText": {
+    "description": "Weekly notification."
+  },
+  "notifReminderText": "Reminder",
+  "@notifReminderText": {
+    "description": "Reminder notification."
+  },
+  "notifDeadlineText": "A deadline is near",
+  "@notifDeadlineText": {
+    "description": "Deadline notification."
+  },
+  "notifRoutineText": "Routine time",
+  "@notifRoutineText": {
+    "description": "Routine notification."
+  },
+  "planTitle": "Plan the day",
+  "@planTitle": {
+    "description": "Planning screen title."
+  },
+  "planDayToday": "Today",
+  "@planDayToday": {
+    "description": "Planning day switch."
+  },
+  "planDayTomorrow": "Tomorrow",
+  "@planDayTomorrow": {
+    "description": "Planning day switch."
+  },
+  "planAvailableTitle": "Available time",
+  "@planAvailableTitle": {
+    "description": "Planning section."
+  },
+  "planAvailableReset": "Default",
+  "@planAvailableReset": {
+    "description": "Planning: back to the weekday setting."
+  },
+  "planAutoTitle": "Coming by themselves",
+  "@planAutoTitle": {
+    "description": "Planning section."
+  },
+  "planAutoEmpty": "Nothing comes by itself this day",
+  "@planAutoEmpty": {
+    "description": "Planning empty text."
+  },
+  "planPaceLine": "{name}: {quota} {unit}",
+  "@planPaceLine": {
+    "description": "Pace quota line in planning.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quota": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "planAddedTitle": "Added to this day",
+  "@planAddedTitle": {
+    "description": "Planning section."
+  },
+  "planAddTask": "Add to the day",
+  "@planAddTask": {
+    "description": "Planning button."
+  },
+  "planBudgetTitle": "Budget",
+  "@planBudgetTitle": {
+    "description": "Planning section."
+  },
+  "planBudgetLine": "Planned {planned} / {available}",
+  "@planBudgetLine": {
+    "description": "Planning budget line.",
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "planOver": "Over-planned by {over}",
+  "@planOver": {
+    "description": "Planning warning.",
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "planConfirm": "Confirm the plan",
+  "@planConfirm": {
+    "description": "Planning button."
+  },
+  "planConfirmed": "Plan confirmed",
+  "@planConfirmed": {
+    "description": "Planning snackbar."
+  },
+  "planMenu": "Plan the day",
+  "@planMenu": {
+    "description": "Bugün switch row button."
   }
 }

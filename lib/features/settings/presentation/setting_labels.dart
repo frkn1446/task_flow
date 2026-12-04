@@ -166,6 +166,50 @@ class SettingLabels {
     'settingTimerLiveUpdateTitle': (l) => l.settingTimerLiveUpdateTitle,
     'settingTimerLiveUpdateDescription': (l) =>
         l.settingTimerLiveUpdateDescription,
+    'settingNotifyEveningTitle': (l) => l.settingNotifyEveningTitle,
+    'settingNotifyEveningDescription': (l) => l.settingNotifyEveningDescription,
+    'settingNotifyEveningTimeTitle': (l) => l.settingNotifyEveningTimeTitle,
+    'settingNotifyEveningTimeDescription': (l) =>
+        l.settingNotifyEveningTimeDescription,
+    'settingNotifyMorningTitle': (l) => l.settingNotifyMorningTitle,
+    'settingNotifyMorningDescription': (l) => l.settingNotifyMorningDescription,
+    'settingNotifyMorningTimeTitle': (l) => l.settingNotifyMorningTimeTitle,
+    'settingNotifyMorningTimeDescription': (l) =>
+        l.settingNotifyMorningTimeDescription,
+    'settingNotifySummaryTitle': (l) => l.settingNotifySummaryTitle,
+    'settingNotifySummaryDescription': (l) => l.settingNotifySummaryDescription,
+    'settingNotifySummaryTimeTitle': (l) => l.settingNotifySummaryTimeTitle,
+    'settingNotifySummaryTimeDescription': (l) =>
+        l.settingNotifySummaryTimeDescription,
+    'settingNotifyWeeklyTitle': (l) => l.settingNotifyWeeklyTitle,
+    'settingNotifyWeeklyDescription': (l) => l.settingNotifyWeeklyDescription,
+    'settingNotifyWeeklyTimeTitle': (l) => l.settingNotifyWeeklyTimeTitle,
+    'settingNotifyWeeklyTimeDescription': (l) =>
+        l.settingNotifyWeeklyTimeDescription,
+    'settingNotifyRemindersTitle': (l) => l.settingNotifyRemindersTitle,
+    'settingNotifyRemindersDescription': (l) =>
+        l.settingNotifyRemindersDescription,
+    'settingNotifyDeadlineDaysTitle': (l) => l.settingNotifyDeadlineDaysTitle,
+    'settingNotifyDeadlineDaysDescription': (l) =>
+        l.settingNotifyDeadlineDaysDescription,
+    'settingNotifyDeadlineTimeTitle': (l) => l.settingNotifyDeadlineTimeTitle,
+    'settingNotifyDeadlineTimeDescription': (l) =>
+        l.settingNotifyDeadlineTimeDescription,
+    'settingNotifyQuietTitle': (l) => l.settingNotifyQuietTitle,
+    'settingNotifyQuietDescription': (l) => l.settingNotifyQuietDescription,
+    'settingNotifyQuietStartTitle': (l) => l.settingNotifyQuietStartTitle,
+    'settingNotifyQuietStartDescription': (l) =>
+        l.settingNotifyQuietStartDescription,
+    'settingNotifyQuietEndTitle': (l) => l.settingNotifyQuietEndTitle,
+    'settingNotifyQuietEndDescription': (l) =>
+        l.settingNotifyQuietEndDescription,
+    'settingNotifyQuietModeTitle': (l) => l.settingNotifyQuietModeTitle,
+    'settingNotifyQuietModeDescription': (l) =>
+        l.settingNotifyQuietModeDescription,
+    'settingNotifyQuietModeOptionShift': (l) =>
+        l.settingNotifyQuietModeOptionShift,
+    'settingNotifyQuietModeOptionSkip': (l) =>
+        l.settingNotifyQuietModeOptionSkip,
     'settingBudgetAvailMonTitle': (l) => l.settingBudgetAvailMonTitle,
     'settingBudgetAvailMonDescription': (l) =>
         l.settingBudgetAvailMonDescription,

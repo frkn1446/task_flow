@@ -50,6 +50,7 @@
         </activity>
         <receiver android:name=".TimerActionReceiver" android:exported="false"/>
         <receiver android:name=".TimerAlarmReceiver" android:exported="false"/>
+        <receiver android:name=".PlanAlarmReceiver" android:exported="false"/>
         <receiver android:name=".TimerBootReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>

@@ -15,6 +15,9 @@ const upcomingModes = ['faded', 'compact', 'all'];
 /// What tapping a task row does (DECISIONS D9).
 const rowTapActions = ['detail', 'start'];
 
+/// What quiet hours do with a notification inside them.
+const quietModes = ['shift', 'skip'];
+
 /// What a swipe on a task row does (DECISIONS D8).
 const swipeActions = ['complete', 'postpone', 'none'];
 
@@ -424,6 +427,129 @@ abstract final class AppSettings {
     arbKey: 'settingBudgetWakeEnd',
   );
 
+  static final SettingDef<bool> notifyEvening = SettingDef.toggle(
+    key: 'notify.evening',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingNotifyEvening',
+  );
+
+  static final SettingDef<int> notifyEveningTime = SettingDef.timeOfDay(
+    key: 'notify.eveningTime',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 1260,
+    arbKey: 'settingNotifyEveningTime',
+  );
+
+  static final SettingDef<bool> notifyMorning = SettingDef.toggle(
+    key: 'notify.morning',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingNotifyMorning',
+  );
+
+  static final SettingDef<int> notifyMorningTime = SettingDef.timeOfDay(
+    key: 'notify.morningTime',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 480,
+    arbKey: 'settingNotifyMorningTime',
+  );
+
+  static final SettingDef<bool> notifySummary = SettingDef.toggle(
+    key: 'notify.summary',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingNotifySummary',
+  );
+
+  static final SettingDef<int> notifySummaryTime = SettingDef.timeOfDay(
+    key: 'notify.summaryTime',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 1020,
+    arbKey: 'settingNotifySummaryTime',
+  );
+
+  static final SettingDef<bool> notifyWeekly = SettingDef.toggle(
+    key: 'notify.weekly',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingNotifyWeekly',
+  );
+
+  static final SettingDef<int> notifyWeeklyTime = SettingDef.timeOfDay(
+    key: 'notify.weeklyTime',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 1200,
+    arbKey: 'settingNotifyWeeklyTime',
+  );
+
+  static final SettingDef<bool> notifyReminders = SettingDef.toggle(
+    key: 'notify.reminders',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingNotifyReminders',
+  );
+
+  static final SettingDef<int> notifyDeadlineDays = SettingDef.integer(
+    key: 'notify.deadlineDays',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 1,
+    arbKey: 'settingNotifyDeadlineDays',
+    min: 0,
+    max: 14,
+  );
+
+  static final SettingDef<int> notifyDeadlineTime = SettingDef.timeOfDay(
+    key: 'notify.deadlineTime',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 540,
+    arbKey: 'settingNotifyDeadlineTime',
+  );
+
+  static final SettingDef<bool> notifyQuiet = SettingDef.toggle(
+    key: 'notify.quiet',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingNotifyQuiet',
+  );
+
+  static final SettingDef<int> notifyQuietStart = SettingDef.timeOfDay(
+    key: 'notify.quietStart',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 1380,
+    arbKey: 'settingNotifyQuietStart',
+  );
+
+  static final SettingDef<int> notifyQuietEnd = SettingDef.timeOfDay(
+    key: 'notify.quietEnd',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 420,
+    arbKey: 'settingNotifyQuietEnd',
+  );
+
+  static final SettingDef<String> notifyQuietMode = SettingDef.choice(
+    key: 'notify.quietMode',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 'shift',
+    arbKey: 'settingNotifyQuietMode',
+    choices: quietModes,
+  );
+
   /// The weekday setting of the available time, Monday = 1.
   static SettingDef<int> availableFor(int weekday) => [
     availableMon,
@@ -479,6 +605,21 @@ abstract final class AppSettings {
     timerSuggestNext,
     timerDnd,
     timerLiveUpdate,
+    notifyEvening,
+    notifyEveningTime,
+    notifyMorning,
+    notifyMorningTime,
+    notifySummary,
+    notifySummaryTime,
+    notifyWeekly,
+    notifyWeeklyTime,
+    notifyReminders,
+    notifyDeadlineDays,
+    notifyDeadlineTime,
+    notifyQuiet,
+    notifyQuietStart,
+    notifyQuietEnd,
+    notifyQuietMode,
   ]);
 
   /// The setting stored under [key], or `null` for unknown keys (e.g. left

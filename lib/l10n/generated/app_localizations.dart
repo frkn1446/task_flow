@@ -5353,6 +5353,360 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{from}–{to}'**
   String timelineRange(String from, String to);
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam planlama'**
+  String get settingNotifyEveningTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her akşam «Yarını planla» bildirimi'**
+  String get settingNotifyEveningDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam planlama saati'**
+  String get settingNotifyEveningTimeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimin geleceği saat'**
+  String get settingNotifyEveningTimeDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah planlama'**
+  String get settingNotifyMorningTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam planlanmadıysa sabah «Günü planla» bildirimi'**
+  String get settingNotifyMorningDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah planlama saati'**
+  String get settingNotifyMorningTimeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimin geleceği saat'**
+  String get settingNotifyMorningTimeDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan süre özeti'**
+  String get settingNotifySummaryTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün kalan boş zamanı ve işi'**
+  String get settingNotifySummaryDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özet saati'**
+  String get settingNotifySummaryTimeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimin geleceği saat'**
+  String get settingNotifySummaryTimeDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık değerlendirme'**
+  String get settingNotifyWeeklyTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazar akşamı bildirimi'**
+  String get settingNotifyWeeklyDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık değerlendirme saati'**
+  String get settingNotifyWeeklyTimeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazar günü bildirimin saati'**
+  String get settingNotifyWeeklyTimeDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatıcılar'**
+  String get settingNotifyRemindersTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev saati, son tarih ve rutin başlangıcı'**
+  String get settingNotifyRemindersDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarihten önce'**
+  String get settingNotifyDeadlineDaysTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarihten kaç gün önce hatırlat (0 = kapalı)'**
+  String get settingNotifyDeadlineDaysDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarih hatırlatma saati'**
+  String get settingNotifyDeadlineTimeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün boyu hatırlatmaların saati'**
+  String get settingNotifyDeadlineTimeDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saatler'**
+  String get settingNotifyQuietTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu saatlerde bildirim gelmez (zamanlayıcı hariç)'**
+  String get settingNotifyQuietDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saat başlangıcı'**
+  String get settingNotifyQuietStartTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saatlerin başladığı saat'**
+  String get settingNotifyQuietStartDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saat bitişi'**
+  String get settingNotifyQuietEndTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saatlerin bittiği saat'**
+  String get settingNotifyQuietEndDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saatte gelen'**
+  String get settingNotifyQuietModeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saate denk gelen bildirim ne olsun'**
+  String get settingNotifyQuietModeDescription;
+
+  /// Choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saat bitiminde göster'**
+  String get settingNotifyQuietModeOptionShift;
+
+  /// Choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get settingNotifyQuietModeOptionSkip;
+
+  /// Planning notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarını planla'**
+  String get notifPlanEveningTitle;
+
+  /// Planning notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın için birkaç dakika ayır.'**
+  String get notifPlanEveningText;
+
+  /// Planning notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günü planla'**
+  String get notifPlanMorningTitle;
+
+  /// Planning notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünü henüz planlamadın.'**
+  String get notifPlanMorningText;
+
+  /// Summary notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan süre'**
+  String get notifSummaryTitle;
+
+  /// Summary notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {free} boş zamanın, {work} işin kaldı'**
+  String notifSummaryText(String free, String work);
+
+  /// Weekly notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık değerlendirme'**
+  String get notifWeeklyTitle;
+
+  /// Weekly notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçen haftaya bir göz at.'**
+  String get notifWeeklyText;
+
+  /// Reminder notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma'**
+  String get notifReminderText;
+
+  /// Deadline notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarih yaklaşıyor'**
+  String get notifDeadlineText;
+
+  /// Routine notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin zamanı'**
+  String get notifRoutineText;
+
+  /// Planning screen title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günü planla'**
+  String get planTitle;
+
+  /// Planning day switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get planDayToday;
+
+  /// Planning day switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get planDayTomorrow;
+
+  /// Planning section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanılabilir süre'**
+  String get planAvailableTitle;
+
+  /// Planning: back to the weekday setting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan'**
+  String get planAvailableReset;
+
+  /// Planning section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik gelenler'**
+  String get planAutoTitle;
+
+  /// Planning empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu güne kendiliğinden gelen bir şey yok'**
+  String get planAutoEmpty;
+
+  /// Pace quota line in planning.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {quota} {unit}'**
+  String planPaceLine(String name, String quota, String unit);
+
+  /// Planning section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu güne eklenenler'**
+  String get planAddedTitle;
+
+  /// Planning button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün\'e ekle'**
+  String get planAddTask;
+
+  /// Planning section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçe'**
+  String get planBudgetTitle;
+
+  /// Planning budget line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan {planned} / {available}'**
+  String planBudgetLine(String planned, String available);
+
+  /// Planning warning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fazla planladın: {over} fazla'**
+  String planOver(String over);
+
+  /// Planning button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planı onayla'**
+  String get planConfirm;
+
+  /// Planning snackbar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan onaylandı'**
+  String get planConfirmed;
+
+  /// Bugün switch row button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günü planla'**
+  String get planMenu;
 }
 
 class _AppLocalizationsDelegate

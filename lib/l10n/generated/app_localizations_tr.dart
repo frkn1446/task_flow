@@ -2984,4 +2984,200 @@ class AppLocalizationsTr extends AppLocalizations {
   String timelineRange(String from, String to) {
     return '$from–$to';
   }
+
+  @override
+  String get settingNotifyEveningTitle => 'Akşam planlama';
+
+  @override
+  String get settingNotifyEveningDescription =>
+      'Her akşam «Yarını planla» bildirimi';
+
+  @override
+  String get settingNotifyEveningTimeTitle => 'Akşam planlama saati';
+
+  @override
+  String get settingNotifyEveningTimeDescription => 'Bildirimin geleceği saat';
+
+  @override
+  String get settingNotifyMorningTitle => 'Sabah planlama';
+
+  @override
+  String get settingNotifyMorningDescription =>
+      'Akşam planlanmadıysa sabah «Günü planla» bildirimi';
+
+  @override
+  String get settingNotifyMorningTimeTitle => 'Sabah planlama saati';
+
+  @override
+  String get settingNotifyMorningTimeDescription => 'Bildirimin geleceği saat';
+
+  @override
+  String get settingNotifySummaryTitle => 'Kalan süre özeti';
+
+  @override
+  String get settingNotifySummaryDescription => 'Günün kalan boş zamanı ve işi';
+
+  @override
+  String get settingNotifySummaryTimeTitle => 'Özet saati';
+
+  @override
+  String get settingNotifySummaryTimeDescription => 'Bildirimin geleceği saat';
+
+  @override
+  String get settingNotifyWeeklyTitle => 'Haftalık değerlendirme';
+
+  @override
+  String get settingNotifyWeeklyDescription => 'Pazar akşamı bildirimi';
+
+  @override
+  String get settingNotifyWeeklyTimeTitle => 'Haftalık değerlendirme saati';
+
+  @override
+  String get settingNotifyWeeklyTimeDescription =>
+      'Pazar günü bildirimin saati';
+
+  @override
+  String get settingNotifyRemindersTitle => 'Hatırlatıcılar';
+
+  @override
+  String get settingNotifyRemindersDescription =>
+      'Görev saati, son tarih ve rutin başlangıcı';
+
+  @override
+  String get settingNotifyDeadlineDaysTitle => 'Son tarihten önce';
+
+  @override
+  String get settingNotifyDeadlineDaysDescription =>
+      'Son tarihten kaç gün önce hatırlat (0 = kapalı)';
+
+  @override
+  String get settingNotifyDeadlineTimeTitle => 'Son tarih hatırlatma saati';
+
+  @override
+  String get settingNotifyDeadlineTimeDescription =>
+      'Gün boyu hatırlatmaların saati';
+
+  @override
+  String get settingNotifyQuietTitle => 'Sessiz saatler';
+
+  @override
+  String get settingNotifyQuietDescription =>
+      'Bu saatlerde bildirim gelmez (zamanlayıcı hariç)';
+
+  @override
+  String get settingNotifyQuietStartTitle => 'Sessiz saat başlangıcı';
+
+  @override
+  String get settingNotifyQuietStartDescription =>
+      'Sessiz saatlerin başladığı saat';
+
+  @override
+  String get settingNotifyQuietEndTitle => 'Sessiz saat bitişi';
+
+  @override
+  String get settingNotifyQuietEndDescription =>
+      'Sessiz saatlerin bittiği saat';
+
+  @override
+  String get settingNotifyQuietModeTitle => 'Sessiz saatte gelen';
+
+  @override
+  String get settingNotifyQuietModeDescription =>
+      'Sessiz saate denk gelen bildirim ne olsun';
+
+  @override
+  String get settingNotifyQuietModeOptionShift =>
+      'Sessiz saat bitiminde göster';
+
+  @override
+  String get settingNotifyQuietModeOptionSkip => 'Atla';
+
+  @override
+  String get notifPlanEveningTitle => 'Yarını planla';
+
+  @override
+  String get notifPlanEveningText => 'Yarın için birkaç dakika ayır.';
+
+  @override
+  String get notifPlanMorningTitle => 'Günü planla';
+
+  @override
+  String get notifPlanMorningText => 'Bugünü henüz planlamadın.';
+
+  @override
+  String get notifSummaryTitle => 'Kalan süre';
+
+  @override
+  String notifSummaryText(String free, String work) {
+    return 'Bugün $free boş zamanın, $work işin kaldı';
+  }
+
+  @override
+  String get notifWeeklyTitle => 'Haftalık değerlendirme';
+
+  @override
+  String get notifWeeklyText => 'Geçen haftaya bir göz at.';
+
+  @override
+  String get notifReminderText => 'Hatırlatma';
+
+  @override
+  String get notifDeadlineText => 'Son tarih yaklaşıyor';
+
+  @override
+  String get notifRoutineText => 'Rutin zamanı';
+
+  @override
+  String get planTitle => 'Günü planla';
+
+  @override
+  String get planDayToday => 'Bugün';
+
+  @override
+  String get planDayTomorrow => 'Yarın';
+
+  @override
+  String get planAvailableTitle => 'Kullanılabilir süre';
+
+  @override
+  String get planAvailableReset => 'Varsayılan';
+
+  @override
+  String get planAutoTitle => 'Otomatik gelenler';
+
+  @override
+  String get planAutoEmpty => 'Bu güne kendiliğinden gelen bir şey yok';
+
+  @override
+  String planPaceLine(String name, String quota, String unit) {
+    return '$name: $quota $unit';
+  }
+
+  @override
+  String get planAddedTitle => 'Bu güne eklenenler';
+
+  @override
+  String get planAddTask => 'Bugün\'e ekle';
+
+  @override
+  String get planBudgetTitle => 'Bütçe';
+
+  @override
+  String planBudgetLine(String planned, String available) {
+    return 'Planlanan $planned / $available';
+  }
+
+  @override
+  String planOver(String over) {
+    return 'Fazla planladın: $over fazla';
+  }
+
+  @override
+  String get planConfirm => 'Planı onayla';
+
+  @override
+  String get planConfirmed => 'Plan onaylandı';
+
+  @override
+  String get planMenu => 'Günü planla';
 }

@@ -56,6 +56,20 @@ class DayPlanRepository {
   Future<void> markCarryoverResolved(LogicalDate date) =>
       _stamp(date, carryover: true);
 
+  /// The planning screen of [date] was confirmed (ROADMAP 2.6.3).
+  Future<void> markPlanned(LogicalDate date) async {
+    await _stamp(date);
+    await (_db.update(
+      _db.dayPlans,
+    )..where((t) => t.date.equals(date.toIso()) & t.deletedAt.isNull())).write(
+      DayPlansCompanion(
+        updatedAt: Value(_nowMs),
+        deviceId: Value(await _deviceId()),
+        plannedAt: Value(_nowMs),
+      ),
+    );
+  }
+
   /// "Today I only have N minutes": a one-time available time for [date];
   /// `null` goes back to the weekday setting (ROADMAP 2.1.3).
   Future<void> setAvailableOverride(LogicalDate date, int? minutes) async {

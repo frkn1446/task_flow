@@ -10,6 +10,7 @@ import 'package:task_flow/core/widgets/undo_snackbar.dart';
 import 'package:task_flow/features/backup/presentation/backup_providers.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:task_flow/features/planning/presentation/plan_sync_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/trash/presentation/trash_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -33,6 +34,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     _resyncTimer();
     _housekeeping();
     unawaited(_firstStart());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _syncPlan());
   }
 
   @override
@@ -46,6 +48,9 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     if (state == AppLifecycleState.resumed) {
       _resyncTimer();
       _housekeeping();
+      // The clock moved on: the look-ahead window is worked out again.
+      ref.invalidate(plannedNotificationsProvider);
+      _syncPlan();
     }
   }
 
@@ -57,6 +62,15 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     if (!ref.read(timerResyncEnabledProvider)) return;
     unawaited(ref.read(timerServiceProvider).sync());
     ref.invalidate(notificationStatusProvider);
+  }
+
+  /// Keeps the planning, summary and reminder notifications in step with the
+  /// data (ROADMAP 2.6.2).
+  void _syncPlan() {
+    if (!mounted || !ref.read(planSyncEnabledProvider)) return;
+    unawaited(
+      ref.read(planSyncProvider).apply(ref.read(plannedNotificationsProvider)),
+    );
   }
 
   /// The first start shows the introduction (ROADMAP 1.10.1).
@@ -80,6 +94,9 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
 
   @override
   Widget build(BuildContext context) {
+    if (ref.watch(planSyncEnabledProvider)) {
+      ref.listen(plannedNotificationsProvider, (_, _) => _syncPlan());
+    }
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
