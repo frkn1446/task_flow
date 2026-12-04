@@ -5947,6 +5947,246 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'«Şimdi ne yapsam?» ile bir iş seç.'**
   String get notifNudgeText;
+
+  /// Statistics period.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün'**
+  String get statsPeriodDay;
+
+  /// Statistics period.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta'**
+  String get statsPeriodWeek;
+
+  /// Statistics period.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ay'**
+  String get statsPeriodMonth;
+
+  /// Statistics period.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get statsPeriodAll;
+
+  /// Statistics project filter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm projeler'**
+  String get statsAllProjects;
+
+  /// Statistics tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel'**
+  String get statsTabOverview;
+
+  /// Statistics tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projeler'**
+  String get statsTabProjects;
+
+  /// Statistics tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman'**
+  String get statsTabTime;
+
+  /// Statistics tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler'**
+  String get statsTabRoutines;
+
+  /// Statistics tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spor'**
+  String get statsTabWorkout;
+
+  /// Statistics tile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlanan'**
+  String get statsCompleted;
+
+  /// Statistics tile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak süresi'**
+  String get statsFocus;
+
+  /// Statistics tile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçe kullanımı'**
+  String get statsBudgetUse;
+
+  /// Budget use value.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent} ({used} / {planned})'**
+  String statsBudgetUseValue(String percent, String used, String planned);
+
+  /// Budget use without estimates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan süre yok'**
+  String get statsNoPlanned;
+
+  /// Statistics section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlere göre odak'**
+  String get statsFocusByDay;
+
+  /// Statistics empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu aralıkta veri yok'**
+  String get statsNoData;
+
+  /// Statistics section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje başına süre'**
+  String get statsProjectTime;
+
+  /// Statistics label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Projesiz'**
+  String get statsNoProject;
+
+  /// Statistics section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tempo: beklenen ve gerçek'**
+  String get statsPaceCharts;
+
+  /// Pace chart title.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {done} / {total} {unit}'**
+  String statsPaceLegend(String name, String done, String total, String unit);
+
+  /// Statistics section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin doğruluğu'**
+  String get statsAccuracy;
+
+  /// Accuracy value.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent} ({count} görev)'**
+  String statsAccuracyValue(String percent, String count);
+
+  /// Accuracy empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresi ve tahmini olan biten görev yok'**
+  String get statsAccuracyNone;
+
+  /// Accuracy line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevler tahminden %{percent} daha uzun sürdü'**
+  String statsLonger(String percent);
+
+  /// Accuracy line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevler tahminden %{percent} daha kısa sürdü'**
+  String statsShorter(String percent);
+
+  /// Accuracy line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminler tutuyor'**
+  String get statsOnTarget;
+
+  /// Routine rate.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} (%{percent})'**
+  String statsRoutineRate(String done, String total, String percent);
+
+  /// Routine streak.
+  ///
+  /// In tr, this message translates to:
+  /// **'seri {days}'**
+  String statsStreak(String days);
+
+  /// Workout empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kayıtlı spor seti yok'**
+  String get statsWorkoutNone;
+
+  /// Workout chart title.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: en ağır {weight} kg'**
+  String statsWorkoutTop(String name, String weight);
+
+  /// Statistics tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta'**
+  String get statsTabWeek;
+
+  /// Statistics section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat ısı haritası'**
+  String get statsHeat;
+
+  /// Statistics section.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok ertelenenler'**
+  String get statsPostponed;
+
+  /// Postponed count.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kez'**
+  String statsPostponedCount(String count);
+
+  /// Statistics section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta ve önceki hafta'**
+  String get statsWeekCompare;
+
+  /// Statistics label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 7 gün'**
+  String get statsThisWeek;
+
+  /// Statistics label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki 7 gün'**
+  String get statsPrevWeek;
+
+  /// Check item frequency.
+  ///
+  /// In tr, this message translates to:
+  /// **'yaklaşık {days} günde bir'**
+  String statsCheckEvery(String days);
+
+  /// Statistics button.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstatistiği CSV olarak aktar'**
+  String get statsExportCsv;
 }
 
 class _AppLocalizationsDelegate

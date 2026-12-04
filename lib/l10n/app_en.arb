@@ -1884,5 +1884,242 @@
   "notifNudgeText": "Pick a job with \"What now?\".",
   "@notifNudgeText": {
     "description": "Nudge notification."
+  },
+  "statsPeriodDay": "Day",
+  "@statsPeriodDay": {
+    "description": "Statistics period."
+  },
+  "statsPeriodWeek": "Week",
+  "@statsPeriodWeek": {
+    "description": "Statistics period."
+  },
+  "statsPeriodMonth": "Month",
+  "@statsPeriodMonth": {
+    "description": "Statistics period."
+  },
+  "statsPeriodAll": "All",
+  "@statsPeriodAll": {
+    "description": "Statistics period."
+  },
+  "statsAllProjects": "All projects",
+  "@statsAllProjects": {
+    "description": "Statistics project filter."
+  },
+  "statsTabOverview": "Overview",
+  "@statsTabOverview": {
+    "description": "Statistics tab."
+  },
+  "statsTabProjects": "Projects",
+  "@statsTabProjects": {
+    "description": "Statistics tab."
+  },
+  "statsTabTime": "Time",
+  "@statsTabTime": {
+    "description": "Statistics tab."
+  },
+  "statsTabRoutines": "Routines",
+  "@statsTabRoutines": {
+    "description": "Statistics tab."
+  },
+  "statsTabWorkout": "Workout",
+  "@statsTabWorkout": {
+    "description": "Statistics tab."
+  },
+  "statsCompleted": "Completed",
+  "@statsCompleted": {
+    "description": "Statistics tile."
+  },
+  "statsFocus": "Focus time",
+  "@statsFocus": {
+    "description": "Statistics tile."
+  },
+  "statsBudgetUse": "Budget use",
+  "@statsBudgetUse": {
+    "description": "Statistics tile."
+  },
+  "statsBudgetUseValue": "{percent}% ({used} / {planned})",
+  "@statsBudgetUseValue": {
+    "description": "Budget use value.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNoPlanned": "No planned time",
+  "@statsNoPlanned": {
+    "description": "Budget use without estimates."
+  },
+  "statsFocusByDay": "Focus by day",
+  "@statsFocusByDay": {
+    "description": "Statistics section."
+  },
+  "statsNoData": "No data in this range",
+  "@statsNoData": {
+    "description": "Statistics empty text."
+  },
+  "statsProjectTime": "Time per project",
+  "@statsProjectTime": {
+    "description": "Statistics section."
+  },
+  "statsNoProject": "No project",
+  "@statsNoProject": {
+    "description": "Statistics label."
+  },
+  "statsPaceCharts": "Pace: expected and real",
+  "@statsPaceCharts": {
+    "description": "Statistics section."
+  },
+  "statsPaceLegend": "{name}: {done} / {total} {unit}",
+  "@statsPaceLegend": {
+    "description": "Pace chart title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "statsAccuracy": "Estimate accuracy",
+  "@statsAccuracy": {
+    "description": "Statistics section."
+  },
+  "statsAccuracyValue": "{percent}% ({count} tasks)",
+  "@statsAccuracyValue": {
+    "description": "Accuracy value.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "statsAccuracyNone": "No finished task with an estimate and tracked time",
+  "@statsAccuracyNone": {
+    "description": "Accuracy empty text."
+  },
+  "statsLonger": "Tasks took {percent}% longer than estimated",
+  "@statsLonger": {
+    "description": "Accuracy line.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsShorter": "Tasks took {percent}% less than estimated",
+  "@statsShorter": {
+    "description": "Accuracy line.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsOnTarget": "Estimates are on target",
+  "@statsOnTarget": {
+    "description": "Accuracy line."
+  },
+  "statsRoutineRate": "{done}/{total} ({percent}%)",
+  "@statsRoutineRate": {
+    "description": "Routine rate.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsStreak": "streak {days}",
+  "@statsStreak": {
+    "description": "Routine streak.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "statsWorkoutNone": "No workout sets yet",
+  "@statsWorkoutNone": {
+    "description": "Workout empty text."
+  },
+  "statsWorkoutTop": "{name}: top {weight} kg",
+  "@statsWorkoutTop": {
+    "description": "Workout chart title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTabWeek": "Week",
+  "@statsTabWeek": {
+    "description": "Statistics tab."
+  },
+  "statsHeat": "Hour heat map",
+  "@statsHeat": {
+    "description": "Statistics section."
+  },
+  "statsPostponed": "Most postponed",
+  "@statsPostponed": {
+    "description": "Statistics section."
+  },
+  "statsPostponedCount": "{count} times",
+  "@statsPostponedCount": {
+    "description": "Postponed count.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "statsWeekCompare": "This week and the week before",
+  "@statsWeekCompare": {
+    "description": "Statistics section."
+  },
+  "statsThisWeek": "Last 7 days",
+  "@statsThisWeek": {
+    "description": "Statistics label."
+  },
+  "statsPrevWeek": "The 7 days before",
+  "@statsPrevWeek": {
+    "description": "Statistics label."
+  },
+  "statsCheckEvery": "about every {days} days",
+  "@statsCheckEvery": {
+    "description": "Check item frequency.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "statsExportCsv": "Export statistics as CSV",
+  "@statsExportCsv": {
+    "description": "Statistics button."
   }
 }

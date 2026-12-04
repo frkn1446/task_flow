@@ -4706,5 +4706,242 @@
   "notifNudgeText": "«Şimdi ne yapsam?» ile bir iş seç.",
   "@notifNudgeText": {
     "description": "Nudge notification."
+  },
+  "statsPeriodDay": "Gün",
+  "@statsPeriodDay": {
+    "description": "Statistics period."
+  },
+  "statsPeriodWeek": "Hafta",
+  "@statsPeriodWeek": {
+    "description": "Statistics period."
+  },
+  "statsPeriodMonth": "Ay",
+  "@statsPeriodMonth": {
+    "description": "Statistics period."
+  },
+  "statsPeriodAll": "Tümü",
+  "@statsPeriodAll": {
+    "description": "Statistics period."
+  },
+  "statsAllProjects": "Tüm projeler",
+  "@statsAllProjects": {
+    "description": "Statistics project filter."
+  },
+  "statsTabOverview": "Genel",
+  "@statsTabOverview": {
+    "description": "Statistics tab."
+  },
+  "statsTabProjects": "Projeler",
+  "@statsTabProjects": {
+    "description": "Statistics tab."
+  },
+  "statsTabTime": "Zaman",
+  "@statsTabTime": {
+    "description": "Statistics tab."
+  },
+  "statsTabRoutines": "Rutinler",
+  "@statsTabRoutines": {
+    "description": "Statistics tab."
+  },
+  "statsTabWorkout": "Spor",
+  "@statsTabWorkout": {
+    "description": "Statistics tab."
+  },
+  "statsCompleted": "Tamamlanan",
+  "@statsCompleted": {
+    "description": "Statistics tile."
+  },
+  "statsFocus": "Odak süresi",
+  "@statsFocus": {
+    "description": "Statistics tile."
+  },
+  "statsBudgetUse": "Bütçe kullanımı",
+  "@statsBudgetUse": {
+    "description": "Statistics tile."
+  },
+  "statsBudgetUseValue": "%{percent} ({used} / {planned})",
+  "@statsBudgetUseValue": {
+    "description": "Budget use value.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNoPlanned": "Planlanan süre yok",
+  "@statsNoPlanned": {
+    "description": "Budget use without estimates."
+  },
+  "statsFocusByDay": "Günlere göre odak",
+  "@statsFocusByDay": {
+    "description": "Statistics section."
+  },
+  "statsNoData": "Bu aralıkta veri yok",
+  "@statsNoData": {
+    "description": "Statistics empty text."
+  },
+  "statsProjectTime": "Proje başına süre",
+  "@statsProjectTime": {
+    "description": "Statistics section."
+  },
+  "statsNoProject": "Projesiz",
+  "@statsNoProject": {
+    "description": "Statistics label."
+  },
+  "statsPaceCharts": "Tempo: beklenen ve gerçek",
+  "@statsPaceCharts": {
+    "description": "Statistics section."
+  },
+  "statsPaceLegend": "{name}: {done} / {total} {unit}",
+  "@statsPaceLegend": {
+    "description": "Pace chart title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "statsAccuracy": "Tahmin doğruluğu",
+  "@statsAccuracy": {
+    "description": "Statistics section."
+  },
+  "statsAccuracyValue": "%{percent} ({count} görev)",
+  "@statsAccuracyValue": {
+    "description": "Accuracy value.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "statsAccuracyNone": "Süresi ve tahmini olan biten görev yok",
+  "@statsAccuracyNone": {
+    "description": "Accuracy empty text."
+  },
+  "statsLonger": "Görevler tahminden %{percent} daha uzun sürdü",
+  "@statsLonger": {
+    "description": "Accuracy line.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsShorter": "Görevler tahminden %{percent} daha kısa sürdü",
+  "@statsShorter": {
+    "description": "Accuracy line.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsOnTarget": "Tahminler tutuyor",
+  "@statsOnTarget": {
+    "description": "Accuracy line."
+  },
+  "statsRoutineRate": "{done}/{total} (%{percent})",
+  "@statsRoutineRate": {
+    "description": "Routine rate.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsStreak": "seri {days}",
+  "@statsStreak": {
+    "description": "Routine streak.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "statsWorkoutNone": "Henüz kayıtlı spor seti yok",
+  "@statsWorkoutNone": {
+    "description": "Workout empty text."
+  },
+  "statsWorkoutTop": "{name}: en ağır {weight} kg",
+  "@statsWorkoutTop": {
+    "description": "Workout chart title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTabWeek": "Hafta",
+  "@statsTabWeek": {
+    "description": "Statistics tab."
+  },
+  "statsHeat": "Saat ısı haritası",
+  "@statsHeat": {
+    "description": "Statistics section."
+  },
+  "statsPostponed": "En çok ertelenenler",
+  "@statsPostponed": {
+    "description": "Statistics section."
+  },
+  "statsPostponedCount": "{count} kez",
+  "@statsPostponedCount": {
+    "description": "Postponed count.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "statsWeekCompare": "Bu hafta ve önceki hafta",
+  "@statsWeekCompare": {
+    "description": "Statistics section."
+  },
+  "statsThisWeek": "Son 7 gün",
+  "@statsThisWeek": {
+    "description": "Statistics label."
+  },
+  "statsPrevWeek": "Önceki 7 gün",
+  "@statsPrevWeek": {
+    "description": "Statistics label."
+  },
+  "statsCheckEvery": "yaklaşık {days} günde bir",
+  "@statsCheckEvery": {
+    "description": "Check item frequency.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "statsExportCsv": "İstatistiği CSV olarak aktar",
+  "@statsExportCsv": {
+    "description": "Statistics button."
   }
 }

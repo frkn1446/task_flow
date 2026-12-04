@@ -83,6 +83,12 @@ class TimerRepository {
           .watch()
           .map((rows) => rows.map(_toRecord).toList());
 
+  /// Every finished session, live (statistics, ROADMAP 3.3).
+  Stream<List<TimerRecord>> watchFinished() =>
+      (_live()..where((t) => t.state.equals('finished'))).watch().map(
+        (rows) => rows.map(_toRecord).toList(),
+      );
+
   /// Every session of the logical [date] except cancelled ones, live.
   Stream<List<TimerRecord>> watchDay(LogicalDate date) =>
       (_live()..where(

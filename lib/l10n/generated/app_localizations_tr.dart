@@ -3318,4 +3318,144 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notifNudgeText => '«Şimdi ne yapsam?» ile bir iş seç.';
+
+  @override
+  String get statsPeriodDay => 'Gün';
+
+  @override
+  String get statsPeriodWeek => 'Hafta';
+
+  @override
+  String get statsPeriodMonth => 'Ay';
+
+  @override
+  String get statsPeriodAll => 'Tümü';
+
+  @override
+  String get statsAllProjects => 'Tüm projeler';
+
+  @override
+  String get statsTabOverview => 'Genel';
+
+  @override
+  String get statsTabProjects => 'Projeler';
+
+  @override
+  String get statsTabTime => 'Zaman';
+
+  @override
+  String get statsTabRoutines => 'Rutinler';
+
+  @override
+  String get statsTabWorkout => 'Spor';
+
+  @override
+  String get statsCompleted => 'Tamamlanan';
+
+  @override
+  String get statsFocus => 'Odak süresi';
+
+  @override
+  String get statsBudgetUse => 'Bütçe kullanımı';
+
+  @override
+  String statsBudgetUseValue(String percent, String used, String planned) {
+    return '%$percent ($used / $planned)';
+  }
+
+  @override
+  String get statsNoPlanned => 'Planlanan süre yok';
+
+  @override
+  String get statsFocusByDay => 'Günlere göre odak';
+
+  @override
+  String get statsNoData => 'Bu aralıkta veri yok';
+
+  @override
+  String get statsProjectTime => 'Proje başına süre';
+
+  @override
+  String get statsNoProject => 'Projesiz';
+
+  @override
+  String get statsPaceCharts => 'Tempo: beklenen ve gerçek';
+
+  @override
+  String statsPaceLegend(String name, String done, String total, String unit) {
+    return '$name: $done / $total $unit';
+  }
+
+  @override
+  String get statsAccuracy => 'Tahmin doğruluğu';
+
+  @override
+  String statsAccuracyValue(String percent, String count) {
+    return '%$percent ($count görev)';
+  }
+
+  @override
+  String get statsAccuracyNone => 'Süresi ve tahmini olan biten görev yok';
+
+  @override
+  String statsLonger(String percent) {
+    return 'Görevler tahminden %$percent daha uzun sürdü';
+  }
+
+  @override
+  String statsShorter(String percent) {
+    return 'Görevler tahminden %$percent daha kısa sürdü';
+  }
+
+  @override
+  String get statsOnTarget => 'Tahminler tutuyor';
+
+  @override
+  String statsRoutineRate(String done, String total, String percent) {
+    return '$done/$total (%$percent)';
+  }
+
+  @override
+  String statsStreak(String days) {
+    return 'seri $days';
+  }
+
+  @override
+  String get statsWorkoutNone => 'Henüz kayıtlı spor seti yok';
+
+  @override
+  String statsWorkoutTop(String name, String weight) {
+    return '$name: en ağır $weight kg';
+  }
+
+  @override
+  String get statsTabWeek => 'Hafta';
+
+  @override
+  String get statsHeat => 'Saat ısı haritası';
+
+  @override
+  String get statsPostponed => 'En çok ertelenenler';
+
+  @override
+  String statsPostponedCount(String count) {
+    return '$count kez';
+  }
+
+  @override
+  String get statsWeekCompare => 'Bu hafta ve önceki hafta';
+
+  @override
+  String get statsThisWeek => 'Son 7 gün';
+
+  @override
+  String get statsPrevWeek => 'Önceki 7 gün';
+
+  @override
+  String statsCheckEvery(String days) {
+    return 'yaklaşık $days günde bir';
+  }
+
+  @override
+  String get statsExportCsv => 'İstatistiği CSV olarak aktar';
 }

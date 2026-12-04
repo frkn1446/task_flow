@@ -4,7 +4,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/app/shell/app_tab.dart';
 import 'package:task_flow/app/shell/shell.dart';
 import 'package:task_flow/core/logging/logging.dart';
-import 'package:task_flow/core/widgets/placeholder_screen.dart';
 import 'package:task_flow/features/backup/presentation/backup_screen.dart';
 import 'package:task_flow/features/backup/presentation/logs_screen.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_screen.dart';
@@ -22,6 +21,7 @@ import 'package:task_flow/features/routines/presentation/run/routine_run_screen.
 import 'package:task_flow/features/search/presentation/search_screen.dart';
 import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
+import 'package:task_flow/features/stats/presentation/stats_screen.dart';
 import 'package:task_flow/features/suggest/presentation/suggest_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
 import 'package:task_flow/features/tasks/presentation/detail/task_detail_screen.dart';
@@ -32,7 +32,6 @@ import 'package:task_flow/features/today/presentation/carryover_screen.dart';
 import 'package:task_flow/features/today/presentation/today_screen.dart';
 import 'package:task_flow/features/trash/presentation/trash_screen.dart';
 import 'package:task_flow/features/weekly_review/presentation/weekly_screen.dart';
-import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 part 'router.g.dart';
 
@@ -82,9 +81,7 @@ GoRouter buildRouter({
                     AppTab.projects => const ProjectsScreen(),
                     AppTab.today => const TodayScreen(),
                     AppTab.calendar => const CalendarScreen(),
-                    _ => PlaceholderScreen(
-                      title: tab.label(AppLocalizations.of(context)),
-                    ),
+                    AppTab.stats => const StatsScreen(),
                   },
                 ),
               ],

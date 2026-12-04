@@ -68,4 +68,22 @@ void main() {
       }
     }
   });
+
+  group('İstatistik', () {
+    for (final id in AppThemeId.values) {
+      for (final dark in [false, true]) {
+        testWidgets('stats ${id.name} ${dark ? 'dark' : 'light'}', (
+          tester,
+        ) async {
+          await check(
+            tester,
+            'stats_${id.name}',
+            '/stats',
+            dark: dark,
+            theme: id.name,
+          );
+        });
+      }
+    }
+  });
 }

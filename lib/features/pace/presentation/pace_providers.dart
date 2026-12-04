@@ -5,6 +5,7 @@ import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/pace/pace.dart';
+import 'package:task_flow/core/engines/stats/stats.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/pace/data/progress_log_repository.dart';
@@ -105,5 +106,22 @@ PaceResult? taskPace(Ref ref, Task task) {
     logs: [for (final l in logs) PaceLog(date: l.date, amount: l.amount)],
     locks: ref.watch(lockedRangesProvider),
     minutesPerUnit: perUnit,
+  );
+}
+
+/// Expected against real progress of a project day by day (statistics,
+/// ROADMAP 3.3.3); empty without a target and a deadline.
+@riverpod
+List<PacePoint> projectPaceSeries(Ref ref, Project project) {
+  final total = project.targetTotal;
+  final deadline = project.deadline;
+  if (total == null || total <= 0 || deadline == null) return const [];
+  final logs = ref.watch(projectProgressProvider(project.id)).value ?? const [];
+  return paceSeries(
+    total: total,
+    start: LogicalDate.fromDateTime(project.createdAt),
+    deadline: deadline,
+    today: ref.watch(todayProvider),
+    logs: [for (final l in logs) (date: l.date, amount: l.amount)],
   );
 }

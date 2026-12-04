@@ -563,3 +563,95 @@ final class TaskPaceFamily extends $Family
   @override
   String toString() => r'taskPaceProvider';
 }
+
+/// Expected against real progress of a project day by day (statistics,
+/// ROADMAP 3.3.3); empty without a target and a deadline.
+
+@ProviderFor(projectPaceSeries)
+final projectPaceSeriesProvider = ProjectPaceSeriesFamily._();
+
+/// Expected against real progress of a project day by day (statistics,
+/// ROADMAP 3.3.3); empty without a target and a deadline.
+
+final class ProjectPaceSeriesProvider
+    extends
+        $FunctionalProvider<List<PacePoint>, List<PacePoint>, List<PacePoint>>
+    with $Provider<List<PacePoint>> {
+  /// Expected against real progress of a project day by day (statistics,
+  /// ROADMAP 3.3.3); empty without a target and a deadline.
+  ProjectPaceSeriesProvider._({
+    required ProjectPaceSeriesFamily super.from,
+    required Project super.argument,
+  }) : super(
+         retry: null,
+         name: r'projectPaceSeriesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$projectPaceSeriesHash();
+
+  @override
+  String toString() {
+    return r'projectPaceSeriesProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<List<PacePoint>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  List<PacePoint> create(Ref ref) {
+    final argument = this.argument as Project;
+    return projectPaceSeries(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<PacePoint> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<PacePoint>>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ProjectPaceSeriesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$projectPaceSeriesHash() => r'6673b88de1a4eb294c1d4b9d1fd7b481d33f468a';
+
+/// Expected against real progress of a project day by day (statistics,
+/// ROADMAP 3.3.3); empty without a target and a deadline.
+
+final class ProjectPaceSeriesFamily extends $Family
+    with $FunctionalFamilyOverride<List<PacePoint>, Project> {
+  ProjectPaceSeriesFamily._()
+    : super(
+        retry: null,
+        name: r'projectPaceSeriesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Expected against real progress of a project day by day (statistics,
+  /// ROADMAP 3.3.3); empty without a target and a deadline.
+
+  ProjectPaceSeriesProvider call(Project project) =>
+      ProjectPaceSeriesProvider._(argument: project, from: this);
+
+  @override
+  String toString() => r'projectPaceSeriesProvider';
+}

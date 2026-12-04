@@ -302,22 +302,22 @@ Ref: E §10, D §3.4, K 4.5
 
 ### 3.3 İstatistik — ilk paket
 Ref: D §3.11, K L1, L5
-- [ ] 3.3.1 İstatistik toplama katmanı (saf Dart sorgu sonuçları üzerinde hesap) + %100 test
-- [ ] 3.3.2 Genel: tamamlanan sayısı, odak süresi, bütçe kullanımı (planlanan vs kullanılan)
-- [ ] 3.3.3 Projeler: proje başına süre, tempo grafiği (beklenen vs gerçek)
-- [ ] 3.3.4 Zaman: tahmin vs gerçek (doğruluk %)
-- [ ] 3.3.5 Rutinler: tamamlanma oranı, seriler
-- [ ] 3.3.6 Aralık (gün/hafta/ay/tümü) ve proje filtresi
-- [ ] 3.3.7 Spor: hareket başına ilerleme grafiği
-- [ ] 3.3.8 Testler (golden)
+- [x] 3.3.1 İstatistik toplama katmanı (saf Dart sorgu sonuçları üzerinde hesap) + %100 test
+- [x] 3.3.2 Genel: tamamlanan sayısı, odak süresi, bütçe kullanımı (planlanan vs kullanılan)
+- [x] 3.3.3 Projeler: proje başına süre, tempo grafiği (beklenen vs gerçek)
+- [x] 3.3.4 Zaman: tahmin vs gerçek (doğruluk %)
+- [x] 3.3.5 Rutinler: tamamlanma oranı, seriler
+- [x] 3.3.6 Aralık (gün/hafta/ay/tümü) ve proje filtresi
+- [x] 3.3.7 Spor: hareket başına ilerleme grafiği
+- [x] 3.3.8 Testler (golden)
 
 ### 3.4 İstatistik — ek paket
-- [ ] 3.4.1 Saat ısı haritası
-- [ ] 3.4.2 Haftalık özet raporu
-- [ ] 3.4.3 Erteleme sayısı
-- [ ] 3.4.4 Kontrol maddesi sıklığı ("3 günde bir")
-- [ ] 3.4.5 CSV'ye istatistik dışa aktarma
-- [ ] 3.4.6 Testler
+- [x] 3.4.1 Saat ısı haritası
+- [x] 3.4.2 Haftalık özet raporu
+- [x] 3.4.3 Erteleme sayısı
+- [x] 3.4.4 Kontrol maddesi sıklığı ("3 günde bir")
+- [x] 3.4.5 CSV'ye istatistik dışa aktarma
+- [x] 3.4.6 Testler
 
 ### 3.5 Oyunlaştırma ve kutlamalar
 Ref: E §14, K L3, K4

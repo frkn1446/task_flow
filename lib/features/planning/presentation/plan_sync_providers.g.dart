@@ -161,7 +161,7 @@ final class NotificationSettingsProvider
 }
 
 String _$notificationSettingsHash() =>
-    r'30c27119ed752cac4b07467bd0b19087b5032902';
+    r'0cb4cf63d2acd80bdb4e8c1139a15fd9a1a36457';
 
 /// What should be armed now: the engine over the live data.
 
@@ -214,7 +214,7 @@ final class PlannedNotificationsProvider
 }
 
 String _$plannedNotificationsHash() =>
-    r'4d44ad5eed73f8a95dab3b9b1de133e4d7cddd28';
+    r'c6ceac718318ba6c768948a643eecdde30a0f945';
 
 /// The sync that applies [plannedNotificationsProvider] to the system.
 

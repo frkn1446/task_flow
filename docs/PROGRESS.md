@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 3.2 **TAMAM**
-- **Sıradaki adım:** 3.3.1 (İstatistik toplama katmanı)
+- **Alt faz:** 3.4 **TAMAM**
+- **Sıradaki adım:** 3.5.1 (Oyunlaştırma motoru)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — 3.3–3.4 İstatistik — TAMAM
+Motor `stats` (%100); İstatistik sekmesi: aralık + proje filtresi; Genel, Projeler (süre + tempo çizgisi), Zaman (doğruluk, saat ısı haritası, en çok ertelenen), Rutinler (oran, seri, kontrol sıklığı), Spor (egzersiz başına en ağır ağırlık), Hafta (iki hafta), CSV dışa aktarma. Paket eklenmedi (kendi grafikleri). Testler: motor 14, widget 10, golden 10. Karar C29.
 
 ### 2026-12-04 — 3.1–3.2 Şimdi ne yapsam? + boşta dürtmesi — TAMAM
 Motor `suggest` (%100; filtreler, ağırlıklar, nedenler, bölme önerisi, havuz); şema v13 (`suggestion_snoozes`, `weekly_reviews`); `/suggest` ekranı (süre → enerji → kart; Başla / Başka öner / Bugün değil; alt adımlara böl); boşta dürtmesi plan motorunda (ayar kapalı varsayılan). Testler: motor 15 + 4, widget 9, migration 12→13, 6 golden. Karar C28.

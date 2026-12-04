@@ -424,6 +424,52 @@ final class NotificationStatusProvider
 String _$notificationStatusHash() =>
     r'5c12a9acb63cb943764388006d4c76038413090e';
 
+/// Every finished session, live.
+
+@ProviderFor(finishedSessions)
+final finishedSessionsProvider = FinishedSessionsProvider._();
+
+/// Every finished session, live.
+
+final class FinishedSessionsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<TimerRecord>>,
+          List<TimerRecord>,
+          Stream<List<TimerRecord>>
+        >
+    with
+        $FutureModifier<List<TimerRecord>>,
+        $StreamProvider<List<TimerRecord>> {
+  /// Every finished session, live.
+  FinishedSessionsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'finishedSessionsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$finishedSessionsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<TimerRecord>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<TimerRecord>> create(Ref ref) {
+    return finishedSessions(ref);
+  }
+}
+
+String _$finishedSessionsHash() => r'9448aa4dcf885e391935008858e972f42465f13f';
+
 /// The title and project of what a timer runs on.
 
 @ProviderFor(timerTargetInfo)

@@ -3326,4 +3326,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifNudgeText => 'Pick a job with \"What now?\".';
+
+  @override
+  String get statsPeriodDay => 'Day';
+
+  @override
+  String get statsPeriodWeek => 'Week';
+
+  @override
+  String get statsPeriodMonth => 'Month';
+
+  @override
+  String get statsPeriodAll => 'All';
+
+  @override
+  String get statsAllProjects => 'All projects';
+
+  @override
+  String get statsTabOverview => 'Overview';
+
+  @override
+  String get statsTabProjects => 'Projects';
+
+  @override
+  String get statsTabTime => 'Time';
+
+  @override
+  String get statsTabRoutines => 'Routines';
+
+  @override
+  String get statsTabWorkout => 'Workout';
+
+  @override
+  String get statsCompleted => 'Completed';
+
+  @override
+  String get statsFocus => 'Focus time';
+
+  @override
+  String get statsBudgetUse => 'Budget use';
+
+  @override
+  String statsBudgetUseValue(String percent, String used, String planned) {
+    return '$percent% ($used / $planned)';
+  }
+
+  @override
+  String get statsNoPlanned => 'No planned time';
+
+  @override
+  String get statsFocusByDay => 'Focus by day';
+
+  @override
+  String get statsNoData => 'No data in this range';
+
+  @override
+  String get statsProjectTime => 'Time per project';
+
+  @override
+  String get statsNoProject => 'No project';
+
+  @override
+  String get statsPaceCharts => 'Pace: expected and real';
+
+  @override
+  String statsPaceLegend(String name, String done, String total, String unit) {
+    return '$name: $done / $total $unit';
+  }
+
+  @override
+  String get statsAccuracy => 'Estimate accuracy';
+
+  @override
+  String statsAccuracyValue(String percent, String count) {
+    return '$percent% ($count tasks)';
+  }
+
+  @override
+  String get statsAccuracyNone =>
+      'No finished task with an estimate and tracked time';
+
+  @override
+  String statsLonger(String percent) {
+    return 'Tasks took $percent% longer than estimated';
+  }
+
+  @override
+  String statsShorter(String percent) {
+    return 'Tasks took $percent% less than estimated';
+  }
+
+  @override
+  String get statsOnTarget => 'Estimates are on target';
+
+  @override
+  String statsRoutineRate(String done, String total, String percent) {
+    return '$done/$total ($percent%)';
+  }
+
+  @override
+  String statsStreak(String days) {
+    return 'streak $days';
+  }
+
+  @override
+  String get statsWorkoutNone => 'No workout sets yet';
+
+  @override
+  String statsWorkoutTop(String name, String weight) {
+    return '$name: top $weight kg';
+  }
+
+  @override
+  String get statsTabWeek => 'Week';
+
+  @override
+  String get statsHeat => 'Hour heat map';
+
+  @override
+  String get statsPostponed => 'Most postponed';
+
+  @override
+  String statsPostponedCount(String count) {
+    return '$count times';
+  }
+
+  @override
+  String get statsWeekCompare => 'This week and the week before';
+
+  @override
+  String get statsThisWeek => 'Last 7 days';
+
+  @override
+  String get statsPrevWeek => 'The 7 days before';
+
+  @override
+  String statsCheckEvery(String days) {
+    return 'about every $days days';
+  }
+
+  @override
+  String get statsExportCsv => 'Export statistics as CSV';
 }

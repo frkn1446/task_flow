@@ -110,17 +110,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(_location(router), tab.path);
         expect(find.text(label), findsWidgets);
-        // Bugün, Takvim, Projeler and Ayarlar are real screens; the others are
-        // placeholders for now.
-        final real =
-            tab == AppTab.settings ||
-            tab == AppTab.projects ||
-            tab == AppTab.calendar ||
-            tab == AppTab.today;
-        expect(
-          find.text('Bu ekran sonraki aşamalarda gelecek.'),
-          real ? findsNothing : findsOneWidget,
-        );
+        // Every tab is a real screen now.
+        expect(find.text('Bu ekran sonraki aşamalarda gelecek.'), findsNothing);
       }
     });
 

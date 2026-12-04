@@ -95,6 +95,11 @@ Stream<List<TimerRecord>> targetSessions(
 Future<TimerNotificationStatus> notificationStatus(Ref ref) =>
     ref.watch(timerNotificationPortProvider).status();
 
+/// Every finished session, live.
+@riverpod
+Stream<List<TimerRecord>> finishedSessions(Ref ref) =>
+    ref.watch(timerRepositoryProvider).watchFinished();
+
 /// The title and project of what a timer runs on.
 @riverpod
 Future<TimerTargetInfo> timerTargetInfo(
