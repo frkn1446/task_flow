@@ -2962,4 +2962,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String calendarDaySemantic(String date) {
     return '$date';
   }
+
+  @override
+  String get todayViewList => 'List';
+
+  @override
+  String get todayViewTimeline => 'Timeline';
+
+  @override
+  String timelineNow(String time) {
+    return 'Now $time';
+  }
+
+  @override
+  String timelineEnd(String time) {
+    return 'All done by ~$time';
+  }
+
+  @override
+  String timelineEndNextDay(String time) {
+    return 'All done by ~$time (next day)';
+  }
+
+  @override
+  String get timelineEmpty => 'Nothing on the timeline';
+
+  @override
+  String timelineRange(String from, String to) {
+    return '$from–$to';
+  }
 }

@@ -1359,5 +1359,56 @@
         "type": "String"
       }
     }
+  },
+  "todayViewList": "List",
+  "@todayViewList": {
+    "description": "Bugün view switch."
+  },
+  "todayViewTimeline": "Timeline",
+  "@todayViewTimeline": {
+    "description": "Bugün view switch."
+  },
+  "timelineNow": "Now {time}",
+  "@timelineNow": {
+    "description": "The now line of the timeline.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineEnd": "All done by ~{time}",
+  "@timelineEnd": {
+    "description": "End time of the timeline.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineEndNextDay": "All done by ~{time} (next day)",
+  "@timelineEndNextDay": {
+    "description": "End time past midnight.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineEmpty": "Nothing on the timeline",
+  "@timelineEmpty": {
+    "description": "Empty timeline text."
+  },
+  "timelineRange": "{from}–{to}",
+  "@timelineRange": {
+    "description": "Time range of a timeline block.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   }
 }

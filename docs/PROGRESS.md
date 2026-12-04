@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 2.4 — Takvim **TAMAM**
-- **Sıradaki adım:** 2.5.1 (Zaman çizelgesi yerleşim hesaplayıcısı)
+- **Alt faz:** 2.5 — Zaman çizelgesi **TAMAM**
+- **Sıradaki adım:** 2.6.1 (Bildirim planlayıcı motoru)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — 2.5 Zaman çizelgesi — TAMAM
+Motor `core/engines/timeline` (kesin saatli bloklar + «şimdi»den akış + bitiş saati, %100); Bugün'de Liste | Zaman çizelgesi anahtarı (`ui_state.today_view` ile hatırlanır), blok dokununca görev; tablette liste yanında. Testler: 9 motor, 6 widget, 3 golden. Karar C25.
 
 ### 2026-12-04 — 2.4 Takvim — TAMAM
 Takvim sekmesi: ay + hafta görünümü, hücrede bitiş noktaları/bayrak/hatırlatma halkası/kilit deseni/doluluk çubuğu; seçili gün paneli (bitiş + kalan gün + günlük kota, planlanan, rutin, hatırlatma); panelden görev planlama, hatırlatma ekleme, günü kilitleme (uzun basma); tablette yan yana. Şema v12 `reminders` (C24). Motor `core/engines/calendar` (%100). Testler: migration 11→12, depo, 13 widget, 4 golden (Sade açık/koyu, Akış açık, Sade tablet).

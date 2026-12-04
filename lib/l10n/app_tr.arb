@@ -4181,5 +4181,56 @@
         "type": "String"
       }
     }
+  },
+  "todayViewList": "Liste",
+  "@todayViewList": {
+    "description": "Bugün view switch."
+  },
+  "todayViewTimeline": "Zaman çizelgesi",
+  "@todayViewTimeline": {
+    "description": "Bugün view switch."
+  },
+  "timelineNow": "Şimdi {time}",
+  "@timelineNow": {
+    "description": "The now line of the timeline.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineEnd": "Tüm işler ~{time}'de biter",
+  "@timelineEnd": {
+    "description": "End time of the timeline.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineEndNextDay": "Tüm işler ~{time}'de (ertesi gün) biter",
+  "@timelineEndNextDay": {
+    "description": "End time past midnight.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineEmpty": "Çizelgede iş yok",
+  "@timelineEmpty": {
+    "description": "Empty timeline text."
+  },
+  "timelineRange": "{from}–{to}",
+  "@timelineRange": {
+    "description": "Time range of a timeline block.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   }
 }

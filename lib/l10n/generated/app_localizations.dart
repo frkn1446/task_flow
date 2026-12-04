@@ -5311,6 +5311,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{date}'**
   String calendarDaySemantic(String date);
+
+  /// Bugün view switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liste'**
+  String get todayViewList;
+
+  /// Bugün view switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman çizelgesi'**
+  String get todayViewTimeline;
+
+  /// The now line of the timeline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi {time}'**
+  String timelineNow(String time);
+
+  /// End time of the timeline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm işler ~{time}\'de biter'**
+  String timelineEnd(String time);
+
+  /// End time past midnight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm işler ~{time}\'de (ertesi gün) biter'**
+  String timelineEndNextDay(String time);
+
+  /// Empty timeline text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çizelgede iş yok'**
+  String get timelineEmpty;
+
+  /// Time range of a timeline block.
+  ///
+  /// In tr, this message translates to:
+  /// **'{from}–{to}'**
+  String timelineRange(String from, String to);
 }
 
 class _AppLocalizationsDelegate

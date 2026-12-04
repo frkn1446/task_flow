@@ -256,9 +256,9 @@ Ref: D §3.7
 
 ### 2.5 Zaman çizelgesi görünümü
 Ref: D §3.1
-- [ ] 2.5.1 Zaman çizelgesi yerleşim hesaplayıcısı (saf Dart: sabit saatli bloklar + "şimdi"den akan diğerleri + bitiş saati tahmini) + %100 test
-- [ ] 2.5.2 Bugün'de Liste | Zaman çizelgesi geçişi (seçim hatırlanır); tablette yan yana
-- [ ] 2.5.3 Testler (golden)
+- [x] 2.5.1 Zaman çizelgesi yerleşim hesaplayıcısı (saf Dart: sabit saatli bloklar + "şimdi"den akan diğerleri + bitiş saati tahmini) + %100 test
+- [x] 2.5.2 Bugün'de Liste | Zaman çizelgesi geçişi (seçim hatırlanır); tablette yan yana
+- [x] 2.5.3 Testler (golden)
 **Kabul:** Zaman çizelgesi kesin saatli rutinleri doğru saatte, diğer işleri sırayla gösteriyor ve "tüm işler ~HH:MM'de biter" yazıyor.
 
 ### 2.6 Planlama akışı ve bildirimler

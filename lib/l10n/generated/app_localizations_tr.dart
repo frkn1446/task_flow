@@ -2955,4 +2955,33 @@ class AppLocalizationsTr extends AppLocalizations {
   String calendarDaySemantic(String date) {
     return '$date';
   }
+
+  @override
+  String get todayViewList => 'Liste';
+
+  @override
+  String get todayViewTimeline => 'Zaman çizelgesi';
+
+  @override
+  String timelineNow(String time) {
+    return 'Şimdi $time';
+  }
+
+  @override
+  String timelineEnd(String time) {
+    return 'Tüm işler ~$time\'de biter';
+  }
+
+  @override
+  String timelineEndNextDay(String time) {
+    return 'Tüm işler ~$time\'de (ertesi gün) biter';
+  }
+
+  @override
+  String get timelineEmpty => 'Çizelgede iş yok';
+
+  @override
+  String timelineRange(String from, String to) {
+    return '$from–$to';
+  }
 }
