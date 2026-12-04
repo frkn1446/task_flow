@@ -58,4 +58,14 @@ void main() {
       }
     }
   });
+
+  group('Şimdi ne yapsam?', () {
+    for (final id in ['sade', 'akis']) {
+      for (final dark in [false, true]) {
+        testWidgets('suggest $id ${dark ? 'dark' : 'light'}', (tester) async {
+          await check(tester, 'suggest_$id', '/suggest', dark: dark, theme: id);
+        });
+      }
+    }
+  });
 }

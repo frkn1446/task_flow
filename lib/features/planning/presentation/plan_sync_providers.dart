@@ -4,6 +4,7 @@ import 'dart:io' show Platform;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
+import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
@@ -23,6 +24,7 @@ import 'package:task_flow/features/projects/presentation/project_providers.dart'
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -76,6 +78,8 @@ NotificationSettings notificationSettings(Ref ref) {
     quietStartMin: s(AppSettings.notifyQuietStart),
     quietEndMin: s(AppSettings.notifyQuietEnd),
     quietSkip: s(AppSettings.notifyQuietMode) == 'skip',
+    nudge: s(AppSettings.notifyNudge),
+    nudgeHours: s(AppSettings.notifyNudgeHours),
   );
 }
 
@@ -138,7 +142,30 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
     }
   }
 
+  // The last activity of today: the end of a timer session or a task done.
+  DateTime? last;
+  for (final t in tasks) {
+    final done = t.doneAt;
+    if (t.isDone && done != null && LogicalDate.fromDateTime(done) == today) {
+      if (last == null || done.isAfter(last)) last = done;
+    }
+  }
+  final records = ref.watch(daySessionsProvider(today)).value ?? const [];
+  for (final r in records) {
+    final end = r.session.endedAt;
+    if (end == null) continue;
+    final at = DateTime.fromMillisecondsSinceEpoch(end);
+    if (last == null || at.isAfter(last)) last = at;
+  }
+  final view = ref.watch(todayDataProvider(1)).view;
+  final hasOpenWork =
+      view.projects.any((b) => b.taskIds.isNotEmpty) ||
+      view.inbox.isNotEmpty ||
+      view.routines.isNotEmpty;
+
   return planNotifications(
+    lastActivity: last,
+    hasOpenWork: hasOpenWork,
     now: now,
     settings: settings,
     days: days,
@@ -202,6 +229,7 @@ ScheduledNotification notificationText(
     NotifKind.reminder => (n.title ?? '', l10n.notifReminderText),
     NotifKind.deadline => (n.title ?? '', l10n.notifDeadlineText),
     NotifKind.routine => (n.title ?? '', l10n.notifRoutineText),
+    NotifKind.nudge => (l10n.notifNudgeTitle, l10n.notifNudgeText),
   };
   return ScheduledNotification(
     id: n.id,

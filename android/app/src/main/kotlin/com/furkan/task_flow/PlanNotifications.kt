@@ -27,6 +27,7 @@ object PlanNotifications {
         "dailySummary" to "Kalan süre özeti",
         "reminders" to "Hatırlatıcılar",
         "weekly" to "Haftalık değerlendirme",
+        "nudge" to "Boşta dürtmesi",
     )
 
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

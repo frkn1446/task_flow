@@ -3230,4 +3230,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklyEntry => 'Weekly review';
+
+  @override
+  String get suggestHowLong => 'How much time do you have?';
+
+  @override
+  String get suggestFree => 'Free time left';
+
+  @override
+  String get suggestCustom => 'Custom';
+
+  @override
+  String get suggestCustomLabel => 'Minutes';
+
+  @override
+  String get suggestEnergyTitle => 'Your energy?';
+
+  @override
+  String get suggestEnergyAny => 'Any';
+
+  @override
+  String get suggestStart => 'Start';
+
+  @override
+  String get suggestOther => 'Suggest another';
+
+  @override
+  String get suggestNotToday => 'Not today';
+
+  @override
+  String get suggestNone => 'Nothing to suggest right now';
+
+  @override
+  String get suggestNoMore => 'No more suggestions';
+
+  @override
+  String suggestSplit(String time) {
+    return 'This takes $time; split it into steps?';
+  }
+
+  @override
+  String get suggestSplitButton => 'Split into steps';
+
+  @override
+  String suggestReasonDeadline(String days) {
+    return '$days days to the deadline';
+  }
+
+  @override
+  String get suggestReasonDeadlineToday => 'Due today';
+
+  @override
+  String suggestReasonOverdue(String days) {
+    return '$days days overdue';
+  }
+
+  @override
+  String suggestReasonPace(String name) {
+    return 'You are behind the pace of $name';
+  }
+
+  @override
+  String get suggestReasonRoutine => 'Routine due today';
+
+  @override
+  String get suggestReasonPriority => 'High priority';
+
+  @override
+  String suggestReasonIdle(String days) {
+    return 'Untouched for $days days';
+  }
+
+  @override
+  String get suggestReasonEnergy => 'Fits your energy';
+
+  @override
+  String get suggestReasonPool => 'From your if-time-allows list';
+
+  @override
+  String get settingNotifyNudgeTitle => 'Idle nudge';
+
+  @override
+  String get settingNotifyNudgeDescription =>
+      'Suggests \"What now?\" after a long idle time';
+
+  @override
+  String get settingNotifyNudgeHoursTitle => 'Nudge after';
+
+  @override
+  String get settingNotifyNudgeHoursDescription =>
+      'Hours after the last activity';
+
+  @override
+  String get notifNudgeTitle => 'You are free';
+
+  @override
+  String get notifNudgeText => 'Pick a job with \"What now?\".';
 }

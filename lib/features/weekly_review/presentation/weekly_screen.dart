@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
-import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -19,9 +18,6 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the weekly review.
 const weeklyLocation = '/weekly';
-
-/// `ui_state` key of the note of the week that starts on [start].
-String weeklyNoteKey(LogicalDate start) => 'weekly_note:${start.toIso()}';
 
 /// "Haftalık değerlendirme" (ROADMAP 2.7.1): last week's numbers, the
 /// deadlines of the week ahead and a note.
@@ -43,9 +39,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
   }
 
   Future<void> _loadNote(LogicalDate start) async {
-    final saved = await ref
-        .read(uiStateStoreProvider)
-        .get(weeklyNoteKey(start));
+    final saved = await ref.read(weeklyReviewRepositoryProvider).note(start);
     if (!mounted) return;
     setState(() {
       _note.text = saved ?? '';
@@ -191,8 +185,8 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
               maxLines: 5,
               onChanged: (text) => unawaited(
                 ref
-                    .read(uiStateStoreProvider)
-                    .set(weeklyNoteKey(week.start), text.isEmpty ? null : text),
+                    .read(weeklyReviewRepositoryProvider)
+                    .setNote(week.start, text),
               ),
             ),
             SizedBox(height: tokens.space.lg),

@@ -3222,4 +3222,100 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get weeklyEntry => 'Haftalık değerlendirme';
+
+  @override
+  String get suggestHowLong => 'Ne kadar vaktin var?';
+
+  @override
+  String get suggestFree => 'Kalan boşta süre';
+
+  @override
+  String get suggestCustom => 'Özel';
+
+  @override
+  String get suggestCustomLabel => 'Dakika';
+
+  @override
+  String get suggestEnergyTitle => 'Enerjin?';
+
+  @override
+  String get suggestEnergyAny => 'Fark etmez';
+
+  @override
+  String get suggestStart => 'Başla';
+
+  @override
+  String get suggestOther => 'Başka öner';
+
+  @override
+  String get suggestNotToday => 'Bugün değil';
+
+  @override
+  String get suggestNone => 'Şu an önerecek bir şey yok';
+
+  @override
+  String get suggestNoMore => 'Başka öneri yok';
+
+  @override
+  String suggestSplit(String time) {
+    return 'Bu iş $time; alt adımlara bölelim mi?';
+  }
+
+  @override
+  String get suggestSplitButton => 'Alt adımlara böl';
+
+  @override
+  String suggestReasonDeadline(String days) {
+    return 'Son tarihe $days gün';
+  }
+
+  @override
+  String get suggestReasonDeadlineToday => 'Son tarih bugün';
+
+  @override
+  String suggestReasonOverdue(String days) {
+    return 'Son tarihi $days gün geçti';
+  }
+
+  @override
+  String suggestReasonPace(String name) {
+    return '$name temposunun gerisindesin';
+  }
+
+  @override
+  String get suggestReasonRoutine => 'Bugün rutin vakti';
+
+  @override
+  String get suggestReasonPriority => 'Öncelikli';
+
+  @override
+  String suggestReasonIdle(String days) {
+    return '$days gündür dokunmadın';
+  }
+
+  @override
+  String get suggestReasonEnergy => 'Enerjine uygun';
+
+  @override
+  String get suggestReasonPool => 'Vakit kalırsa listenden';
+
+  @override
+  String get settingNotifyNudgeTitle => 'Boşta dürtmesi';
+
+  @override
+  String get settingNotifyNudgeDescription =>
+      'Uzun süre bir şey yapmadıysan «Şimdi ne yapsam?» önerir';
+
+  @override
+  String get settingNotifyNudgeHoursTitle => 'Dürtme eşiği';
+
+  @override
+  String get settingNotifyNudgeHoursDescription =>
+      'Son etkinlikten kaç saat sonra (saat)';
+
+  @override
+  String get notifNudgeTitle => 'Boştasın';
+
+  @override
+  String get notifNudgeText => '«Şimdi ne yapsam?» ile bir iş seç.';
 }

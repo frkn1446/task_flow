@@ -9,6 +9,7 @@ import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
 import '../../support/fake_timer_port.dart';
+import '../projects/projects_support.dart' show neutralLocation;
 import '../today/today_support.dart';
 
 void main() {
@@ -16,7 +17,7 @@ void main() {
     testWidgets('add creates the set, remove deletes exactly it', (
       tester,
     ) async {
-      final app = await TodayApp.open(tester, location: '/suggest');
+      final app = await TodayApp.open(tester, location: neutralLocation);
       final c = app.app.container;
       final service = c.read(sampleDataServiceProvider);
       await tester.runAsync(() async {

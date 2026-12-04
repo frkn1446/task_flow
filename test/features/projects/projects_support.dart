@@ -17,7 +17,7 @@ import '../../support/harness.dart';
 
 /// A screen with no live queries (a placeholder): the place a test stands on
 /// while it seeds data.
-const neutralLocation = '/suggest';
+const neutralLocation = '/dev/gallery';
 
 /// The running app for a projects test: the router, the provider container
 /// and helpers that talk to the database in real async time.

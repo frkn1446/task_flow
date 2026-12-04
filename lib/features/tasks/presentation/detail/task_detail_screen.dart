@@ -30,9 +30,12 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 /// added) show as cards. Every change is saved at once; text is saved when
 /// the field is left, submitted, or the page closes.
 class TaskDetailScreen extends ConsumerStatefulWidget {
-  const new({required this.taskId, super.key});
+  const new({required this.taskId, this.openChecklist = false, super.key});
 
   final String taskId;
+
+  /// Opens the page with the sub-steps card shown ("alt adımlara böl").
+  final bool openChecklist;
 
   @override
   ConsumerState<TaskDetailScreen> createState() => _TaskDetailScreenState();
@@ -49,7 +52,9 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
   final _emojiFocus = FocusNode();
 
   /// Fields the user added in this visit but that are still empty.
-  final _opened = <TaskField>{};
+  late final _opened = <TaskField>{
+    if (widget.openChecklist) TaskField.checklist,
+  };
   bool _loaded = false;
   bool _titleMissing = false;
 

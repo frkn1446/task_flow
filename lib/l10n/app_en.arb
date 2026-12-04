@@ -1747,5 +1747,142 @@
   "weeklyEntry": "Weekly review",
   "@weeklyEntry": {
     "description": "Calendar chip."
+  },
+  "suggestHowLong": "How much time do you have?",
+  "@suggestHowLong": {
+    "description": "Suggestion screen."
+  },
+  "suggestFree": "Free time left",
+  "@suggestFree": {
+    "description": "Suggestion duration choice."
+  },
+  "suggestCustom": "Custom",
+  "@suggestCustom": {
+    "description": "Suggestion duration choice."
+  },
+  "suggestCustomLabel": "Minutes",
+  "@suggestCustomLabel": {
+    "description": "Suggestion custom minutes field."
+  },
+  "suggestEnergyTitle": "Your energy?",
+  "@suggestEnergyTitle": {
+    "description": "Suggestion screen."
+  },
+  "suggestEnergyAny": "Any",
+  "@suggestEnergyAny": {
+    "description": "Suggestion energy choice."
+  },
+  "suggestStart": "Start",
+  "@suggestStart": {
+    "description": "Suggestion button."
+  },
+  "suggestOther": "Suggest another",
+  "@suggestOther": {
+    "description": "Suggestion button."
+  },
+  "suggestNotToday": "Not today",
+  "@suggestNotToday": {
+    "description": "Suggestion button."
+  },
+  "suggestNone": "Nothing to suggest right now",
+  "@suggestNone": {
+    "description": "Suggestion empty text."
+  },
+  "suggestNoMore": "No more suggestions",
+  "@suggestNoMore": {
+    "description": "Suggestion end text."
+  },
+  "suggestSplit": "This takes {time}; split it into steps?",
+  "@suggestSplit": {
+    "description": "Split hint.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestSplitButton": "Split into steps",
+  "@suggestSplitButton": {
+    "description": "Split hint button."
+  },
+  "suggestReasonDeadline": "{days} days to the deadline",
+  "@suggestReasonDeadline": {
+    "description": "Reason label.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestReasonDeadlineToday": "Due today",
+  "@suggestReasonDeadlineToday": {
+    "description": "Reason label."
+  },
+  "suggestReasonOverdue": "{days} days overdue",
+  "@suggestReasonOverdue": {
+    "description": "Reason label.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestReasonPace": "You are behind the pace of {name}",
+  "@suggestReasonPace": {
+    "description": "Reason label.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestReasonRoutine": "Routine due today",
+  "@suggestReasonRoutine": {
+    "description": "Reason label."
+  },
+  "suggestReasonPriority": "High priority",
+  "@suggestReasonPriority": {
+    "description": "Reason label."
+  },
+  "suggestReasonIdle": "Untouched for {days} days",
+  "@suggestReasonIdle": {
+    "description": "Reason label.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestReasonEnergy": "Fits your energy",
+  "@suggestReasonEnergy": {
+    "description": "Reason label."
+  },
+  "suggestReasonPool": "From your if-time-allows list",
+  "@suggestReasonPool": {
+    "description": "Reason label."
+  },
+  "settingNotifyNudgeTitle": "Idle nudge",
+  "@settingNotifyNudgeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyNudgeDescription": "Suggests \"What now?\" after a long idle time",
+  "@settingNotifyNudgeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyNudgeHoursTitle": "Nudge after",
+  "@settingNotifyNudgeHoursTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyNudgeHoursDescription": "Hours after the last activity",
+  "@settingNotifyNudgeHoursDescription": {
+    "description": "Setting description."
+  },
+  "notifNudgeTitle": "You are free",
+  "@notifNudgeTitle": {
+    "description": "Nudge notification."
+  },
+  "notifNudgeText": "Pick a job with \"What now?\".",
+  "@notifNudgeText": {
+    "description": "Nudge notification."
   }
 }

@@ -550,6 +550,24 @@ abstract final class AppSettings {
     choices: quietModes,
   );
 
+  static final SettingDef<bool> notifyNudge = SettingDef.toggle(
+    key: 'notify.nudge',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: false,
+    arbKey: 'settingNotifyNudge',
+  );
+
+  static final SettingDef<int> notifyNudgeHours = SettingDef.integer(
+    key: 'notify.nudgeHours',
+    group: SettingGroup.notifications,
+    scope: SettingScope.synced,
+    defaultValue: 2,
+    arbKey: 'settingNotifyNudgeHours',
+    min: 1,
+    max: 8,
+  );
+
   /// The weekday setting of the available time, Monday = 1.
   static SettingDef<int> availableFor(int weekday) => [
     availableMon,
@@ -620,6 +638,8 @@ abstract final class AppSettings {
     notifyQuietStart,
     notifyQuietEnd,
     notifyQuietMode,
+    notifyNudge,
+    notifyNudgeHours,
   ]);
 
   /// The setting stored under [key], or `null` for unknown keys (e.g. left

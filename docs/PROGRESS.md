@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** Faz 2 sonu **TAMAM**; sırada Faz 3
-- **Sıradaki adım:** 3.1.1 (Öneri motoru)
+- **Alt faz:** 3.2 **TAMAM**
+- **Sıradaki adım:** 3.3.1 (İstatistik toplama katmanı)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — 3.1–3.2 Şimdi ne yapsam? + boşta dürtmesi — TAMAM
+Motor `suggest` (%100; filtreler, ağırlıklar, nedenler, bölme önerisi, havuz); şema v13 (`suggestion_snoozes`, `weekly_reviews`); `/suggest` ekranı (süre → enerji → kart; Başla / Başka öner / Bugün değil; alt adımlara böl); boşta dürtmesi plan motorunda (ayar kapalı varsayılan). Testler: motor 15 + 4, widget 9, migration 12→13, 6 golden. Karar C28.
 
 ### 2026-12-04 — Faz 2 sonu — TAMAM
 `check.ps1 -Full` yeşil (release manifest, release APK, ağ yalıtımı). Golden: Takvim, Zaman çizelgesi, Günü planla, Haftalık için 5 tema × açık/koyu (+ Takvim tablet). Patrol: 2.6.9 (2/2). Manuel kontrol maddeleri 13–17 `docs/manual_checks/nihai.md`'ye eklendi. 2.3–2.7 kararları C23–C27.

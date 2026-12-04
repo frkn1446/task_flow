@@ -5779,6 +5779,174 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Haftalık değerlendirme'**
   String get weeklyEntry;
+
+  /// Suggestion screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne kadar vaktin var?'**
+  String get suggestHowLong;
+
+  /// Suggestion duration choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan boşta süre'**
+  String get suggestFree;
+
+  /// Suggestion duration choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel'**
+  String get suggestCustom;
+
+  /// Suggestion custom minutes field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dakika'**
+  String get suggestCustomLabel;
+
+  /// Suggestion screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Enerjin?'**
+  String get suggestEnergyTitle;
+
+  /// Suggestion energy choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fark etmez'**
+  String get suggestEnergyAny;
+
+  /// Suggestion button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get suggestStart;
+
+  /// Suggestion button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka öner'**
+  String get suggestOther;
+
+  /// Suggestion button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün değil'**
+  String get suggestNotToday;
+
+  /// Suggestion empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an önerecek bir şey yok'**
+  String get suggestNone;
+
+  /// Suggestion end text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka öneri yok'**
+  String get suggestNoMore;
+
+  /// Split hint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu iş {time}; alt adımlara bölelim mi?'**
+  String suggestSplit(String time);
+
+  /// Split hint button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alt adımlara böl'**
+  String get suggestSplitButton;
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarihe {days} gün'**
+  String suggestReasonDeadline(String days);
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarih bugün'**
+  String get suggestReasonDeadlineToday;
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarihi {days} gün geçti'**
+  String suggestReasonOverdue(String days);
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} temposunun gerisindesin'**
+  String suggestReasonPace(String name);
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün rutin vakti'**
+  String get suggestReasonRoutine;
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelikli'**
+  String get suggestReasonPriority;
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gündür dokunmadın'**
+  String suggestReasonIdle(String days);
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Enerjine uygun'**
+  String get suggestReasonEnergy;
+
+  /// Reason label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit kalırsa listenden'**
+  String get suggestReasonPool;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta dürtmesi'**
+  String get settingNotifyNudgeTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzun süre bir şey yapmadıysan «Şimdi ne yapsam?» önerir'**
+  String get settingNotifyNudgeDescription;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dürtme eşiği'**
+  String get settingNotifyNudgeHoursTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son etkinlikten kaç saat sonra (saat)'**
+  String get settingNotifyNudgeHoursDescription;
+
+  /// Nudge notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boştasın'**
+  String get notifNudgeTitle;
+
+  /// Nudge notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'«Şimdi ne yapsam?» ile bir iş seç.'**
+  String get notifNudgeText;
 }
 
 class _AppLocalizationsDelegate

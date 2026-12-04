@@ -288,17 +288,17 @@ Ref: K L4
 
 ### 3.1 "Şimdi ne yapsam?"
 Ref: E §10, D §3.4, K 4.5
-- [ ] 3.1.1 Öneri motoru (E §10) + %100 test
-- [ ] 3.1.2 `suggestion_snoozes`
-- [ ] 3.1.3 Öneri sayfası akışı (süre → enerji → kart; Başla / Başka öner / Bugün değil; "neden" etiketleri)
-- [ ] 3.1.4 Sığmayan iş için "alt adımlara böl" yönlendirmesi
-- [ ] 3.1.5 Bugün üst şeridindeki butonun bağlanması; derin bağlantı `taskflow://suggest`
-- [ ] 3.1.6 Testler
-- [ ] 3.1.7 Öneri motorunda havuz öğeleri (ENGINES §10)
+- [x] 3.1.1 Öneri motoru (E §10) + %100 test
+- [x] 3.1.2 `suggestion_snoozes`
+- [x] 3.1.3 Öneri sayfası akışı (süre → enerji → kart; Başla / Başka öner / Bugün değil; "neden" etiketleri)
+- [x] 3.1.4 Sığmayan iş için "alt adımlara böl" yönlendirmesi
+- [x] 3.1.5 Bugün üst şeridindeki butonun bağlanması; derin bağlantı `taskflow://suggest`
+- [x] 3.1.6 Testler
+- [x] 3.1.7 Öneri motorunda havuz öğeleri (ENGINES §10)
 **Kabul:** 15 dk seçilince 15 dk'yı aşan iş hiç önerilmiyor; tempo gerisindeki proje öne çıkıyor; "neden" etiketleri doğru.
 
 ### 3.2 Boşta dürtmesi
-- [ ] 3.2.1 Opsiyonel dürtme bildirimi (varsayılan kapalı; eşik 2 sa; sessiz saat ve kilitli gün uyumlu) + test
+- [x] 3.2.1 Opsiyonel dürtme bildirimi (varsayılan kapalı; eşik 2 sa; sessiz saat ve kilitli gün uyumlu) + test
 
 ### 3.3 İstatistik — ilk paket
 Ref: D §3.11, K L1, L5

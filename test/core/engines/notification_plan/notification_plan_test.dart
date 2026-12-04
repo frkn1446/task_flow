@@ -247,4 +247,74 @@ void main() {
       throwsArgumentError,
     );
   });
+
+  group('idle nudge (ROADMAP 3.2.1)', () {
+    const on = NotificationSettings(
+      nudge: true,
+      evening: false,
+      morning: false,
+      summary: false,
+      weekly: false,
+    );
+    List<PlannedNotification> nudge({
+      NotificationSettings settings = on,
+      DateTime? last,
+      bool work = true,
+      bool locked = false,
+    }) => planNotifications(
+      now: now,
+      settings: settings,
+      days: [PlanDay(date: d(1), locked: locked)],
+      lastActivity: last,
+      hasOpenWork: work,
+    );
+
+    test('off by default', () {
+      expect(
+        nudge(settings: const NotificationSettings())
+            .where((n) => n.kind == NotifKind.nudge),
+        isEmpty,
+      );
+    });
+
+    test('two hours after the last activity, or after now', () {
+      expect(
+        nudge(last: DateTime(2026, 12, 1, 9)).single.at,
+        DateTime(2026, 12, 1, 11),
+      );
+      expect(nudge().single.at, DateTime(2026, 12, 1, 12));
+      expect(
+        nudge(last: DateTime(2026, 12, 1, 11)).single.at,
+        DateTime(2026, 12, 1, 13),
+      );
+      expect(nudge().single.kind, NotifKind.nudge);
+      expect(nudge().single.target, '/suggest');
+    });
+
+    test('nothing to do, a locked day or quiet hours: no nudge', () {
+      expect(nudge(work: false), isEmpty);
+      expect(nudge(locked: true), isEmpty);
+      const skip = NotificationSettings(
+        nudge: true,
+        quietSkip: true,
+        evening: false,
+        morning: false,
+        summary: false,
+        weekly: false,
+      );
+      expect(nudge(settings: skip, last: DateTime(2026, 12, 1, 21)), isEmpty);
+    });
+
+    test('the wait is a setting', () {
+      const four = NotificationSettings(
+        nudge: true,
+        nudgeHours: 4,
+        evening: false,
+        morning: false,
+        summary: false,
+        weekly: false,
+      );
+      expect(nudge(settings: four).single.at, DateTime(2026, 12, 1, 14));
+    });
+  });
 }

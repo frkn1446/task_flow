@@ -5,7 +5,7 @@ import 'package:task_flow/core/clock/logical_date.dart';
 
 /// The channels the plan uses (ENGINES §15). Timer channels are handled by
 /// the timer itself.
-enum NotifChannel { planning, dailySummary, reminders, weekly }
+enum NotifChannel { planning, dailySummary, reminders, weekly, nudge }
 
 /// What a planned notification says; the app turns it into text.
 enum NotifKind {
@@ -16,6 +16,7 @@ enum NotifKind {
   reminder,
   deadline,
   routine,
+  nudge,
 }
 
 /// One notification to set up.
@@ -115,6 +116,8 @@ final class NotificationSettings {
     this.quietStartMin = 23 * 60,
     this.quietEndMin = 7 * 60,
     this.quietSkip = false,
+    this.nudge = false,
+    this.nudgeHours = 2,
   });
 
   final bool evening;
@@ -136,6 +139,10 @@ final class NotificationSettings {
 
   /// Quiet-hour notifications are dropped instead of moved.
   final bool quietSkip;
+
+  /// The idle nudge (off by default) and the hours of idleness it waits.
+  final bool nudge;
+  final int nudgeHours;
 }
 
 /// A reminder set by hand.
@@ -238,6 +245,8 @@ List<PlannedNotification> planNotifications({
   List<ReminderInput> reminders = const [],
   List<DeadlineInput> deadlines = const [],
   List<RoutineStartInput> routines = const [],
+  DateTime? lastActivity,
+  bool hasOpenWork = false,
 }) {
   final byDate = {for (final d in days) d.date: d};
   final out = <PlannedNotification>[];
@@ -358,6 +367,27 @@ List<PlannedNotification> planNotifications({
         ),
       );
     }
+  }
+
+  // The idle nudge (ROADMAP 3.2.1): once, [nudgeHours] after the last
+  // activity, only on an open day with work left. Quiet hours apply.
+  final todayFacts = days.isEmpty ? null : days.first;
+  if (settings.nudge &&
+      hasOpenWork &&
+      todayFacts != null &&
+      !todayFacts.locked) {
+    final base = (lastActivity != null && lastActivity.isAfter(now))
+        ? lastActivity
+        : (lastActivity ?? now);
+    add(
+      PlannedNotification(
+        id: 'nudge',
+        at: base.add(Duration(hours: settings.nudgeHours)),
+        channel: NotifChannel.nudge,
+        kind: NotifKind.nudge,
+        target: '/suggest',
+      ),
+    );
   }
 
   out.sort((a, b) {

@@ -2,13 +2,29 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/db/app_meta_store.dart';
+import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/engines/weekly/weekly.dart';
+import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
+import 'package:task_flow/features/weekly_review/data/weekly_review_repository.dart';
 
 part 'weekly_providers.g.dart';
+
+@Riverpod(keepAlive: true)
+WeeklyReviewRepository weeklyReviewRepository(Ref ref) {
+  final db = ref.watch(appDatabaseProvider);
+  final meta = AppMetaStore(db);
+  return WeeklyReviewRepository(
+    db,
+    ref.watch(clockProvider),
+    ref.watch(idGeneratorProvider),
+    () async => await meta.get(AppMetaKeys.deviceId) ?? 'unknown-device',
+  );
+}
 
 /// The week under review.
 @riverpod

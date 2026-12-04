@@ -1,12 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
-import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
-import 'package:task_flow/features/weekly_review/presentation/weekly_screen.dart';
+import 'package:task_flow/features/weekly_review/presentation/weekly_providers.dart';
 
 import '../today/today_support.dart';
 
@@ -84,8 +83,8 @@ void main() {
     await tester.enterText(find.byType(EditableText).last, 'Daha az ertele');
     await _settle(tester);
     final saved = await app.app.container
-        .read(uiStateStoreProvider)
-        .get(weeklyNoteKey(LogicalDate(2026, 11, 23)));
+        .read(weeklyReviewRepositoryProvider)
+        .note(LogicalDate(2026, 11, 23));
     expect(saved, 'Daha az ertele');
   });
 

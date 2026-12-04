@@ -210,6 +210,11 @@ class SettingLabels {
         l.settingNotifyQuietModeOptionShift,
     'settingNotifyQuietModeOptionSkip': (l) =>
         l.settingNotifyQuietModeOptionSkip,
+    'settingNotifyNudgeTitle': (l) => l.settingNotifyNudgeTitle,
+    'settingNotifyNudgeDescription': (l) => l.settingNotifyNudgeDescription,
+    'settingNotifyNudgeHoursTitle': (l) => l.settingNotifyNudgeHoursTitle,
+    'settingNotifyNudgeHoursDescription': (l) =>
+        l.settingNotifyNudgeHoursDescription,
     'settingBudgetAvailMonTitle': (l) => l.settingBudgetAvailMonTitle,
     'settingBudgetAvailMonDescription': (l) =>
         l.settingBudgetAvailMonDescription,

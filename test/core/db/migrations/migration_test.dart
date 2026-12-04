@@ -430,4 +430,18 @@ void main() {
         );
     expect((await db.select(db.reminders).get()).single.timeMin, isNull);
   });
+
+  test('12 → 13 adds suggestion snoozes and weekly reviews', () async {
+    final schema = await verifier.schemaAt(12);
+    schema.rawDatabase.execute(
+      'INSERT INTO reminders (id, created_at, updated_at, device_id, date, '
+      "title) VALUES ('r1', 1, 1, 'abc', '2026-12-05', 'Ara')",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 13);
+    expect((await db.select(db.reminders).get()).single.title, 'Ara');
+    expect(await db.select(db.suggestionSnoozes).get(), isEmpty);
+    expect(await db.select(db.weeklyReviews).get(), isEmpty);
+  });
 }

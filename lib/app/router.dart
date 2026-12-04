@@ -22,6 +22,7 @@ import 'package:task_flow/features/routines/presentation/run/routine_run_screen.
 import 'package:task_flow/features/search/presentation/search_screen.dart';
 import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
+import 'package:task_flow/features/suggest/presentation/suggest_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
 import 'package:task_flow/features/tasks/presentation/detail/task_detail_screen.dart';
 import 'package:task_flow/features/timer/presentation/timer_screen.dart';
@@ -175,9 +176,8 @@ GoRouter buildRouter({
         builder: (context, state) => const TrashScreen(),
       ),
       GoRoute(
-        path: '/suggest',
-        builder: (context, state) =>
-            _detailScreen(AppLocalizations.of(context).screenSuggestTitle),
+        path: suggestLocation,
+        builder: (context, state) => const SuggestScreen(),
       ),
       GoRoute(
         path: '/attachment/:id',
@@ -186,15 +186,14 @@ GoRouter buildRouter({
       ),
       GoRoute(
         path: '/task/:id',
-        builder: (context, state) =>
-            TaskDetailScreen(taskId: state.pathParameters['id']!),
+        builder: (context, state) => TaskDetailScreen(
+          taskId: state.pathParameters['id']!,
+          openChecklist: state.uri.queryParameters['open'] == 'checklist',
+        ),
       ),
     ],
   );
 }
-
-Widget _detailScreen(String title) =>
-    Scaffold(body: PlaceholderScreen(title: title));
 
 /// The app router. `keepAlive` so tab stacks survive rebuilds of the app.
 @Riverpod(keepAlive: true)

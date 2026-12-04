@@ -13,11 +13,13 @@ import 'package:task_flow/core/db/tables/routine_pauses.dart';
 import 'package:task_flow/core/db/tables/routine_steps.dart';
 import 'package:task_flow/core/db/tables/routines.dart';
 import 'package:task_flow/core/db/tables/settings.dart';
+import 'package:task_flow/core/db/tables/suggestion_snoozes.dart';
 import 'package:task_flow/core/db/tables/tags.dart';
 import 'package:task_flow/core/db/tables/tasks.dart';
 import 'package:task_flow/core/db/tables/templates.dart';
 import 'package:task_flow/core/db/tables/timer_sessions.dart';
 import 'package:task_flow/core/db/tables/ui_state.dart';
+import 'package:task_flow/core/db/tables/weekly_reviews.dart';
 import 'package:task_flow/core/db/tables/workout_set_logs.dart';
 import 'package:task_flow/core/settings/setting_scope.dart';
 
@@ -25,7 +27,7 @@ part 'app_database.g.dart';
 
 /// The schema version of this build; must equal [AppDatabase.schemaVersion]
 /// (drift_dev reads that getter literally, a test keeps the two together).
-const int currentSchemaVersion = 12;
+const int currentSchemaVersion = 13;
 
 /// The single local database (DATA_MODEL). Every schema change bumps
 /// [schemaVersion], adds a migration step and a migration test
@@ -52,13 +54,15 @@ const int currentSchemaVersion = 12;
     LockedDays,
     ProgressLogs,
     Reminders,
+    SuggestionSnoozes,
+    WeeklyReviews,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -119,6 +123,12 @@ class AppDatabase extends _$AppDatabase {
       from11To12: (m, schema) async {
         await m.createTable(schema.reminders);
         await m.createIndex(schema.remindersDate);
+      },
+      from12To13: (m, schema) async {
+        await m.createTable(schema.suggestionSnoozes);
+        await m.createIndex(schema.suggestionSnoozesDate);
+        await m.createTable(schema.weeklyReviews);
+        await m.createIndex(schema.weeklyReviewsWeek);
       },
     ),
     beforeOpen: (details) async {

@@ -8,6 +8,55 @@ part of 'weekly_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+
+@ProviderFor(weeklyReviewRepository)
+final weeklyReviewRepositoryProvider = WeeklyReviewRepositoryProvider._();
+
+final class WeeklyReviewRepositoryProvider
+    extends
+        $FunctionalProvider<
+          WeeklyReviewRepository,
+          WeeklyReviewRepository,
+          WeeklyReviewRepository
+        >
+    with $Provider<WeeklyReviewRepository> {
+  WeeklyReviewRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'weeklyReviewRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$weeklyReviewRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<WeeklyReviewRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  WeeklyReviewRepository create(Ref ref) {
+    return weeklyReviewRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(WeeklyReviewRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WeeklyReviewRepository>(value),
+    );
+  }
+}
+
+String _$weeklyReviewRepositoryHash() =>
+    r'7d3acf5f275111ec4e2c34c0f34e5c22d2fcc5ac';
+
 /// The week under review.
 
 @ProviderFor(reviewWeek)

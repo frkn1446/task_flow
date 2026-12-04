@@ -195,9 +195,11 @@ Sürüm 9'da (2.2.1) gelir; satır `SyncColumns` taşır, silme yumuşaktır. Ya
 **Uygulama notu (sürüm 7, 1.7.5, 2026-12-02):** `day_plans` bu sürümde gelir; `SyncColumns` taşır, `date` benzersiz (silinmişler dahil tek indeks `day_plans_date`). Kapanış işi (`closed_at`) ve «dünden kalanlar» ekranı (`carryover_resolved_at`) kullanır; `available_min_override` ve `planned_at` Faz 2'de dolar. Kapanış işi en çok 14 gün geriye bakar.
 
 ### `suggestion_snoozes`
+Sürüm 13'te (3.1.2) gelir; `SyncColumns` taşır, silme yumuşaktır. `target_type` = `task` \| `routine`; yalnız o günün önerilerinden çıkarır.
 `target_type` · `target_id` · `date` — "Bugün değil" (o gün öneri dışı)
 
 ### `weekly_reviews`
+Sürüm 13'te gelir (2.7 haftalık not burada tutulur); `SyncColumns` taşır, hafta başına tek canlı satır.
 `week_start` (pazartesi tarihi) · `notes` · `completed_at`
 
 ## 6. Oyunlaştırma

@@ -4569,5 +4569,142 @@
   "weeklyEntry": "Haftalık değerlendirme",
   "@weeklyEntry": {
     "description": "Calendar chip."
+  },
+  "suggestHowLong": "Ne kadar vaktin var?",
+  "@suggestHowLong": {
+    "description": "Suggestion screen."
+  },
+  "suggestFree": "Kalan boşta süre",
+  "@suggestFree": {
+    "description": "Suggestion duration choice."
+  },
+  "suggestCustom": "Özel",
+  "@suggestCustom": {
+    "description": "Suggestion duration choice."
+  },
+  "suggestCustomLabel": "Dakika",
+  "@suggestCustomLabel": {
+    "description": "Suggestion custom minutes field."
+  },
+  "suggestEnergyTitle": "Enerjin?",
+  "@suggestEnergyTitle": {
+    "description": "Suggestion screen."
+  },
+  "suggestEnergyAny": "Fark etmez",
+  "@suggestEnergyAny": {
+    "description": "Suggestion energy choice."
+  },
+  "suggestStart": "Başla",
+  "@suggestStart": {
+    "description": "Suggestion button."
+  },
+  "suggestOther": "Başka öner",
+  "@suggestOther": {
+    "description": "Suggestion button."
+  },
+  "suggestNotToday": "Bugün değil",
+  "@suggestNotToday": {
+    "description": "Suggestion button."
+  },
+  "suggestNone": "Şu an önerecek bir şey yok",
+  "@suggestNone": {
+    "description": "Suggestion empty text."
+  },
+  "suggestNoMore": "Başka öneri yok",
+  "@suggestNoMore": {
+    "description": "Suggestion end text."
+  },
+  "suggestSplit": "Bu iş {time}; alt adımlara bölelim mi?",
+  "@suggestSplit": {
+    "description": "Split hint.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestSplitButton": "Alt adımlara böl",
+  "@suggestSplitButton": {
+    "description": "Split hint button."
+  },
+  "suggestReasonDeadline": "Son tarihe {days} gün",
+  "@suggestReasonDeadline": {
+    "description": "Reason label.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestReasonDeadlineToday": "Son tarih bugün",
+  "@suggestReasonDeadlineToday": {
+    "description": "Reason label."
+  },
+  "suggestReasonOverdue": "Son tarihi {days} gün geçti",
+  "@suggestReasonOverdue": {
+    "description": "Reason label.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestReasonPace": "{name} temposunun gerisindesin",
+  "@suggestReasonPace": {
+    "description": "Reason label.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestReasonRoutine": "Bugün rutin vakti",
+  "@suggestReasonRoutine": {
+    "description": "Reason label."
+  },
+  "suggestReasonPriority": "Öncelikli",
+  "@suggestReasonPriority": {
+    "description": "Reason label."
+  },
+  "suggestReasonIdle": "{days} gündür dokunmadın",
+  "@suggestReasonIdle": {
+    "description": "Reason label.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestReasonEnergy": "Enerjine uygun",
+  "@suggestReasonEnergy": {
+    "description": "Reason label."
+  },
+  "suggestReasonPool": "Vakit kalırsa listenden",
+  "@suggestReasonPool": {
+    "description": "Reason label."
+  },
+  "settingNotifyNudgeTitle": "Boşta dürtmesi",
+  "@settingNotifyNudgeTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyNudgeDescription": "Uzun süre bir şey yapmadıysan «Şimdi ne yapsam?» önerir",
+  "@settingNotifyNudgeDescription": {
+    "description": "Setting description."
+  },
+  "settingNotifyNudgeHoursTitle": "Dürtme eşiği",
+  "@settingNotifyNudgeHoursTitle": {
+    "description": "Setting title."
+  },
+  "settingNotifyNudgeHoursDescription": "Son etkinlikten kaç saat sonra (saat)",
+  "@settingNotifyNudgeHoursDescription": {
+    "description": "Setting description."
+  },
+  "notifNudgeTitle": "Boştasın",
+  "@notifNudgeTitle": {
+    "description": "Nudge notification."
+  },
+  "notifNudgeText": "«Şimdi ne yapsam?» ile bir iş seç.",
+  "@notifNudgeText": {
+    "description": "Nudge notification."
   }
 }
