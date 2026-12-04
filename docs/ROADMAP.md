@@ -276,9 +276,9 @@ Ref: E §15, D §3.3, §4, K F7, G5, I1–I3
 
 ### 2.7 Haftalık değerlendirme
 Ref: K L4
-- [ ] 2.7.1 Haftalık değerlendirme ekranı (geçen hafta özeti + gelecek hafta bitişleri + not)
-- [ ] 2.7.2 Pazar 20:00 bildirimi (ayar)
-- [ ] 2.7.3 Testler
+- [x] 2.7.1 Haftalık değerlendirme ekranı (geçen hafta özeti + gelecek hafta bitişleri + not)
+- [x] 2.7.2 Pazar 20:00 bildirimi (ayar)
+- [x] 2.7.3 Testler
 
 **→ Faz 2 sonu:** maddeler `docs/manual_checks/nihai.md` (DNT-26).
 

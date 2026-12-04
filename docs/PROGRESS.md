@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 2.6 — Planlama akışı ve bildirimler **TAMAM**
-- **Sıradaki adım:** 2.7.1 (Haftalık değerlendirme ekranı)
+- **Alt faz:** Faz 2 sonu **TAMAM**; sırada Faz 3
+- **Sıradaki adım:** 3.1.1 (Öneri motoru)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,12 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — Faz 2 sonu — TAMAM
+`check.ps1 -Full` yeşil (release manifest, release APK, ağ yalıtımı). Golden: Takvim, Zaman çizelgesi, Günü planla, Haftalık için 5 tema × açık/koyu (+ Takvim tablet). Patrol: 2.6.9 (2/2). Manuel kontrol maddeleri 13–17 `docs/manual_checks/nihai.md`'ye eklendi. 2.3–2.7 kararları C23–C27.
+
+### 2026-12-04 — 2.7 Haftalık değerlendirme — TAMAM
+Motor `core/engines/weekly` (%100); `/weekly` ekranı (görev/odak/rutin özeti, günlük odak çubukları, gelecek bitişler, haftanın notu, «Haftayı planla»); Takvim başlığında giriş çipi; pazar 20:00 bildirimi 2.6'daki planla geliyor. Testler: 3 motor, 5 widget, 4 golden (haftalık + Günü planla, Sade açık/koyu). Karar C27.
 
 ### 2026-12-04 — 2.6 Planlama akışı ve bildirimler — TAMAM
 Motor `notification_plan` (%100: akşam/sabah/özet/haftalık/hatırlatıcı/son tarih/rutin, sessiz saat, fark); `PlanSync` + Kotlin `PlanNotifications` (tam zamanlı alarm, yeniden başlatmada kurulum; manifestte yeni `PlanAlarmReceiver`, yeni izin yok); Günü planla (`/plan`, `planned_at`); 15 bildirim ayarı (Bildirimler grubu). Patrol 2/2 (`integration_test/plan_test.dart`: bildirime dokununca planlama ekranı; akşam onaylanınca sabah bildirimi kaldırılıyor). Karar C26. Not: bildirim izni ilk zamanlayıcıda isteniyor (açık risk).

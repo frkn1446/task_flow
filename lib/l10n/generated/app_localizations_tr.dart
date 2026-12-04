@@ -3180,4 +3180,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get planMenu => 'Günü planla';
+
+  @override
+  String get weeklyTitle => 'Haftalık değerlendirme';
+
+  @override
+  String get weeklyLastWeek => 'Geçen hafta';
+
+  @override
+  String get weeklyThisWeek => 'Biten hafta';
+
+  @override
+  String weeklyCompleted(String count) {
+    return '$count görev tamamlandı';
+  }
+
+  @override
+  String weeklyFocus(String time) {
+    return '$time odaklandın';
+  }
+
+  @override
+  String weeklyRoutines(String done, String total, String percent) {
+    return 'Rutinler: $done/$total (%$percent)';
+  }
+
+  @override
+  String get weeklyNoRoutines => 'Bu hafta sayılan rutin günü yok';
+
+  @override
+  String get weeklyUpcoming => 'Gelecek bitişler';
+
+  @override
+  String get weeklyUpcomingEmpty => 'Önümüzdeki hafta bitiş yok';
+
+  @override
+  String get weeklyNote => 'Haftanın notu';
+
+  @override
+  String get weeklyPlanWeek => 'Haftayı planla';
+
+  @override
+  String get weeklyEntry => 'Haftalık değerlendirme';
 }

@@ -5707,6 +5707,78 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Günü planla'**
   String get planMenu;
+
+  /// Weekly review screen title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık değerlendirme'**
+  String get weeklyTitle;
+
+  /// Weekly review section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçen hafta'**
+  String get weeklyLastWeek;
+
+  /// Weekly review section on Sundays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biten hafta'**
+  String get weeklyThisWeek;
+
+  /// Weekly review line.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} görev tamamlandı'**
+  String weeklyCompleted(String count);
+
+  /// Weekly review line.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} odaklandın'**
+  String weeklyFocus(String time);
+
+  /// Weekly review line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler: {done}/{total} (%{percent})'**
+  String weeklyRoutines(String done, String total, String percent);
+
+  /// Weekly review line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta sayılan rutin günü yok'**
+  String get weeklyNoRoutines;
+
+  /// Weekly review section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelecek bitişler'**
+  String get weeklyUpcoming;
+
+  /// Weekly review empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önümüzdeki hafta bitiş yok'**
+  String get weeklyUpcomingEmpty;
+
+  /// Weekly review note label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın notu'**
+  String get weeklyNote;
+
+  /// Weekly review button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftayı planla'**
+  String get weeklyPlanWeek;
+
+  /// Calendar chip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık değerlendirme'**
+  String get weeklyEntry;
 }
 
 class _AppLocalizationsDelegate

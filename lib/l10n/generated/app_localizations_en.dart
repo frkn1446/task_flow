@@ -3188,4 +3188,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planMenu => 'Plan the day';
+
+  @override
+  String get weeklyTitle => 'Weekly review';
+
+  @override
+  String get weeklyLastWeek => 'Last week';
+
+  @override
+  String get weeklyThisWeek => 'The week that ends';
+
+  @override
+  String weeklyCompleted(String count) {
+    return '$count tasks completed';
+  }
+
+  @override
+  String weeklyFocus(String time) {
+    return '$time of focus';
+  }
+
+  @override
+  String weeklyRoutines(String done, String total, String percent) {
+    return 'Routines: $done/$total ($percent%)';
+  }
+
+  @override
+  String get weeklyNoRoutines => 'No routine days counted this week';
+
+  @override
+  String get weeklyUpcoming => 'Upcoming deadlines';
+
+  @override
+  String get weeklyUpcomingEmpty => 'No deadlines next week';
+
+  @override
+  String get weeklyNote => 'Note for the week';
+
+  @override
+  String get weeklyPlanWeek => 'Plan the week';
+
+  @override
+  String get weeklyEntry => 'Weekly review';
 }

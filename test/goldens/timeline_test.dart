@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/db/ui_state_store.dart';
+import 'package:task_flow/core/theme/theme.dart';
 
 import '../support/golden.dart';
 import '../support/routine_seed.dart';
@@ -33,13 +34,17 @@ void main() {
   }
 
   group('Zaman çizelgesi', () {
-    for (final dark in [false, true]) {
-      testWidgets('sade ${dark ? 'dark' : 'light'}', (tester) async {
-        await check(tester, 'timeline_sade', theme: 'sade', dark: dark);
-      });
+    for (final id in AppThemeId.values) {
+      for (final dark in [false, true]) {
+        testWidgets('${id.name} ${dark ? 'dark' : 'light'}', (tester) async {
+          await check(
+            tester,
+            'timeline_${id.name}',
+            theme: id.name,
+            dark: dark,
+          );
+        });
+      }
     }
-    testWidgets('akis light', (tester) async {
-      await check(tester, 'timeline_akis', theme: 'akis', dark: false);
-    });
   });
 }

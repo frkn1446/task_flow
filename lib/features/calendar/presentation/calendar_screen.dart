@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
@@ -12,6 +13,7 @@ import 'package:task_flow/features/calendar/presentation/calendar_grid.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_sheets.dart';
 import 'package:task_flow/features/calendar/presentation/day_panel.dart';
 import 'package:task_flow/features/calendar/presentation/week_view.dart';
+import 'package:task_flow/features/weekly_review/presentation/weekly_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The Takvim tab (DESIGN §3.7, ROADMAP 2.4): month and week views with the
@@ -201,6 +203,10 @@ class _Header extends StatelessWidget {
                 onTap: () => onMode(true),
               ),
               AppChip(l10n.datePickerToday, onTap: onToday),
+              AppChip(
+                l10n.weeklyEntry,
+                onTap: () => unawaited(context.push(weeklyLocation)),
+              ),
             ],
           ),
           SizedBox(height: tokens.space.xs),

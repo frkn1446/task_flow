@@ -1678,5 +1678,74 @@
   "planMenu": "Plan the day",
   "@planMenu": {
     "description": "Bugün switch row button."
+  },
+  "weeklyTitle": "Weekly review",
+  "@weeklyTitle": {
+    "description": "Weekly review screen title."
+  },
+  "weeklyLastWeek": "Last week",
+  "@weeklyLastWeek": {
+    "description": "Weekly review section."
+  },
+  "weeklyThisWeek": "The week that ends",
+  "@weeklyThisWeek": {
+    "description": "Weekly review section on Sundays."
+  },
+  "weeklyCompleted": "{count} tasks completed",
+  "@weeklyCompleted": {
+    "description": "Weekly review line.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyFocus": "{time} of focus",
+  "@weeklyFocus": {
+    "description": "Weekly review line.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyRoutines": "Routines: {done}/{total} ({percent}%)",
+  "@weeklyRoutines": {
+    "description": "Weekly review line.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyNoRoutines": "No routine days counted this week",
+  "@weeklyNoRoutines": {
+    "description": "Weekly review line."
+  },
+  "weeklyUpcoming": "Upcoming deadlines",
+  "@weeklyUpcoming": {
+    "description": "Weekly review section."
+  },
+  "weeklyUpcomingEmpty": "No deadlines next week",
+  "@weeklyUpcomingEmpty": {
+    "description": "Weekly review empty text."
+  },
+  "weeklyNote": "Note for the week",
+  "@weeklyNote": {
+    "description": "Weekly review note label."
+  },
+  "weeklyPlanWeek": "Plan the week",
+  "@weeklyPlanWeek": {
+    "description": "Weekly review button."
+  },
+  "weeklyEntry": "Weekly review",
+  "@weeklyEntry": {
+    "description": "Calendar chip."
   }
 }

@@ -4,6 +4,7 @@ import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_database.dart';
 import 'package:task_flow/core/ids/ids.dart';
+import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/features/calendar/data/reminder_repository.dart';
 import 'package:task_flow/features/locked_days/data/locked_day_repository.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
@@ -75,14 +76,18 @@ void main() {
   }
 
   group('Takvim', () {
-    for (final dark in [false, true]) {
-      testWidgets('sade ${dark ? 'dark' : 'light'}', (tester) async {
-        await check(tester, 'calendar_sade', theme: 'sade', dark: dark);
-      });
+    for (final id in AppThemeId.values) {
+      for (final dark in [false, true]) {
+        testWidgets('${id.name} ${dark ? 'dark' : 'light'}', (tester) async {
+          await check(
+            tester,
+            'calendar_${id.name}',
+            theme: id.name,
+            dark: dark,
+          );
+        });
+      }
     }
-    testWidgets('akis light', (tester) async {
-      await check(tester, 'calendar_akis', theme: 'akis', dark: false);
-    });
     testWidgets('sade tablet light', (tester) async {
       await check(
         tester,

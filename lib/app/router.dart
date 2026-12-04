@@ -30,6 +30,7 @@ import 'package:task_flow/features/today/presentation/budget_strip.dart';
 import 'package:task_flow/features/today/presentation/carryover_screen.dart';
 import 'package:task_flow/features/today/presentation/today_screen.dart';
 import 'package:task_flow/features/trash/presentation/trash_screen.dart';
+import 'package:task_flow/features/weekly_review/presentation/weekly_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 part 'router.g.dart';
@@ -112,6 +113,10 @@ GoRouter buildRouter({
         path: '/routines/:id',
         builder: (context, state) =>
             RoutineEditScreen(routineId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: weeklyLocation,
+        builder: (context, state) => const WeeklyScreen(),
       ),
       GoRoute(
         path: planLocation,

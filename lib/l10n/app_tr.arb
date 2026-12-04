@@ -4500,5 +4500,74 @@
   "planMenu": "Günü planla",
   "@planMenu": {
     "description": "Bugün switch row button."
+  },
+  "weeklyTitle": "Haftalık değerlendirme",
+  "@weeklyTitle": {
+    "description": "Weekly review screen title."
+  },
+  "weeklyLastWeek": "Geçen hafta",
+  "@weeklyLastWeek": {
+    "description": "Weekly review section."
+  },
+  "weeklyThisWeek": "Biten hafta",
+  "@weeklyThisWeek": {
+    "description": "Weekly review section on Sundays."
+  },
+  "weeklyCompleted": "{count} görev tamamlandı",
+  "@weeklyCompleted": {
+    "description": "Weekly review line.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyFocus": "{time} odaklandın",
+  "@weeklyFocus": {
+    "description": "Weekly review line.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyRoutines": "Rutinler: {done}/{total} (%{percent})",
+  "@weeklyRoutines": {
+    "description": "Weekly review line.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyNoRoutines": "Bu hafta sayılan rutin günü yok",
+  "@weeklyNoRoutines": {
+    "description": "Weekly review line."
+  },
+  "weeklyUpcoming": "Gelecek bitişler",
+  "@weeklyUpcoming": {
+    "description": "Weekly review section."
+  },
+  "weeklyUpcomingEmpty": "Önümüzdeki hafta bitiş yok",
+  "@weeklyUpcomingEmpty": {
+    "description": "Weekly review empty text."
+  },
+  "weeklyNote": "Haftanın notu",
+  "@weeklyNote": {
+    "description": "Weekly review note label."
+  },
+  "weeklyPlanWeek": "Haftayı planla",
+  "@weeklyPlanWeek": {
+    "description": "Weekly review button."
+  },
+  "weeklyEntry": "Haftalık değerlendirme",
+  "@weeklyEntry": {
+    "description": "Calendar chip."
   }
 }
