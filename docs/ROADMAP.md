@@ -321,13 +321,13 @@ Ref: D §3.11, K L1, L5
 
 ### 3.5 Oyunlaştırma ve kutlamalar
 Ref: E §14, K L3, K4
-- [ ] 3.5.1 Oyunlaştırma motoru (E §14) + %100 test; geri alınan işlemin puanı geri alma
-- [ ] 3.5.2 Seviye ayarı (Kapalı / Hafif / Orta / Ağır; varsayılan Hafif)
-- [ ] 3.5.3 Hafif: seri rozetleri, rozet ekranı
-- [ ] 3.5.4 Orta: XP çubuğu, seviye
-- [ ] 3.5.5 Ağır: puan bakiyesi, ödül dükkânı (kendi ödüllerini tanımla/satın al), karakter seviyesi göstergesi
-- [ ] 3.5.6 Konfeti (proje bitince) ve küçük kutlama animasyonları (ayar)
-- [ ] 3.5.7 Testler
+- [x] 3.5.1 Oyunlaştırma motoru (E §14) + %100 test; geri alınan işlemin puanı geri alma
+- [x] 3.5.2 Seviye ayarı (Kapalı / Hafif / Orta / Ağır; varsayılan Hafif)
+- [x] 3.5.3 Hafif: seri rozetleri, rozet ekranı
+- [x] 3.5.4 Orta: XP çubuğu, seviye
+- [x] 3.5.5 Ağır: puan bakiyesi, ödül dükkânı (kendi ödüllerini tanımla/satın al), karakter seviyesi göstergesi
+- [x] 3.5.6 Konfeti (proje bitince) ve küçük kutlama animasyonları (ayar)
+- [x] 3.5.7 Testler
 
 ### 3.6 Hızlı ayarlar kutucukları
 Ref: D §4, K O2

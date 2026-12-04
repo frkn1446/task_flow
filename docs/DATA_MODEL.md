@@ -204,6 +204,7 @@ Sürüm 13'te gelir (2.7 haftalık not burada tutulur); `SyncColumns` taşır, h
 
 ## 6. Oyunlaştırma
 
+Sürüm 14'te (3.5) gelir; üç tablo da `SyncColumns` taşır, silme yumuşaktır. `points_ledger(reason, ref_type, ref_id)` indekslidir; geri alınan işlemin satırı yumuşak silinir.
 - `points_ledger`: `date` · `points` INT (±) · `reason` (`task_done`, `routine_done`, `streak`, `reward_redeem`…) · `ref_type` · `ref_id`
 - `rewards`: `title` · `emoji` · `cost` INT · `active`
 - `badges`: `code` · `earned_at`

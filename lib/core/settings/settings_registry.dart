@@ -18,6 +18,9 @@ const rowTapActions = ['detail', 'start'];
 /// What quiet hours do with a notification inside them.
 const quietModes = ['shift', 'skip'];
 
+/// How much of the game is on (DECISIONS L3).
+const gamificationLevels = ['off', 'light', 'medium', 'heavy'];
+
 /// What a swipe on a task row does (DECISIONS D8).
 const swipeActions = ['complete', 'postpone', 'none'];
 
@@ -568,6 +571,23 @@ abstract final class AppSettings {
     max: 8,
   );
 
+  static final SettingDef<String> gamificationLevel = SettingDef.choice(
+    key: 'gamification.level',
+    group: SettingGroup.gamification,
+    scope: SettingScope.synced,
+    defaultValue: 'light',
+    arbKey: 'settingGamificationLevel',
+    choices: gamificationLevels,
+  );
+
+  static final SettingDef<bool> confetti = SettingDef.toggle(
+    key: 'gamification.confetti',
+    group: SettingGroup.gamification,
+    scope: SettingScope.synced,
+    defaultValue: true,
+    arbKey: 'settingGamificationConfetti',
+  );
+
   /// The weekday setting of the available time, Monday = 1.
   static SettingDef<int> availableFor(int weekday) => [
     availableMon,
@@ -640,6 +660,8 @@ abstract final class AppSettings {
     notifyQuietMode,
     notifyNudge,
     notifyNudgeHours,
+    gamificationLevel,
+    confetti,
   ]);
 
   /// The setting stored under [key], or `null` for unknown keys (e.g. left

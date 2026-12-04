@@ -4943,5 +4943,164 @@
   "statsExportCsv": "İstatistiği CSV olarak aktar",
   "@statsExportCsv": {
     "description": "Statistics button."
+  },
+  "settingGamificationLevelTitle": "Oyunlaştırma",
+  "@settingGamificationLevelTitle": {
+    "description": "Setting title."
+  },
+  "settingGamificationLevelDescription": "Rozetlerden ödül dükkânına ne kadar oyun olsun",
+  "@settingGamificationLevelDescription": {
+    "description": "Setting description."
+  },
+  "settingGamificationLevelOptionOff": "Kapalı",
+  "@settingGamificationLevelOptionOff": {
+    "description": "Choice."
+  },
+  "settingGamificationLevelOptionLight": "Hafif (seri, rozet)",
+  "@settingGamificationLevelOptionLight": {
+    "description": "Choice."
+  },
+  "settingGamificationLevelOptionMedium": "Orta (+ XP, seviye)",
+  "@settingGamificationLevelOptionMedium": {
+    "description": "Choice."
+  },
+  "settingGamificationLevelOptionHeavy": "Ağır (+ puan, ödül dükkânı)",
+  "@settingGamificationLevelOptionHeavy": {
+    "description": "Choice."
+  },
+  "settingGamificationConfettiTitle": "Konfeti",
+  "@settingGamificationConfettiTitle": {
+    "description": "Setting title."
+  },
+  "settingGamificationConfettiDescription": "Proje bitince küçük bir kutlama",
+  "@settingGamificationConfettiDescription": {
+    "description": "Setting description."
+  },
+  "badgeFirstProject": "İlk proje",
+  "@badgeFirstProject": {
+    "description": "Badge name."
+  },
+  "badgeFirstProjectHint": "Bir projeyi bitirdin",
+  "@badgeFirstProjectHint": {
+    "description": "Badge hint."
+  },
+  "badgeStreak7": "7 günlük seri",
+  "@badgeStreak7": {
+    "description": "Badge name."
+  },
+  "badgeStreak7Hint": "Bir rutinde 7 gün üst üste",
+  "@badgeStreak7Hint": {
+    "description": "Badge hint."
+  },
+  "badgeTasks100": "100 görev",
+  "@badgeTasks100": {
+    "description": "Badge name."
+  },
+  "badgeTasks100Hint": "100 görev tamamladın",
+  "@badgeTasks100Hint": {
+    "description": "Badge hint."
+  },
+  "badgeFocus10h": "10 saat odak",
+  "@badgeFocus10h": {
+    "description": "Badge name."
+  },
+  "badgeFocus10hHint": "Toplam 10 saat çalıştın",
+  "@badgeFocus10hHint": {
+    "description": "Badge hint."
+  },
+  "badgeEarned": "Yeni rozet: {name}",
+  "@badgeEarned": {
+    "description": "Snackbar when a badge is earned.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsTitle": "Başarılar",
+  "@achievementsTitle": {
+    "description": "Achievements screen title."
+  },
+  "achievementsBadges": "Rozetler",
+  "@achievementsBadges": {
+    "description": "Achievements section."
+  },
+  "achievementsLocked": "Henüz kazanılmadı",
+  "@achievementsLocked": {
+    "description": "Badge locked label."
+  },
+  "achievementsOff": "Oyunlaştırma kapalı. Ayarlar > Oyunlaştırma'dan aç.",
+  "@achievementsOff": {
+    "description": "Achievements off text."
+  },
+  "achievementsLevel": "Seviye {level}",
+  "@achievementsLevel": {
+    "description": "Achievements level."
+  },
+  "achievementsXp": "{into} / {span} XP",
+  "@achievementsXp": {
+    "description": "Achievements XP bar text.",
+    "placeholders": {
+      "into": {
+        "type": "String"
+      },
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsPoints": "{points} puan",
+  "@achievementsPoints": {
+    "description": "Achievements balance."
+  },
+  "achievementsShop": "Ödül dükkânı",
+  "@achievementsShop": {
+    "description": "Achievements section."
+  },
+  "achievementsShopEmpty": "Kendi ödüllerini ekle: bir film, bir tatlı…",
+  "@achievementsShopEmpty": {
+    "description": "Reward shop empty text."
+  },
+  "achievementsBuy": "Al ({cost})",
+  "@achievementsBuy": {
+    "description": "Reward buy button.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsBought": "Aldın: {title}",
+  "@achievementsBought": {
+    "description": "Reward bought snackbar.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsShort": "Puanın yetmiyor",
+  "@achievementsShort": {
+    "description": "Reward short snackbar."
+  },
+  "achievementsAddReward": "Ödül ekle",
+  "@achievementsAddReward": {
+    "description": "Reward add button."
+  },
+  "achievementsRewardTitle": "Ödülün adı",
+  "@achievementsRewardTitle": {
+    "description": "Reward field."
+  },
+  "achievementsRewardCost": "Kaç puan?",
+  "@achievementsRewardCost": {
+    "description": "Reward field."
+  },
+  "achievementsRemoveReward": "Sil",
+  "@achievementsRemoveReward": {
+    "description": "Reward delete."
+  },
+  "achievementsEntry": "Başarılar",
+  "@achievementsEntry": {
+    "description": "Stats chip."
   }
 }

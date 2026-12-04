@@ -4,6 +4,7 @@ library;
 
 export 'animated_entry_list.dart';
 export 'app_bottom_sheet.dart';
+export 'confetti.dart';
 export 'confirm_dialog.dart';
 export 'empty_state.dart';
 export 'fab_clearance.dart';

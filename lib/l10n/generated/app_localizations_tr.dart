@@ -3458,4 +3458,123 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statsExportCsv => 'İstatistiği CSV olarak aktar';
+
+  @override
+  String get settingGamificationLevelTitle => 'Oyunlaştırma';
+
+  @override
+  String get settingGamificationLevelDescription =>
+      'Rozetlerden ödül dükkânına ne kadar oyun olsun';
+
+  @override
+  String get settingGamificationLevelOptionOff => 'Kapalı';
+
+  @override
+  String get settingGamificationLevelOptionLight => 'Hafif (seri, rozet)';
+
+  @override
+  String get settingGamificationLevelOptionMedium => 'Orta (+ XP, seviye)';
+
+  @override
+  String get settingGamificationLevelOptionHeavy =>
+      'Ağır (+ puan, ödül dükkânı)';
+
+  @override
+  String get settingGamificationConfettiTitle => 'Konfeti';
+
+  @override
+  String get settingGamificationConfettiDescription =>
+      'Proje bitince küçük bir kutlama';
+
+  @override
+  String get badgeFirstProject => 'İlk proje';
+
+  @override
+  String get badgeFirstProjectHint => 'Bir projeyi bitirdin';
+
+  @override
+  String get badgeStreak7 => '7 günlük seri';
+
+  @override
+  String get badgeStreak7Hint => 'Bir rutinde 7 gün üst üste';
+
+  @override
+  String get badgeTasks100 => '100 görev';
+
+  @override
+  String get badgeTasks100Hint => '100 görev tamamladın';
+
+  @override
+  String get badgeFocus10h => '10 saat odak';
+
+  @override
+  String get badgeFocus10hHint => 'Toplam 10 saat çalıştın';
+
+  @override
+  String badgeEarned(String name) {
+    return 'Yeni rozet: $name';
+  }
+
+  @override
+  String get achievementsTitle => 'Başarılar';
+
+  @override
+  String get achievementsBadges => 'Rozetler';
+
+  @override
+  String get achievementsLocked => 'Henüz kazanılmadı';
+
+  @override
+  String get achievementsOff =>
+      'Oyunlaştırma kapalı. Ayarlar > Oyunlaştırma\'dan aç.';
+
+  @override
+  String achievementsLevel(Object level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String achievementsXp(String into, String span) {
+    return '$into / $span XP';
+  }
+
+  @override
+  String achievementsPoints(Object points) {
+    return '$points puan';
+  }
+
+  @override
+  String get achievementsShop => 'Ödül dükkânı';
+
+  @override
+  String get achievementsShopEmpty =>
+      'Kendi ödüllerini ekle: bir film, bir tatlı…';
+
+  @override
+  String achievementsBuy(String cost) {
+    return 'Al ($cost)';
+  }
+
+  @override
+  String achievementsBought(String title) {
+    return 'Aldın: $title';
+  }
+
+  @override
+  String get achievementsShort => 'Puanın yetmiyor';
+
+  @override
+  String get achievementsAddReward => 'Ödül ekle';
+
+  @override
+  String get achievementsRewardTitle => 'Ödülün adı';
+
+  @override
+  String get achievementsRewardCost => 'Kaç puan?';
+
+  @override
+  String get achievementsRemoveReward => 'Sil';
+
+  @override
+  String get achievementsEntry => 'Başarılar';
 }

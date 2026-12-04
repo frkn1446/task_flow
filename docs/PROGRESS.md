@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 3.4 **TAMAM**
-- **Sıradaki adım:** 3.5.1 (Oyunlaştırma motoru)
+- **Alt faz:** 3.5 **TAMAM**
+- **Sıradaki adım:** 3.6.1 (Hızlı ayarlar kutucukları)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — 3.5 Oyunlaştırma ve kutlamalar — TAMAM
+Motor `gamification` (%100; puan, seviye, rozet, defter uzlaştırma); şema v14 (`points_ledger`, `rewards`, `badges`); uzlaştırma servisi (geri alma dahil); düzey ayarı (Kapalı/Hafif/Orta/Ağır); Başarılar ekranı (rozetler, seviye + XP çubuğu, puan + ödül dükkânı); konfeti (paketsiz) proje bitince, ayarla kapanır. Testler: motor 9, depo 3, widget 9, 2 golden. Karar C30.
 
 ### 2026-12-04 — 3.3–3.4 İstatistik — TAMAM
 Motor `stats` (%100); İstatistik sekmesi: aralık + proje filtresi; Genel, Projeler (süre + tempo çizgisi), Zaman (doğruluk, saat ısı haritası, en çok ertelenen), Rutinler (oran, seri, kontrol sıklığı), Spor (egzersiz başına en ağır ağırlık), Hafta (iki hafta), CSV dışa aktarma. Paket eklenmedi (kendi grafikleri). Testler: motor 14, widget 10, golden 10. Karar C29.

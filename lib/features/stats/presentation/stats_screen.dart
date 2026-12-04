@@ -3,11 +3,13 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/engines/stats/stats.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/backup/presentation/backup_providers.dart';
+import 'package:task_flow/features/gamification/presentation/achievements_screen.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/stats/presentation/stats_providers.dart';
@@ -60,7 +62,19 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     return ListView(
       padding: EdgeInsets.fromLTRB(gutter, tokens.space.sm, gutter, 96),
       children: [
-        Text(l10n.tabStats, style: tokens.typography.heading),
+        Row(
+          children: [
+            Expanded(
+              child: Text(l10n.tabStats, style: tokens.typography.heading),
+            ),
+            AppButton(
+              label: l10n.achievementsEntry,
+              small: true,
+              kind: ButtonKind.soft,
+              onPressed: () => unawaited(context.push(achievementsLocation)),
+            ),
+          ],
+        ),
         SizedBox(height: tokens.space.xs),
         Wrap(
           spacing: tokens.space.xs,

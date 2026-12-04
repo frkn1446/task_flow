@@ -86,4 +86,12 @@ void main() {
       }
     }
   });
+
+  group('Başarılar', () {
+    for (final dark in [false, true]) {
+      testWidgets('achievements ${dark ? 'dark' : 'light'}', (tester) async {
+        await check(tester, 'achievements_sade', '/achievements', dark: dark);
+      });
+    }
+  });
 }

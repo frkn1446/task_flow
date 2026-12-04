@@ -2121,5 +2121,164 @@
   "statsExportCsv": "Export statistics as CSV",
   "@statsExportCsv": {
     "description": "Statistics button."
+  },
+  "settingGamificationLevelTitle": "Gamification",
+  "@settingGamificationLevelTitle": {
+    "description": "Setting title."
+  },
+  "settingGamificationLevelDescription": "How much game, from badges to the reward shop",
+  "@settingGamificationLevelDescription": {
+    "description": "Setting description."
+  },
+  "settingGamificationLevelOptionOff": "Off",
+  "@settingGamificationLevelOptionOff": {
+    "description": "Choice."
+  },
+  "settingGamificationLevelOptionLight": "Light (streaks, badges)",
+  "@settingGamificationLevelOptionLight": {
+    "description": "Choice."
+  },
+  "settingGamificationLevelOptionMedium": "Medium (+ XP, level)",
+  "@settingGamificationLevelOptionMedium": {
+    "description": "Choice."
+  },
+  "settingGamificationLevelOptionHeavy": "Heavy (+ points, reward shop)",
+  "@settingGamificationLevelOptionHeavy": {
+    "description": "Choice."
+  },
+  "settingGamificationConfettiTitle": "Confetti",
+  "@settingGamificationConfettiTitle": {
+    "description": "Setting title."
+  },
+  "settingGamificationConfettiDescription": "A small celebration when a project is done",
+  "@settingGamificationConfettiDescription": {
+    "description": "Setting description."
+  },
+  "badgeFirstProject": "First project",
+  "@badgeFirstProject": {
+    "description": "Badge name."
+  },
+  "badgeFirstProjectHint": "You finished a project",
+  "@badgeFirstProjectHint": {
+    "description": "Badge hint."
+  },
+  "badgeStreak7": "7-day streak",
+  "@badgeStreak7": {
+    "description": "Badge name."
+  },
+  "badgeStreak7Hint": "7 days in a row on a routine",
+  "@badgeStreak7Hint": {
+    "description": "Badge hint."
+  },
+  "badgeTasks100": "100 tasks",
+  "@badgeTasks100": {
+    "description": "Badge name."
+  },
+  "badgeTasks100Hint": "You completed 100 tasks",
+  "@badgeTasks100Hint": {
+    "description": "Badge hint."
+  },
+  "badgeFocus10h": "10 hours of focus",
+  "@badgeFocus10h": {
+    "description": "Badge name."
+  },
+  "badgeFocus10hHint": "10 hours worked in total",
+  "@badgeFocus10hHint": {
+    "description": "Badge hint."
+  },
+  "badgeEarned": "New badge: {name}",
+  "@badgeEarned": {
+    "description": "Snackbar when a badge is earned.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsTitle": "Achievements",
+  "@achievementsTitle": {
+    "description": "Achievements screen title."
+  },
+  "achievementsBadges": "Badges",
+  "@achievementsBadges": {
+    "description": "Achievements section."
+  },
+  "achievementsLocked": "Not earned yet",
+  "@achievementsLocked": {
+    "description": "Badge locked label."
+  },
+  "achievementsOff": "Gamification is off. Turn it on in Settings.",
+  "@achievementsOff": {
+    "description": "Achievements off text."
+  },
+  "achievementsLevel": "Level {level}",
+  "@achievementsLevel": {
+    "description": "Achievements level."
+  },
+  "achievementsXp": "{into} / {span} XP",
+  "@achievementsXp": {
+    "description": "Achievements XP bar text.",
+    "placeholders": {
+      "into": {
+        "type": "String"
+      },
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsPoints": "{points} points",
+  "@achievementsPoints": {
+    "description": "Achievements balance."
+  },
+  "achievementsShop": "Reward shop",
+  "@achievementsShop": {
+    "description": "Achievements section."
+  },
+  "achievementsShopEmpty": "Add your own rewards: a movie, a dessert…",
+  "@achievementsShopEmpty": {
+    "description": "Reward shop empty text."
+  },
+  "achievementsBuy": "Buy ({cost})",
+  "@achievementsBuy": {
+    "description": "Reward buy button.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsBought": "You got: {title}",
+  "@achievementsBought": {
+    "description": "Reward bought snackbar.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsShort": "Not enough points",
+  "@achievementsShort": {
+    "description": "Reward short snackbar."
+  },
+  "achievementsAddReward": "Add reward",
+  "@achievementsAddReward": {
+    "description": "Reward add button."
+  },
+  "achievementsRewardTitle": "Reward name",
+  "@achievementsRewardTitle": {
+    "description": "Reward field."
+  },
+  "achievementsRewardCost": "How many points?",
+  "@achievementsRewardCost": {
+    "description": "Reward field."
+  },
+  "achievementsRemoveReward": "Delete",
+  "@achievementsRemoveReward": {
+    "description": "Reward delete."
+  },
+  "achievementsEntry": "Achievements",
+  "@achievementsEntry": {
+    "description": "Stats chip."
   }
 }

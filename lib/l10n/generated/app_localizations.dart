@@ -6187,6 +6187,210 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İstatistiği CSV olarak aktar'**
   String get statsExportCsv;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlaştırma'**
+  String get settingGamificationLevelTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetlerden ödül dükkânına ne kadar oyun olsun'**
+  String get settingGamificationLevelDescription;
+
+  /// Choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get settingGamificationLevelOptionOff;
+
+  /// Choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif (seri, rozet)'**
+  String get settingGamificationLevelOptionLight;
+
+  /// Choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta (+ XP, seviye)'**
+  String get settingGamificationLevelOptionMedium;
+
+  /// Choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ağır (+ puan, ödül dükkânı)'**
+  String get settingGamificationLevelOptionHeavy;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konfeti'**
+  String get settingGamificationConfettiTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje bitince küçük bir kutlama'**
+  String get settingGamificationConfettiDescription;
+
+  /// Badge name.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk proje'**
+  String get badgeFirstProject;
+
+  /// Badge hint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir projeyi bitirdin'**
+  String get badgeFirstProjectHint;
+
+  /// Badge name.
+  ///
+  /// In tr, this message translates to:
+  /// **'7 günlük seri'**
+  String get badgeStreak7;
+
+  /// Badge hint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir rutinde 7 gün üst üste'**
+  String get badgeStreak7Hint;
+
+  /// Badge name.
+  ///
+  /// In tr, this message translates to:
+  /// **'100 görev'**
+  String get badgeTasks100;
+
+  /// Badge hint.
+  ///
+  /// In tr, this message translates to:
+  /// **'100 görev tamamladın'**
+  String get badgeTasks100Hint;
+
+  /// Badge name.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 saat odak'**
+  String get badgeFocus10h;
+
+  /// Badge hint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam 10 saat çalıştın'**
+  String get badgeFocus10hHint;
+
+  /// Snackbar when a badge is earned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni rozet: {name}'**
+  String badgeEarned(String name);
+
+  /// Achievements screen title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başarılar'**
+  String get achievementsTitle;
+
+  /// Achievements section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetler'**
+  String get achievementsBadges;
+
+  /// Badge locked label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kazanılmadı'**
+  String get achievementsLocked;
+
+  /// Achievements off text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlaştırma kapalı. Ayarlar > Oyunlaştırma\'dan aç.'**
+  String get achievementsOff;
+
+  /// Achievements level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {level}'**
+  String achievementsLevel(Object level);
+
+  /// Achievements XP bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{into} / {span} XP'**
+  String achievementsXp(String into, String span);
+
+  /// Achievements balance.
+  ///
+  /// In tr, this message translates to:
+  /// **'{points} puan'**
+  String achievementsPoints(Object points);
+
+  /// Achievements section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödül dükkânı'**
+  String get achievementsShop;
+
+  /// Reward shop empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi ödüllerini ekle: bir film, bir tatlı…'**
+  String get achievementsShopEmpty;
+
+  /// Reward buy button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Al ({cost})'**
+  String achievementsBuy(String cost);
+
+  /// Reward bought snackbar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aldın: {title}'**
+  String achievementsBought(String title);
+
+  /// Reward short snackbar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puanın yetmiyor'**
+  String get achievementsShort;
+
+  /// Reward add button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödül ekle'**
+  String get achievementsAddReward;
+
+  /// Reward field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödülün adı'**
+  String get achievementsRewardTitle;
+
+  /// Reward field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç puan?'**
+  String get achievementsRewardCost;
+
+  /// Reward delete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get achievementsRemoveReward;
+
+  /// Stats chip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başarılar'**
+  String get achievementsEntry;
 }
 
 class _AppLocalizationsDelegate

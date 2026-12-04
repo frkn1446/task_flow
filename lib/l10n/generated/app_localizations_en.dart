@@ -3467,4 +3467,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsExportCsv => 'Export statistics as CSV';
+
+  @override
+  String get settingGamificationLevelTitle => 'Gamification';
+
+  @override
+  String get settingGamificationLevelDescription =>
+      'How much game, from badges to the reward shop';
+
+  @override
+  String get settingGamificationLevelOptionOff => 'Off';
+
+  @override
+  String get settingGamificationLevelOptionLight => 'Light (streaks, badges)';
+
+  @override
+  String get settingGamificationLevelOptionMedium => 'Medium (+ XP, level)';
+
+  @override
+  String get settingGamificationLevelOptionHeavy =>
+      'Heavy (+ points, reward shop)';
+
+  @override
+  String get settingGamificationConfettiTitle => 'Confetti';
+
+  @override
+  String get settingGamificationConfettiDescription =>
+      'A small celebration when a project is done';
+
+  @override
+  String get badgeFirstProject => 'First project';
+
+  @override
+  String get badgeFirstProjectHint => 'You finished a project';
+
+  @override
+  String get badgeStreak7 => '7-day streak';
+
+  @override
+  String get badgeStreak7Hint => '7 days in a row on a routine';
+
+  @override
+  String get badgeTasks100 => '100 tasks';
+
+  @override
+  String get badgeTasks100Hint => 'You completed 100 tasks';
+
+  @override
+  String get badgeFocus10h => '10 hours of focus';
+
+  @override
+  String get badgeFocus10hHint => '10 hours worked in total';
+
+  @override
+  String badgeEarned(String name) {
+    return 'New badge: $name';
+  }
+
+  @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String get achievementsBadges => 'Badges';
+
+  @override
+  String get achievementsLocked => 'Not earned yet';
+
+  @override
+  String get achievementsOff => 'Gamification is off. Turn it on in Settings.';
+
+  @override
+  String achievementsLevel(Object level) {
+    return 'Level $level';
+  }
+
+  @override
+  String achievementsXp(String into, String span) {
+    return '$into / $span XP';
+  }
+
+  @override
+  String achievementsPoints(Object points) {
+    return '$points points';
+  }
+
+  @override
+  String get achievementsShop => 'Reward shop';
+
+  @override
+  String get achievementsShopEmpty =>
+      'Add your own rewards: a movie, a dessert…';
+
+  @override
+  String achievementsBuy(String cost) {
+    return 'Buy ($cost)';
+  }
+
+  @override
+  String achievementsBought(String title) {
+    return 'You got: $title';
+  }
+
+  @override
+  String get achievementsShort => 'Not enough points';
+
+  @override
+  String get achievementsAddReward => 'Add reward';
+
+  @override
+  String get achievementsRewardTitle => 'Reward name';
+
+  @override
+  String get achievementsRewardCost => 'How many points?';
+
+  @override
+  String get achievementsRemoveReward => 'Delete';
+
+  @override
+  String get achievementsEntry => 'Achievements';
 }

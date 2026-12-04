@@ -4,6 +4,7 @@ import 'package:task_flow/core/db/tables/app_meta.dart';
 import 'package:task_flow/core/db/tables/attachments.dart';
 import 'package:task_flow/core/db/tables/checklist_items.dart';
 import 'package:task_flow/core/db/tables/day_plans.dart';
+import 'package:task_flow/core/db/tables/gamification.dart';
 import 'package:task_flow/core/db/tables/locked_days.dart';
 import 'package:task_flow/core/db/tables/progress_logs.dart';
 import 'package:task_flow/core/db/tables/projects.dart';
@@ -27,7 +28,7 @@ part 'app_database.g.dart';
 
 /// The schema version of this build; must equal [AppDatabase.schemaVersion]
 /// (drift_dev reads that getter literally, a test keeps the two together).
-const int currentSchemaVersion = 13;
+const int currentSchemaVersion = 14;
 
 /// The single local database (DATA_MODEL). Every schema change bumps
 /// [schemaVersion], adds a migration step and a migration test
@@ -56,13 +57,16 @@ const int currentSchemaVersion = 13;
     Reminders,
     SuggestionSnoozes,
     WeeklyReviews,
+    PointsLedger,
+    Rewards,
+    Badges,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -129,6 +133,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(schema.suggestionSnoozesDate);
         await m.createTable(schema.weeklyReviews);
         await m.createIndex(schema.weeklyReviewsWeek);
+      },
+      from13To14: (m, schema) async {
+        await m.createTable(schema.pointsLedger);
+        await m.createIndex(schema.pointsLedgerRef);
+        await m.createTable(schema.rewards);
+        await m.createTable(schema.badges);
       },
     ),
     beforeOpen: (details) async {

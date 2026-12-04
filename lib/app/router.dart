@@ -7,6 +7,7 @@ import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/features/backup/presentation/backup_screen.dart';
 import 'package:task_flow/features/backup/presentation/logs_screen.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_screen.dart';
+import 'package:task_flow/features/gamification/presentation/achievements_screen.dart';
 import 'package:task_flow/features/import/presentation/bulk_import_screen.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_days_screen.dart';
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
@@ -111,6 +112,10 @@ GoRouter buildRouter({
         path: '/routines/:id',
         builder: (context, state) =>
             RoutineEditScreen(routineId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: achievementsLocation,
+        builder: (context, state) => const AchievementsScreen(),
       ),
       GoRoute(
         path: weeklyLocation,

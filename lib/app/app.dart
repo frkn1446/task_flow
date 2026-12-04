@@ -4,10 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
 import 'package:task_flow/features/backup/presentation/backup_providers.dart';
+import 'package:task_flow/features/gamification/presentation/badge_labels.dart';
+import 'package:task_flow/features/gamification/presentation/gamification_providers.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:task_flow/features/planning/presentation/plan_sync_providers.dart';
@@ -34,7 +37,10 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     _resyncTimer();
     _housekeeping();
     unawaited(_firstStart());
-    WidgetsBinding.instance.addPostFrameCallback((_) => _syncPlan());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _syncPlan();
+      _syncGame();
+    });
   }
 
   @override
@@ -73,6 +79,31 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     );
   }
 
+  /// Keeps points and badges in line with the data (ROADMAP 3.5.1).
+  void _syncGame() {
+    if (!mounted || !ref.read(gameSyncEnabledProvider)) return;
+    unawaited(() async {
+      final fresh = await reconcileGame(
+        repo: ref.read(gamificationRepositoryProvider),
+        level: ref.read(gamificationLevelProvider),
+        today: ref.read(todayProvider),
+        entitled: ref.read(entitledLedgerProvider),
+        facts: ref.read(badgeFactsProvider),
+      );
+      if (fresh.isEmpty || !mounted) return;
+      final context = ref.read(rootContextKeyProvider).currentContext;
+      if (context == null || !context.mounted) return;
+      final l10n = AppLocalizations.of(context);
+      for (final code in fresh) {
+        unawaited(
+          ref
+              .read(undoSnackbarServiceProvider)
+              .show(l10n.badgeEarned(badgeName(l10n, code))),
+        );
+      }
+    }());
+  }
+
   /// The first start shows the introduction (ROADMAP 1.10.1).
   Future<void> _firstStart() async {
     if (!ref.read(onboardingEnabledProvider)) return;
@@ -97,6 +128,12 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     if (ref.watch(planSyncEnabledProvider)) {
       ref.listen(plannedNotificationsProvider, (_, _) => _syncPlan());
     }
+    if (ref.watch(gameSyncEnabledProvider)) {
+      ref
+        ..listen(entitledLedgerProvider, (_, _) => _syncGame())
+        ..listen(badgeFactsProvider, (_, _) => _syncGame())
+        ..listen(gamificationLevelProvider, (_, _) => _syncGame());
+    }
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
@@ -110,9 +147,17 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
           data: media.copyWith(
             textScaler: TextScaler.linear(media.textScaler.scale(1) * factor),
           ),
-          child: KeyedSubtree(
-            key: ref.watch(rootContextKeyProvider),
-            child: child!,
+          // An Overlay above the navigator hosts full-screen effects such
+          // as the confetti (ROADMAP 3.5.6).
+          child: Overlay(
+            initialEntries: [
+              OverlayEntry(
+                builder: (_) => KeyedSubtree(
+                  key: ref.watch(rootContextKeyProvider),
+                  child: child!,
+                ),
+              ),
+            ],
           ),
         );
       },

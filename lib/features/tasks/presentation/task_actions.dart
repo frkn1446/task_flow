@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/settings/settings.dart';
+import 'package:task_flow/core/widgets/confetti.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
@@ -43,6 +44,7 @@ class TaskActions {
     () async {
       final repo = _ref.read(taskRepositoryProvider);
       final before = await repo.complete(task.id);
+      await _celebrateIfProjectDone(task);
       unawaited(
         _ref
             .read(undoSnackbarServiceProvider)
@@ -50,6 +52,20 @@ class TaskActions {
       );
     },
   );
+
+  /// Confetti when [task] was the last open one of its project (ROADMAP
+  /// 3.5.6); off by the setting.
+  Future<void> _celebrateIfProjectDone(Task task) async {
+    final projectId = task.projectId;
+    if (projectId == null) return;
+    if (!_ref.read(settingProvider(AppSettings.confetti))) return;
+    final tasks = await _ref
+        .read(taskRepositoryProvider)
+        .getForProject(projectId);
+    if (tasks.isEmpty || tasks.any((t) => !t.isDone)) return;
+    final context = _ref.read(rootContextKeyProvider).currentContext;
+    if (context != null && context.mounted) showConfetti(context);
+  }
 
   /// Unticks a done task.
   Future<void> reopen(Task task) =>

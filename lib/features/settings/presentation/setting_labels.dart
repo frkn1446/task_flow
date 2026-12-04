@@ -215,6 +215,21 @@ class SettingLabels {
     'settingNotifyNudgeHoursTitle': (l) => l.settingNotifyNudgeHoursTitle,
     'settingNotifyNudgeHoursDescription': (l) =>
         l.settingNotifyNudgeHoursDescription,
+    'settingGamificationLevelTitle': (l) => l.settingGamificationLevelTitle,
+    'settingGamificationLevelDescription': (l) =>
+        l.settingGamificationLevelDescription,
+    'settingGamificationLevelOptionOff': (l) =>
+        l.settingGamificationLevelOptionOff,
+    'settingGamificationLevelOptionLight': (l) =>
+        l.settingGamificationLevelOptionLight,
+    'settingGamificationLevelOptionMedium': (l) =>
+        l.settingGamificationLevelOptionMedium,
+    'settingGamificationLevelOptionHeavy': (l) =>
+        l.settingGamificationLevelOptionHeavy,
+    'settingGamificationConfettiTitle': (l) =>
+        l.settingGamificationConfettiTitle,
+    'settingGamificationConfettiDescription': (l) =>
+        l.settingGamificationConfettiDescription,
     'settingBudgetAvailMonTitle': (l) => l.settingBudgetAvailMonTitle,
     'settingBudgetAvailMonDescription': (l) =>
         l.settingBudgetAvailMonDescription,
