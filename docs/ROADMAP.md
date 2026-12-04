@@ -331,9 +331,9 @@ Ref: E §14, K L3, K4
 
 ### 3.6 Hızlı ayarlar kutucukları
 Ref: D §4, K O2
-- [ ] 3.6.1 Kotlin `TileService`: "Şimdi ne yapsam?" kutucuğu (derin bağlantı)
-- [ ] 3.6.2 Zamanlayıcı kutucuğu (durum gösterir, duraklat/devam; çalışmıyorsa son görevi öner)
-- [ ] 3.6.3 Patrol testleri
+- [x] 3.6.1 Kotlin `TileService`: "Şimdi ne yapsam?" kutucuğu (derin bağlantı)
+- [x] 3.6.2 Zamanlayıcı kutucuğu (durum gösterir, duraklat/devam; çalışmıyorsa son görevi öner)
+- [x] 3.6.3 Patrol testleri
 
 **→ Faz 3 sonu:** maddeler `docs/manual_checks/nihai.md` (DNT-26).
 

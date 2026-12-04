@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 3.5 **TAMAM**
-- **Sıradaki adım:** 3.6.1 (Hızlı ayarlar kutucukları)
+- **Alt faz:** Faz 3 sonu **TAMAM**; sırada Faz 4
+- **Sıradaki adım:** 4.1.1
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — 3.6 Hızlı ayarlar kutucukları + Faz 3 sonu — TAMAM
+Kotlin `SuggestTileService` ve `TimerTileService` (manifestte iki hizmet, yeni izin yok); zamanlayıcı bildirimi değişince kutucuk yenilenir; zamanlayıcı kutucuğu duraklat/sürdürür, çalışmıyorsa öneri ekranını açar. Patrol 1/1 (kutucuklar kabukta, uygulama sağ kalıyor; kutucuğa dokunmak süreci yeniden başlatıp enstrümanlı koşuyu bitirdiği için bağlantı derin bağlantı testiyle kapsanıyor). Faz 3 manuel kontrol maddeleri 18–21 nihai.md'de. Karar C31.
 
 ### 2026-12-04 — 3.5 Oyunlaştırma ve kutlamalar — TAMAM
 Motor `gamification` (%100; puan, seviye, rozet, defter uzlaştırma); şema v14 (`points_ledger`, `rewards`, `badges`); uzlaştırma servisi (geri alma dahil); düzey ayarı (Kapalı/Hafif/Orta/Ağır); Başarılar ekranı (rozetler, seviye + XP çubuğu, puan + ödül dükkânı); konfeti (paketsiz) proje bitince, ayarla kapanır. Testler: motor 9, depo 3, widget 9, 2 golden. Karar C30.

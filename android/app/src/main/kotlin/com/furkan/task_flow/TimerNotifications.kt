@@ -93,7 +93,10 @@ object TimerNotifications {
 
     /** Posts (or updates) the ongoing notification and re-arms the alarms. */
     fun show(c: Context, spec: TimerSpec, persist: Boolean = true): Map<String, Any?> {
-        if (persist) TimerSpec.save(c, spec)
+        if (persist) {
+            TimerSpec.save(c, spec)
+            TimerTileService.refresh(c)
+        }
         ensureChannels(c)
         val now = System.currentTimeMillis()
         val live = spec.liveUpdate && liveUpdateSupported(c)
@@ -158,6 +161,7 @@ object TimerNotifications {
         manager(c).cancel(ALERT_ID)
         manager(c).cancel(CHIME_ID)
         TimerSpec.clear(c)
+        TimerTileService.refresh(c)
     }
 
     private fun alarmIntent(c: Context, kind: String, code: Int): PendingIntent =

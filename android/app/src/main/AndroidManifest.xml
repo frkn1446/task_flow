@@ -51,6 +51,27 @@
         <receiver android:name=".TimerActionReceiver" android:exported="false"/>
         <receiver android:name=".TimerAlarmReceiver" android:exported="false"/>
         <receiver android:name=".PlanAlarmReceiver" android:exported="false"/>
+        <!-- Quick Settings tiles (DESIGN §4, ROADMAP 3.6). -->
+        <service
+            android:name=".SuggestTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile"
+            android:label="@string/tile_suggest_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name=".TimerTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile"
+            android:label="@string/tile_timer_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+        </service>
         <receiver android:name=".TimerBootReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
