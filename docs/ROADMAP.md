@@ -246,12 +246,12 @@ Ref: E §6, K X3
 
 ### 2.4 Takvim sekmesi
 Ref: D §3.7
-- [ ] 2.4.1 Ay görünümü: bitiş noktaları, kilitli gün deseni, hatırlatma işaretleri, bütçe doluluk mini çubuğu
-- [ ] 2.4.2 Hafta görünümü
-- [ ] 2.4.3 Seçili gün paneli (bitişler + kalan gün + günlük kota, planlanan görevler, rutin özeti)
-- [ ] 2.4.4 Takvimden görev planlama (göreve gün atama) ve hatırlatma ekleme
-- [ ] 2.4.5 Tablet bölünmüş görünüm
-- [ ] 2.4.6 Testler (widget + golden)
+- [x] 2.4.1 Ay görünümü: bitiş noktaları, kilitli gün deseni, hatırlatma işaretleri, bütçe doluluk mini çubuğu
+- [x] 2.4.2 Hafta görünümü
+- [x] 2.4.3 Seçili gün paneli (bitişler + kalan gün + günlük kota, planlanan görevler, rutin özeti)
+- [x] 2.4.4 Takvimden görev planlama (göreve gün atama) ve hatırlatma ekleme
+- [x] 2.4.5 Tablet bölünmüş görünüm
+- [x] 2.4.6 Testler (widget + golden)
 **Kabul:** Takvimde her projenin bitişi ve kalan günü görünüyor; günler kilitlenebiliyor.
 
 ### 2.5 Zaman çizelgesi görünümü

@@ -1159,5 +1159,205 @@
       "total": {"type": "String"},
       "unit": {"type": "String"}
     }
+  },
+  "calendarModeMonth": "Month",
+  "@calendarModeMonth": {
+    "description": "Calendar view switch."
+  },
+  "calendarModeWeek": "Week",
+  "@calendarModeWeek": {
+    "description": "Calendar view switch."
+  },
+  "calendarPrev": "Previous",
+  "@calendarPrev": {
+    "description": "Calendar navigation."
+  },
+  "calendarNext": "Next",
+  "@calendarNext": {
+    "description": "Calendar navigation."
+  },
+  "calendarMonthTitle": "{month} {year}",
+  "@calendarMonthTitle": {
+    "description": "Calendar title.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarWeekTitle": "{from} – {to}",
+  "@calendarWeekTitle": {
+    "description": "Week title.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDeadlinesTitle": "Deadlines",
+  "@calendarDeadlinesTitle": {
+    "description": "Day panel section."
+  },
+  "calendarPlannedTitle": "Planned tasks",
+  "@calendarPlannedTitle": {
+    "description": "Day panel section."
+  },
+  "calendarRoutinesTitle": "Routines",
+  "@calendarRoutinesTitle": {
+    "description": "Day panel section."
+  },
+  "calendarRemindersTitle": "Reminders",
+  "@calendarRemindersTitle": {
+    "description": "Day panel section."
+  },
+  "calendarNothing": "Nothing on this day",
+  "@calendarNothing": {
+    "description": "Day panel empty text."
+  },
+  "calendarDeadlineLeft": "{name} — {days} days left",
+  "@calendarDeadlineLeft": {
+    "description": "Deadline line.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDeadlineToday": "{name} — due today",
+  "@calendarDeadlineToday": {
+    "description": "Deadline line.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDeadlinePast": "{name} — {days} days ago",
+  "@calendarDeadlinePast": {
+    "description": "Deadline line.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPerDay": " · {quota} {unit} a day",
+  "@calendarPerDay": {
+    "description": "Pace suffix of a deadline line.",
+    "placeholders": {
+      "quota": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLoad": "Planned {planned} / {available}",
+  "@calendarLoad": {
+    "description": "Load summary of a day.",
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLockDay": "Lock the day",
+  "@calendarLockDay": {
+    "description": "Day action."
+  },
+  "calendarLockSheetTitle": "Lock: {date}",
+  "@calendarLockSheetTitle": {
+    "description": "Lock sheet title.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLockUntil": "Until: {date}",
+  "@calendarLockUntil": {
+    "description": "Lock sheet end day row.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLockedAt": "Locked",
+  "@calendarLockedAt": {
+    "description": "Locked day label."
+  },
+  "calendarPlanTask": "Plan a task",
+  "@calendarPlanTask": {
+    "description": "Day action."
+  },
+  "calendarPlanTitle": "Which task for this day?",
+  "@calendarPlanTitle": {
+    "description": "Plan sheet title."
+  },
+  "calendarPlanEmpty": "No open task to plan",
+  "@calendarPlanEmpty": {
+    "description": "Plan sheet empty text."
+  },
+  "calendarPlanSearch": "Search",
+  "@calendarPlanSearch": {
+    "description": "Plan sheet search label."
+  },
+  "calendarUnplan": "Unplan",
+  "@calendarUnplan": {
+    "description": "Takes a task off the day."
+  },
+  "calendarAddReminder": "Add reminder",
+  "@calendarAddReminder": {
+    "description": "Day action."
+  },
+  "calendarReminderTitle": "What to remind?",
+  "@calendarReminderTitle": {
+    "description": "Reminder sheet field."
+  },
+  "calendarReminderAllDay": "All day",
+  "@calendarReminderAllDay": {
+    "description": "Reminder time choice."
+  },
+  "calendarReminderHour": "Hour",
+  "@calendarReminderHour": {
+    "description": "Reminder time label."
+  },
+  "calendarReminderMinute": "Minute",
+  "@calendarReminderMinute": {
+    "description": "Reminder time label."
+  },
+  "calendarReminderSave": "Add",
+  "@calendarReminderSave": {
+    "description": "Reminder sheet button."
+  },
+  "calendarReminderRemove": "Delete",
+  "@calendarReminderRemove": {
+    "description": "Reminder delete."
+  },
+  "calendarDaySemantic": "{date}",
+  "@calendarDaySemantic": {
+    "description": "Semantic label of a day cell.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

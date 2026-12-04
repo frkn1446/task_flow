@@ -5113,6 +5113,204 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{done}/{total} {unit}'**
   String paceProgressOnly(String done, String total, String unit);
+
+  /// Calendar view switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ay'**
+  String get calendarModeMonth;
+
+  /// Calendar view switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta'**
+  String get calendarModeWeek;
+
+  /// Calendar navigation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki'**
+  String get calendarPrev;
+
+  /// Calendar navigation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki'**
+  String get calendarNext;
+
+  /// Calendar title.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} {year}'**
+  String calendarMonthTitle(String month, String year);
+
+  /// Week title.
+  ///
+  /// In tr, this message translates to:
+  /// **'{from} – {to}'**
+  String calendarWeekTitle(String from, String to);
+
+  /// Day panel section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitişler'**
+  String get calendarDeadlinesTitle;
+
+  /// Day panel section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan görevler'**
+  String get calendarPlannedTitle;
+
+  /// Day panel section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler'**
+  String get calendarRoutinesTitle;
+
+  /// Day panel section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatmalar'**
+  String get calendarRemindersTitle;
+
+  /// Day panel empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu gün için bir şey yok'**
+  String get calendarNothing;
+
+  /// Deadline line.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} — {days} gün kaldı'**
+  String calendarDeadlineLeft(String name, String days);
+
+  /// Deadline line.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} — bugün bitiyor'**
+  String calendarDeadlineToday(String name);
+
+  /// Deadline line.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} — {days} gün geçti'**
+  String calendarDeadlinePast(String name, String days);
+
+  /// Pace suffix of a deadline line.
+  ///
+  /// In tr, this message translates to:
+  /// **' · günde {quota} {unit}'**
+  String calendarPerDay(String quota, String unit);
+
+  /// Load summary of a day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan {planned} / {available}'**
+  String calendarLoad(String planned, String available);
+
+  /// Day action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günü kilitle'**
+  String get calendarLockDay;
+
+  /// Lock sheet title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitle: {date}'**
+  String calendarLockSheetTitle(String date);
+
+  /// Lock sheet end day row.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son gün: {date}'**
+  String calendarLockUntil(String date);
+
+  /// Locked day label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitli'**
+  String get calendarLockedAt;
+
+  /// Day action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev planla'**
+  String get calendarPlanTask;
+
+  /// Plan sheet title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi görev bu güne?'**
+  String get calendarPlanTitle;
+
+  /// Plan sheet empty text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanacak açık görev yok'**
+  String get calendarPlanEmpty;
+
+  /// Plan sheet search label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get calendarPlanSearch;
+
+  /// Takes a task off the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plandan çıkar'**
+  String get calendarUnplan;
+
+  /// Day action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma ekle'**
+  String get calendarAddReminder;
+
+  /// Reminder sheet field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne hatırlatılsın?'**
+  String get calendarReminderTitle;
+
+  /// Reminder time choice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün boyu'**
+  String get calendarReminderAllDay;
+
+  /// Reminder time label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat'**
+  String get calendarReminderHour;
+
+  /// Reminder time label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dakika'**
+  String get calendarReminderMinute;
+
+  /// Reminder sheet button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get calendarReminderSave;
+
+  /// Reminder delete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get calendarReminderRemove;
+
+  /// Semantic label of a day cell.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date}'**
+  String calendarDaySemantic(String date);
 }
 
 class _AppLocalizationsDelegate

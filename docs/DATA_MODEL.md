@@ -175,6 +175,10 @@ Sürüm 8'de (1.8.2) gelir; satır `SyncColumns` taşır, silme yumuşaktır (el
 Sürüm 10'da (2.3.2) gelir; satır `SyncColumns` taşır, silme yumuşaktır.
 `owner_type` (`project` \| `task`) · `owner_id` · `date` · `amount` REAL · `session_id` TEXT? · `note`
 
+### `reminders` (hatırlatmalar)
+Sürüm 12'de (2.4.4) gelir; satır `SyncColumns` taşır, silme yumuşaktır. Takvimden eklenir; Faz 2.6'da bildirim planlayıcısı bunları zamanlar.
+`date` (mantıksal gün) · `time_min` INT? (gün başından dakika; boşsa gün boyu) · `title` · `task_id` TEXT? (görevle ilişkiliyse; görev silinince hatırlatma yetim kalmaz, başlığı korunur)
+
 ### `locked_days`
 Sürüm 9'da (2.2.1) gelir; satır `SyncColumns` taşır, silme yumuşaktır. Yalnız `full` aralıklar rutinleri durdurur; `partial` yalnız o günlerin kullanılabilir süresini azaltır.
 `start_date` · `end_date` · `kind` (`full` \| `partial`) · `available_min` INT? (kısmi gün için o günlerin kullanılabilir süresi) · `note`
@@ -222,6 +226,7 @@ Sürüm 9'da (2.2.1) gelir; satır `SyncColumns` taşır, silme yumuşaktır. Ya
 - `timer_sessions(state)`, `timer_sessions(date)`, `timer_sessions(target_type, target_id)`
 - `progress_logs(owner_type, owner_id, date)`
 - `locked_days(start_date, end_date)`, `day_plans(date)` UNIQUE
+- `reminders(date)`
 
 ## 9. Senkrona hazırlık notları (Faz 6'da kullanılacak)
 - Alan bazlı "son yazan kazanır" için Faz 6'da `field_clock` (kayıt × alan × updated_at) eklenebilir; şimdilik kayıt bazlı `updated_at` yeterli.

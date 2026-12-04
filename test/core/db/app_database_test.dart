@@ -28,6 +28,7 @@ void main() {
         'locked_days',
         'progress_logs',
         'projects',
+        'reminders',
         'routine_logs',
         'routine_pauses',
         'routine_steps',

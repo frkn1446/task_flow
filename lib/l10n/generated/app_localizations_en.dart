@@ -2843,4 +2843,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String paceProgressOnly(String done, String total, String unit) {
     return '$done/$total $unit';
   }
+
+  @override
+  String get calendarModeMonth => 'Month';
+
+  @override
+  String get calendarModeWeek => 'Week';
+
+  @override
+  String get calendarPrev => 'Previous';
+
+  @override
+  String get calendarNext => 'Next';
+
+  @override
+  String calendarMonthTitle(String month, String year) {
+    return '$month $year';
+  }
+
+  @override
+  String calendarWeekTitle(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get calendarDeadlinesTitle => 'Deadlines';
+
+  @override
+  String get calendarPlannedTitle => 'Planned tasks';
+
+  @override
+  String get calendarRoutinesTitle => 'Routines';
+
+  @override
+  String get calendarRemindersTitle => 'Reminders';
+
+  @override
+  String get calendarNothing => 'Nothing on this day';
+
+  @override
+  String calendarDeadlineLeft(String name, String days) {
+    return '$name — $days days left';
+  }
+
+  @override
+  String calendarDeadlineToday(String name) {
+    return '$name — due today';
+  }
+
+  @override
+  String calendarDeadlinePast(String name, String days) {
+    return '$name — $days days ago';
+  }
+
+  @override
+  String calendarPerDay(String quota, String unit) {
+    return ' · $quota $unit a day';
+  }
+
+  @override
+  String calendarLoad(String planned, String available) {
+    return 'Planned $planned / $available';
+  }
+
+  @override
+  String get calendarLockDay => 'Lock the day';
+
+  @override
+  String calendarLockSheetTitle(String date) {
+    return 'Lock: $date';
+  }
+
+  @override
+  String calendarLockUntil(String date) {
+    return 'Until: $date';
+  }
+
+  @override
+  String get calendarLockedAt => 'Locked';
+
+  @override
+  String get calendarPlanTask => 'Plan a task';
+
+  @override
+  String get calendarPlanTitle => 'Which task for this day?';
+
+  @override
+  String get calendarPlanEmpty => 'No open task to plan';
+
+  @override
+  String get calendarPlanSearch => 'Search';
+
+  @override
+  String get calendarUnplan => 'Unplan';
+
+  @override
+  String get calendarAddReminder => 'Add reminder';
+
+  @override
+  String get calendarReminderTitle => 'What to remind?';
+
+  @override
+  String get calendarReminderAllDay => 'All day';
+
+  @override
+  String get calendarReminderHour => 'Hour';
+
+  @override
+  String get calendarReminderMinute => 'Minute';
+
+  @override
+  String get calendarReminderSave => 'Add';
+
+  @override
+  String get calendarReminderRemove => 'Delete';
+
+  @override
+  String calendarDaySemantic(String date) {
+    return '$date';
+  }
 }

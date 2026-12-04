@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 2.3 — Tempo hedefleri **TAMAM** (check.ps1 yeşil)
-- **Sıradaki adım:** 2.4.1 (Takvim ay görünümü)
+- **Alt faz:** 2.4 — Takvim **TAMAM**
+- **Sıradaki adım:** 2.5.1 (Zaman çizelgesi yerleşim hesaplayıcısı)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — 2.4 Takvim — TAMAM
+Takvim sekmesi: ay + hafta görünümü, hücrede bitiş noktaları/bayrak/hatırlatma halkası/kilit deseni/doluluk çubuğu; seçili gün paneli (bitiş + kalan gün + günlük kota, planlanan, rutin, hatırlatma); panelden görev planlama, hatırlatma ekleme, günü kilitleme (uzun basma); tablette yan yana. Şema v12 `reminders` (C24). Motor `core/engines/calendar` (%100). Testler: migration 11→12, depo, 13 widget, 4 golden (Sade açık/koyu, Akış açık, Sade tablet).
 
 ### 2026-12-04 — 2.3 eki: görev düzeyi tempo (DNT-29) — TAMAM
 Görevde «Alan ekle > Hedef» (birim + miktar); şema v11 `tasks.target_start` (hedefin girildiği gün = başlangıç, bitiş = görev son tarihi); `taskPace` motoru aynı `computePace`; son tarih yoksa yalnız «0/12 soru». Bugün'de görev altında «Bugün: 3 soru (0/3)» + aynı rozetler; zamanlayıcı bitince «Kaç [birim]?» görev hedefine de yazar (görev, sonra proje). Testler: migration 10→11, 4 widget testi; motor değişmedi (%100).

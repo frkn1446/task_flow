@@ -2836,4 +2836,123 @@ class AppLocalizationsTr extends AppLocalizations {
   String paceProgressOnly(String done, String total, String unit) {
     return '$done/$total $unit';
   }
+
+  @override
+  String get calendarModeMonth => 'Ay';
+
+  @override
+  String get calendarModeWeek => 'Hafta';
+
+  @override
+  String get calendarPrev => 'Önceki';
+
+  @override
+  String get calendarNext => 'Sonraki';
+
+  @override
+  String calendarMonthTitle(String month, String year) {
+    return '$month $year';
+  }
+
+  @override
+  String calendarWeekTitle(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get calendarDeadlinesTitle => 'Bitişler';
+
+  @override
+  String get calendarPlannedTitle => 'Planlanan görevler';
+
+  @override
+  String get calendarRoutinesTitle => 'Rutinler';
+
+  @override
+  String get calendarRemindersTitle => 'Hatırlatmalar';
+
+  @override
+  String get calendarNothing => 'Bu gün için bir şey yok';
+
+  @override
+  String calendarDeadlineLeft(String name, String days) {
+    return '$name — $days gün kaldı';
+  }
+
+  @override
+  String calendarDeadlineToday(String name) {
+    return '$name — bugün bitiyor';
+  }
+
+  @override
+  String calendarDeadlinePast(String name, String days) {
+    return '$name — $days gün geçti';
+  }
+
+  @override
+  String calendarPerDay(String quota, String unit) {
+    return ' · günde $quota $unit';
+  }
+
+  @override
+  String calendarLoad(String planned, String available) {
+    return 'Planlanan $planned / $available';
+  }
+
+  @override
+  String get calendarLockDay => 'Günü kilitle';
+
+  @override
+  String calendarLockSheetTitle(String date) {
+    return 'Kilitle: $date';
+  }
+
+  @override
+  String calendarLockUntil(String date) {
+    return 'Son gün: $date';
+  }
+
+  @override
+  String get calendarLockedAt => 'Kilitli';
+
+  @override
+  String get calendarPlanTask => 'Görev planla';
+
+  @override
+  String get calendarPlanTitle => 'Hangi görev bu güne?';
+
+  @override
+  String get calendarPlanEmpty => 'Planlanacak açık görev yok';
+
+  @override
+  String get calendarPlanSearch => 'Ara';
+
+  @override
+  String get calendarUnplan => 'Plandan çıkar';
+
+  @override
+  String get calendarAddReminder => 'Hatırlatma ekle';
+
+  @override
+  String get calendarReminderTitle => 'Ne hatırlatılsın?';
+
+  @override
+  String get calendarReminderAllDay => 'Gün boyu';
+
+  @override
+  String get calendarReminderHour => 'Saat';
+
+  @override
+  String get calendarReminderMinute => 'Dakika';
+
+  @override
+  String get calendarReminderSave => 'Ekle';
+
+  @override
+  String get calendarReminderRemove => 'Sil';
+
+  @override
+  String calendarDaySemantic(String date) {
+    return '$date';
+  }
 }

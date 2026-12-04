@@ -7,6 +7,7 @@ import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/widgets/placeholder_screen.dart';
 import 'package:task_flow/features/backup/presentation/backup_screen.dart';
 import 'package:task_flow/features/backup/presentation/logs_screen.dart';
+import 'package:task_flow/features/calendar/presentation/calendar_screen.dart';
 import 'package:task_flow/features/import/presentation/bulk_import_screen.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_days_screen.dart';
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
@@ -77,6 +78,7 @@ GoRouter buildRouter({
                     AppTab.settings => const SettingsScreen(),
                     AppTab.projects => const ProjectsScreen(),
                     AppTab.today => const TodayScreen(),
+                    AppTab.calendar => const CalendarScreen(),
                     _ => PlaceholderScreen(
                       title: tab.label(AppLocalizations.of(context)),
                     ),

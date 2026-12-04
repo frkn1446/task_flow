@@ -99,7 +99,7 @@ void main() {
 
       for (final tab in AppTab.values) {
         final label = tab.label(
-          AppLocalizations.of(tester.element(find.byType(Scaffold))),
+          AppLocalizations.of(tester.element(find.byType(Scaffold).first)),
         );
         await tester.tap(
           find.descendant(
@@ -110,11 +110,12 @@ void main() {
         await tester.pumpAndSettle();
         expect(_location(router), tab.path);
         expect(find.text(label), findsWidgets);
-        // Bugün, Projeler and Ayarlar are real screens; the others are
+        // Bugün, Takvim, Projeler and Ayarlar are real screens; the others are
         // placeholders for now.
         final real =
             tab == AppTab.settings ||
             tab == AppTab.projects ||
+            tab == AppTab.calendar ||
             tab == AppTab.today;
         expect(
           find.text('Bu ekran sonraki aşamalarda gelecek.'),
@@ -152,7 +153,7 @@ void main() {
 
       for (final tab in AppTab.values) {
         final label = tab.label(
-          AppLocalizations.of(tester.element(find.byType(Scaffold))),
+          AppLocalizations.of(tester.element(find.byType(Scaffold).first)),
         );
         await tester.tap(
           find.descendant(

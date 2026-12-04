@@ -403,4 +403,31 @@ void main() {
     expect(row.title, 'x');
     expect(row.targetStart, isNull);
   });
+
+  test('11 → 12 adds reminders and keeps tasks', () async {
+    final schema = await verifier.schemaAt(11);
+    schema.rawDatabase.execute(
+      'INSERT INTO tasks (id, created_at, updated_at, device_id, title, '
+      'status, sort_key, postpone_count, repeatable, local_only, visible_on) '
+      "VALUES ('t1', 1, 1, 'abc', 'x', 'open', 'a', 0, 0, 0, 3)",
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 12);
+    expect((await db.select(db.tasks).get()).single.title, 'x');
+    expect(await db.select(db.reminders).get(), isEmpty);
+    await db
+        .into(db.reminders)
+        .insert(
+          RemindersCompanion.insert(
+            id: 'r1',
+            createdAt: 1,
+            updatedAt: 1,
+            deviceId: 'abc',
+            date: '2026-12-05',
+            title: 'Ara',
+          ),
+        );
+    expect((await db.select(db.reminders).get()).single.timeMin, isNull);
+  });
 }

@@ -3981,5 +3981,205 @@
       "total": {"type": "String"},
       "unit": {"type": "String"}
     }
+  },
+  "calendarModeMonth": "Ay",
+  "@calendarModeMonth": {
+    "description": "Calendar view switch."
+  },
+  "calendarModeWeek": "Hafta",
+  "@calendarModeWeek": {
+    "description": "Calendar view switch."
+  },
+  "calendarPrev": "Önceki",
+  "@calendarPrev": {
+    "description": "Calendar navigation."
+  },
+  "calendarNext": "Sonraki",
+  "@calendarNext": {
+    "description": "Calendar navigation."
+  },
+  "calendarMonthTitle": "{month} {year}",
+  "@calendarMonthTitle": {
+    "description": "Calendar title.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarWeekTitle": "{from} – {to}",
+  "@calendarWeekTitle": {
+    "description": "Week title.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDeadlinesTitle": "Bitişler",
+  "@calendarDeadlinesTitle": {
+    "description": "Day panel section."
+  },
+  "calendarPlannedTitle": "Planlanan görevler",
+  "@calendarPlannedTitle": {
+    "description": "Day panel section."
+  },
+  "calendarRoutinesTitle": "Rutinler",
+  "@calendarRoutinesTitle": {
+    "description": "Day panel section."
+  },
+  "calendarRemindersTitle": "Hatırlatmalar",
+  "@calendarRemindersTitle": {
+    "description": "Day panel section."
+  },
+  "calendarNothing": "Bu gün için bir şey yok",
+  "@calendarNothing": {
+    "description": "Day panel empty text."
+  },
+  "calendarDeadlineLeft": "{name} — {days} gün kaldı",
+  "@calendarDeadlineLeft": {
+    "description": "Deadline line.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDeadlineToday": "{name} — bugün bitiyor",
+  "@calendarDeadlineToday": {
+    "description": "Deadline line.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDeadlinePast": "{name} — {days} gün geçti",
+  "@calendarDeadlinePast": {
+    "description": "Deadline line.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPerDay": " · günde {quota} {unit}",
+  "@calendarPerDay": {
+    "description": "Pace suffix of a deadline line.",
+    "placeholders": {
+      "quota": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLoad": "Planlanan {planned} / {available}",
+  "@calendarLoad": {
+    "description": "Load summary of a day.",
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLockDay": "Günü kilitle",
+  "@calendarLockDay": {
+    "description": "Day action."
+  },
+  "calendarLockSheetTitle": "Kilitle: {date}",
+  "@calendarLockSheetTitle": {
+    "description": "Lock sheet title.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLockUntil": "Son gün: {date}",
+  "@calendarLockUntil": {
+    "description": "Lock sheet end day row.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLockedAt": "Kilitli",
+  "@calendarLockedAt": {
+    "description": "Locked day label."
+  },
+  "calendarPlanTask": "Görev planla",
+  "@calendarPlanTask": {
+    "description": "Day action."
+  },
+  "calendarPlanTitle": "Hangi görev bu güne?",
+  "@calendarPlanTitle": {
+    "description": "Plan sheet title."
+  },
+  "calendarPlanEmpty": "Planlanacak açık görev yok",
+  "@calendarPlanEmpty": {
+    "description": "Plan sheet empty text."
+  },
+  "calendarPlanSearch": "Ara",
+  "@calendarPlanSearch": {
+    "description": "Plan sheet search label."
+  },
+  "calendarUnplan": "Plandan çıkar",
+  "@calendarUnplan": {
+    "description": "Takes a task off the day."
+  },
+  "calendarAddReminder": "Hatırlatma ekle",
+  "@calendarAddReminder": {
+    "description": "Day action."
+  },
+  "calendarReminderTitle": "Ne hatırlatılsın?",
+  "@calendarReminderTitle": {
+    "description": "Reminder sheet field."
+  },
+  "calendarReminderAllDay": "Gün boyu",
+  "@calendarReminderAllDay": {
+    "description": "Reminder time choice."
+  },
+  "calendarReminderHour": "Saat",
+  "@calendarReminderHour": {
+    "description": "Reminder time label."
+  },
+  "calendarReminderMinute": "Dakika",
+  "@calendarReminderMinute": {
+    "description": "Reminder time label."
+  },
+  "calendarReminderSave": "Ekle",
+  "@calendarReminderSave": {
+    "description": "Reminder sheet button."
+  },
+  "calendarReminderRemove": "Sil",
+  "@calendarReminderRemove": {
+    "description": "Reminder delete."
+  },
+  "calendarDaySemantic": "{date}",
+  "@calendarDaySemantic": {
+    "description": "Semantic label of a day cell.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
