@@ -343,22 +343,22 @@ Ref: D §4, K O2
 
 ### 4.1 Tema cilası — 5 tema
 Ref: D §6, K 4.8
-- [ ] 4.1.1 Tüm ekranların 5 temada tutarlılık taraması ve düzeltmeleri (Faz 1–3'te eklenen ekranlar)
-- [ ] 4.1.2 Tema özel yerleşimler: Akış temasında Bugün varsayılanı zaman çizelgesi, Belge temasında açılır başlıklar, Gece temasında görev kimlikleri
-- [ ] 4.1.3 AMOLED siyah (Gece) ve dinamik renk seçeneği
-- [ ] 4.1.4 Mikro etkileşimler ve geçiş animasyonlarının cilası (azaltılmış hareket uyumlu)
-- [ ] 4.1.5 Testler (her tema için golden)
+- [x] 4.1.1 Tüm ekranların 5 temada tutarlılık taraması ve düzeltmeleri (Faz 1–3'te eklenen ekranlar)
+- [x] 4.1.2 Tema özel yerleşimler: Akış temasında Bugün varsayılanı zaman çizelgesi, Belge temasında açılır başlıklar, Gece temasında görev kimlikleri
+- [x] 4.1.3 AMOLED siyah (Gece) ve dinamik renk seçeneği
+- [x] 4.1.4 Mikro etkileşimler ve geçiş animasyonlarının cilası (azaltılmış hareket uyumlu)
+- [x] 4.1.5 Testler (her tema için golden)
 
 ### 4.2 Tema galerisi ve ekran görüntüleri
-- [ ] 4.2.1 Tema galerisi ekranı (örnek verilerle canlı önizleme, dokun → uygula)
-- [ ] 4.2.2 Golden'lardan `docs/screenshots/themes/<tema>_<ekran>_<açık|koyu>.png` üretimi (`tool/export_screenshots.ps1`)
-- [ ] 4.2.3 RAPOR'da: ekran görüntülerinin yolu + Furkan'ın seçimi için not (denetçi seçimi K §7'ye işler)
+- [x] 4.2.1 Tema galerisi ekranı (örnek verilerle canlı önizleme, dokun → uygula)
+- [x] 4.2.2 Golden'lardan `docs/screenshots/themes/<tema>_<ekran>_<açık|koyu>.png` üretimi (`tool/export_screenshots.ps1`)
+- [x] 4.2.3 RAPOR'da: ekran görüntülerinin yolu + Furkan'ın seçimi için not (denetçi seçimi K §7'ye işler)
 
 ### 4.3 Ayarlar ekranının tamamlanması
 Ref: D §5, K X9
-- [ ] 4.3.1 Tüm ayar gruplarının kayıt defterinde eksiksiz olduğunun testi (D §5 tablosuyla karşılaştırma)
-- [ ] 4.3.2 Açıklamalar, arama iyileştirme (eş anlamlılar), "tüm ayarları varsayılana dön"
-- [ ] 4.3.3 Ayarları ayrıca dışa/içe aktarma (yedekten bağımsız)
+- [x] 4.3.1 Tüm ayar gruplarının kayıt defterinde eksiksiz olduğunun testi (D §5 tablosuyla karşılaştırma)
+- [x] 4.3.2 Açıklamalar, arama iyileştirme (eş anlamlılar), "tüm ayarları varsayılana dön"
+- [x] 4.3.3 Ayarları ayrıca dışa/içe aktarma (yedekten bağımsız)
 
 ### 4.4 Ana ekran widget'ları
 Ref: D §4, K O1

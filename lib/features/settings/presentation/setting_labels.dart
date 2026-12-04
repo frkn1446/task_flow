@@ -230,6 +230,9 @@ class SettingLabels {
         l.settingGamificationConfettiTitle,
     'settingGamificationConfettiDescription': (l) =>
         l.settingGamificationConfettiDescription,
+    'settingAppearanceAmoledTitle': (l) => l.settingAppearanceAmoledTitle,
+    'settingAppearanceAmoledDescription': (l) =>
+        l.settingAppearanceAmoledDescription,
     'settingBudgetAvailMonTitle': (l) => l.settingBudgetAvailMonTitle,
     'settingBudgetAvailMonDescription': (l) =>
         l.settingBudgetAvailMonDescription,

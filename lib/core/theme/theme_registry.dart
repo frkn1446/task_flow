@@ -5,6 +5,7 @@ import 'package:task_flow/core/theme/themes/belge.dart';
 import 'package:task_flow/core/theme/themes/gece.dart';
 import 'package:task_flow/core/theme/themes/pastel.dart';
 import 'package:task_flow/core/theme/themes/sade.dart';
+import 'package:task_flow/core/theme/themes/theme_helpers.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 
 /// One registered theme: its light and dark token sets. A `null` variant
@@ -61,11 +62,21 @@ ThemeTokens resolveTokens(
   Brightness brightness, {
   int accentIndex = 0,
   bool highContrast = false,
+  bool amoled = false,
 }) {
   var tokens =
       appThemes[id]!.variant(brightness) ??
       appThemes[AppThemeId.sade]!.variant(brightness)!;
   if (accentIndex != 0) tokens = tokens.withAccentIndex(accentIndex);
   if (highContrast) tokens = tokens.withHighContrast();
+  // Pure black behind everything in dark mode (OLED screens, ROADMAP 4.1.3).
+  if (amoled && brightness == Brightness.dark) {
+    tokens = tokens.copyWith(
+      colors: tokens.colors.copyWith(
+        background: rgb(0x000000),
+        surface: rgb(0x0A0A0A),
+      ),
+    );
+  }
   return tokens;
 }

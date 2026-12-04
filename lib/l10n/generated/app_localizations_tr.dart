@@ -3577,4 +3577,65 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get achievementsEntry => 'Başarılar';
+
+  @override
+  String get settingAppearanceAmoledTitle => 'Saf siyah (AMOLED)';
+
+  @override
+  String get settingAppearanceAmoledDescription =>
+      'Koyu modda arka plan tam siyah olur';
+
+  @override
+  String get themeGalleryTitle => 'Tema galerisi';
+
+  @override
+  String get themeGalleryOpen => 'Tema galerisi';
+
+  @override
+  String get themeGallerySampleHeader => 'Bugün';
+
+  @override
+  String get themeGallerySampleTask1 => 'Raporu yaz';
+
+  @override
+  String get themeGallerySampleTask2 => 'Spor yap';
+
+  @override
+  String get themeGallerySampleTask3 => 'Kitabı iade et';
+
+  @override
+  String get themeGalleryApply => 'Uygula';
+
+  @override
+  String get themeGalleryApplied => 'Uygulandı';
+
+  @override
+  String get settingsResetAll => 'Tüm ayarları varsayılana dön';
+
+  @override
+  String get settingsResetAllConfirmTitle => 'Tüm ayarlar sıfırlansın mı?';
+
+  @override
+  String get settingsResetAllConfirmMessage =>
+      'Verilerine dokunulmaz; yalnız ayarlar varsayılana döner.';
+
+  @override
+  String get settingsResetAllDone => 'Ayarlar sıfırlandı';
+
+  @override
+  String get settingsExport => 'Ayarları dışa aktar';
+
+  @override
+  String get settingsImport => 'Ayarları içe aktar';
+
+  @override
+  String settingsImported(String count) {
+    return '$count ayar içe aktarıldı';
+  }
+
+  @override
+  String get settingsImportInvalid => 'Bu dosya bir ayar dosyası değil';
+
+  @override
+  String get settingsExported => 'Ayarlar kaydedildi';
 }

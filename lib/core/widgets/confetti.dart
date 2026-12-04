@@ -7,6 +7,8 @@ import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 /// removes itself when the animation ends. Pieces and their fall are fixed
 /// by [seed], so a test can repeat it.
 void showConfetti(BuildContext context, {int seed = 7}) {
+  // No effect when the system asks for reduced motion.
+  if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return;
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
   late final OverlayEntry entry;

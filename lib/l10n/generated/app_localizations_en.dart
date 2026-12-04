@@ -3585,4 +3585,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get achievementsEntry => 'Achievements';
+
+  @override
+  String get settingAppearanceAmoledTitle => 'Pure black (AMOLED)';
+
+  @override
+  String get settingAppearanceAmoledDescription =>
+      'The dark background becomes pure black';
+
+  @override
+  String get themeGalleryTitle => 'Theme gallery';
+
+  @override
+  String get themeGalleryOpen => 'Theme gallery';
+
+  @override
+  String get themeGallerySampleHeader => 'Today';
+
+  @override
+  String get themeGallerySampleTask1 => 'Write the report';
+
+  @override
+  String get themeGallerySampleTask2 => 'Work out';
+
+  @override
+  String get themeGallerySampleTask3 => 'Return the book';
+
+  @override
+  String get themeGalleryApply => 'Apply';
+
+  @override
+  String get themeGalleryApplied => 'Applied';
+
+  @override
+  String get settingsResetAll => 'Reset all settings';
+
+  @override
+  String get settingsResetAllConfirmTitle => 'Reset all settings?';
+
+  @override
+  String get settingsResetAllConfirmMessage =>
+      'Your data stays; only the settings go back to defaults.';
+
+  @override
+  String get settingsResetAllDone => 'Settings reset';
+
+  @override
+  String get settingsExport => 'Export settings';
+
+  @override
+  String get settingsImport => 'Import settings';
+
+  @override
+  String settingsImported(String count) {
+    return '$count settings imported';
+  }
+
+  @override
+  String get settingsImportInvalid => 'This is not a settings file';
+
+  @override
+  String get settingsExported => 'Settings saved';
 }

@@ -5102,5 +5102,86 @@
   "achievementsEntry": "Başarılar",
   "@achievementsEntry": {
     "description": "Stats chip."
+  },
+  "settingAppearanceAmoledTitle": "Saf siyah (AMOLED)",
+  "@settingAppearanceAmoledTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceAmoledDescription": "Koyu modda arka plan tam siyah olur",
+  "@settingAppearanceAmoledDescription": {
+    "description": "Setting description."
+  },
+  "themeGalleryTitle": "Tema galerisi",
+  "@themeGalleryTitle": {
+    "description": "Theme gallery screen title."
+  },
+  "themeGalleryOpen": "Tema galerisi",
+  "@themeGalleryOpen": {
+    "description": "Button in the theme picker."
+  },
+  "themeGallerySampleHeader": "Bugün",
+  "@themeGallerySampleHeader": {
+    "description": "Sample header in the theme gallery."
+  },
+  "themeGallerySampleTask1": "Raporu yaz",
+  "@themeGallerySampleTask1": {
+    "description": "Sample task."
+  },
+  "themeGallerySampleTask2": "Spor yap",
+  "@themeGallerySampleTask2": {
+    "description": "Sample task."
+  },
+  "themeGallerySampleTask3": "Kitabı iade et",
+  "@themeGallerySampleTask3": {
+    "description": "Sample task."
+  },
+  "themeGalleryApply": "Uygula",
+  "@themeGalleryApply": {
+    "description": "Theme gallery button."
+  },
+  "themeGalleryApplied": "Uygulandı",
+  "@themeGalleryApplied": {
+    "description": "Theme gallery label."
+  },
+  "settingsResetAll": "Tüm ayarları varsayılana dön",
+  "@settingsResetAll": {
+    "description": "Settings tool."
+  },
+  "settingsResetAllConfirmTitle": "Tüm ayarlar sıfırlansın mı?",
+  "@settingsResetAllConfirmTitle": {
+    "description": "Confirm title."
+  },
+  "settingsResetAllConfirmMessage": "Verilerine dokunulmaz; yalnız ayarlar varsayılana döner.",
+  "@settingsResetAllConfirmMessage": {
+    "description": "Confirm text."
+  },
+  "settingsResetAllDone": "Ayarlar sıfırlandı",
+  "@settingsResetAllDone": {
+    "description": "Snackbar."
+  },
+  "settingsExport": "Ayarları dışa aktar",
+  "@settingsExport": {
+    "description": "Settings tool."
+  },
+  "settingsImport": "Ayarları içe aktar",
+  "@settingsImport": {
+    "description": "Settings tool."
+  },
+  "settingsImported": "{count} ayar içe aktarıldı",
+  "@settingsImported": {
+    "description": "Snackbar.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsImportInvalid": "Bu dosya bir ayar dosyası değil",
+  "@settingsImportInvalid": {
+    "description": "Snackbar."
+  },
+  "settingsExported": "Ayarlar kaydedildi",
+  "@settingsExported": {
+    "description": "Snackbar."
   }
 }

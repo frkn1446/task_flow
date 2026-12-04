@@ -424,4 +424,17 @@ void main() {
       },
     );
   });
+
+  test('AMOLED makes the dark background pure black, light stays', () {
+    for (final id in AppThemeId.values) {
+      final dark = resolveTokens(id, Brightness.dark, amoled: true);
+      expect(dark.colors.background, const Color(0xFF000000), reason: id.name);
+      final plain = resolveTokens(id, Brightness.dark);
+      expect(plain.colors.background, isNot(const Color(0xFF000000)));
+      expect(
+        resolveTokens(id, Brightness.light, amoled: true).colors.background,
+        resolveTokens(id, Brightness.light).colors.background,
+      );
+    }
+  });
 }

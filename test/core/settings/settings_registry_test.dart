@@ -105,6 +105,7 @@ void main() {
         AppSettings.textScale,
         AppSettings.accent,
         AppSettings.highContrast,
+        AppSettings.amoled,
         AppSettings.haptics,
       ]);
       expect(AppSettings.inGroup(SettingGroup.today), [

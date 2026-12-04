@@ -6391,6 +6391,120 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Başarılar'**
   String get achievementsEntry;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saf siyah (AMOLED)'**
+  String get settingAppearanceAmoledTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu modda arka plan tam siyah olur'**
+  String get settingAppearanceAmoledDescription;
+
+  /// Theme gallery screen title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema galerisi'**
+  String get themeGalleryTitle;
+
+  /// Button in the theme picker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema galerisi'**
+  String get themeGalleryOpen;
+
+  /// Sample header in the theme gallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get themeGallerySampleHeader;
+
+  /// Sample task.
+  ///
+  /// In tr, this message translates to:
+  /// **'Raporu yaz'**
+  String get themeGallerySampleTask1;
+
+  /// Sample task.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spor yap'**
+  String get themeGallerySampleTask2;
+
+  /// Sample task.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kitabı iade et'**
+  String get themeGallerySampleTask3;
+
+  /// Theme gallery button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygula'**
+  String get themeGalleryApply;
+
+  /// Theme gallery label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulandı'**
+  String get themeGalleryApplied;
+
+  /// Settings tool.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm ayarları varsayılana dön'**
+  String get settingsResetAll;
+
+  /// Confirm title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm ayarlar sıfırlansın mı?'**
+  String get settingsResetAllConfirmTitle;
+
+  /// Confirm text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verilerine dokunulmaz; yalnız ayarlar varsayılana döner.'**
+  String get settingsResetAllConfirmMessage;
+
+  /// Snackbar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar sıfırlandı'**
+  String get settingsResetAllDone;
+
+  /// Settings tool.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarları dışa aktar'**
+  String get settingsExport;
+
+  /// Settings tool.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarları içe aktar'**
+  String get settingsImport;
+
+  /// Snackbar.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} ayar içe aktarıldı'**
+  String settingsImported(String count);
+
+  /// Snackbar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dosya bir ayar dosyası değil'**
+  String get settingsImportInvalid;
+
+  /// Snackbar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar kaydedildi'**
+  String get settingsExported;
 }
 
 class _AppLocalizationsDelegate

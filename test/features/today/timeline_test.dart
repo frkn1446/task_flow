@@ -112,5 +112,19 @@ void main() {
       expect(timeline, greaterThan(list + 200));
       expect(find.text('Şimdi 09:30'), findsOneWidget);
     });
+
+    testWidgets('the Akış theme opens on the timeline until a choice is made', (
+      tester,
+    ) async {
+      await TodayApp.open(
+        tester,
+        theme: 'akis',
+        seed: (a) async {
+          await a.tasks.create(title: 'Alfa', plannedDate: testDay);
+        },
+      );
+      await _settle(tester);
+      expect(find.byType(TimelineView), findsOneWidget);
+    });
   });
 }

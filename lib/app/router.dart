@@ -22,6 +22,7 @@ import 'package:task_flow/features/routines/presentation/run/routine_run_screen.
 import 'package:task_flow/features/search/presentation/search_screen.dart';
 import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
+import 'package:task_flow/features/settings/presentation/theme_gallery_screen.dart';
 import 'package:task_flow/features/stats/presentation/stats_screen.dart';
 import 'package:task_flow/features/suggest/presentation/suggest_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_viewer_screen.dart';
@@ -112,6 +113,10 @@ GoRouter buildRouter({
         path: '/routines/:id',
         builder: (context, state) =>
             RoutineEditScreen(routineId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: themeGalleryLocation,
+        builder: (context, state) => const ThemeGalleryScreen(),
       ),
       GoRoute(
         path: achievementsLocation,

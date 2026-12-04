@@ -2280,5 +2280,86 @@
   "achievementsEntry": "Achievements",
   "@achievementsEntry": {
     "description": "Stats chip."
+  },
+  "settingAppearanceAmoledTitle": "Pure black (AMOLED)",
+  "@settingAppearanceAmoledTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceAmoledDescription": "The dark background becomes pure black",
+  "@settingAppearanceAmoledDescription": {
+    "description": "Setting description."
+  },
+  "themeGalleryTitle": "Theme gallery",
+  "@themeGalleryTitle": {
+    "description": "Theme gallery screen title."
+  },
+  "themeGalleryOpen": "Theme gallery",
+  "@themeGalleryOpen": {
+    "description": "Button in the theme picker."
+  },
+  "themeGallerySampleHeader": "Today",
+  "@themeGallerySampleHeader": {
+    "description": "Sample header in the theme gallery."
+  },
+  "themeGallerySampleTask1": "Write the report",
+  "@themeGallerySampleTask1": {
+    "description": "Sample task."
+  },
+  "themeGallerySampleTask2": "Work out",
+  "@themeGallerySampleTask2": {
+    "description": "Sample task."
+  },
+  "themeGallerySampleTask3": "Return the book",
+  "@themeGallerySampleTask3": {
+    "description": "Sample task."
+  },
+  "themeGalleryApply": "Apply",
+  "@themeGalleryApply": {
+    "description": "Theme gallery button."
+  },
+  "themeGalleryApplied": "Applied",
+  "@themeGalleryApplied": {
+    "description": "Theme gallery label."
+  },
+  "settingsResetAll": "Reset all settings",
+  "@settingsResetAll": {
+    "description": "Settings tool."
+  },
+  "settingsResetAllConfirmTitle": "Reset all settings?",
+  "@settingsResetAllConfirmTitle": {
+    "description": "Confirm title."
+  },
+  "settingsResetAllConfirmMessage": "Your data stays; only the settings go back to defaults.",
+  "@settingsResetAllConfirmMessage": {
+    "description": "Confirm text."
+  },
+  "settingsResetAllDone": "Settings reset",
+  "@settingsResetAllDone": {
+    "description": "Snackbar."
+  },
+  "settingsExport": "Export settings",
+  "@settingsExport": {
+    "description": "Settings tool."
+  },
+  "settingsImport": "Import settings",
+  "@settingsImport": {
+    "description": "Settings tool."
+  },
+  "settingsImported": "{count} settings imported",
+  "@settingsImported": {
+    "description": "Snackbar.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsImportInvalid": "This is not a settings file",
+  "@settingsImportInvalid": {
+    "description": "Snackbar."
+  },
+  "settingsExported": "Settings saved",
+  "@settingsExported": {
+    "description": "Snackbar."
   }
 }

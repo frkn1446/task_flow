@@ -4,6 +4,7 @@ import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/db/app_database.dart';
 import 'package:task_flow/core/logging/app_logger.dart';
 import 'package:task_flow/core/settings/setting_def.dart';
+import 'package:task_flow/core/settings/settings_registry.dart';
 
 /// Reads and writes settings in the `settings` table (DATA_MODEL §7).
 ///
@@ -59,6 +60,46 @@ class SettingsStore {
   /// Back to the default value.
   Future<void> reset(SettingDef<Object> def) =>
       (_db.delete(_db.settings)..where((t) => t.key.equals(def.key))).go();
+
+  /// The stored settings as a JSON file text (independent of the backup).
+  Future<String> exportJson() async {
+    final raw = await loadRaw();
+    return const JsonEncoder.withIndent('  ').convert({
+      'format': 1,
+      'settings': {for (final e in raw.entries) e.key: jsonDecode(e.value)},
+    });
+  }
+
+  /// Writes the settings of an [exportJson] text; unknown keys and invalid
+  /// values are skipped. Returns how many were written, or `-1` when [text]
+  /// is not a settings file.
+  Future<int> importJson(String text) async {
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(text);
+    } on FormatException {
+      return -1;
+    }
+    if (decoded is! Map<String, dynamic> ||
+        decoded['format'] != 1 ||
+        decoded['settings'] is! Map<String, dynamic>) {
+      return -1;
+    }
+    var count = 0;
+    final entries = (decoded['settings'] as Map<String, dynamic>).entries;
+    for (final e in entries) {
+      final def = AppSettings.byKey(e.key);
+      if (def == null) continue;
+      final value = decodeSetting(def, jsonEncode(e.value), _logger);
+      if (value == def.defaultValue &&
+          jsonEncode(e.value) != jsonEncode(value)) {
+        continue;
+      }
+      await write<Object>(def, value);
+      count++;
+    }
+    return count;
+  }
 
   /// Back to the defaults for every setting.
   Future<void> resetAll() => _db.delete(_db.settings).go();

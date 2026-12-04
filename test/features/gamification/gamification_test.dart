@@ -327,6 +327,27 @@ void main() {
       expect(find.byKey(const ValueKey('confetti')), findsNothing);
     });
 
+    testWidgets('reduced motion: no confetti at all', (tester) async {
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: WidgetsApp(
+            color: const Color(0xFF000000),
+            builder: (context, _) => Builder(
+              builder: (context) {
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => showConfetti(context),
+                );
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byKey(const ValueKey('confetti')), findsNothing);
+    });
+
     testWidgets('showConfetti paints and removes itself', (tester) async {
       await tester.pumpWidget(
         WidgetsApp(

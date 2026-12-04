@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** Faz 3 sonu **TAMAM**; sırada Faz 4
-- **Sıradaki adım:** 4.1.1
+- **Alt faz:** 4.3 **TAMAM**
+- **Sıradaki adım:** 4.4.1 (Ana ekran widget'ları)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-04 — 4.1–4.3 Tema cilası, galeri, ayarlar — TAMAM
+AMOLED siyah, Akış'ta Bugün varsayılan zaman çizelgesi, azaltılmış hareket uyumu; Tema galerisi (`/themes`) ve `tool/export_screenshots.ps1` (129 görüntü `docs/screenshots/themes/`); ayarlarda «hepsini varsayılana dön» + JSON dışa/içe aktarma; kayıt defteri tamlık testi. Dinamik renk ve §5'teki bazı görünüm ayarları yapılmadı (C32, IDEAS). Tema seçimi için görüntüler `docs/screenshots/themes/` altında; Furkan'ın seçimi denetçi tarafından K §7'ye işlenecek.
 
 ### 2026-12-04 — 3.6 Hızlı ayarlar kutucukları + Faz 3 sonu — TAMAM
 Kotlin `SuggestTileService` ve `TimerTileService` (manifestte iki hizmet, yeni izin yok); zamanlayıcı bildirimi değişince kutucuk yenilenir; zamanlayıcı kutucuğu duraklat/sürdürür, çalışmıyorsa öneri ekranını açar. Patrol 1/1 (kutucuklar kabukta, uygulama sağ kalıyor; kutucuğa dokunmak süreci yeniden başlatıp enstrümanlı koşuyu bitirdiği için bağlantı derin bağlantı testiyle kapsanıyor). Faz 3 manuel kontrol maddeleri 18–21 nihai.md'de. Karar C31.

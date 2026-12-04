@@ -127,6 +127,16 @@ extension ThemeTokensContext on BuildContext {
       tokens != null,
       'ThemeTokens missing: build the theme with buildThemeData',
     );
+    // Reduced motion (system "remove animations"): no durations (4.1.4).
+    if (MediaQuery.maybeDisableAnimationsOf(this) ?? false) {
+      return tokens!.copyWith(
+        motion: const TokenMotion(
+          fast: Duration.zero,
+          base: Duration.zero,
+          slow: Duration.zero,
+        ),
+      );
+    }
     return tokens!;
   }
 }

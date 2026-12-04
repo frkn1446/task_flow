@@ -75,6 +75,14 @@ abstract final class AppSettings {
     arbKey: 'settingAppearanceAccent',
   );
 
+  static final SettingDef<bool> amoled = SettingDef.toggle(
+    key: 'appearance.amoled',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: false,
+    arbKey: 'settingAppearanceAmoled',
+  );
+
   static final SettingDef<bool> highContrast = SettingDef.toggle(
     key: 'appearance.highContrast',
     group: SettingGroup.appearance,
@@ -606,6 +614,7 @@ abstract final class AppSettings {
     textScale,
     accent,
     highContrast,
+    amoled,
     haptics,
     dayStart,
     upcomingMode,

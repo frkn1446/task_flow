@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/settings/presentation/setting_labels.dart';
+import 'package:task_flow/features/settings/presentation/theme_gallery_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Opens the theme picker: the five themes as small previews drawn in their
@@ -27,8 +29,24 @@ class _ThemeList extends ConsumerWidget {
     final tokens = context.tokens;
     final current = ref.watch(selectedThemeIdProvider);
     final brightness = Theme.of(context).brightness;
+    final l10n = AppLocalizations.of(context);
     return Column(
       children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: EdgeInsets.only(bottom: tokens.space.xs),
+            child: AppButton(
+              label: l10n.themeGalleryOpen,
+              small: true,
+              kind: ButtonKind.soft,
+              onPressed: () {
+                Navigator.of(context).pop();
+                unawaited(context.push(themeGalleryLocation));
+              },
+            ),
+          ),
+        ),
         for (final id in AppThemeId.values)
           Padding(
             padding: EdgeInsets.only(bottom: tokens.space.xs),

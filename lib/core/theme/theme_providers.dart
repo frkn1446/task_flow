@@ -33,6 +33,7 @@ ThemeTokens _tokens(Ref ref, Brightness brightness) => resolveTokens(
   brightness,
   accentIndex: ref.watch(settingProvider(AppSettings.accent)),
   highContrast: ref.watch(settingProvider(AppSettings.highContrast)),
+  amoled: ref.watch(settingProvider(AppSettings.amoled)),
 );
 
 /// Tokens of the chosen theme in light (with accent and contrast options).
