@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/logging/logging.dart';
+import 'package:task_flow/core/platform/device_class.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/inbox/presentation/inbox_providers.dart';
@@ -38,6 +39,9 @@ class ProjectsScreen extends ConsumerStatefulWidget {
 }
 
 class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
+  /// The project open in the right pane (two-pane layout).
+  String? _selected;
+
   _Section _section = _Section.projects;
   bool _reordering = false;
   bool _archiveOpen = false;
@@ -79,6 +83,8 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     final inbox = _section == _Section.inbox;
     final routines = _section == _Section.routines;
     final onProjects = _section == _Section.projects;
+    // From 840 dp the list and the open project sit side by side.
+    final wide = MediaQuery.sizeOf(context).width >= twoPaneWidthDp;
 
     return SafeArea(
       bottom: false,
@@ -168,6 +174,31 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                       onPressed: () => showProjectCreateSheet(context),
                     ),
                   )
+                : onProjects && wide
+                ? Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: _buildGroups(
+                          context,
+                          groupProjects(projects),
+                          today,
+                          wide: true,
+                        ),
+                      ),
+                      Container(width: 1, color: tokens.colors.divider),
+                      Expanded(
+                        flex: 3,
+                        child: _selected == null
+                            ? const SizedBox.shrink()
+                            : ProjectDetailScreen(
+                                key: ValueKey('pane-$_selected'),
+                                projectId: _selected!,
+                                embedded: true,
+                              ),
+                      ),
+                    ],
+                  )
                 : _buildGroups(context, groupProjects(projects), today),
           ),
         ],
@@ -178,8 +209,9 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   Widget _buildGroups(
     BuildContext context,
     Map<ProjectGroup, List<Project>> groups,
-    LogicalDate today,
-  ) {
+    LogicalDate today, {
+    bool wide = false,
+  }) {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     final repo = ref.read(projectRepositoryProvider);
@@ -241,7 +273,10 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   project: project,
                   today: today,
                   stats: stats[project.id],
-                  onOpen: () => context.push(projectLocation(project.id)),
+                  selected: wide && _selected == project.id,
+                  onOpen: () => wide
+                      ? setState(() => _selected = project.id)
+                      : context.push(projectLocation(project.id)),
                   onEdit: () => context.push(projectEditLocation(project.id)),
                 )
           else if (_archiveOpen)

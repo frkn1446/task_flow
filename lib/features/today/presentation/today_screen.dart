@@ -82,7 +82,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         if (value.minutes != null) key: value.minutes!,
     });
 
-    return Column(
+    // The strip above the list scrolls by itself when a big text size makes
+    // it taller than 55% of the screen (ROADMAP 4.7.2).
+    final top = Column(
       children: [
         TodayHeader(date: today, plannedMin: planned),
         BudgetStrip(deviceBit: deviceVisibleBit(context)),
@@ -106,6 +108,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               ),
             ),
           ),
+      ],
+    );
+    return Column(
+      children: [
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+          ),
+          child: SingleChildScrollView(child: top),
+        ),
         Expanded(child: _body(context, l10n, data, entries, timeline)),
       ],
     );

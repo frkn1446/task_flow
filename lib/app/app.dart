@@ -14,8 +14,10 @@ import 'package:task_flow/features/gamification/presentation/gamification_provid
 import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:task_flow/features/planning/presentation/plan_sync_providers.dart';
+import 'package:task_flow/features/share/presentation/share_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/trash/presentation/trash_providers.dart';
+import 'package:task_flow/features/widgets/presentation/widget_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Root widget: MaterialApp.router, theme and localization wiring
@@ -40,6 +42,8 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _syncPlan();
       _syncGame();
+      _syncWidgets();
+      _takeShare();
     });
   }
 
@@ -57,6 +61,8 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
       // The clock moved on: the look-ahead window is worked out again.
       ref.invalidate(plannedNotificationsProvider);
       _syncPlan();
+      _syncWidgets();
+      _takeShare();
     }
   }
 
@@ -77,6 +83,31 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     unawaited(
       ref.read(planSyncProvider).apply(ref.read(plannedNotificationsProvider)),
     );
+  }
+
+  /// Hands the home screen widgets what they show (ROADMAP 4.4.8).
+  void _syncWidgets() {
+    if (!mounted || !ref.read(widgetSyncEnabledProvider)) return;
+    unawaited(
+      ref.read(widgetPortProvider).update(ref.read(widgetSnapshotProvider)),
+    );
+  }
+
+  /// Makes an Inbox task of what another app shared (ROADMAP 4.6.1).
+  void _takeShare() {
+    if (!mounted) return;
+    unawaited(() async {
+      ref.invalidate(shareImportProvider);
+      final title = await ref.read(shareImportProvider.future);
+      if (title == null || !mounted) return;
+      final context = ref.read(rootContextKeyProvider).currentContext;
+      if (context == null || !context.mounted) return;
+      unawaited(
+        ref
+            .read(undoSnackbarServiceProvider)
+            .show(AppLocalizations.of(context).shareAdded(title)),
+      );
+    }());
   }
 
   /// Keeps points and badges in line with the data (ROADMAP 3.5.1).
@@ -127,6 +158,9 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
   Widget build(BuildContext context) {
     if (ref.watch(planSyncEnabledProvider)) {
       ref.listen(plannedNotificationsProvider, (_, _) => _syncPlan());
+    }
+    if (ref.watch(widgetSyncEnabledProvider)) {
+      ref.listen(widgetSnapshotProvider, (_, _) => _syncWidgets());
     }
     if (ref.watch(gameSyncEnabledProvider)) {
       ref

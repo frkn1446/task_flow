@@ -13,7 +13,7 @@ class TokenSpacing {
     this.pageGutter = 20,
     this.sectionGap = 16,
     this.rowPaddingV = 10,
-    this.minTouch = 44,
+    this.minTouch = 48,
   });
 
   final double xxs;

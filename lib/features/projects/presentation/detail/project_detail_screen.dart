@@ -35,9 +35,12 @@ String projectLocation(String id) => '/projects/$id';
 /// header, which folds the list on tap (DECISIONS D6/D7) and turns on the
 /// edit mode on a long press, and the task list.
 class ProjectDetailScreen extends ConsumerStatefulWidget {
-  const new({required this.projectId, super.key});
+  const new({required this.projectId, this.embedded = false, super.key});
 
   final String projectId;
+
+  /// Shown in the right pane of the tablet layout: no back button.
+  final bool embedded;
 
   @override
   ConsumerState<ProjectDetailScreen> createState() =>
@@ -169,14 +172,15 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
               ),
               child: Row(
                 children: [
-                  Tappable(
-                    onTap: context.pop,
-                    semanticLabel: l10n.actionBack,
-                    child: AppIcon(
-                      AppIcons.chevronLeft,
-                      color: tokens.colors.text,
+                  if (!widget.embedded)
+                    Tappable(
+                      onTap: context.pop,
+                      semanticLabel: l10n.actionBack,
+                      child: AppIcon(
+                        AppIcons.chevronLeft,
+                        color: tokens.colors.text,
+                      ),
                     ),
-                  ),
                   if (value != null && stats != null)
                     Expanded(
                       child: ProjectHeader(

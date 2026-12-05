@@ -362,30 +362,30 @@ Ref: D §5, K X9
 
 ### 4.4 Ana ekran widget'ları
 Ref: D §4, K O1
-- [ ] 4.4.1 `home_widget` altyapısı + Kotlin sağlayıcılar + tema renk uyumu
-- [ ] 4.4.2 Şimdi ne yapsam? widget'ı
-- [ ] 4.4.3 Çalışan zamanlayıcı widget'ı (canlı süre; duraklat/bitir)
-- [ ] 4.4.4 Süre bütçesi widget'ı
-- [ ] 4.4.5 Bugün listesi widget'ı (kaydırılabilir; ✓ ile tamamlama arka planda)
-- [ ] 4.4.6 Tempo kartı widget'ı
-- [ ] 4.4.7 Rutin ilerlemesi widget'ı
-- [ ] 4.4.8 Veri değişince widget güncelleme; Patrol testleri (derin bağlantılar)
+- [x] 4.4.1 `home_widget` altyapısı + Kotlin sağlayıcılar + tema renk uyumu
+- [x] 4.4.2 Şimdi ne yapsam? widget'ı
+- [x] 4.4.3 Çalışan zamanlayıcı widget'ı (canlı süre; duraklat/bitir)
+- [x] 4.4.4 Süre bütçesi widget'ı
+- [x] 4.4.5 Bugün listesi widget'ı (kaydırılabilir; ✓ ile tamamlama arka planda)
+- [x] 4.4.6 Tempo kartı widget'ı
+- [x] 4.4.7 Rutin ilerlemesi widget'ı
+- [x] 4.4.8 Veri değişince widget güncelleme; Patrol testleri (derin bağlantılar)
 
 ### 4.5 Tablet düzeni
 Ref: D §2.2
-- [ ] 4.5.1 Kırılım noktaları (600/840 dp), NavigationRail, iki panel liste/detay
-- [ ] 4.5.2 Yatay mod; Bugün liste + zaman çizelgesi yan yana; takvim bölünmüş
-- [ ] 4.5.3 Golden testleri (tablet dikey/yatay)
+- [x] 4.5.1 Kırılım noktaları (600/840 dp), NavigationRail, iki panel liste/detay
+- [x] 4.5.2 Yatay mod; Bugün liste + zaman çizelgesi yan yana; takvim bölünmüş
+- [x] 4.5.3 Golden testleri (tablet dikey/yatay)
 
 ### 4.6 Paylaş ile Inbox'a ekleme
-- [ ] 4.6.1 Android paylaşım hedefi (metin, URL, görsel → Inbox görevi + ek)
-- [ ] 4.6.2 Testler
+- [x] 4.6.1 Android paylaşım hedefi (metin, URL, görsel → Inbox görevi + ek)
+- [x] 4.6.2 Testler
 
 ### 4.7 Erişilebilirlik
 Ref: D §9
-- [ ] 4.7.1 Semantik etiket denetimi (otomatik test: tüm dokunulabilirlerde etiket)
-- [ ] 4.7.2 Metin ölçeği 1.0/1.5/2.0 golden'ları; taşma olmaması
-- [ ] 4.7.3 Dokunma alanı ≥ 48 dp testi
+- [x] 4.7.1 Semantik etiket denetimi (otomatik test: tüm dokunulabilirlerde etiket)
+- [x] 4.7.2 Metin ölçeği 1.0/1.5/2.0 golden'ları; taşma olmaması
+- [x] 4.7.3 Dokunma alanı ≥ 48 dp testi
 
 **→ Faz 4 sonu:** maddeler `docs/manual_checks/nihai.md` (DNT-26) (tema seçimi dahil).
 

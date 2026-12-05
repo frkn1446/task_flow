@@ -39,6 +39,17 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Share target: text, links and pictures become Inbox tasks. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
             <!-- Deep links: taskflow://timer, taskflow://suggest,
                  taskflow://task/<id> (DESIGN 2.1). -->
             <intent-filter>
@@ -51,6 +62,78 @@
         <receiver android:name=".TimerActionReceiver" android:exported="false"/>
         <receiver android:name=".TimerAlarmReceiver" android:exported="false"/>
         <receiver android:name=".PlanAlarmReceiver" android:exported="false"/>
+        <!-- Home screen widgets (DESIGN §4, ROADMAP 4.4). -->
+        <receiver
+            android:name=".SuggestWidget"
+            android:exported="true"
+            android:label="@string/widget_suggest_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_suggest"/>
+        </receiver>
+        <receiver
+            android:name=".TimerWidget"
+            android:exported="true"
+            android:label="@string/widget_timer_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_timer"/>
+        </receiver>
+        <receiver
+            android:name=".BudgetWidget"
+            android:exported="true"
+            android:label="@string/widget_budget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_budget"/>
+        </receiver>
+        <receiver
+            android:name=".TodayWidget"
+            android:exported="true"
+            android:label="@string/widget_today_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today"/>
+        </receiver>
+        <receiver
+            android:name=".PaceWidget"
+            android:exported="true"
+            android:label="@string/widget_pace_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pace"/>
+        </receiver>
+        <receiver
+            android:name=".RoutinesWidget"
+            android:exported="true"
+            android:label="@string/widget_routines_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_routines"/>
+        </receiver>
+        <receiver android:name=".WidgetActionReceiver" android:exported="false"/>
+        <service
+            android:name=".TodayWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS"/>
         <!-- Quick Settings tiles (DESIGN §4, ROADMAP 3.6). -->
         <service
             android:name=".SuggestTileService"

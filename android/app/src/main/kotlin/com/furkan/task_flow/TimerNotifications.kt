@@ -96,6 +96,7 @@ object TimerNotifications {
         if (persist) {
             TimerSpec.save(c, spec)
             TimerTileService.refresh(c)
+            TimerWidget.refresh(c)
         }
         ensureChannels(c)
         val now = System.currentTimeMillis()
@@ -162,6 +163,7 @@ object TimerNotifications {
         manager(c).cancel(CHIME_ID)
         TimerSpec.clear(c)
         TimerTileService.refresh(c)
+        TimerWidget.refresh(c)
     }
 
     private fun alarmIntent(c: Context, kind: String, code: Int): PendingIntent =

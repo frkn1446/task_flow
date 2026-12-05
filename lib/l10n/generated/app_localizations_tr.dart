@@ -3638,4 +3638,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsExported => 'Ayarlar kaydedildi';
+
+  @override
+  String get widgetTodayTitle => 'Bugün';
+
+  @override
+  String get widgetBudgetTitle => 'Süre bütçesi';
+
+  @override
+  String get widgetPaceTitle => 'Tempo';
+
+  @override
+  String get widgetPaceNone => 'Tempo hedefi yok';
+
+  @override
+  String get widgetRoutinesTitle => 'Rutinler';
+
+  @override
+  String widgetRoutinesText(String done, String total) {
+    return '$done/$total tamam';
+  }
+
+  @override
+  String get widgetSuggestNone => 'Şu an önerecek bir şey yok';
+
+  @override
+  String widgetSuggestLine(String title, String time) {
+    return '$title · $time';
+  }
+
+  @override
+  String get widgetEmpty => 'Bugün için iş yok';
+
+  @override
+  String get shareImageTitle => 'Paylaşılan görsel';
+
+  @override
+  String shareAdded(String title) {
+    return 'Inbox\'a eklendi: $title';
+  }
 }

@@ -2,4 +2,10 @@
 <resources>
     <string name="tile_suggest_label">Şimdi ne yapsam?</string>
     <string name="tile_timer_label">Zamanlayıcı</string>
+    <string name="widget_suggest_label">Şimdi ne yapsam?</string>
+    <string name="widget_timer_label">Zamanlayıcı</string>
+    <string name="widget_budget_label">Süre bütçesi</string>
+    <string name="widget_today_label">Bugün listesi</string>
+    <string name="widget_pace_label">Tempo kartı</string>
+    <string name="widget_routines_label">Rutin ilerlemesi</string>
 </resources>

@@ -2361,5 +2361,70 @@
   "settingsExported": "Settings saved",
   "@settingsExported": {
     "description": "Snackbar."
+  },
+  "widgetTodayTitle": "Today",
+  "@widgetTodayTitle": {
+    "description": "Widget title."
+  },
+  "widgetBudgetTitle": "Time budget",
+  "@widgetBudgetTitle": {
+    "description": "Widget title."
+  },
+  "widgetPaceTitle": "Pace",
+  "@widgetPaceTitle": {
+    "description": "Widget title."
+  },
+  "widgetPaceNone": "No pace target",
+  "@widgetPaceNone": {
+    "description": "Widget text."
+  },
+  "widgetRoutinesTitle": "Routines",
+  "@widgetRoutinesTitle": {
+    "description": "Widget title."
+  },
+  "widgetRoutinesText": "{done}/{total} done",
+  "@widgetRoutinesText": {
+    "description": "Widget text.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetSuggestNone": "Nothing to suggest right now",
+  "@widgetSuggestNone": {
+    "description": "Widget text."
+  },
+  "widgetSuggestLine": "{title} · {time}",
+  "@widgetSuggestLine": {
+    "description": "Widget text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetEmpty": "Nothing for today",
+  "@widgetEmpty": {
+    "description": "Widget text."
+  },
+  "shareImageTitle": "Shared picture",
+  "@shareImageTitle": {
+    "description": "Title of a task made from a shared picture."
+  },
+  "shareAdded": "Added to Inbox: {title}",
+  "@shareAdded": {
+    "description": "Snackbar after a share.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

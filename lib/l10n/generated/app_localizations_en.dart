@@ -3646,4 +3646,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsExported => 'Settings saved';
+
+  @override
+  String get widgetTodayTitle => 'Today';
+
+  @override
+  String get widgetBudgetTitle => 'Time budget';
+
+  @override
+  String get widgetPaceTitle => 'Pace';
+
+  @override
+  String get widgetPaceNone => 'No pace target';
+
+  @override
+  String get widgetRoutinesTitle => 'Routines';
+
+  @override
+  String widgetRoutinesText(String done, String total) {
+    return '$done/$total done';
+  }
+
+  @override
+  String get widgetSuggestNone => 'Nothing to suggest right now';
+
+  @override
+  String widgetSuggestLine(String title, String time) {
+    return '$title · $time';
+  }
+
+  @override
+  String get widgetEmpty => 'Nothing for today';
+
+  @override
+  String get shareImageTitle => 'Shared picture';
+
+  @override
+  String shareAdded(String title) {
+    return 'Added to Inbox: $title';
+  }
 }

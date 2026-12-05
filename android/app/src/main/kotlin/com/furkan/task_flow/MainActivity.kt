@@ -12,9 +12,21 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private var permissionResult: MethodChannel.Result? = null
 
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        ShareChannel.remember(this, intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        ShareChannel.remember(this, intent)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        ShareChannel.register(flutterEngine)
         PlanChannel.register(flutterEngine, this)
+        WidgetChannel.register(flutterEngine, this)
         TimerChannel.register(
             flutterEngine,
             this,

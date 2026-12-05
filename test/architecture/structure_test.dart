@@ -42,6 +42,8 @@ void main() {
     'import',
     'planning',
     'weekly_review',
+    'share',
+    'widgets',
   ];
 
   test('app layer files exist', () {

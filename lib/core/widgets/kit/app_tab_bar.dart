@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
+import 'package:task_flow/core/theme/tokens/token_colors.dart';
 import 'package:task_flow/core/theme/tokens/token_shape.dart';
 import 'package:task_flow/core/widgets/icons/app_icon.dart';
 import 'package:task_flow/core/widgets/icons/app_icons.dart';
@@ -46,6 +47,21 @@ class AppTabBar extends StatelessWidget {
       ],
     );
     final height = tokens.structure.tabBarHeight;
+    // The bar has a fixed height: its labels grow with the text size only
+    // up to 1.3 (the usual rule for bottom navigation, ROADMAP 4.7.2).
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: _bar(tokens, colors, layout, height, row),
+    );
+  }
+
+  Widget _bar(
+    ThemeTokens tokens,
+    TokenColors colors,
+    TabLayout layout,
+    double height,
+    Widget row,
+  ) {
     switch (layout) {
       case TabLayout.flat:
         return DecoratedBox(

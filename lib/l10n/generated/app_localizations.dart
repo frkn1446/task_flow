@@ -6505,6 +6505,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ayarlar kaydedildi'**
   String get settingsExported;
+
+  /// Widget title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get widgetTodayTitle;
+
+  /// Widget title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre bütçesi'**
+  String get widgetBudgetTitle;
+
+  /// Widget title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tempo'**
+  String get widgetPaceTitle;
+
+  /// Widget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tempo hedefi yok'**
+  String get widgetPaceNone;
+
+  /// Widget title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutinler'**
+  String get widgetRoutinesTitle;
+
+  /// Widget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} tamam'**
+  String widgetRoutinesText(String done, String total);
+
+  /// Widget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an önerecek bir şey yok'**
+  String get widgetSuggestNone;
+
+  /// Widget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title} · {time}'**
+  String widgetSuggestLine(String title, String time);
+
+  /// Widget text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün için iş yok'**
+  String get widgetEmpty;
+
+  /// Title of a task made from a shared picture.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşılan görsel'**
+  String get shareImageTitle;
+
+  /// Snackbar after a share.
+  ///
+  /// In tr, this message translates to:
+  /// **'Inbox\'a eklendi: {title}'**
+  String shareAdded(String title);
 }
 
 class _AppLocalizationsDelegate

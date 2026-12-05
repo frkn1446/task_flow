@@ -5183,5 +5183,70 @@
   "settingsExported": "Ayarlar kaydedildi",
   "@settingsExported": {
     "description": "Snackbar."
+  },
+  "widgetTodayTitle": "Bugün",
+  "@widgetTodayTitle": {
+    "description": "Widget title."
+  },
+  "widgetBudgetTitle": "Süre bütçesi",
+  "@widgetBudgetTitle": {
+    "description": "Widget title."
+  },
+  "widgetPaceTitle": "Tempo",
+  "@widgetPaceTitle": {
+    "description": "Widget title."
+  },
+  "widgetPaceNone": "Tempo hedefi yok",
+  "@widgetPaceNone": {
+    "description": "Widget text."
+  },
+  "widgetRoutinesTitle": "Rutinler",
+  "@widgetRoutinesTitle": {
+    "description": "Widget title."
+  },
+  "widgetRoutinesText": "{done}/{total} tamam",
+  "@widgetRoutinesText": {
+    "description": "Widget text.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetSuggestNone": "Şu an önerecek bir şey yok",
+  "@widgetSuggestNone": {
+    "description": "Widget text."
+  },
+  "widgetSuggestLine": "{title} · {time}",
+  "@widgetSuggestLine": {
+    "description": "Widget text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetEmpty": "Bugün için iş yok",
+  "@widgetEmpty": {
+    "description": "Widget text."
+  },
+  "shareImageTitle": "Paylaşılan görsel",
+  "@shareImageTitle": {
+    "description": "Title of a task made from a shared picture."
+  },
+  "shareAdded": "Inbox'a eklendi: {title}",
+  "@shareAdded": {
+    "description": "Snackbar after a share.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

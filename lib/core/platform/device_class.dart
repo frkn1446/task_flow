@@ -21,6 +21,10 @@ enum DeviceClass {
   }
 }
 
+/// Width from which master and detail sit side by side (DESIGN §2.2,
+/// ROADMAP 4.5.1).
+const twoPaneWidthDp = 840.0;
+
 /// Shortest screen side from which a device counts as a tablet (DESIGN §2.2).
 const tabletShortestSideDp = 600.0;
 

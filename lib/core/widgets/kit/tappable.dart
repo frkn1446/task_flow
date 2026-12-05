@@ -34,7 +34,10 @@ class Tappable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final min = minSize ?? context.tokens.space.minTouch;
+    // Never smaller than the theme's touch size (48 dp, ROADMAP 4.7.3).
+    final floor = context.tokens.space.minTouch;
+    final wanted = minSize ?? floor;
+    final min = wanted < floor ? floor : wanted;
     return Semantics(
       button: true,
       enabled: onTap != null,

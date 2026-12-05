@@ -202,6 +202,9 @@ void main() {
           (await app.app.byName('Düz')).id,
         )).single;
         app.app.router.go('/task/${t.id}');
+        // The page holds the target card and its button below the fold.
+        tester.view.physicalSize = const Size(400, 1400);
+        addTearDown(tester.view.resetPhysicalSize);
         await tester.pumpAndSettle();
         await tester.tap(find.text('İlerleme ekle'));
         await tester.pumpAndSettle();

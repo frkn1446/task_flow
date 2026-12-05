@@ -3,9 +3,9 @@
 > Uygulayıcı her alt faz sonunda günceller. En yeni rapor en üstte.
 
 ## Şu an
-- **Faz:** 2 — Planlama (başladı); uzun koşu (DNT-26/27/28)
-- **Alt faz:** 4.3 **TAMAM**
-- **Sıradaki adım:** 4.4.1 (Ana ekran widget'ları)
+- **Faz:** 4 — Görünüm, widget, tablet (bitti); uzun koşu (DNT-26/27/28/29)
+- **Alt faz:** Faz 4 sonu **TAMAM** (nihai tek cihaz sürümü)
+- **Sıradaki adım:** Faz 6.0 (senkron yöntemi — denetçi kararı bekleniyor)
 - **Genel ilerleme:** %57,9 (146/252 adım)
 - **Son güncelleme:** 2026-12-03
 
@@ -67,6 +67,9 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-05 — 4.4–4.7 Widget, tablet, paylaş, erişilebilirlik + Faz 4 sonu — TAMAM
+Ana ekran widget'ları paketsiz (6 sağlayıcı, anlık görüntü kanalı, ✓ ile arka planda tamamlama, canlı zamanlayıcı; Patrol 1/1); tablet iki panelli Projeler + tablet golden'ları; Android paylaşım hedefi (metin/bağlantı/görsel → Inbox görevi + ek); erişilebilirlik: dokunma alanı tabanı 48 dp, 9 ekranda etiket/boyut/2.0× taşma otomatik testleri, 2.0× golden'lar, Bugün üst şeridi büyük yazıda kendi içinde kayar, sekme çubuğu etiketleri 1.3× ile sınırlı. Kararlar C33–C34. Faz 4 sonu: tam golden seti, `check -Full`, `docs/manual_checks/nihai.md` (madde 1–26).
 
 ### 2026-12-04 — 4.1–4.3 Tema cilası, galeri, ayarlar — TAMAM
 AMOLED siyah, Akış'ta Bugün varsayılan zaman çizelgesi, azaltılmış hareket uyumu; Tema galerisi (`/themes`) ve `tool/export_screenshots.ps1` (129 görüntü `docs/screenshots/themes/`); ayarlarda «hepsini varsayılana dön» + JSON dışa/içe aktarma; kayıt defteri tamlık testi. Dinamik renk ve §5'teki bazı görünüm ayarları yapılmadı (C32, IDEAS). Tema seçimi için görüntüler `docs/screenshots/themes/` altında; Furkan'ın seçimi denetçi tarafından K §7'ye işlenecek.

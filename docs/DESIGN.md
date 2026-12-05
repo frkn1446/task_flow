@@ -201,7 +201,7 @@ Gruplar ve arama (X9). Her satır: ad, kısa açıklama, değer, "varsayılana d
 3. Tipografi hiyerarşisi: en fazla 3 boyut + 2 ağırlık bir ekranda; sayılar tabular.
 4. Emoji arayüz ikonu olarak kullanılmaz (kullanıcının görev/proje emojisi hariç); ikonlar tek bir çizgi ikon setinden, gömülü.
 5. Koyu tema, açık temanın basit tersi değil; ayrı ayarlanmış yüzey tonları.
-6. Metin kontrastı ≥ 4.5:1 (küçük gri etiketler dahil); dokunma alanı ≥ 44 dp.
+6. Metin kontrastı ≥ 4.5:1 (küçük gri etiketler dahil); dokunma alanı ≥ 48 dp (C34).
 7. Hareketler 150–400 ms, tutarlı eğri; 60 fps; "azaltılmış hareket" sistem ayarına uyum.
 8. Boş durumlar sade metin + ince çizgi illüstrasyon; çizgi film/çocuksu görsel yok.
 **Gömülü fontlar:** Inter, Manrope, Plus Jakarta Sans, JetBrains Mono (OFL). Önceden gömülen Nunito, Roboto, Source Serif, Caveat 0.4'te değerlendirilip kullanılmayanlar kaldırılır.

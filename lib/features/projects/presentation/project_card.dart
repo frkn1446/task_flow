@@ -22,6 +22,7 @@ class ProjectCard extends StatelessWidget {
     this.stats,
     this.reorderIndex,
     this.onRestore,
+    this.selected = false,
     super.key,
   });
 
@@ -41,6 +42,9 @@ class ProjectCard extends StatelessWidget {
 
   /// Set for archived projects: shows "Arşivden çıkar".
   final VoidCallback? onRestore;
+
+  /// The project open in the right pane of the tablet layout.
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +73,16 @@ class ProjectCard extends StatelessWidget {
     );
 
     final handle = reorderIndex;
+    if (selected) {
+      return Container(
+        key: const ValueKey('project-selected'),
+        decoration: BoxDecoration(
+          color: tokens.colors.surfaceMuted,
+          borderRadius: BorderRadius.circular(tokens.radii.card),
+        ),
+        child: header,
+      );
+    }
     if (handle == null && onRestore == null) return header;
     return Row(
       children: [
