@@ -4,10 +4,10 @@
 
 ## Şu an
 - **Faz:** 4 — Görünüm, widget, tablet (bitti); uzun koşu (DNT-26/27/28/29)
-- **Alt faz:** Faz 4 sonu **TAMAM** (nihai tek cihaz sürümü)
+- **Alt faz:** DNT-30 son düzeltmeler **TAMAM** (kalıcı imza, bildirim izni, yazı tipi)
 - **Sıradaki adım:** Faz 6.0 (senkron yöntemi — denetçi kararı bekleniyor)
 - **Genel ilerleme:** %57,9 (146/252 adım)
-- **Son güncelleme:** 2026-12-03
+- **Son güncelleme:** 2026-12-08
 
 ### 1.7 Patrol teşhisi (2026-12-03)
 - Belirti: `today_test` «Gerek yok»tan sonra zaman aşımı. Ölçüm (logcat, `logs/diag-logcat.log`): `transientCallbackCount=0`, `hasScheduledFrame=false`; sonsuz/tekrarlayan animasyon yok. Kök neden: testin görev dokunuşu `find.bySemanticsLabel(taskName)` animasyonlu listede iki widget'a (liste öğesi + onay düğmesi) eşleşti; `tap()` istisna fırlattı, düzeltilince de ilk dokunuş satır ortasına gitti ve `isDone` iddiası düştü. Bu Patrol düzeninde başarısız her `expect`/istisna `flutter_test` işleyici hatasına dönüp koşuyu zaman aşımı gibi gösteriyor. Düzeltme: `.last` (onay düğmesi). Üretim kodu değişmedi.
@@ -67,6 +67,10 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-08 — DNT-30 Tek cihaz son düzeltmeleri — TAMAM
+Kalıcı release anahtarı (depo dışı, RSA 4096; apksigner: v2, CN=task_flow); bildirim izni (tanıtım, Ayarlar satırı, Bugün şeridi; Patrol 1/1); yazı tipi seçimi (K6). Teşhis edilip düzeltildi: örnek veriler 00:00–04:00 arasında rutinleri takvim gününe yazıyordu (`onboarding` Patrol'ü bu yüzden takılıyordu). Görüntüler: `docs/screenshots/dnt30/`. Karar C35.
+Debug turu (6 ekran, Sade açık + Gece koyu): Flutter hatası **yok** (taşma, istisna, kırmızı kutu yok). Gözle görülen, **düzeltilmeyen** sorunlar: (1) Bugün başlığı durum çubuğunun altında kalıyor; (2) Sade'de üç satırlı rutin satırları ayraçlara yapışık; (3) Gece'de Projeler satır bilgisi «…» ile kesiliyor; (4) Bugün izin şeridi tam genişlikte değil.
 
 ### 2026-12-05 — 4.4–4.7 Widget, tablet, paylaş, erişilebilirlik + Faz 4 sonu — TAMAM
 Ana ekran widget'ları paketsiz (6 sağlayıcı, anlık görüntü kanalı, ✓ ile arka planda tamamlama, canlı zamanlayıcı; Patrol 1/1); tablet iki panelli Projeler + tablet golden'ları; Android paylaşım hedefi (metin/bağlantı/görsel → Inbox görevi + ek); erişilebilirlik: dokunma alanı tabanı 48 dp, 9 ekranda etiket/boyut/2.0× taşma otomatik testleri, 2.0× golden'lar, Bugün üst şeridi büyük yazıda kendi içinde kayar, sekme çubuğu etiketleri 1.3× ile sınırlı. Kararlar C33–C34. Faz 4 sonu: tam golden seti, `check -Full`, `docs/manual_checks/nihai.md` (madde 1–26).
