@@ -8,6 +8,9 @@ const themeIds = ['sade', 'belge', 'gece', 'akis', 'pastel'];
 /// Brightness choice: follow the system or force light/dark.
 const themeModes = ['system', 'light', 'dark'];
 
+/// Font choice (DECISIONS K6): the theme's own or one of the embedded ones.
+const fontIds = ['theme', 'inter', 'manrope', 'jakarta'];
+
 /// How later steps of a sequential project look (DECISIONS D2): faded with
 /// "+N", only the active one with "+N", or all faded.
 const upcomingModes = ['faded', 'compact', 'all'];
@@ -55,6 +58,15 @@ abstract final class AppSettings {
     defaultValue: 'system',
     arbKey: 'settingAppearanceMode',
     choices: themeModes,
+  );
+
+  static final SettingDef<String> font = SettingDef.choice(
+    key: 'appearance.font',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: 'theme',
+    arbKey: 'settingAppearanceFont',
+    choices: fontIds,
   );
 
   static final SettingDef<int> textScale = SettingDef.percent(
@@ -611,6 +623,7 @@ abstract final class AppSettings {
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
     themeMode,
+    font,
     textScale,
     accent,
     highContrast,

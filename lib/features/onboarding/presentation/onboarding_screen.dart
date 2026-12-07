@@ -7,6 +7,7 @@ import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
+import 'package:task_flow/features/planning/presentation/notification_permission.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the introduction.
@@ -66,13 +67,32 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             setState(() => _page = pages.length - 1),
                       ),
               ),
-              const Spacer(),
-              AppIcon(icon, size: 56, color: tokens.colors.accentGraphic),
-              SizedBox(height: tokens.space.lg),
-              Text(title, style: tokens.typography.display),
-              SizedBox(height: tokens.space.sm),
-              Text(body, style: tokens.typography.body),
-              const Spacer(),
+              // Scrolls when a big text size leaves too little room.
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, box) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: box.maxHeight),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppIcon(
+                            icon,
+                            size: 56,
+                            color: tokens.colors.accentGraphic,
+                          ),
+                          SizedBox(height: tokens.space.lg),
+                          Text(title, style: tokens.typography.display),
+                          SizedBox(height: tokens.space.sm),
+                          Text(body, style: tokens.typography.body),
+                          if (last) const OnboardingPermission(),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

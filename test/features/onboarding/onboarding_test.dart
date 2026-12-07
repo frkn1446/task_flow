@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/clock/clock.dart';
+import 'package:task_flow/core/clock/clock_providers.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
@@ -53,6 +56,21 @@ void main() {
         expect(left, [mine.id]);
         expect(await c.read(taskRepositoryProvider).getDeleted(), isEmpty);
       });
+    });
+  });
+
+  testWidgets('at night the sample routines start on the shown day', (
+    tester,
+  ) async {
+    final app = await TodayApp.open(tester, location: neutralLocation);
+    final c = app.app.container;
+    // 01:30 on the 2nd is still the logical day of the 1st.
+    (c.read(clockProvider) as FixedClock).jumpTo(DateTime(2026, 12, 2, 1, 30));
+    c.invalidate(todayProvider);
+    await tester.runAsync(() async {
+      await c.read(sampleDataServiceProvider).add();
+      final routines = await c.read(routineRepositoryProvider).getAll();
+      expect(routines.map((r) => r.schedule.startDate).toSet(), {testDay});
     });
   });
 

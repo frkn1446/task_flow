@@ -260,6 +260,17 @@ class SettingLabels {
     'settingBudgetWakeStartTitle': (l) => l.settingBudgetWakeStartTitle,
     'settingBudgetWakeStartDescription': (l) =>
         l.settingBudgetWakeStartDescription,
+    'settingAppearanceFontTitle': (l) => l.settingAppearanceFontTitle,
+    'settingAppearanceFontDescription': (l) =>
+        l.settingAppearanceFontDescription,
+    'settingAppearanceFontOptionTheme': (l) =>
+        l.settingAppearanceFontOptionTheme,
+    'settingAppearanceFontOptionInter': (l) =>
+        l.settingAppearanceFontOptionInter,
+    'settingAppearanceFontOptionManrope': (l) =>
+        l.settingAppearanceFontOptionManrope,
+    'settingAppearanceFontOptionJakarta': (l) =>
+        l.settingAppearanceFontOptionJakarta,
     'settingBudgetWakeEndTitle': (l) => l.settingBudgetWakeEndTitle,
     'settingBudgetWakeEndDescription': (l) => l.settingBudgetWakeEndDescription,
   };

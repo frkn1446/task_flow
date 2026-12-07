@@ -18,6 +18,7 @@ import 'package:task_flow/features/trash/domain/trash_entry.dart';
 class SampleDataService {
   new(
     this._clock,
+    this._today,
     this._meta,
     this._projects,
     this._tasks,
@@ -26,6 +27,10 @@ class SampleDataService {
   );
 
   final Clock _clock;
+
+  /// The logical day the app shows (ENGINES §1): before "day starts at" it
+  /// is still yesterday, and the sample routines must start on it.
+  final LogicalDate Function() _today;
   final AppMetaStore _meta;
   final ProjectRepository _projects;
   final TaskRepository _tasks;
@@ -48,7 +53,7 @@ class SampleDataService {
   /// Adds the sample data; does nothing when it is already there.
   Future<void> add() async {
     if (await exists()) return;
-    final today = LogicalDate.fromDateTime(_clock.now());
+    final today = _today();
     final projectIds = <String>[];
     final taskIds = <String>[];
     final routineIds = <String>[];

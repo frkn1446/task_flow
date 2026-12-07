@@ -3685,4 +3685,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String shareAdded(String title) {
     return 'Added to Inbox: $title';
   }
+
+  @override
+  String get notifPermOnbBody =>
+      'Planning and reminder notifications and the live timer need the notification permission. Skip it if you like; you can allow it later under Settings → Notifications.';
+
+  @override
+  String get notifPermGranted => 'Notifications are on.';
+
+  @override
+  String get notifPermRowTitle => 'Notification permission';
+
+  @override
+  String get notifPermRowBody =>
+      'Notifications are off; the settings below do nothing until you allow them.';
+
+  @override
+  String get notifPermBanner =>
+      'No notification permission: planning notifications will not arrive.';
+
+  @override
+  String get notifPermDismiss => 'Dismiss';
+
+  @override
+  String get settingAppearanceFontTitle => 'Font';
+
+  @override
+  String get settingAppearanceFontDescription =>
+      'The theme\'s own font or one you pick.';
+
+  @override
+  String get settingAppearanceFontOptionTheme => 'Theme default';
+
+  @override
+  String get settingAppearanceFontOptionInter => 'Inter';
+
+  @override
+  String get settingAppearanceFontOptionManrope => 'Manrope';
+
+  @override
+  String get settingAppearanceFontOptionJakarta => 'Plus Jakarta Sans';
 }

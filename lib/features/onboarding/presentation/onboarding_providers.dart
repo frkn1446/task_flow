@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/features/onboarding/data/sample_data_service.dart';
@@ -17,6 +18,7 @@ AppMetaStore appMetaStore(Ref ref) =>
 @Riverpod(keepAlive: true)
 SampleDataService sampleDataService(Ref ref) => SampleDataService(
   ref.watch(clockProvider),
+  () => ref.read(todayProvider),
   ref.watch(appMetaStoreProvider),
   ref.watch(projectRepositoryProvider),
   ref.watch(taskRepositoryProvider),

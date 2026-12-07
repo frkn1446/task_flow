@@ -3677,4 +3677,44 @@ class AppLocalizationsTr extends AppLocalizations {
   String shareAdded(String title) {
     return 'Inbox\'a eklendi: $title';
   }
+
+  @override
+  String get notifPermOnbBody =>
+      'Plan ve hatırlatma bildirimleri ile zamanlayıcının canlı süresi için bildirim izni gerekir. İstemezsen atla; sonra Ayarlar → Bildirimler\'den açabilirsin.';
+
+  @override
+  String get notifPermGranted => 'Bildirimler açık.';
+
+  @override
+  String get notifPermRowTitle => 'Bildirim izni';
+
+  @override
+  String get notifPermRowBody =>
+      'Bildirimler kapalı; aşağıdaki ayarlar izin verene kadar etkisiz.';
+
+  @override
+  String get notifPermBanner =>
+      'Bildirim izni yok: plan bildirimleri gelmeyecek.';
+
+  @override
+  String get notifPermDismiss => 'Kapat';
+
+  @override
+  String get settingAppearanceFontTitle => 'Yazı tipi';
+
+  @override
+  String get settingAppearanceFontDescription =>
+      'Temanın kendi yazı tipi ya da senin seçtiğin.';
+
+  @override
+  String get settingAppearanceFontOptionTheme => 'Tema varsayılanı';
+
+  @override
+  String get settingAppearanceFontOptionInter => 'Inter';
+
+  @override
+  String get settingAppearanceFontOptionManrope => 'Manrope';
+
+  @override
+  String get settingAppearanceFontOptionJakarta => 'Plus Jakarta Sans';
 }

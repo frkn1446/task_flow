@@ -137,6 +137,25 @@ class TokenTypography {
     labelSmall: label,
   );
 
+  /// Same scale in [next] (font setting, DECISIONS K6). A theme's own mono
+  /// face for task ids stays.
+  TokenTypography withFamily(String next) {
+    TextStyle swap(TextStyle s) => s.copyWith(fontFamily: next);
+    return TokenTypography(
+      family: next,
+      monoFamily: monoFamily,
+      display: swap(display),
+      heading: swap(heading),
+      body: swap(body),
+      bodyStrong: swap(bodyStrong),
+      meta: swap(meta),
+      caption: swap(caption),
+      label: swap(label),
+      timerDigits: swap(timerDigits),
+      mono: monoFamily == null ? swap(mono) : mono,
+    );
+  }
+
   /// Same styles with another text colour pair (high-contrast variant).
   TokenTypography recolor({required Color text, required Color secondary}) {
     TextStyle primary(TextStyle s) => s.copyWith(color: text);

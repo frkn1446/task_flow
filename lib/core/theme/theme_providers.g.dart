@@ -149,6 +149,56 @@ final class AppTextScaleProvider
 
 String _$appTextScaleHash() => r'96bb3a1cdd6f708c458dbfead9c410cb6a574571';
 
+/// The font family chosen in settings (`appearance.font`); `null` keeps the
+/// theme's own.
+
+@ProviderFor(selectedFontFamily)
+final selectedFontFamilyProvider = SelectedFontFamilyProvider._();
+
+/// The font family chosen in settings (`appearance.font`); `null` keeps the
+/// theme's own.
+
+final class SelectedFontFamilyProvider
+    extends $FunctionalProvider<String?, String?, String?>
+    with $Provider<String?> {
+  /// The font family chosen in settings (`appearance.font`); `null` keeps the
+  /// theme's own.
+  SelectedFontFamilyProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'selectedFontFamilyProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$selectedFontFamilyHash();
+
+  @$internal
+  @override
+  $ProviderElement<String?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  String? create(Ref ref) {
+    return selectedFontFamily(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String?>(value),
+    );
+  }
+}
+
+String _$selectedFontFamilyHash() =>
+    r'69a1f9ef806132aa42eae13b83b574c8a521ef96';
+
 /// Tokens of the chosen theme in light (with accent and contrast options).
 
 @ProviderFor(lightTokens)

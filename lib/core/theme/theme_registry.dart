@@ -56,17 +56,24 @@ final Map<AppThemeId, AppThemeSpec> appThemes = Map.unmodifiable({
 });
 
 /// Tokens of [id] for [brightness], optionally with another accent colour
-/// ([accentIndex], 0–3) and the high-contrast adjustments.
+/// ([accentIndex], 0–3), another [fontFamily] and the high-contrast
+/// adjustments.
 ThemeTokens resolveTokens(
   AppThemeId id,
   Brightness brightness, {
   int accentIndex = 0,
   bool highContrast = false,
   bool amoled = false,
+  String? fontFamily,
 }) {
   var tokens =
       appThemes[id]!.variant(brightness) ??
       appThemes[AppThemeId.sade]!.variant(brightness)!;
+  if (fontFamily != null) {
+    tokens = tokens.copyWith(
+      typography: tokens.typography.withFamily(fontFamily),
+    );
+  }
   if (accentIndex != 0) tokens = tokens.withAccentIndex(accentIndex);
   if (highContrast) tokens = tokens.withHighContrast();
   // Pure black behind everything in dark mode (OLED screens, ROADMAP 4.1.3).

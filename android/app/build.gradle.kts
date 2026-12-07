@@ -1,7 +1,16 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// The permanent release key lives outside the repository; key.properties
+// (ignored by git) points at it. Debug builds do not need it.
+val keyPropertiesFile = rootProject.file("key.properties")
+val keyProperties = Properties().apply {
+    if (keyPropertiesFile.exists()) keyPropertiesFile.inputStream().use { load(it) }
 }
 
 android {
@@ -36,11 +45,20 @@ android {
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
     }
 
+    signingConfigs {
+        if (keyPropertiesFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 }
@@ -53,6 +71,20 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// A release build without the key must fail loudly, never fall back to the
+// debug key: an app signed with another key cannot update the installed one.
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    val present = keyPropertiesFile.exists()
+    doFirst {
+        if (!present) {
+            throw GradleException(
+                "Release signing: android/key.properties is missing. " +
+                    "Restore it (storeFile, storePassword, keyAlias, keyPassword).",
+            )
+        }
+    }
 }
 
 dependencies {

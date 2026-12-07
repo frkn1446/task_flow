@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/app_theme_id.dart';
 import 'package:task_flow/core/theme/build_theme_data.dart';
+import 'package:task_flow/core/theme/fonts.dart';
 import 'package:task_flow/core/theme/theme_registry.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 
@@ -28,12 +29,24 @@ ThemeMode selectedThemeMode(Ref ref) =>
 double appTextScale(Ref ref) =>
     ref.watch(settingProvider(AppSettings.textScale)) / 100;
 
+/// The font family chosen in settings (`appearance.font`); `null` keeps the
+/// theme's own.
+@riverpod
+String? selectedFontFamily(Ref ref) =>
+    switch (ref.watch(settingProvider(AppSettings.font))) {
+      'inter' => AppFont.inter.family,
+      'manrope' => AppFont.manrope.family,
+      'jakarta' => AppFont.plusJakartaSans.family,
+      _ => null,
+    };
+
 ThemeTokens _tokens(Ref ref, Brightness brightness) => resolveTokens(
   ref.watch(selectedThemeIdProvider),
   brightness,
   accentIndex: ref.watch(settingProvider(AppSettings.accent)),
   highContrast: ref.watch(settingProvider(AppSettings.highContrast)),
   amoled: ref.watch(settingProvider(AppSettings.amoled)),
+  fontFamily: ref.watch(selectedFontFamilyProvider),
 );
 
 /// Tokens of the chosen theme in light (with accent and contrast options).

@@ -10,6 +10,7 @@ import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/platform/device_class.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/planning/presentation/notification_permission.dart';
 import 'package:task_flow/features/planning/presentation/plan_screen.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
@@ -90,6 +91,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         BudgetStrip(deviceBit: deviceVisibleBit(context)),
         _ViewSwitch(timeline: timeline),
         const ActiveTimerCard(),
+        const TodayPermissionBanner(),
         if (pending)
           Padding(
             padding: EdgeInsets.fromLTRB(

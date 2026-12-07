@@ -6571,6 +6571,78 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Inbox\'a eklendi: {title}'**
   String shareAdded(String title);
+
+  /// Why the introduction asks for notifications.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan ve hatırlatma bildirimleri ile zamanlayıcının canlı süresi için bildirim izni gerekir. İstemezsen atla; sonra Ayarlar → Bildirimler\'den açabilirsin.'**
+  String get notifPermOnbBody;
+
+  /// Shown once the permission is granted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler açık.'**
+  String get notifPermGranted;
+
+  /// Settings row shown while notifications are off.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim izni'**
+  String get notifPermRowTitle;
+
+  /// Text of the settings row.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler kapalı; aşağıdaki ayarlar izin verene kadar etkisiz.'**
+  String get notifPermRowBody;
+
+  /// Strip on the Today screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim izni yok: plan bildirimleri gelmeyecek.'**
+  String get notifPermBanner;
+
+  /// Closes the strip on the Today screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get notifPermDismiss;
+
+  /// Setting title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazı tipi'**
+  String get settingAppearanceFontTitle;
+
+  /// Setting description.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temanın kendi yazı tipi ya da senin seçtiğin.'**
+  String get settingAppearanceFontDescription;
+
+  /// Font option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema varsayılanı'**
+  String get settingAppearanceFontOptionTheme;
+
+  /// Font option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Inter'**
+  String get settingAppearanceFontOptionInter;
+
+  /// Font option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Manrope'**
+  String get settingAppearanceFontOptionManrope;
+
+  /// Font option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plus Jakarta Sans'**
+  String get settingAppearanceFontOptionJakarta;
 }
 
 class _AppLocalizationsDelegate

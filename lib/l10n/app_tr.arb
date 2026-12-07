@@ -5248,5 +5248,53 @@
         "type": "String"
       }
     }
+  },
+  "notifPermOnbBody": "Plan ve hatırlatma bildirimleri ile zamanlayıcının canlı süresi için bildirim izni gerekir. İstemezsen atla; sonra Ayarlar → Bildirimler'den açabilirsin.",
+  "@notifPermOnbBody": {
+    "description": "Why the introduction asks for notifications."
+  },
+  "notifPermGranted": "Bildirimler açık.",
+  "@notifPermGranted": {
+    "description": "Shown once the permission is granted."
+  },
+  "notifPermRowTitle": "Bildirim izni",
+  "@notifPermRowTitle": {
+    "description": "Settings row shown while notifications are off."
+  },
+  "notifPermRowBody": "Bildirimler kapalı; aşağıdaki ayarlar izin verene kadar etkisiz.",
+  "@notifPermRowBody": {
+    "description": "Text of the settings row."
+  },
+  "notifPermBanner": "Bildirim izni yok: plan bildirimleri gelmeyecek.",
+  "@notifPermBanner": {
+    "description": "Strip on the Today screen."
+  },
+  "notifPermDismiss": "Kapat",
+  "@notifPermDismiss": {
+    "description": "Closes the strip on the Today screen."
+  },
+  "settingAppearanceFontTitle": "Yazı tipi",
+  "@settingAppearanceFontTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceFontDescription": "Temanın kendi yazı tipi ya da senin seçtiğin.",
+  "@settingAppearanceFontDescription": {
+    "description": "Setting description."
+  },
+  "settingAppearanceFontOptionTheme": "Tema varsayılanı",
+  "@settingAppearanceFontOptionTheme": {
+    "description": "Font option."
+  },
+  "settingAppearanceFontOptionInter": "Inter",
+  "@settingAppearanceFontOptionInter": {
+    "description": "Font option."
+  },
+  "settingAppearanceFontOptionManrope": "Manrope",
+  "@settingAppearanceFontOptionManrope": {
+    "description": "Font option."
+  },
+  "settingAppearanceFontOptionJakarta": "Plus Jakarta Sans",
+  "@settingAppearanceFontOptionJakarta": {
+    "description": "Font option."
   }
 }

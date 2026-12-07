@@ -95,7 +95,7 @@ final class SampleDataServiceProvider
   }
 }
 
-String _$sampleDataServiceHash() => r'953f242bd47eb8401f3851364d3c40a5a1b0dbae';
+String _$sampleDataServiceHash() => r'acd08d05a5f51ed1532204cae7cc88f7da595fe4';
 
 /// Whether the first start shows the introduction. `main` turns it on; tests
 /// and the Patrol runs (which start on clean data) leave it off.

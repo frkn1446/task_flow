@@ -3,6 +3,30 @@
 > DNT-26: ara kullanım sürümü yok; faz sonu kontrol listeleri ve release APK teslimi bu tek nihai listede toplanır. Faz 1'den taşınan maddeler aşağıdadır; sonraki fazların maddeleri eklenir.
 > **APK:** `task_flow\build\app\outputs\flutter-apk\app-release.apk`
 
+## Telefona kurulum
+
+APK: `task_flowuildpp\outputslutter-apkpp-release.apk` (kalıcı anahtarla imzalı). İki yoldan biri yeter.
+
+**Yol A — USB ile (`adb install -r`)**
+1. Telefonda Ayarlar → **Telefon hakkında** → **Yazılım bilgileri** → **Yapım numarası**'na 7 kez dokun (Geliştirici seçenekleri açılır).
+2. Ayarlar → **Geliştirici seçenekleri** → **USB ile hata ayıklama**'yı aç.
+3. Telefonu USB ile bilgisayara bağla; telefonda çıkan «USB hata ayıklamasına izin verilsin mi?» sorusuna **İzin ver** de.
+4. `..\kurulum_TERMINAL.cmd` ile terminal aç, `task_flow` klasöründe `adb devices` yaz: telefon listede `device` olarak görünmeli. Emülatör de açıksa kapat.
+5. `adb install -r buildpp\outputslutter-apkpp-release.apk` → `Success` yazmalı.
+
+**Yol B — APK'yı telefona kopyalayıp açma**
+1. `app-release.apk` dosyasını USB (dosya aktarımı) ile telefonun **İndirilenler** klasörüne kopyala.
+2. Telefonda **Dosyalarım** → İndirilenler → APK'ya dokun.
+3. «Güvenlik nedeniyle bu kaynaktan yükleme yapılamıyor» uyarısında **Ayarlar** → **Bu kaynaktan izin ver** (bilinmeyen uygulamaları yükle) anahtarını aç → geri dön → **Yükle**.
+4. Kurulum bitince istersen aynı izni kapat (Ayarlar → Uygulamalar → Özel erişim → Bilinmeyen uygulamaları yükle).
+5. Samsung'da **Otomatik Engelleyici** açıksa kurulum engellenir: Ayarlar → Güvenlik ve gizlilik → Otomatik Engelleyici'yi kurulum süresince kapat.
+
+**Not:** Telefonda daha önce deneme anahtarıyla imzalı bir task_flow varsa üzerine kurulmaz («uygulama yüklenmedi»). Önce uygulamada **Yedek al**, sonra kaldır, yenisini kur, yedekten geri yükle.
+
+**Yedek:** `..nahtar` klasörünü USB/harici diske kopyala; kaybolursa uygulama güncellenemez.
+
+## Kontrol listesi
+
 1. **Kamera.** Bir görevi aç → **Ek ekle** → **Kamera**. Gerçek kamera açılsın, fotoğraf çek, onayla. Görevde küçük resim görünmeli; dokununca tam ekran açılmalı, iki parmakla yakınlaşmalı.
 2. **Galeri ve dosya.** Aynı yerden **Galeri**'den bir fotoğraf, **Dosya**'dan bir PDF seç. İkisi de listelenmeli; PDF'e dokununca başka bir uygulamada açılmalı. (Emülatörde gerçek sistem seçicileri Patrol ile doğrulandı; burada gerçek telefonda bir kez bak.)
 3. **İzinler.** Telefonda Ayarlar → Uygulamalar → task_flow → İzinler: hiçbir izin görünmemeli (DNT-22: sistem seçicileri izin istemez); İnternet/konum/kişiler/medya yok.
@@ -34,3 +58,4 @@
 24. **Tablet (4.5).** Tablette Projeler: bir projeye dokununca sağ panelde açılmalı (seçili kart vurgulu); yatay modda Bugün liste + zaman çizelgesi, Takvim ızgara + gün paneli yan yana olmalı.
 25. **Paylaş (4.6).** Tarayıcıda bir sayfada Paylaş → **task_flow**: Inbox'ta yeni görev (başlık = sayfa başlığı, bağlantı görevde). Galeriden bir fotoğraf paylaş: görev + ek olmalı. Bir uygulamadan düz metin paylaş: ilk satır başlık, tamamı not.
 26. **Erişilebilirlik (4.7).** Telefon ayarlarında yazı boyutunu en büyük yap: Bugün, Takvim, Ayarlar taşmadan kullanılabilmeli. TalkBack açıkken sekmeler ve düğmeler anlamlı okunmalı. Ayarlar → Erişilebilirlik'ten «animasyonları kaldır» açıkken geçişler anında olmalı.
+27. **Bildirim izni ve yazı tipi.** Temiz kurulumda tanıtımın son ekranında **İzin ver** görünmeli (istemezsen doğrudan başla). İzin vermediysen Bugün'de uyarı şeridi çıkar (**Kapat** ile gider), Ayarlar → Bildirimler'de **İzin ver** satırı durur. Ayarlar → Görünüm → **Yazı tipi**: Inter, Manrope, Plus Jakarta Sans'ı dene; **Tema varsayılanı** ile geri dön.

@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:task_flow/core/logging/logging.dart';
+import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/theme.dart';
 
 import '../support/golden.dart';
@@ -14,6 +16,7 @@ void main() {
     required String theme,
     required bool dark,
     double scale = 1,
+    String? font,
   }) async {
     enableBlurredShadows();
     await pumpScreens(
@@ -25,6 +28,13 @@ void main() {
       extraSeed: (db, clock) async {
         await seedRoutines(db, clock);
         await seedTodayExtras(db, clock);
+        if (font != null) {
+          await SettingsStore(
+            db,
+            clock,
+            MemoryLogger(),
+          ).write(AppSettings.font, font);
+        }
       },
     );
     expect(tester.takeException(), isNull);
@@ -42,6 +52,15 @@ void main() {
         });
       }
     }
+    testWidgets('sade light in Manrope', (tester) async {
+      await check(
+        tester,
+        'today_sade_manrope',
+        theme: 'sade',
+        dark: false,
+        font: 'manrope',
+      );
+    });
     for (final dark in [false, true]) {
       testWidgets('sade at 1.5x ${dark ? 'dark' : 'light'}', (tester) async {
         await check(

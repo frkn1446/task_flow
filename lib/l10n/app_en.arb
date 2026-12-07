@@ -2426,5 +2426,53 @@
         "type": "String"
       }
     }
+  },
+  "notifPermOnbBody": "Planning and reminder notifications and the live timer need the notification permission. Skip it if you like; you can allow it later under Settings → Notifications.",
+  "@notifPermOnbBody": {
+    "description": "Why the introduction asks for notifications."
+  },
+  "notifPermGranted": "Notifications are on.",
+  "@notifPermGranted": {
+    "description": "Shown once the permission is granted."
+  },
+  "notifPermRowTitle": "Notification permission",
+  "@notifPermRowTitle": {
+    "description": "Settings row shown while notifications are off."
+  },
+  "notifPermRowBody": "Notifications are off; the settings below do nothing until you allow them.",
+  "@notifPermRowBody": {
+    "description": "Text of the settings row."
+  },
+  "notifPermBanner": "No notification permission: planning notifications will not arrive.",
+  "@notifPermBanner": {
+    "description": "Strip on the Today screen."
+  },
+  "notifPermDismiss": "Dismiss",
+  "@notifPermDismiss": {
+    "description": "Closes the strip on the Today screen."
+  },
+  "settingAppearanceFontTitle": "Font",
+  "@settingAppearanceFontTitle": {
+    "description": "Setting title."
+  },
+  "settingAppearanceFontDescription": "The theme's own font or one you pick.",
+  "@settingAppearanceFontDescription": {
+    "description": "Setting description."
+  },
+  "settingAppearanceFontOptionTheme": "Theme default",
+  "@settingAppearanceFontOptionTheme": {
+    "description": "Font option."
+  },
+  "settingAppearanceFontOptionInter": "Inter",
+  "@settingAppearanceFontOptionInter": {
+    "description": "Font option."
+  },
+  "settingAppearanceFontOptionManrope": "Manrope",
+  "@settingAppearanceFontOptionManrope": {
+    "description": "Font option."
+  },
+  "settingAppearanceFontOptionJakarta": "Plus Jakarta Sans",
+  "@settingAppearanceFontOptionJakarta": {
+    "description": "Font option."
   }
 }

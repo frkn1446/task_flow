@@ -14,6 +14,7 @@ import 'package:task_flow/features/locked_days/presentation/locked_days_screen.d
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/battery_guide_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_providers.dart';
+import 'package:task_flow/features/planning/presentation/notification_permission.dart';
 import 'package:task_flow/features/search/presentation/search_screen.dart';
 import 'package:task_flow/features/settings/domain/settings_search.dart';
 import 'package:task_flow/features/settings/presentation/setting_labels.dart';
@@ -108,6 +109,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     children: [
                       for (final (group, defs) in sections) ...[
                         SectionHeader(labels.group(group)),
+                        if (group == SettingGroup.notifications)
+                          const NotificationPermissionRow(),
                         for (final def in defs)
                           SettingRow(key: ValueKey(def.key), def: def),
                       ],

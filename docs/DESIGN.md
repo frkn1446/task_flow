@@ -162,7 +162,7 @@ Gruplar ve arama (X9). Her satır: ad, kısa açıklama, değer, "varsayılana d
 | Hatırlatıcılar | Görev saati, son tarihten X gün önce, rutin başlangıcı. |
 | Sessiz saatler | 23:00–07:00 (zamanlayıcı hariç). |
 | Kesin zamanlama | Mağaza yok → `USE_EXACT_ALARM` izni (kurulumda verilir); yedek olarak `SCHEDULE_EXACT_ALARM` akışı. |
-| İzinler | Bildirim izni ilk zamanlayıcı/hatırlatıcıda açıklamalı ekranla; "Live Update" izni Android 16'da. |
+| İzinler | Bildirim izni tanıtımın son ekranında (atlanabilir) ve ilk zamanlayıcıda açıklamayla; izin yoksa Ayarlar → Bildirimler'de «İzin ver», plan bildirimleri açıkken Bugün'de kapatılabilir şerit; "Live Update" izni Android 16'da. |
 | Yeniden başlatma | `BOOT_COMPLETED` alıcısı → açık zamanlayıcı ve tüm planlı bildirimler yeniden kurulur. |
 | Hızlı ayarlar kutucukları | 1) Şimdi ne yapsam? (uygulamayı öneri sayfasıyla açar) 2) Zamanlayıcı (çalışıyorsa duraklat/devam, değilse son görevi başlatma önerisi). |
 | Widget'lar (sırasıyla) | 1) Şimdi ne yapsam? butonu 2) Çalışan zamanlayıcı 3) Süre bütçesi 4) Bugün listesi (✓ ile tamamlama) 5) Tempo kartı 6) Rutin ilerlemesi. Ön ayar renklerine uyar. |
