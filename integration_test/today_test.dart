@@ -72,8 +72,16 @@ void main() {
     // the check button (an ambiguous finder makes tap() throw, and any failed
     // expect() makes the Patrol run look like a hang).
     await $.tester.tap(find.bySemanticsLabel(taskName).last);
+    // The row shows the tick for `completionPreview` (a timer, which
+    // pumpAndSettle does not wait for) before it writes (DNT-33: once the
+    // read came first and found the task still open).
+    await $.pump(const Duration(milliseconds: 800));
     await $.pumpAndSettle();
-    final stored = await container.read(taskRepositoryProvider).get(task.id);
+    var stored = await container.read(taskRepositoryProvider).get(task.id);
+    for (var i = 0; i < 10 && stored?.isDone != true; i++) {
+      await $.pump(const Duration(milliseconds: 500));
+      stored = await container.read(taskRepositoryProvider).get(task.id);
+    }
     expect(stored?.isDone, isTrue);
 
     await routines.softDelete(routine.id);
