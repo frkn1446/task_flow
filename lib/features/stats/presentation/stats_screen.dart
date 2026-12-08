@@ -59,89 +59,92 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       l10n.statsTabWeek,
     ];
     final gutter = tokens.space.pageGutter;
-    return ListView(
-      padding: EdgeInsets.fromLTRB(gutter, tokens.space.sm, gutter, 96),
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(l10n.tabStats, style: tokens.typography.heading),
-            ),
-            AppButton(
-              label: l10n.achievementsEntry,
-              small: true,
-              kind: ButtonKind.soft,
-              onPressed: () => unawaited(context.push(achievementsLocation)),
-            ),
-          ],
-        ),
-        SizedBox(height: tokens.space.xs),
-        Wrap(
-          spacing: tokens.space.xs,
-          runSpacing: tokens.space.xs,
-          children: [
-            for (final (p, label) in [
-              (StatsPeriod.day, l10n.statsPeriodDay),
-              (StatsPeriod.week, l10n.statsPeriodWeek),
-              (StatsPeriod.month, l10n.statsPeriodMonth),
-              (StatsPeriod.all, l10n.statsPeriodAll),
-            ])
+    return SafeArea(
+      bottom: false,
+      child: ListView(
+        padding: EdgeInsets.fromLTRB(gutter, tokens.space.sm, gutter, 96),
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(l10n.tabStats, style: tokens.typography.heading),
+              ),
+              AppButton(
+                label: l10n.achievementsEntry,
+                small: true,
+                kind: ButtonKind.soft,
+                onPressed: () => unawaited(context.push(achievementsLocation)),
+              ),
+            ],
+          ),
+          SizedBox(height: tokens.space.xs),
+          Wrap(
+            spacing: tokens.space.xs,
+            runSpacing: tokens.space.xs,
+            children: [
+              for (final (p, label) in [
+                (StatsPeriod.day, l10n.statsPeriodDay),
+                (StatsPeriod.week, l10n.statsPeriodWeek),
+                (StatsPeriod.month, l10n.statsPeriodMonth),
+                (StatsPeriod.all, l10n.statsPeriodAll),
+              ])
+                AppChip(
+                  label,
+                  accent: period == p,
+                  onTap: () =>
+                      ref.read(statsPeriodChoiceProvider.notifier).set(p),
+                ),
+            ],
+          ),
+          SizedBox(height: tokens.space.xs),
+          Wrap(
+            spacing: tokens.space.xs,
+            runSpacing: tokens.space.xs,
+            children: [
               AppChip(
-                label,
-                accent: period == p,
+                l10n.statsAllProjects,
+                accent: project == null,
                 onTap: () =>
-                    ref.read(statsPeriodChoiceProvider.notifier).set(p),
+                    ref.read(statsProjectChoiceProvider.notifier).set(null),
               ),
-          ],
-        ),
-        SizedBox(height: tokens.space.xs),
-        Wrap(
-          spacing: tokens.space.xs,
-          runSpacing: tokens.space.xs,
-          children: [
-            AppChip(
-              l10n.statsAllProjects,
-              accent: project == null,
-              onTap: () =>
-                  ref.read(statsProjectChoiceProvider.notifier).set(null),
-            ),
-            for (final p in projects)
-              AppChip(
-                p.name,
-                accent: project == p.id,
-                onTap: () =>
-                    ref.read(statsProjectChoiceProvider.notifier).set(p.id),
-              ),
-          ],
-        ),
-        SizedBox(height: tokens.space.sm),
-        Wrap(
-          spacing: tokens.space.xs,
-          children: [
-            for (var i = 0; i < labels.length; i++)
-              AppChip(
-                labels[i],
-                accent: _tab == i,
-                onTap: () => setState(() => _tab = i),
-              ),
-          ],
-        ),
-        SizedBox(height: tokens.space.sm),
-        switch (_tab) {
-          0 => const OverviewTab(),
-          1 => const ProjectsTab(),
-          2 => const TimeTab(),
-          3 => const RoutinesTab(),
-          4 => const WorkoutTab(),
-          _ => const WeekTab(),
-        },
-        SizedBox(height: tokens.space.md),
-        AppButton(
-          label: l10n.statsExportCsv,
-          kind: ButtonKind.soft,
-          onPressed: () => unawaited(_export()),
-        ),
-      ],
+              for (final p in projects)
+                AppChip(
+                  p.name,
+                  accent: project == p.id,
+                  onTap: () =>
+                      ref.read(statsProjectChoiceProvider.notifier).set(p.id),
+                ),
+            ],
+          ),
+          SizedBox(height: tokens.space.sm),
+          Wrap(
+            spacing: tokens.space.xs,
+            children: [
+              for (var i = 0; i < labels.length; i++)
+                AppChip(
+                  labels[i],
+                  accent: _tab == i,
+                  onTap: () => setState(() => _tab = i),
+                ),
+            ],
+          ),
+          SizedBox(height: tokens.space.sm),
+          switch (_tab) {
+            0 => const OverviewTab(),
+            1 => const ProjectsTab(),
+            2 => const TimeTab(),
+            3 => const RoutinesTab(),
+            4 => const WorkoutTab(),
+            _ => const WeekTab(),
+          },
+          SizedBox(height: tokens.space.md),
+          AppButton(
+            label: l10n.statsExportCsv,
+            kind: ButtonKind.soft,
+            onPressed: () => unawaited(_export()),
+          ),
+        ],
+      ),
     );
   }
 }

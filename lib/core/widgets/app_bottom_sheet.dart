@@ -89,7 +89,8 @@ class AppBottomSheetScaffold extends StatelessWidget {
                 tokens.space.pageGutter,
                 0,
                 tokens.space.pageGutter,
-                tokens.space.xl,
+                // The system navigation bar, unless the keyboard covers it.
+                tokens.space.xl + MediaQuery.paddingOf(context).bottom,
               ),
               child: child,
             ),

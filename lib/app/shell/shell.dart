@@ -57,7 +57,14 @@ class AppShell extends StatelessWidget {
               selectedIndex: navigationShell.currentIndex,
               onSelected: _select,
             ),
-            Expanded(child: navigationShell),
+            // The rail already keeps clear of a cutout on its side.
+            Expanded(
+              child: MediaQuery.removePadding(
+                context: context,
+                removeLeft: true,
+                child: navigationShell,
+              ),
+            ),
           ],
         ),
       );

@@ -112,16 +112,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ),
       ],
     );
-    return Column(
-      children: [
-        ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+            ),
+            child: SingleChildScrollView(child: top),
           ),
-          child: SingleChildScrollView(child: top),
-        ),
-        Expanded(child: _body(context, l10n, data, entries, timeline)),
-      ],
+          Expanded(child: _body(context, l10n, data, entries, timeline)),
+        ],
+      ),
     );
   }
 
