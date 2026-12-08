@@ -88,6 +88,10 @@ class TokenRadii {
   TokenRadii get round =>
       const TokenRadii(card: 22, sheet: 28, control: 16, fab: 28, button: 999);
 
+  /// Rounding of tall blocks (timeline, calendar days): the chip's, but
+  /// never a full pill, whose curve would cut what is written inside.
+  double get block => chip > 12 ? 12 : chip;
+
   BorderRadius get cardRadius => BorderRadius.circular(card);
 
   BorderRadius get pillRadius => BorderRadius.circular(pill);

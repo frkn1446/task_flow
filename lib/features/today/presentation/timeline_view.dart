@@ -145,10 +145,10 @@ class _Block extends StatelessWidget {
                   border: entry.fixed
                       ? Border.all(color: colors.divider)
                       : null,
-                  borderRadius: BorderRadius.circular(tokens.radii.chip),
+                  borderRadius: BorderRadius.circular(tokens.radii.block),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(tokens.radii.chip),
+                  borderRadius: BorderRadius.circular(tokens.radii.block),
                   child: IntrinsicHeight(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

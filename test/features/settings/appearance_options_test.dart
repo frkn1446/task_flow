@@ -54,6 +54,16 @@ void main() {
       expect(round.radii.chip, 999);
     });
 
+    test('tall blocks are never full pills', () {
+      for (final id in AppThemeId.values) {
+        for (final corners in ['theme', 'sharp', 'round']) {
+          final radii = tokens(id, corners: corners).radii;
+          expect(radii.block, lessThanOrEqualTo(12), reason: id.name);
+          expect(radii.block, lessThanOrEqualTo(radii.chip));
+        }
+      }
+    });
+
     test('list style', () {
       for (final id in AppThemeId.values) {
         expect(

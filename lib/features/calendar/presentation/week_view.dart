@@ -85,10 +85,10 @@ class WeekRow extends ConsumerWidget {
           border: Border.all(
             color: selected ? colors.accentStrong : colors.divider,
           ),
-          borderRadius: BorderRadius.circular(tokens.radii.chip),
+          borderRadius: BorderRadius.circular(tokens.radii.block),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(tokens.radii.chip),
+          borderRadius: BorderRadius.circular(tokens.radii.block),
           child: CustomPaint(
             painter: info.lock == DayLock.none
                 ? null

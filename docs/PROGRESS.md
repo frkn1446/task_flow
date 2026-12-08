@@ -4,7 +4,7 @@
 
 ## Şu an
 - **Faz:** 4 — Görünüm, widget, tablet (bitti); uzun koşu (DNT-26/27/28/29)
-- **Alt faz:** DNT-31 görsel cila (uzun koşu, sürüyor)
+- **Alt faz:** DNT-31 görsel cila — bitti (denetçi onayı bekliyor: C36, C37)
 - **Sıradaki adım:** Faz 6.0 (senkron yöntemi — denetçi kararı bekleniyor)
 - **Genel ilerleme:** %89,7 (226/252 adım; `tool/progress.dart`)
 - **Son güncelleme:** 2026-12-08
@@ -67,6 +67,11 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-08 — DNT-31 Görsel cila (+ DNT-32 Patrol koşum kuralı) — TAMAM
+Güvenli alan (tüm rotalar, 4 yerleşim, otomatik test); 5 temada ekran cilası (`DESIGN §6.1`); yoğunluk/köşe/liste/hafta başı/saat biçimi (C36); mantıksal gün tutarsızlıkları önce başarısız testle, sonra düzeltme (C37). Emülatörde görülen Akış hap biçimli blok hatası düzeltildi. Görüntüler: `docs/screenshots/dnt31/` (35).
+Patrol 3,5 saat takıldı. Neden (uygulama değil, test): `tiles_test` Hızlı Ayarlar panelini açık bırakıyordu, sonraki testin izin penceresi altında kaldı ve yanıt süresiz beklendi; ayrıca `bootstrapApp`'in hata kancaları geri alınmadığından başarısız test askıda kalıyordu (1.7 notundaki belirti); `tool/patrol.ps1` de başarısız koşuda 0 dönebiliyordu. Üçü düzeltildi, geçici bozuk testle doğrulandı.
+Testler: birim 920 · widget 811 · golden 236 · patrol 16/16 (13 dosya tek tek, 88–159 sn, toplam 23 dk); `-Full` yeşil; analyze 0
 
 ### 2026-12-08 — DNT-30 Tek cihaz son düzeltmeleri — TAMAM
 Kalıcı release anahtarı (depo dışı, RSA 4096; apksigner: v2, CN=task_flow); bildirim izni (tanıtım, Ayarlar satırı, Bugün şeridi; Patrol 1/1); yazı tipi seçimi (K6). Teşhis edilip düzeltildi: örnek veriler 00:00–04:00 arasında rutinleri takvim gününe yazıyordu (`onboarding` Patrol'ü bu yüzden takılıyordu). Görüntüler: `docs/screenshots/dnt30/`. Karar C35.
