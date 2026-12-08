@@ -49,12 +49,23 @@ if (-not $patrol) {
   exit 2
 }
 $watch = [Diagnostics.Stopwatch]::StartNew()
-$proc = Start-Process -FilePath $patrol -ArgumentList @('test', '-d', $Device, '-t', $Test) `
-  -RedirectStandardOutput $log -RedirectStandardError $err -NoNewWindow -PassThru
-# Without a held handle Windows PowerShell loses ExitCode, and a failed run
-# would end with 0.
-$null = $proc.Handle
-$finished = $proc.WaitForExit($TimeoutMinutes * 60 * 1000)
+# The patrol CLI asks pub.dev for a newer version before it does anything
+# and crashes when the name lookup fails (DNT-33: a short DNS outage failed
+# seven files in a row within seconds). Only that start-up crash is retried;
+# a test result never is.
+for ($attempt = 1; $attempt -le 3; $attempt++) {
+  $proc = Start-Process -FilePath $patrol -ArgumentList @('test', '-d', $Device, '-t', $Test) `
+    -RedirectStandardOutput $log -RedirectStandardError $err -NoNewWindow -PassThru
+  # Without a held handle Windows PowerShell loses ExitCode, and a failed run
+  # would end with 0.
+  $null = $proc.Handle
+  $finished = $proc.WaitForExit($TimeoutMinutes * 60 * 1000)
+  if (-not $finished -or $watch.Elapsed.TotalSeconds -gt 60) { break }
+  if (-not (Select-String -Path $err -Pattern "Failed host lookup: 'pub.dev'" -Quiet)) { break }
+  Write-Host "patrol could not reach pub.dev at start-up (attempt $attempt); retrying in 30 s."
+  Start-Sleep -Seconds 30
+  $watch.Restart()
+}
 if (-not $finished) {
   Write-Host "TIMEOUT: patrol exceeded $TimeoutMinutes min; killing process tree."
   & taskkill /PID $proc.Id /T /F | Out-Null
