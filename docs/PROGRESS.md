@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Faz:** 4 — Görünüm, widget, tablet (bitti); uzun koşu (DNT-26/27/28/29)
-- **Alt faz:** DNT-30 son düzeltmeler **TAMAM** (kalıcı imza, bildirim izni, yazı tipi)
+- **Alt faz:** DNT-31 görsel cila (uzun koşu, sürüyor)
 - **Sıradaki adım:** Faz 6.0 (senkron yöntemi — denetçi kararı bekleniyor)
-- **Genel ilerleme:** %57,9 (146/252 adım)
+- **Genel ilerleme:** %89,7 (226/252 adım; `tool/progress.dart`)
 - **Son güncelleme:** 2026-12-08
 
 ### 1.7 Patrol teşhisi (2026-12-03)
