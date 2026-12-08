@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/app.dart';
 import 'package:task_flow/app/router.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -65,11 +66,18 @@ void main() {
       expect(matchesSearch(fields, 'zzz'), isFalse);
     });
 
-    test('formatTimeOfDay', () {
-      expect(formatTimeOfDay(0), '00:00');
-      expect(formatTimeOfDay(240), '04:00');
-      expect(formatTimeOfDay(1439), '23:59');
-      expect(formatTimeOfDay(330), '05:30');
+    test('timeOfDayText in both clocks', () {
+      final l10n = lookupAppLocalizations(const Locale('tr'));
+      String t(int m, {bool clock12 = false}) =>
+          timeOfDayText(l10n, m, clock12: clock12);
+      expect(t(0), '00:00');
+      expect(t(240), '04:00');
+      expect(t(1439), '23:59');
+      expect(t(330), '05:30');
+      expect(t(0, clock12: true), 'ÖÖ 12:00');
+      expect(t(330, clock12: true), 'ÖÖ 5:30');
+      expect(t(720, clock12: true), 'ÖS 12:00');
+      expect(t(1439, clock12: true), 'ÖS 11:59');
     });
   });
 

@@ -6,8 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
-import 'package:task_flow/core/format/duration_format.dart';
-import 'package:task_flow/core/format/minutes.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
@@ -61,7 +60,7 @@ class RoutineRow extends ConsumerWidget {
     final meta = [
       l10n.ruleSummary(routine.rule),
       if (!onToday || routine.timeMode == TimeMode.exact)
-        ?l10n.routineTimeText(routine),
+        ?l10n.routineTimeText(routine, clock12: context.clock12),
       if (routine.kind != RoutineKind.single &&
           routine.kind != RoutineKind.chain &&
           !(onToday && routine.kind == RoutineKind.check))
@@ -93,7 +92,7 @@ class RoutineRow extends ConsumerWidget {
               ? null
               : formatMinutes(Minutes(entry.minutes!)),
           timeLabel: routine.timeMode == TimeMode.exact
-              ? l10n.routineTimeText(routine)
+              ? l10n.routineTimeText(routine, clock12: context.clock12)
               : null,
           tonalIndex: (routine.color ?? 0) % 4,
           subtitle: meta,

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/calendar/calendar.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/calendar/domain/day_info.dart';
@@ -24,7 +25,7 @@ class WeekdayHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Row(
       children: [
-        for (var d = 1; d <= 7; d++)
+        for (final d in context.weekdayOrder)
           Expanded(
             child: Center(
               child: Text(
@@ -60,7 +61,7 @@ class MonthGrid extends StatelessWidget {
     return Column(
       children: [
         const WeekdayHeader(),
-        for (final week in monthGrid(month))
+        for (final week in monthGrid(month, context.firstWeekday))
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,

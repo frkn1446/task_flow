@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/calendar/calendar.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/calendar/domain/day_info.dart';
@@ -29,7 +30,7 @@ class WeekView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        for (final day in weekDays(selected))
+        for (final day in weekDays(selected, context.firstWeekday))
           WeekRow(
             day: day,
             today: today,

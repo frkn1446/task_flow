@@ -242,6 +242,150 @@ abstract class AppLocalizations {
   /// **'Koyu'**
   String get settingAppearanceModeOptionDark;
 
+  /// Appearance setting: settingAppearanceDensityTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoğunluk'**
+  String get settingAppearanceDensityTitle;
+
+  /// Appearance setting: settingAppearanceDensityDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listelerdeki boşluk miktarı'**
+  String get settingAppearanceDensityDescription;
+
+  /// Appearance setting: settingAppearanceDensityOptionComfortable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rahat'**
+  String get settingAppearanceDensityOptionComfortable;
+
+  /// Appearance setting: settingAppearanceDensityOptionCompact.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıkı'**
+  String get settingAppearanceDensityOptionCompact;
+
+  /// Appearance setting: settingAppearanceCornersTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Köşe yuvarlaklığı'**
+  String get settingAppearanceCornersTitle;
+
+  /// Appearance setting: settingAppearanceCornersDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartların ve düğmelerin köşeleri'**
+  String get settingAppearanceCornersDescription;
+
+  /// Appearance setting: settingAppearanceCornersOptionTheme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema varsayılanı'**
+  String get settingAppearanceCornersOptionTheme;
+
+  /// Appearance setting: settingAppearanceCornersOptionSharp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keskin'**
+  String get settingAppearanceCornersOptionSharp;
+
+  /// Appearance setting: settingAppearanceCornersOptionRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yuvarlak'**
+  String get settingAppearanceCornersOptionRound;
+
+  /// Appearance setting: settingAppearanceListStyleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liste stili'**
+  String get settingAppearanceListStyleTitle;
+
+  /// Appearance setting: settingAppearanceListStyleDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satırlar çizgiyle mi, kartla mı ayrılsın'**
+  String get settingAppearanceListStyleDescription;
+
+  /// Appearance setting: settingAppearanceListStyleOptionTheme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema varsayılanı'**
+  String get settingAppearanceListStyleOptionTheme;
+
+  /// Appearance setting: settingAppearanceListStyleOptionLines.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çizgili'**
+  String get settingAppearanceListStyleOptionLines;
+
+  /// Appearance setting: settingAppearanceListStyleOptionCards.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartlı'**
+  String get settingAppearanceListStyleOptionCards;
+
+  /// Appearance setting: settingTimeWeekStartTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta başlangıcı'**
+  String get settingTimeWeekStartTitle;
+
+  /// Appearance setting: settingTimeWeekStartDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvimin ilk sütunu; haftalık hesaplar pazartesiden sayılır'**
+  String get settingTimeWeekStartDescription;
+
+  /// Appearance setting: settingTimeWeekStartOptionMonday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazartesi'**
+  String get settingTimeWeekStartOptionMonday;
+
+  /// Appearance setting: settingTimeWeekStartOptionSunday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazar'**
+  String get settingTimeWeekStartOptionSunday;
+
+  /// Appearance setting: settingTimeClockTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat biçimi'**
+  String get settingTimeClockTitle;
+
+  /// Appearance setting: settingTimeClockDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saatlerin yazılışı'**
+  String get settingTimeClockDescription;
+
+  /// Appearance setting: settingTimeClockOptionH24.
+  ///
+  /// In tr, this message translates to:
+  /// **'24 saat'**
+  String get settingTimeClockOptionH24;
+
+  /// Appearance setting: settingTimeClockOptionH12.
+  ///
+  /// In tr, this message translates to:
+  /// **'12 saat'**
+  String get settingTimeClockOptionH12;
+
+  /// Time of day before noon (12-hour clock).
+  ///
+  /// In tr, this message translates to:
+  /// **'ÖÖ {time}'**
+  String timeAm(String time);
+
+  /// Time of day after noon (12-hour clock).
+  ///
+  /// In tr, this message translates to:
+  /// **'ÖS {time}'**
+  String timePm(String time);
+
   /// Setting title.
   ///
   /// In tr, this message translates to:

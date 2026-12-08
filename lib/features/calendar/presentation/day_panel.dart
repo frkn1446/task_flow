@@ -17,7 +17,6 @@ import 'package:task_flow/features/calendar/presentation/calendar_sheets.dart';
 import 'package:task_flow/features/calendar/presentation/day_info_provider.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
-import 'package:task_flow/features/settings/presentation/setting_labels.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/today/presentation/today_header.dart';
@@ -221,12 +220,15 @@ class _ReminderLine extends ConsumerWidget {
 
   final Reminder reminder;
 
+  String _time(AppLocalizations l10n, bool clock12) =>
+      timeOfDayText(l10n, reminder.timeMin!, clock12: clock12);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final time = reminder.timeMin == null
         ? ''
-        : '${formatTimeOfDay(reminder.timeMin!)} · ';
+        : '${_time(l10n, context.clock12)} · ';
     return _Line(
       text: '$time${reminder.title}',
       trailing: AppButton(

@@ -7,6 +7,7 @@ import 'package:task_flow/core/theme/themes/pastel.dart';
 import 'package:task_flow/core/theme/themes/sade.dart';
 import 'package:task_flow/core/theme/themes/theme_helpers.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
+import 'package:task_flow/core/theme/tokens/token_shape.dart';
 
 /// One registered theme: its light and dark token sets. A `null` variant
 /// means "not designed yet"; resolving it falls back to Sade so the app never
@@ -65,6 +66,9 @@ ThemeTokens resolveTokens(
   bool highContrast = false,
   bool amoled = false,
   String? fontFamily,
+  String density = 'comfortable',
+  String corners = 'theme',
+  String listStyle = 'theme',
 }) {
   var tokens =
       appThemes[id]!.variant(brightness) ??
@@ -75,6 +79,24 @@ ThemeTokens resolveTokens(
     );
   }
   if (accentIndex != 0) tokens = tokens.withAccentIndex(accentIndex);
+  if (density == 'compact') {
+    tokens = tokens.copyWith(space: const TokenSpacing.compact());
+  }
+  tokens = switch (corners) {
+    'sharp' => tokens.copyWith(radii: tokens.radii.sharp),
+    'round' => tokens.copyWith(radii: tokens.radii.round),
+    _ => tokens,
+  };
+  final rows = tokens.structure.rowLayout;
+  final wanted = switch (listStyle) {
+    'cards' => RowLayout.card,
+    // A theme that already draws lines keeps its own kind of line.
+    'lines' => rows == RowLayout.hairlineTop ? rows : RowLayout.hairline,
+    _ => rows,
+  };
+  if (wanted != rows) {
+    tokens = tokens.copyWith(structure: tokens.structure.withRowLayout(wanted));
+  }
   if (highContrast) tokens = tokens.withHighContrast();
   // Pure black behind everything in dark mode (OLED screens, ROADMAP 4.1.3).
   if (amoled && brightness == Brightness.dark) {

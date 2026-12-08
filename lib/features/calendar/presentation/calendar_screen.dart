@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/calendar/calendar.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/platform/device_class.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -54,7 +55,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final month = _month ?? LogicalDate(selected.year, selected.month, 1);
     final wide = MediaQuery.sizeOf(context).width >= tabletShortestSideDp;
 
-    final days = weekDays(selected);
+    final days = weekDays(selected, context.firstWeekday);
     final title = _week
         ? l10n.calendarWeekTitle(
             '${days.first.day} ${l10n.monthName('${days.first.month}')}',

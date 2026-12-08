@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
-import 'package:task_flow/core/format/duration_format.dart';
-import 'package:task_flow/core/format/minutes.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -96,7 +95,10 @@ class TimeRecordsCard extends ConsumerWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(_label(r), style: tokens.typography.body),
+                        child: Text(
+                          _label(context, r),
+                          style: tokens.typography.body,
+                        ),
                       ),
                       if (r.session.manual)
                         AppChip(l10n.timerSessionManual, tonalIndex: 0),
@@ -118,11 +120,16 @@ class TimeRecordsCard extends ConsumerWidget {
     );
   }
 
-  String _label(TimerRecord r) {
+  String _label(BuildContext context, TimerRecord r) {
     final start = DateTime.fromMillisecondsSinceEpoch(r.session.startedAt);
     final minutes = (elapsedMs(r.session, 0) / minuteMs).round();
+    final time = timeOfDayText(
+      AppLocalizations.of(context),
+      start.hour * 60 + start.minute,
+      clock12: context.clock12,
+    );
     return '${start.day}.${_two(start.month)} · '
-        '${_two(start.hour)}:${_two(start.minute)} · '
+        '$time · '
         '${formatMinutes(Minutes(minutes))}';
   }
 }

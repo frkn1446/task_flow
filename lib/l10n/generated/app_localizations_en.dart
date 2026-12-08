@@ -83,6 +83,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingAppearanceModeOptionDark => 'Dark';
 
   @override
+  String get settingAppearanceDensityTitle => 'Density';
+
+  @override
+  String get settingAppearanceDensityDescription => 'Space between list rows';
+
+  @override
+  String get settingAppearanceDensityOptionComfortable => 'Comfortable';
+
+  @override
+  String get settingAppearanceDensityOptionCompact => 'Compact';
+
+  @override
+  String get settingAppearanceCornersTitle => 'Corners';
+
+  @override
+  String get settingAppearanceCornersDescription =>
+      'Corners of cards and buttons';
+
+  @override
+  String get settingAppearanceCornersOptionTheme => 'Theme default';
+
+  @override
+  String get settingAppearanceCornersOptionSharp => 'Sharp';
+
+  @override
+  String get settingAppearanceCornersOptionRound => 'Round';
+
+  @override
+  String get settingAppearanceListStyleTitle => 'List style';
+
+  @override
+  String get settingAppearanceListStyleDescription =>
+      'Rows divided by lines or as cards';
+
+  @override
+  String get settingAppearanceListStyleOptionTheme => 'Theme default';
+
+  @override
+  String get settingAppearanceListStyleOptionLines => 'Lines';
+
+  @override
+  String get settingAppearanceListStyleOptionCards => 'Cards';
+
+  @override
+  String get settingTimeWeekStartTitle => 'Week starts on';
+
+  @override
+  String get settingTimeWeekStartDescription =>
+      'First day in calendars; weekly counts start on Monday';
+
+  @override
+  String get settingTimeWeekStartOptionMonday => 'Monday';
+
+  @override
+  String get settingTimeWeekStartOptionSunday => 'Sunday';
+
+  @override
+  String get settingTimeClockTitle => 'Time format';
+
+  @override
+  String get settingTimeClockDescription => 'How times are written';
+
+  @override
+  String get settingTimeClockOptionH24 => '24-hour';
+
+  @override
+  String get settingTimeClockOptionH12 => '12-hour';
+
+  @override
+  String timeAm(String time) {
+    return '$time AM';
+  }
+
+  @override
+  String timePm(String time) {
+    return '$time PM';
+  }
+
+  @override
   String get settingTimeDayStartTitle => 'Day start';
 
   @override

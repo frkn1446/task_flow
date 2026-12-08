@@ -96,6 +96,112 @@
   "@settingAppearanceModeOptionDark": {
     "description": "Brightness option."
   },
+  "settingAppearanceDensityTitle": "Yoğunluk",
+  "@settingAppearanceDensityTitle": {
+    "description": "Appearance setting: settingAppearanceDensityTitle."
+  },
+  "settingAppearanceDensityDescription": "Listelerdeki boşluk miktarı",
+  "@settingAppearanceDensityDescription": {
+    "description": "Appearance setting: settingAppearanceDensityDescription."
+  },
+  "settingAppearanceDensityOptionComfortable": "Rahat",
+  "@settingAppearanceDensityOptionComfortable": {
+    "description": "Appearance setting: settingAppearanceDensityOptionComfortable."
+  },
+  "settingAppearanceDensityOptionCompact": "Sıkı",
+  "@settingAppearanceDensityOptionCompact": {
+    "description": "Appearance setting: settingAppearanceDensityOptionCompact."
+  },
+  "settingAppearanceCornersTitle": "Köşe yuvarlaklığı",
+  "@settingAppearanceCornersTitle": {
+    "description": "Appearance setting: settingAppearanceCornersTitle."
+  },
+  "settingAppearanceCornersDescription": "Kartların ve düğmelerin köşeleri",
+  "@settingAppearanceCornersDescription": {
+    "description": "Appearance setting: settingAppearanceCornersDescription."
+  },
+  "settingAppearanceCornersOptionTheme": "Tema varsayılanı",
+  "@settingAppearanceCornersOptionTheme": {
+    "description": "Appearance setting: settingAppearanceCornersOptionTheme."
+  },
+  "settingAppearanceCornersOptionSharp": "Keskin",
+  "@settingAppearanceCornersOptionSharp": {
+    "description": "Appearance setting: settingAppearanceCornersOptionSharp."
+  },
+  "settingAppearanceCornersOptionRound": "Yuvarlak",
+  "@settingAppearanceCornersOptionRound": {
+    "description": "Appearance setting: settingAppearanceCornersOptionRound."
+  },
+  "settingAppearanceListStyleTitle": "Liste stili",
+  "@settingAppearanceListStyleTitle": {
+    "description": "Appearance setting: settingAppearanceListStyleTitle."
+  },
+  "settingAppearanceListStyleDescription": "Satırlar çizgiyle mi, kartla mı ayrılsın",
+  "@settingAppearanceListStyleDescription": {
+    "description": "Appearance setting: settingAppearanceListStyleDescription."
+  },
+  "settingAppearanceListStyleOptionTheme": "Tema varsayılanı",
+  "@settingAppearanceListStyleOptionTheme": {
+    "description": "Appearance setting: settingAppearanceListStyleOptionTheme."
+  },
+  "settingAppearanceListStyleOptionLines": "Çizgili",
+  "@settingAppearanceListStyleOptionLines": {
+    "description": "Appearance setting: settingAppearanceListStyleOptionLines."
+  },
+  "settingAppearanceListStyleOptionCards": "Kartlı",
+  "@settingAppearanceListStyleOptionCards": {
+    "description": "Appearance setting: settingAppearanceListStyleOptionCards."
+  },
+  "settingTimeWeekStartTitle": "Hafta başlangıcı",
+  "@settingTimeWeekStartTitle": {
+    "description": "Appearance setting: settingTimeWeekStartTitle."
+  },
+  "settingTimeWeekStartDescription": "Takvimin ilk sütunu; haftalık hesaplar pazartesiden sayılır",
+  "@settingTimeWeekStartDescription": {
+    "description": "Appearance setting: settingTimeWeekStartDescription."
+  },
+  "settingTimeWeekStartOptionMonday": "Pazartesi",
+  "@settingTimeWeekStartOptionMonday": {
+    "description": "Appearance setting: settingTimeWeekStartOptionMonday."
+  },
+  "settingTimeWeekStartOptionSunday": "Pazar",
+  "@settingTimeWeekStartOptionSunday": {
+    "description": "Appearance setting: settingTimeWeekStartOptionSunday."
+  },
+  "settingTimeClockTitle": "Saat biçimi",
+  "@settingTimeClockTitle": {
+    "description": "Appearance setting: settingTimeClockTitle."
+  },
+  "settingTimeClockDescription": "Saatlerin yazılışı",
+  "@settingTimeClockDescription": {
+    "description": "Appearance setting: settingTimeClockDescription."
+  },
+  "settingTimeClockOptionH24": "24 saat",
+  "@settingTimeClockOptionH24": {
+    "description": "Appearance setting: settingTimeClockOptionH24."
+  },
+  "settingTimeClockOptionH12": "12 saat",
+  "@settingTimeClockOptionH12": {
+    "description": "Appearance setting: settingTimeClockOptionH12."
+  },
+  "timeAm": "ÖÖ {time}",
+  "@timeAm": {
+    "description": "Time of day before noon (12-hour clock).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timePm": "ÖS {time}",
+  "@timePm": {
+    "description": "Time of day after noon (12-hour clock).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "settingTimeDayStartTitle": "Gün başlangıcı",
   "@settingTimeDayStartTitle": {
     "description": "Setting title."

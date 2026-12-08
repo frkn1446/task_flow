@@ -7,9 +7,12 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 /// `AppLocalizations` has no lookup by key, so every key used by a registry
 /// entry is listed in [_strings]; a test makes sure none is missing.
 class SettingLabels {
-  const new(this.l10n);
+  const new(this.l10n, {this.clock12 = false});
 
   final AppLocalizations l10n;
+
+  /// How times of day are written.
+  final bool clock12;
 
   /// Every ARB key the registry may ask for.
   static Map<String, String Function(AppLocalizations)> get _strings => {
@@ -45,6 +48,41 @@ class SettingLabels {
     'settingAppearanceModeOptionLight': (l) =>
         l.settingAppearanceModeOptionLight,
     'settingAppearanceModeOptionDark': (l) => l.settingAppearanceModeOptionDark,
+    'settingAppearanceDensityTitle': (l) => l.settingAppearanceDensityTitle,
+    'settingAppearanceDensityDescription': (l) =>
+        l.settingAppearanceDensityDescription,
+    'settingAppearanceDensityOptionComfortable': (l) =>
+        l.settingAppearanceDensityOptionComfortable,
+    'settingAppearanceDensityOptionCompact': (l) =>
+        l.settingAppearanceDensityOptionCompact,
+    'settingAppearanceCornersTitle': (l) => l.settingAppearanceCornersTitle,
+    'settingAppearanceCornersDescription': (l) =>
+        l.settingAppearanceCornersDescription,
+    'settingAppearanceCornersOptionTheme': (l) =>
+        l.settingAppearanceCornersOptionTheme,
+    'settingAppearanceCornersOptionSharp': (l) =>
+        l.settingAppearanceCornersOptionSharp,
+    'settingAppearanceCornersOptionRound': (l) =>
+        l.settingAppearanceCornersOptionRound,
+    'settingAppearanceListStyleTitle': (l) => l.settingAppearanceListStyleTitle,
+    'settingAppearanceListStyleDescription': (l) =>
+        l.settingAppearanceListStyleDescription,
+    'settingAppearanceListStyleOptionTheme': (l) =>
+        l.settingAppearanceListStyleOptionTheme,
+    'settingAppearanceListStyleOptionLines': (l) =>
+        l.settingAppearanceListStyleOptionLines,
+    'settingAppearanceListStyleOptionCards': (l) =>
+        l.settingAppearanceListStyleOptionCards,
+    'settingTimeWeekStartTitle': (l) => l.settingTimeWeekStartTitle,
+    'settingTimeWeekStartDescription': (l) => l.settingTimeWeekStartDescription,
+    'settingTimeWeekStartOptionMonday': (l) =>
+        l.settingTimeWeekStartOptionMonday,
+    'settingTimeWeekStartOptionSunday': (l) =>
+        l.settingTimeWeekStartOptionSunday,
+    'settingTimeClockTitle': (l) => l.settingTimeClockTitle,
+    'settingTimeClockDescription': (l) => l.settingTimeClockDescription,
+    'settingTimeClockOptionH24': (l) => l.settingTimeClockOptionH24,
+    'settingTimeClockOptionH12': (l) => l.settingTimeClockOptionH12,
     'settingTimeDayStartTitle': (l) => l.settingTimeDayStartTitle,
     'settingTimeDayStartDescription': (l) => l.settingTimeDayStartDescription,
     'settingAppearanceTextScaleTitle': (l) => l.settingAppearanceTextScaleTitle,
@@ -301,16 +339,13 @@ class SettingLabels {
     SettingType.toggle => (value as bool) ? l10n.settingsOn : l10n.settingsOff,
     SettingType.choice => option(def, value as String),
     SettingType.duration => formatMinutes(Minutes(value as int)),
-    SettingType.timeOfDay => formatTimeOfDay(value as int),
+    SettingType.timeOfDay => timeOfDayText(
+      l10n,
+      value as int,
+      clock12: clock12,
+    ),
     SettingType.integer => '$value',
     SettingType.percent => '$value %',
     SettingType.swatch => '${(value as int) + 1}',
   };
-}
-
-/// `240` → `04:00` (24-hour clock, DESIGN §5).
-String formatTimeOfDay(int minutesAfterMidnight) {
-  final hours = (minutesAfterMidnight ~/ 60).toString().padLeft(2, '0');
-  final minutes = (minutesAfterMidnight % 60).toString().padLeft(2, '0');
-  return '$hours:$minutes';
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
@@ -26,7 +27,7 @@ class SettingRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
-    final labels = SettingLabels(l10n);
+    final labels = SettingLabels(l10n, clock12: context.clock12);
     final value = ref.watch(settingProvider<Object>(def));
     final modified = value != def.defaultValue;
 

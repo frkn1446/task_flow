@@ -50,4 +50,14 @@ void main() {
     expect(daysLeft(d(2026, 12, 4), d(2026, 12, 4)), 0);
     expect(daysLeft(d(2026, 12, 4), d(2026, 12, 1)), -3);
   });
+  test('weeks can start on Sunday for the calendar views', () {
+    const sunday = DateTime.sunday;
+    expect(weekStart(d(2026, 12, 4), sunday), d(2026, 11, 29));
+    expect(weekStart(d(2026, 12, 6), sunday), d(2026, 12, 6));
+    expect(weekDays(d(2026, 12, 4), sunday).last, d(2026, 12, 5));
+    final dec = monthGrid(d(2026, 12, 1), sunday);
+    expect(dec.first.first, d(2026, 11, 29));
+    expect(dec.last.last, d(2027, 1, 2));
+    expect(dec.every((week) => week.first.weekday == sunday), isTrue);
+  });
 }

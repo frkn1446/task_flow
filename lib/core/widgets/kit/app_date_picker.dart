@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/app_bottom_sheet.dart';
 import 'package:task_flow/core/widgets/icons/app_icon.dart';
@@ -78,8 +79,8 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
     final l10n = AppLocalizations.of(context);
 
     final first = LogicalDate(_year, _month, 1);
-    // Monday = 1 … Sunday = 7; the grid starts on Monday.
-    final leading = first.weekday - 1;
+    // Empty cells before the 1st, from the week start of the settings.
+    final leading = (first.weekday - context.firstWeekday + 7) % 7;
     final cells = <LogicalDate?>[
       for (var i = 0; i < leading; i++) null,
       for (var day = 1; day <= _lengthOfMonth(_year, _month); day++)
@@ -114,7 +115,7 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
         SizedBox(height: tokens.space.xs),
         Row(
           children: [
-            for (var weekday = 1; weekday <= 7; weekday++)
+            for (final weekday in context.weekdayOrder)
               Expanded(
                 child: Center(
                   child: Text(

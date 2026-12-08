@@ -4,12 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
-import 'package:task_flow/features/settings/presentation/setting_labels.dart';
 import 'package:task_flow/features/today/domain/timeline_entry.dart';
 import 'package:task_flow/features/today/presentation/timeline_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
-String _clock(int minutes) => formatTimeOfDay(minutes % (24 * 60));
+/// A time of day, past midnight included, in the chosen clock.
+String _clock(BuildContext context, int minutes) => timeOfDayText(
+  AppLocalizations.of(context),
+  minutes % (24 * 60),
+  clock12: context.clock12,
+);
 
 /// The Bugün timeline (DESIGN §3.1, ROADMAP 2.5.2): blocks in time order,
 /// fixed-time routines outlined, the "now" line and the end time of the day.
@@ -32,7 +36,8 @@ class TimelineView extends ConsumerWidget {
     final end = data.endMin;
     final blocks = [
       for (var i = 0; i <= entries.length; i++) ...[
-        if (i == nowAt) _NowLine(label: l10n.timelineNow(_clock(data.nowMin))),
+        if (i == nowAt)
+          _NowLine(label: l10n.timelineNow(_clock(context, data.nowMin))),
         if (i < entries.length) _Block(entry: entries[i]),
       ],
       SizedBox(height: tokens.space.md),
@@ -40,8 +45,8 @@ class TimelineView extends ConsumerWidget {
         end == null
             ? l10n.timelineEmpty
             : end > 24 * 60
-            ? l10n.timelineEndNextDay(_clock(end))
-            : l10n.timelineEnd(_clock(end)),
+            ? l10n.timelineEndNextDay(_clock(context, end))
+            : l10n.timelineEnd(_clock(context, end)),
         key: const ValueKey('timeline-end'),
         style: tokens.typography.bodyStrong,
       ),
@@ -107,8 +112,8 @@ class _Block extends StatelessWidget {
     final height = (entry.durationMin * 1.1).clamp(48, 140).toDouble();
     final faint = entry.past;
     final range = l10n.timelineRange(
-      _clock(entry.startMin),
-      _clock(entry.endMin),
+      _clock(context, entry.startMin),
+      _clock(context, entry.endMin),
     );
     final span = formatMinutes(Minutes(entry.durationMin));
     return Tappable(
@@ -121,9 +126,10 @@ class _Block extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              width: 52,
+              // "ÖS 7:40" is wider than "19:40".
+              width: context.clock12 ? 64 : 52,
               child: Text(
-                _clock(entry.startMin),
+                _clock(context, entry.startMin),
                 style: tokens.typography.caption.copyWith(
                   fontWeight: entry.fixed ? FontWeight.w800 : FontWeight.w600,
                   color: faint ? colors.textFaint : colors.textSecondary,

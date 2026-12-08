@@ -30,7 +30,7 @@ class AppCard extends StatelessWidget {
   /// Spoken name of a tappable card.
   final String? semanticLabel;
 
-  /// Defaults to `sm` on all sides.
+  /// Defaults to the density's card padding on all sides.
   final EdgeInsetsGeometry? padding;
 
   /// Defaults to `xs` below.
@@ -42,7 +42,7 @@ class AppCard extends StatelessWidget {
     final colors = tokens.colors;
     final radius = BorderRadius.circular(tokens.radii.card);
     Widget content = Padding(
-      padding: padding ?? EdgeInsets.all(tokens.space.sm),
+      padding: padding ?? EdgeInsets.all(tokens.space.cardPadding),
       child: child,
     );
     if (stripe != null) {

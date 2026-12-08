@@ -14,7 +14,12 @@ class TokenSpacing {
     this.sectionGap = 16,
     this.rowPaddingV = 10,
     this.minTouch = 48,
+    this.cardPadding = 12,
   });
+
+  /// The "sıkı" density: less air around rows, sections and cards. Touch
+  /// targets keep their size.
+  const new compact() : this(rowPaddingV: 5, sectionGap: 8, cardPadding: 8);
 
   final double xxs;
   final double xs;
@@ -35,6 +40,9 @@ class TokenSpacing {
 
   /// Smallest tappable size (DESIGN §6 rule 6).
   final double minTouch;
+
+  /// Inner padding of a card.
+  final double cardPadding;
 }
 
 /// Corner radii.
@@ -65,6 +73,20 @@ class TokenRadii {
 
   /// Fully round things (check circles, dots).
   final double pill;
+
+  /// Nearly square corners ("keskin").
+  TokenRadii get sharp => const TokenRadii(
+    card: 4,
+    sheet: 8,
+    control: 4,
+    fab: 8,
+    button: 4,
+    chip: 4,
+  );
+
+  /// Very round corners ("yuvarlak").
+  TokenRadii get round =>
+      const TokenRadii(card: 22, sheet: 28, control: 16, fab: 28, button: 999);
 
   BorderRadius get cardRadius => BorderRadius.circular(card);
 
@@ -189,6 +211,29 @@ class TokenStructure {
     this.rowIndent = 0,
     this.todayHeader = TodayHeaderLayout.standard,
   });
+
+  /// The same structure with another row layout (the list style setting).
+  /// Akış's large capsule check shrinks to an ordinary one with it.
+  TokenStructure withRowLayout(RowLayout layout) => TokenStructure(
+    checkShape: checkShape,
+    checkSize: checkSize > 24 ? 22 : checkSize,
+    checkRadius: checkSize > 24 ? 11 : checkRadius,
+    rowLayout: layout,
+    headerLayout: headerLayout,
+    sectionLayout: sectionLayout,
+    tabLayout: tabLayout,
+    timerLayout: timerLayout,
+    budgetLayout: budgetLayout,
+    buttonHeight: buttonHeight,
+    buttonSmallHeight: buttonSmallHeight,
+    tabBarHeight: tabBarHeight,
+    fabSize: fabSize,
+    showTaskIds: showTaskIds,
+    showPriorityBars: showPriorityBars,
+    tabLabelBold: tabLabelBold,
+    rowIndent: rowIndent,
+    todayHeader: todayHeader,
+  );
 
   final CheckShape checkShape;
   final double checkSize;

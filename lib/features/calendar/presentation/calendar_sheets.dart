@@ -307,8 +307,11 @@ class _ReminderSheetState extends State<_ReminderSheet> {
                       setState(() => _time = ((hour + 23) % 24) * 60 + minute),
                 ),
                 Text(
-                  '${hour.toString().padLeft(2, '0')}:'
-                  '${minute.toString().padLeft(2, '0')}',
+                  timeOfDayText(
+                    l10n,
+                    hour * 60 + minute,
+                    clock12: context.clock12,
+                  ),
                   key: const ValueKey('reminder-time'),
                   style: tokens.typography.bodyStrong,
                 ),

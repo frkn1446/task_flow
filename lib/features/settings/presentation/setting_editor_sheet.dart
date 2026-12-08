@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -83,7 +84,7 @@ class _StepperEditor extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
-    final labels = SettingLabels(l10n);
+    final labels = SettingLabels(l10n, clock12: context.clock12);
     final current = ref.watch(settingProvider<Object>(def)) as int;
     final step = def.step;
     final min = def.min!;

@@ -1,7 +1,6 @@
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence_rule.dart';
-import 'package:task_flow/core/format/duration_format.dart';
-import 'package:task_flow/core/format/minutes.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
@@ -85,13 +84,16 @@ extension RoutineLabels on AppLocalizations {
   };
 
   /// The time of day of [routine]: "Sabah", "07:30", or `null`.
-  String? routineTimeText(Routine routine) => switch (routine.timeMode) {
-    TimeMode.none => null,
-    TimeMode.dayPart =>
-      routine.dayPart == null ? null : dayPartTitle(routine.dayPart!),
-    TimeMode.exact =>
-      routine.exactTime == null ? null : formatClock(routine.exactTime!),
-  };
+  String? routineTimeText(Routine routine, {bool clock12 = false}) =>
+      switch (routine.timeMode) {
+        TimeMode.none => null,
+        TimeMode.dayPart =>
+          routine.dayPart == null ? null : dayPartTitle(routine.dayPart!),
+        TimeMode.exact =>
+          routine.exactTime == null
+              ? null
+              : timeOfDayText(this, routine.exactTime!, clock12: clock12),
+      };
 
   /// A step length: "30 sn", "5 dk" or "1 dk 30 sn".
   String stepDurationText(int seconds) {

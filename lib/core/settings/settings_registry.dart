@@ -11,6 +11,21 @@ const themeModes = ['system', 'light', 'dark'];
 /// Font choice (DECISIONS K6): the theme's own or one of the embedded ones.
 const fontIds = ['theme', 'inter', 'manrope', 'jakarta'];
 
+/// Row spacing of lists.
+const densities = ['comfortable', 'compact'];
+
+/// Corner rounding: the theme's own, nearly square or very round.
+const cornerStyles = ['theme', 'sharp', 'round'];
+
+/// How list rows are drawn: the theme's way, divided by lines or as cards.
+const listStyles = ['theme', 'lines', 'cards'];
+
+/// The day calendars start a week with.
+const weekStarts = ['monday', 'sunday'];
+
+/// 24-hour or 12-hour clock.
+const clockFormats = ['h24', 'h12'];
+
 /// How later steps of a sequential project look (DECISIONS D2): faded with
 /// "+N", only the active one with "+N", or all faded.
 const upcomingModes = ['faded', 'compact', 'all'];
@@ -85,6 +100,51 @@ abstract final class AppSettings {
     scope: SettingScope.device,
     defaultValue: 0,
     arbKey: 'settingAppearanceAccent',
+  );
+
+  static final SettingDef<String> density = SettingDef.choice(
+    key: 'appearance.density',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: 'comfortable',
+    arbKey: 'settingAppearanceDensity',
+    choices: densities,
+  );
+
+  static final SettingDef<String> corners = SettingDef.choice(
+    key: 'appearance.corners',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: 'theme',
+    arbKey: 'settingAppearanceCorners',
+    choices: cornerStyles,
+  );
+
+  static final SettingDef<String> listStyle = SettingDef.choice(
+    key: 'appearance.listStyle',
+    group: SettingGroup.appearance,
+    scope: SettingScope.device,
+    defaultValue: 'theme',
+    arbKey: 'settingAppearanceListStyle',
+    choices: listStyles,
+  );
+
+  static final SettingDef<String> weekStart = SettingDef.choice(
+    key: 'time.weekStart',
+    group: SettingGroup.appearance,
+    scope: SettingScope.synced,
+    defaultValue: 'monday',
+    arbKey: 'settingTimeWeekStart',
+    choices: weekStarts,
+  );
+
+  static final SettingDef<String> clockFormat = SettingDef.choice(
+    key: 'time.clock',
+    group: SettingGroup.appearance,
+    scope: SettingScope.synced,
+    defaultValue: 'h24',
+    arbKey: 'settingTimeClock',
+    choices: clockFormats,
   );
 
   static final SettingDef<bool> amoled = SettingDef.toggle(
@@ -626,6 +686,11 @@ abstract final class AppSettings {
     font,
     textScale,
     accent,
+    density,
+    corners,
+    listStyle,
+    weekStart,
+    clockFormat,
     highContrast,
     amoled,
     haptics,

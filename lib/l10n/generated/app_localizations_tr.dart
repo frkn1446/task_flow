@@ -82,6 +82,86 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingAppearanceModeOptionDark => 'Koyu';
 
   @override
+  String get settingAppearanceDensityTitle => 'Yoğunluk';
+
+  @override
+  String get settingAppearanceDensityDescription =>
+      'Listelerdeki boşluk miktarı';
+
+  @override
+  String get settingAppearanceDensityOptionComfortable => 'Rahat';
+
+  @override
+  String get settingAppearanceDensityOptionCompact => 'Sıkı';
+
+  @override
+  String get settingAppearanceCornersTitle => 'Köşe yuvarlaklığı';
+
+  @override
+  String get settingAppearanceCornersDescription =>
+      'Kartların ve düğmelerin köşeleri';
+
+  @override
+  String get settingAppearanceCornersOptionTheme => 'Tema varsayılanı';
+
+  @override
+  String get settingAppearanceCornersOptionSharp => 'Keskin';
+
+  @override
+  String get settingAppearanceCornersOptionRound => 'Yuvarlak';
+
+  @override
+  String get settingAppearanceListStyleTitle => 'Liste stili';
+
+  @override
+  String get settingAppearanceListStyleDescription =>
+      'Satırlar çizgiyle mi, kartla mı ayrılsın';
+
+  @override
+  String get settingAppearanceListStyleOptionTheme => 'Tema varsayılanı';
+
+  @override
+  String get settingAppearanceListStyleOptionLines => 'Çizgili';
+
+  @override
+  String get settingAppearanceListStyleOptionCards => 'Kartlı';
+
+  @override
+  String get settingTimeWeekStartTitle => 'Hafta başlangıcı';
+
+  @override
+  String get settingTimeWeekStartDescription =>
+      'Takvimin ilk sütunu; haftalık hesaplar pazartesiden sayılır';
+
+  @override
+  String get settingTimeWeekStartOptionMonday => 'Pazartesi';
+
+  @override
+  String get settingTimeWeekStartOptionSunday => 'Pazar';
+
+  @override
+  String get settingTimeClockTitle => 'Saat biçimi';
+
+  @override
+  String get settingTimeClockDescription => 'Saatlerin yazılışı';
+
+  @override
+  String get settingTimeClockOptionH24 => '24 saat';
+
+  @override
+  String get settingTimeClockOptionH12 => '12 saat';
+
+  @override
+  String timeAm(String time) {
+    return 'ÖÖ $time';
+  }
+
+  @override
+  String timePm(String time) {
+    return 'ÖS $time';
+  }
+
+  @override
   String get settingTimeDayStartTitle => 'Gün başlangıcı';
 
   @override

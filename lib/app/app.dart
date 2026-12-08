@@ -6,6 +6,8 @@ import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
+import 'package:task_flow/core/format/format.dart';
+import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
 import 'package:task_flow/features/backup/presentation/backup_providers.dart';
@@ -177,21 +179,30 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
         // The in-app text size multiplies the system font scale.
         final media = MediaQuery.of(context);
         final factor = ref.watch(appTextScaleProvider);
+        final sunday = ref.watch(settingProvider(AppSettings.weekStart));
+        final clock = ref.watch(settingProvider(AppSettings.clockFormat));
         return MediaQuery(
           data: media.copyWith(
             textScaler: TextScaler.linear(media.textScaler.scale(1) * factor),
           ),
-          // An Overlay above the navigator hosts full-screen effects such
-          // as the confetti (ROADMAP 3.5.6).
-          child: Overlay(
-            initialEntries: [
-              OverlayEntry(
-                builder: (_) => KeyedSubtree(
-                  key: ref.watch(rootContextKeyProvider),
-                  child: child!,
+          // Above the navigator, so pages and sheets write dates alike.
+          child: DisplayPrefs(
+            firstWeekday: sunday == 'sunday'
+                ? DateTime.sunday
+                : DateTime.monday,
+            clock12: clock == 'h12',
+            // An Overlay above the navigator hosts full-screen effects such
+            // as the confetti (ROADMAP 3.5.6).
+            child: Overlay(
+              initialEntries: [
+                OverlayEntry(
+                  builder: (_) => KeyedSubtree(
+                    key: ref.watch(rootContextKeyProvider),
+                    child: child!,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },

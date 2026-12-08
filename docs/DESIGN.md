@@ -172,10 +172,10 @@ Gruplar ve arama (X9). Her satır: ad, kısa açıklama, değer, "varsayılana d
 
 | Grup | Ayar → varsayılan |
 |---|---|
-| **Görünüm** | Arayüz ön ayarı → Material · Tema → Sistem · AMOLED siyah → kapalı · Dinamik renk → kapalı · Vurgu rengi → ön ayarın · Yazı tipi → ön ayarın · Yoğunluk → normal · Köşe yuvarlaklığı → ön ayarın · Liste stili (liste/kart) → ön ayarın · Animasyonlar → açık · Konfeti → açık · Titreşim → açık |
+| **Görünüm** | Tema → Sade · Açık/koyu → Sistem · Yazı tipi → temanın · Metin boyutu → %100 · Vurgu rengi → temanın · Yoğunluk → rahat · Köşe yuvarlaklığı → temanın · Liste stili (çizgili/kartlı) → temanın · Hafta başlangıcı → Pazartesi (yalnız görünüm, C36) · Saat biçimi → 24 sa · Yüksek kontrast → kapalı · AMOLED siyah → kapalı · Titreşim → açık |
 | **Bugün ekranı** | Varsayılan görünüm → Liste · Sıradakilerin görünümü (D2) → "aktif + 3 soluk + N" · Soluk sayısı → 3 · Serbest projelerden ilk işi göster → açık · Bölüm sırası → F1 · Satıra dokunma → detay · Sağa kaydır → tamamla · Sola kaydır → ertele |
 | **Görevler** | Varsayılan süre → 25 dk · Süre çipleri → 5/10/15/25/45/60/90 · Öncelik sistemi → 3 seviye · Fotoğrafları küçült → açık · Çöp kutusu süresi → 30 gün |
-| **Zaman ve bütçe** | Gün başlangıcı → 04:00 · Haftanın günlerine kullanılabilir süre → hafta içi 6 sa, cumartesi 8 sa, pazar 6 sa · Uyanık aralığı modu → kapalı (08:00–23:00) · Hafta başlangıcı → Pazartesi · Saat biçimi → 24 sa |
+| **Zaman ve bütçe** | Gün başlangıcı → 04:00 · Haftanın günlerine kullanılabilir süre → hafta içi 6 sa, cumartesi 8 sa, pazar 6 sa · Uyanık aralığı modu → kapalı (08:00–23:00) |
 | **Zamanlayıcı** | Hatırlatma çanı → açık · Çan aralığı → 10 dk · Süre dolunca ses → açık · Titreşim → açık · Pomodoro → kapalı (25/5) · Bitince sıradakini öner → açık · Rahatsız Etme → kapalı · Live Update → açık (Android 16) |
 | **Bildirimler** | Akşam planlama → açık, 21:00 · Sabah planlama (akşam yapılmadıysa) → açık, 08:00 · Kalan süre özeti → açık, 17:00 · Haftalık değerlendirme → açık, Pazar 20:00 · Boşta dürtmesi → kapalı (2 sa) · Sessiz saatler → açık, 23:00–07:00 · Son tarih hatırlatması → 1 gün önce |
 | **Rutinler** | Seri affediciliği → haftada 1 · Varsayılan zincir geçişi → elle · Tempo toleransı → %10 |

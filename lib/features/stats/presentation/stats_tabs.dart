@@ -172,7 +172,8 @@ class HeatMap extends ConsumerWidget {
     return Column(
       key: const ValueKey('stats-heat'),
       children: [
-        for (var d = 0; d < 7; d++)
+        // Rows in the order of the week start; the grid is Monday first.
+        for (final d in context.weekdayOrder.map((day) => day - 1))
           Row(
             children: [
               SizedBox(
