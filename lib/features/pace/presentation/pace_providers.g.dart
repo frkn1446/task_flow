@@ -284,7 +284,7 @@ final class ProjectPaceProvider
   }
 }
 
-String _$projectPaceHash() => r'6743255e003e6f874c0f8326de4da4a696a1ea32';
+String _$projectPaceHash() => r'dc5e7e15f100715d5ed4fe05c7b8d6273ea45eef';
 
 /// The pace of a project with a target and a deadline, else `null`.
 
@@ -538,7 +538,7 @@ final class TaskPaceProvider
   }
 }
 
-String _$taskPaceHash() => r'80e306ba24f0b69f65357ce06ed9fce00150f7b9';
+String _$taskPaceHash() => r'741b88acc7b701266a147acb4c4f5d91ace69232';
 
 /// The pace of a task with a target and a deadline (DNT-29): starts the
 /// day the target was entered; without a deadline there is no pace.
@@ -630,7 +630,7 @@ final class ProjectPaceSeriesProvider
   }
 }
 
-String _$projectPaceSeriesHash() => r'6673b88de1a4eb294c1d4b9d1fd7b481d33f468a';
+String _$projectPaceSeriesHash() => r'66f9504a47d1e087544636531a4adb20f76f71c5';
 
 /// Expected against real progress of a project day by day (statistics,
 /// ROADMAP 3.3.3); empty without a target and a deadline.

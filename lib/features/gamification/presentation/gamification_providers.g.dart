@@ -361,6 +361,61 @@ final class TotalXpProvider extends $FunctionalProvider<int, int, int>
 
 String _$totalXpHash() => r'7b83fbc6f5cf7ff1d91549a4173e65ab629b9f4e';
 
+/// Whether every stored source of [entitledLedger] and [badgeFacts] has
+/// loaded. Until then they are built from empty lists, and a reconciliation
+/// would take back every line only to write it again a moment later, with
+/// today's date (DNT-33).
+
+@ProviderFor(gameInputsReady)
+final gameInputsReadyProvider = GameInputsReadyProvider._();
+
+/// Whether every stored source of [entitledLedger] and [badgeFacts] has
+/// loaded. Until then they are built from empty lists, and a reconciliation
+/// would take back every line only to write it again a moment later, with
+/// today's date (DNT-33).
+
+final class GameInputsReadyProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  /// Whether every stored source of [entitledLedger] and [badgeFacts] has
+  /// loaded. Until then they are built from empty lists, and a reconciliation
+  /// would take back every line only to write it again a moment later, with
+  /// today's date (DNT-33).
+  GameInputsReadyProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'gameInputsReadyProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$gameInputsReadyHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return gameInputsReady(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$gameInputsReadyHash() => r'8d38c9d28df1b55a7e6db296e9c9bd4dff731212';
+
 /// The points the data entitles the user to right now.
 
 @ProviderFor(entitledLedger)

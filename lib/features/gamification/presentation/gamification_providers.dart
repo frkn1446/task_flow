@@ -10,15 +10,18 @@ import 'package:task_flow/core/engines/gamification/gamification.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/gamification/data/gamification_repository.dart';
+import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_log.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
+import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/stats/presentation/stats_providers.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
 part 'gamification_providers.g.dart';
 
@@ -79,6 +82,22 @@ int totalXp(Ref ref) {
   }
   return xp;
 }
+
+/// Whether every stored source of [entitledLedger] and [badgeFacts] has
+/// loaded. Until then they are built from empty lists, and a reconciliation
+/// would take back every line only to write it again a moment later, with
+/// today's date (DNT-33).
+@riverpod
+bool gameInputsReady(Ref ref) => <AsyncValue<Object?>>[
+  ref.watch(allTasksProvider),
+  ref.watch(routinesProvider),
+  ref.watch(allRoutineStepsProvider),
+  ref.watch(routineLogsProvider),
+  ref.watch(routinePausesProvider),
+  ref.watch(lockedDaysProvider),
+  ref.watch(projectsProvider),
+  ref.watch(finishedSessionsProvider),
+].every((source) => source.hasValue);
 
 /// The points the data entitles the user to right now.
 @riverpod
@@ -186,18 +205,13 @@ Future<Set<String>> reconcileGame({
 }) async {
   if (level == GamificationLevel.off) return const {};
   final windowStart = today.addDays(-ledgerWindowDays);
-  final current = [
-    for (final l in await repo.ledger())
-      if (!_tooOld(l, windowStart)) l,
-  ];
-  final diff = reconcileLedger(
-    current: current,
+  return await repo.reconcile(
+    date: today,
     entitled: entitled,
     keep: const {'reward_redeem', 'pace_quota'},
+    inWindow: (l) => !_tooOld(l, windowStart),
+    earned: earnedBadges(facts),
   );
-  await repo.apply(date: today, add: diff.add, revoke: diff.revoke);
-  final fresh = await repo.grant(earnedBadges(facts));
-  return fresh;
 }
 
 bool _tooOld(LedgerLine l, LogicalDate windowStart) {

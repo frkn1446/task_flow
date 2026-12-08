@@ -51,6 +51,54 @@ class GamificationRepository {
   Stream<List<LedgerLine>> watchLedger() =>
       _liveLedger().watch().map((rows) => [for (final r in rows) _line(r)]);
 
+  /// Brings the ledger in line with [entitled] and records the [earned]
+  /// badges in one transaction, so runs started at the same time (the app
+  /// listens to several providers) never write a line twice (DNT-33). A key
+  /// that an earlier run did write twice keeps its oldest line. Lines
+  /// outside [inWindow] are left as they are. Returns the badge codes
+  /// earned just now.
+  Future<Set<String>> reconcile({
+    required LogicalDate date,
+    required List<LedgerLine> entitled,
+    required Set<String> keep,
+    required bool Function(LedgerLine line) inWindow,
+    required Set<BadgeCode> earned,
+  }) => _db.transaction(() async {
+    final rows = await _liveLedger().get()
+      ..sort(
+        (a, b) => a.createdAt != b.createdAt
+            ? a.createdAt.compareTo(b.createdAt)
+            : a.id.compareTo(b.id),
+      );
+    final seen = <String>{};
+    final kept = <PointsLedgerRow>[];
+    for (final r in rows) {
+      if (seen.add(_line(r).key)) {
+        kept.add(r);
+        continue;
+      }
+      await (_db.update(
+        _db.pointsLedger,
+      )..where((t) => t.id.equals(r.id))).write(
+        PointsLedgerCompanion(
+          updatedAt: Value(_nowMs),
+          deviceId: Value(await _deviceId()),
+          deletedAt: Value(_nowMs),
+        ),
+      );
+    }
+    final diff = reconcileLedger(
+      current: [
+        for (final r in kept)
+          if (inWindow(_line(r))) _line(r),
+      ],
+      entitled: entitled,
+      keep: keep,
+    );
+    await apply(date: date, add: diff.add, revoke: diff.revoke);
+    return await grant(earned);
+  });
+
   /// Writes [add] on [date] and takes back the lines named by [revoke]
   /// (keys of [LedgerLine.key]).
   Future<void> apply({
@@ -191,7 +239,7 @@ class GamificationRepository {
   };
 
   /// Records the badges not earned yet; returns the new ones.
-  Future<Set<String>> grant(Set<BadgeCode> earned) async {
+  Future<Set<String>> grant(Set<BadgeCode> earned) => _db.transaction(() async {
     final have = await badges();
     final fresh = {
       for (final b in earned)
@@ -214,5 +262,5 @@ class GamificationRepository {
           );
     }
     return fresh;
-  }
+  });
 }

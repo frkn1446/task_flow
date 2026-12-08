@@ -39,6 +39,15 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
   /// Fires when the logical day ends while the app stays open.
   Timer? _dayChange;
 
+  /// Waits for the game's inputs to stop changing (see [_syncGame]).
+  Timer? _gameQuiet;
+
+  /// How long the game's inputs must stay unchanged before a
+  /// reconciliation. A restore or a change of the day updates the queries
+  /// one after the other within milliseconds; a run in between would see
+  /// half of the new data and take lines back (DNT-33).
+  static const gameQuietTime = Duration(seconds: 1);
+
   @override
   void initState() {
     super.initState();
@@ -58,6 +67,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
   @override
   void dispose() {
     _dayChange?.cancel();
+    _gameQuiet?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -139,9 +149,19 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     }());
   }
 
-  /// Keeps points and badges in line with the data (ROADMAP 3.5.1).
+  /// Keeps points and badges in line with the data (ROADMAP 3.5.1), once
+  /// the inputs have been quiet for [gameQuietTime].
   void _syncGame() {
     if (!mounted || !ref.read(gameSyncEnabledProvider)) return;
+    _gameQuiet?.cancel();
+    _gameQuiet = Timer(gameQuietTime, _reconcileGame);
+  }
+
+  void _reconcileGame() {
+    if (!mounted) return;
+    // Half-loaded data would take every line back (DNT-33); the listener
+    // runs this again once everything is in.
+    if (!ref.read(gameInputsReadyProvider)) return;
     unawaited(() async {
       final fresh = await reconcileGame(
         repo: ref.read(gamificationRepositoryProvider),
@@ -200,7 +220,8 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
       ref
         ..listen(entitledLedgerProvider, (_, _) => _syncGame())
         ..listen(badgeFactsProvider, (_, _) => _syncGame())
-        ..listen(gamificationLevelProvider, (_, _) => _syncGame());
+        ..listen(gamificationLevelProvider, (_, _) => _syncGame())
+        ..listen(gameInputsReadyProvider, (_, _) => _syncGame());
     }
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,

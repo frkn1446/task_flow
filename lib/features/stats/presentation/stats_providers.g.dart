@@ -265,7 +265,7 @@ final class StatTasksProvider
   }
 }
 
-String _$statTasksHash() => r'efc2f5347e903ae8500705f6431af09d3de74187';
+String _$statTasksHash() => r'8f54809c31bcdc75978536613ac23bd51a3da80b';
 
 @ProviderFor(statsOverview)
 final statsOverviewProvider = StatsOverviewProvider._();

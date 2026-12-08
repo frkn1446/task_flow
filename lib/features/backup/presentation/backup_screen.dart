@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/backup/backup.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
+import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/backup/presentation/backup_providers.dart';
@@ -46,6 +47,9 @@ class BackupScreen extends ConsumerWidget {
     try {
       manifest = service.validate(bytes);
     } on BackupFormatException catch (e) {
+      ref
+          .read(appLoggerProvider)
+          .warning('backup', 'A chosen file was refused', error: e);
       _say(
         ref,
         e.message.contains('newer') ? l10n.backupNewer : l10n.backupInvalid,
@@ -108,7 +112,22 @@ class BackupScreen extends ConsumerWidget {
       );
       if (!ok) return;
     }
-    final result = await service.restore(bytes, mode);
+    final ImportResult result;
+    try {
+      result = await service.restore(bytes, mode);
+    } on BackupFormatException catch (e, stack) {
+      // Nothing was written: the restore is one transaction (DNT-33).
+      ref
+          .read(appLoggerProvider)
+          .error(
+            'backup',
+            'The restore was refused',
+            error: e,
+            stackTrace: stack,
+          );
+      _say(ref, l10n.backupInvalid);
+      return;
+    }
     ref.invalidate(backupStatusProvider);
     _say(ref, l10n.backupImported(result.rows, result.files));
   }

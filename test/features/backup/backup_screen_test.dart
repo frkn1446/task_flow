@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/backup/backup.dart';
 import 'package:task_flow/features/backup/presentation/backup_providers.dart';
@@ -171,6 +173,40 @@ void main() {
           .map((t) => t.title);
       expect(titles, hasLength(2));
     });
+
+    testWidgets(
+      'a backup the database refuses: a message, and nothing changes (DNT-33)',
+      (tester) async {
+        final app = await open(
+          tester,
+          seed: (a) => a.tasks.create(title: 'Burada kalır'),
+        );
+        final good = ZipDecoder().decodeBytes(await backupOf(tester, app));
+        final bad = Archive();
+        for (final f in good.files) {
+          final content = f.name == 'data/tasks.json'
+              ? utf8.encode(
+                  jsonEncode([
+                    {'id': null, 'title': null},
+                  ]),
+                )
+              : f.content as List<int>;
+          bad.addFile(ArchiveFile(f.name, content.length, content));
+        }
+        files.toPick = Uint8List.fromList(ZipEncoder().encode(bad));
+        await tester.tap(find.text('Yedekten geri yükle').last);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Tam değiştir'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Tam değiştir').last);
+        await tester.pumpAndSettle();
+        expect(find.text('Bu dosya geçerli bir yedek değil'), findsOneWidget);
+        final titles = (await tester.runAsync(
+          () => app.tasks.watchAll().first,
+        ))!.map((t) => t.title);
+        expect(titles, ['Burada kalır']);
+      },
+    );
 
     testWidgets('the daily backup: status, now, folder', (tester) async {
       await open(tester);

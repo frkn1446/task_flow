@@ -147,4 +147,4 @@ final class WeekSummaryProvider
   }
 }
 
-String _$weekSummaryHash() => r'ed66c21066d2e8516529954a01539e38f7beae5c';
+String _$weekSummaryHash() => r'170e13c134bec75c91fe8d1a41fc1f821c1a38c9';

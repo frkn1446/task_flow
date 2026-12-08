@@ -251,7 +251,7 @@ final class SuggestionsProvider
   }
 }
 
-String _$suggestionsHash() => r'ab60161c0c3af983d3003f44122e555d5cabfc09';
+String _$suggestionsHash() => r'710b3a98920104438b4ea1e2d006f02c4d312def';
 
 /// The ranked suggestions for [available] minutes and an optional [energy]
 /// (0 low, 1 medium, 2 high), over today's open items (ENGINES §10).

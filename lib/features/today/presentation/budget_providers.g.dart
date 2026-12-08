@@ -70,7 +70,7 @@ final class DayBudgetProvider
   }
 }
 
-String _$dayBudgetHash() => r'61abf933afec597b1f2ab7d19a89ca35839429e5';
+String _$dayBudgetHash() => r'bb1154d0eecffafb2661646d95e76cfce3091a9c';
 
 /// The budget of today for a device class.
 

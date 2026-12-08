@@ -425,7 +425,7 @@ final class TodayDataProvider
   }
 }
 
-String _$todayDataHash() => r'8a8551d8cff845757fcfe1164c8a26784e59cc22';
+String _$todayDataHash() => r'e6b80afd67dc164fb67187758c1c71af718debd0';
 
 /// Everything the Today screen shows, worked out by the builder (ENGINES
 /// §4, ROADMAP 1.7.1–1.7.4) for the device whose `visible_on` bit is

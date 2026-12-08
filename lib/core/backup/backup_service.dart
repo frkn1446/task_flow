@@ -119,9 +119,10 @@ class BackupService {
         'The backup is from a newer version of the app',
       );
     }
-    for (final table in manifest.tableCounts.keys) {
-      if (archive.findFile('$backupDataFolder$table.json') == null) {
-        throw BackupFormatException('The data of "$table" is missing');
+    for (final MapEntry(key: table, value: count)
+        in manifest.tableCounts.entries) {
+      if (_rows(archive, table).length != count) {
+        throw BackupFormatException('The data of "$table" is incomplete');
       }
     }
     for (final entry in manifest.attachmentHashes.entries) {
@@ -137,27 +138,49 @@ class BackupService {
     return manifest;
   }
 
+  /// The rows of [table] in [archive]; throws [BackupFormatException] when
+  /// the file is missing or is not a JSON list of rows.
+  List<Map<String, dynamic>> _rows(Archive archive, String table) {
+    final file = archive.findFile('$backupDataFolder$table.json');
+    if (file == null) {
+      throw BackupFormatException('The data of "$table" is missing');
+    }
+    try {
+      final decoded = jsonDecode(utf8.decode(file.content as List<int>));
+      return (decoded as List<dynamic>).cast<Map<String, dynamic>>().toList();
+    } on Object {
+      throw BackupFormatException('The data of "$table" is damaged');
+    }
+  }
+
   /// Puts the backup in [bytes] into the database and the attachment folder.
   /// An older schema is fine: columns the backup lacks take their defaults and
   /// tables this version no longer has are ignored.
+  ///
+  /// All rows go in one transaction: when the database refuses one, nothing
+  /// changes and a [BackupFormatException] says so (DNT-33).
   Future<ImportResult> restore(Uint8List bytes, ImportMode mode) async {
     final manifest = validate(bytes);
     final archive = _open(bytes);
     var rows = 0;
-    await _db.transaction(() async {
-      if (mode == ImportMode.replace) {
-        for (final table in _tables) {
-          await _db.customStatement('DELETE FROM "$table"');
+    try {
+      await _db.transaction(() async {
+        if (mode == ImportMode.replace) {
+          for (final table in _tables) {
+            await _db.customStatement('DELETE FROM "$table"');
+          }
         }
-      }
-      for (final table in _tables) {
-        final file = archive.findFile('$backupDataFolder$table.json');
-        if (file == null) continue; // a table newer than the backup
-        final list =
-            jsonDecode(utf8.decode(file.content as List<int>)) as List<dynamic>;
-        rows += await _insert(table, list.cast<Map<String, dynamic>>(), mode);
-      }
-    });
+        for (final table in _tables) {
+          // A table newer than the backup has no file.
+          if (!manifest.tableCounts.containsKey(table)) continue;
+          rows += await _insert(table, _rows(archive, table), mode);
+        }
+      });
+    } on BackupFormatException {
+      rethrow;
+    } on Object catch (error) {
+      throw BackupFormatException('The database refused the backup: $error');
+    }
 
     final root = await _attachmentsRoot();
     var files = 0;
