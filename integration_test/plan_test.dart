@@ -39,7 +39,7 @@ void main() {
     if (await $.platform.mobile.isPermissionDialogVisible(
       timeout: const Duration(seconds: 10),
     )) {
-      await $.platform.mobile.grantPermissionWhenInUse();
+      await answerPermissionDialog($, grant: true);
     }
     expect(await granted.timeout(permissionAnswerLimit), isTrue);
 

@@ -49,13 +49,7 @@ void main() {
 
     // The permission dialog of Android 13+.
     final granted = port.requestPermission();
-    expect(
-      await $.platform.mobile.isPermissionDialogVisible(
-        timeout: const Duration(seconds: 10),
-      ),
-      isTrue,
-    );
-    await $.platform.mobile.grantPermissionWhenInUse();
+    await answerPermissionDialog($, grant: true);
     expect(await granted.timeout(permissionAnswerLimit), isTrue);
     await store.write(AppSettings.timerChimeInterval, 1);
 

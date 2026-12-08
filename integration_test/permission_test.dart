@@ -16,24 +16,13 @@ void main() {
     Future<void> waitFor(Finder finder, {bool gone = false}) async {
       for (var i = 0; i < 40; i++) {
         if (finder.evaluate().isEmpty == gone) return;
-        await $.pump(const Duration(milliseconds: 500));
+        await pumpOrFail($);
       }
       fail('Timed out (gone: $gone) waiting for $finder');
     }
 
-    Future<void> answer({required bool grant}) async {
-      expect(
-        await $.platform.mobile.isPermissionDialogVisible(
-          timeout: const Duration(seconds: 10),
-        ),
-        isTrue,
-      );
-      if (grant) {
-        await $.platform.mobile.grantPermissionWhenInUse();
-      } else {
-        await $.platform.mobile.denyPermission();
-      }
-    }
+    Future<void> answer({required bool grant}) =>
+        answerPermissionDialog($, grant: grant);
 
     await $.pumpWidgetAndSettle(await bootstrapForTest(showOnboarding: true));
     await waitFor(find.text('Atla'));
