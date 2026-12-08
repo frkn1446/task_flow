@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -52,7 +52,7 @@ class AttachmentViewerScreen extends ConsumerWidget {
               child: Row(
                 children: [
                   Tappable(
-                    onTap: context.pop,
+                    onTap: context.closeScreen,
                     semanticLabel: l10n.actionBack,
                     child: AppIcon(
                       AppIcons.chevronLeft,
@@ -113,7 +113,7 @@ class _Body extends ConsumerWidget {
     final repo = ref.read(attachmentRepositoryProvider);
     final undo = ref.read(undoSnackbarServiceProvider);
     await repo.delete(attachment.id);
-    if (context.mounted) context.pop();
+    if (context.mounted) context.closeScreen();
     unawaited(
       undo.show(
         l10n.attachmentDeleted,
@@ -132,7 +132,7 @@ class _Body extends ConsumerWidget {
     );
     if (added == 0) return;
     await ref.read(attachmentRepositoryProvider).delete(attachment.id);
-    if (context.mounted) context.pop();
+    if (context.mounted) context.closeScreen();
   }
 
   @override

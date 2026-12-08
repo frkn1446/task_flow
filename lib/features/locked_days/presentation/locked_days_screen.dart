@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/locked_days/locked_days.dart';
@@ -124,7 +124,7 @@ class LockedDaysScreen extends ConsumerWidget {
               child: Row(
                 children: [
                   Tappable(
-                    onTap: context.pop,
+                    onTap: context.closeScreen,
                     semanticLabel: l10n.runClose,
                     child: AppIcon(AppIcons.close, color: tokens.colors.text),
                   ),

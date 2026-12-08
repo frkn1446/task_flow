@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/db_providers.dart';
@@ -203,7 +203,7 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
       body = EmptyState(
         title: routine.title,
         message: l10n.runNoStepsToday,
-        action: AppButton(label: l10n.runClose, onPressed: context.pop),
+        action: AppButton(label: l10n.runClose, onPressed: context.closeScreen),
       );
     } else {
       body = _stepView(context, _current!);
@@ -223,7 +223,7 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
               child: Row(
                 children: [
                   Tappable(
-                    onTap: context.pop,
+                    onTap: context.closeScreen,
                     semanticLabel: l10n.runClose,
                     child: AppIcon(AppIcons.close, color: tokens.colors.text),
                   ),
@@ -256,7 +256,7 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
       action: AppButton(
         label: l10n.runClose,
         icon: AppIcons.check,
-        onPressed: context.pop,
+        onPressed: context.closeScreen,
       ),
     );
   }

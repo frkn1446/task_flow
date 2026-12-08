@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/engines/plan_import/plan_import.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
@@ -125,7 +126,7 @@ class _BulkImportScreenState extends ConsumerState<BulkImportScreen> {
               child: Row(
                 children: [
                   Tappable(
-                    onTap: context.pop,
+                    onTap: context.closeScreen,
                     semanticLabel: l10n.actionBack,
                     child: AppIcon(
                       AppIcons.chevronLeft,

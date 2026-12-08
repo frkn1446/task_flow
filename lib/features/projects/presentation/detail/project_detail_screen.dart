@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/db/ui_state_store.dart';
@@ -174,7 +175,7 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
                 children: [
                   if (!widget.embedded)
                     Tappable(
-                      onTap: context.pop,
+                      onTap: context.closeScreen,
                       semanticLabel: l10n.actionBack,
                       child: AppIcon(
                         AppIcons.chevronLeft,

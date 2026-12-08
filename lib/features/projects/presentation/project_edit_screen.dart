@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/logging/logging.dart';
@@ -142,7 +142,7 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
     );
     await _guard('Saving project ${project.id} failed', () async {
       await ref.read(projectRepositoryProvider).update(updated);
-      if (mounted) context.pop();
+      if (mounted) context.closeScreen();
     });
   }
 
@@ -161,7 +161,7 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
     final undo = ref.read(undoSnackbarServiceProvider);
     await _guard('Deleting project $id failed', () async {
       await repo.softDelete(id);
-      if (mounted) context.pop();
+      if (mounted) context.closeScreen();
       await undo.show(l10n.projectDeleted, onUndo: () => repo.restore(id));
     });
   }
@@ -205,7 +205,7 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
               child: Row(
                 children: [
                   Tappable(
-                    onTap: context.pop,
+                    onTap: context.closeScreen,
                     semanticLabel: l10n.actionBack,
                     child: AppIcon(
                       AppIcons.chevronLeft,

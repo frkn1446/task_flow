@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/format/duration_format.dart';
@@ -317,7 +317,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
             onTap: () async {
               Navigator.of(sheet).pop();
               await actions.delete([task], l10n);
-              if (mounted) context.pop();
+              if (mounted) context.closeScreen();
             },
           ),
           SizedBox(height: sheet.tokens.space.md),
@@ -384,7 +384,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
                 child: Row(
                   children: [
                     Tappable(
-                      onTap: context.pop,
+                      onTap: context.closeScreen,
                       semanticLabel: l10n.actionBack,
                       child: AppIcon(
                         AppIcons.chevronLeft,

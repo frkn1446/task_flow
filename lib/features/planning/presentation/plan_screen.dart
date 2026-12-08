@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
@@ -76,7 +76,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             Row(
               children: [
                 Tappable(
-                  onTap: context.pop,
+                  onTap: context.closeScreen,
                   semanticLabel: l10n.runClose,
                   minSize: 44,
                   child: AppIcon(AppIcons.close, color: tokens.colors.text),
@@ -207,7 +207,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     await ref.read(dayPlanRepositoryProvider).markPlanned(day);
     if (!mounted) return;
     unawaited(ref.read(undoSnackbarServiceProvider).show(l10n.planConfirmed));
-    context.pop();
+    context.closeScreen();
   }
 }
 

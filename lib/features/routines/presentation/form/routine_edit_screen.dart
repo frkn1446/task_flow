@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/logging/logging.dart';
@@ -175,7 +175,7 @@ class _RoutineEditScreenState extends ConsumerState<RoutineEditScreen> {
     );
     await _guard('Saving routine ${routine.id} failed', () async {
       await ref.read(routineRepositoryProvider).update(updated);
-      if (mounted) context.pop();
+      if (mounted) context.closeScreen();
     });
   }
 
@@ -194,7 +194,7 @@ class _RoutineEditScreenState extends ConsumerState<RoutineEditScreen> {
     final undo = ref.read(undoSnackbarServiceProvider);
     await _guard('Deleting routine $id failed', () async {
       await repo.softDelete(id);
-      if (mounted) context.pop();
+      if (mounted) context.closeScreen();
       await undo.show(l10n.routineDeleted, onUndo: () => repo.restore(id));
     });
   }
@@ -255,7 +255,7 @@ class _RoutineEditScreenState extends ConsumerState<RoutineEditScreen> {
               child: Row(
                 children: [
                   Tappable(
-                    onTap: context.pop,
+                    onTap: context.closeScreen,
                     semanticLabel: l10n.actionBack,
                     child: AppIcon(
                       AppIcons.chevronLeft,
