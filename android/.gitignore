@@ -12,3 +12,6 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Gradle output in android/ (DNT-33: a problems report slipped into a commit).
+/build/
