@@ -22,6 +22,8 @@ class WidgetSnapshot {
     required this.routinesTitle,
     required this.routinesText,
     required this.emptyText,
+    this.status = 'open',
+    this.dayEndsAt = 0,
   });
 
   final int background;
@@ -42,6 +44,14 @@ class WidgetSnapshot {
   final String routinesText;
   final String emptyText;
 
+  /// The day's state for the status widget: `open` | `done` | `tight`
+  /// (`DayStatus.storageName`, DECISIONS C39).
+  final String status;
+
+  /// When the logical day ends (epoch ms): the widgets are worked out
+  /// again then, even with the app closed.
+  final int dayEndsAt;
+
   Map<String, Object?> toMap() => {
     'background': background,
     'foreground': foreground,
@@ -60,6 +70,8 @@ class WidgetSnapshot {
     'routinesTitle': routinesTitle,
     'routinesText': routinesText,
     'emptyText': emptyText,
+    'status': status,
+    'dayEndsAt': dayEndsAt,
   };
 
   @override

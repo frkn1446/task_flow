@@ -63,5 +63,6 @@ class TimerBootReceiver : BroadcastReceiver() {
         ) return
         TimerNotifications.restore(context.applicationContext)
         PlanNotifications.restore(context.applicationContext)
+        DayRefresh.arm(context.applicationContext)
     }
 }

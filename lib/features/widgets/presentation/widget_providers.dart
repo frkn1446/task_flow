@@ -2,9 +2,13 @@ import 'dart:io' show Platform;
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/app/locale.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
+import 'package:task_flow/core/engines/day_status/day_status.dart';
 import 'package:task_flow/core/engines/pace/pace.dart';
 import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/notifications/widget_port.dart';
+import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/theme_providers.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
@@ -71,6 +75,11 @@ WidgetSnapshot widgetSnapshot(Ref ref) {
   }
 
   final routines = ref.watch(routineProgressProvider);
+  final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
+  final dayEnd = dayRange(
+    ref.watch(todayProvider),
+    dayStartMinutes: dayStart,
+  ).end;
   return WidgetSnapshot(
     background: colors.background.toARGB32(),
     foreground: colors.text.toARGB32(),
@@ -100,5 +109,7 @@ WidgetSnapshot widgetSnapshot(Ref ref) {
       '${routines.total}',
     ),
     emptyText: l10n.widgetEmpty,
+    status: dayStatus(view: data.view, budget: budget).storageName,
+    dayEndsAt: dayEnd.millisecondsSinceEpoch,
   );
 }

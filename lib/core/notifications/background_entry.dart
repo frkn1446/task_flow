@@ -9,6 +9,7 @@ import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
 import 'package:task_flow/features/timer/data/timer_factory.dart';
+import 'package:task_flow/features/widgets/presentation/widget_refresh.dart';
 
 /// Dart entry run by the Android code in a headless engine when a timer
 /// notification action is tapped (the app may be closed). [args] are the
@@ -57,9 +58,12 @@ Future<void> timerActionMain(List<String> args) async {
   }
 }
 
-/// Dart entry run in a headless engine when the "✓" of the Bugün widget is
-/// tapped (ROADMAP 4.4.5): [args] are `complete` and the task id. It ticks
-/// the task in the shared database and tells the engine to stop.
+/// Dart entry run in a headless engine for the home screen widgets, with
+/// the app possibly closed. [args]: `complete <task id>` when the "✓" of
+/// the Bugün widget is tapped (ROADMAP 4.4.5): the task is ticked in the
+/// shared database; `refresh` at the start of a new day (DECISIONS C39).
+/// Both then work the widget snapshot out again with the app's own
+/// providers, so the status widget follows. Tells the engine to stop.
 @pragma('vm:entry-point')
 Future<void> widgetActionMain(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -77,6 +81,7 @@ Future<void> widgetActionMain(List<String> args) async {
       () async => await meta.get(AppMetaKeys.deviceId) ?? 'unknown-device',
     );
     if (args.length > 1 && args[0] == 'complete') await tasks.complete(args[1]);
+    await refreshWidgets(db: db, logger: logger);
   } on Object catch (error, stack) {
     logger.error(
       'widgets',

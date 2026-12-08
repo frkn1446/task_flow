@@ -20,6 +20,14 @@ object WidgetChannel {
                         result.success(null)
                     }
                     "stored" -> result.success(AppWidgets.load(app)?.toString())
+                    // Test hook: the status widget drawn for a state.
+                    "statusPixels" -> result.success(
+                        StatusWidget.samplePixels(
+                            app,
+                            call.argument<String>("status") ?: "open",
+                            call.argument<Int>("size") ?: 288,
+                        ),
+                    )
                     else -> result.notImplemented()
                 }
             } catch (e: Exception) {

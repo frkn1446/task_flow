@@ -1,242 +1,182 @@
-"""Launcher icon generator (DNT-33).
+"""Launcher icon and status widget generator (DNT-33).
 
-One geometry source for every icon output, so the vector drawables, the
-legacy PNG mipmaps and the design previews never drift apart:
+One parametric geometry for every output, so the vector drawables, the
+legacy PNG mipmaps, the status widget and the design previews never drift
+apart. The mark: a full circle and, inside it, a geometric tick with two
+straight arms (short : long = 1 : 2, a 90 degree elbow), optically centred:
+the tick's centre of mass (its stroke length) sits on the circle's centre.
+Circle and tick share one stroke width; matte yellow on AMOLED black. No
+gradient, shadow, glow, arrow or text.
 
-  * android/app/src/main/res/drawable/ic_launcher_foreground.xml  (chosen variant)
-  * android/app/src/main/res/drawable/ic_launcher_monochrome.xml  (themed icon, Android 13+)
-  * android/app/src/main/res/mipmap-*dpi/ic_launcher(_round).png  (legacy)
-  * docs/design/icon/variant_<x>_foreground.xml                   (every variant, to swap later)
-  * docs/design/icon/variant_<x>_512.png, variant_<x>_masks.png, variants.png
+Outputs:
+  android/app/src/main/res/drawable/ic_launcher_foreground.xml  (108 dp layer)
+  android/app/src/main/res/drawable/ic_launcher_monochrome.xml  (themed icon)
+  android/app/src/main/res/mipmap-*dpi/ic_launcher(_round).png  (legacy)
+  android/app/src/main/res/drawable/widget_status_ring.xml      (white, tinted)
+  android/app/src/main/res/drawable/widget_status_tick.xml      (yellow)
+  docs/design/icon/icon_512.png, icon_masks.png, widget_status.png
 
-The mark is drawn in the 108 x 108 adaptive-icon viewport and stays inside
-the 66 dp safe circle (radius 33 around the centre, stroke included).
-Only stroked paths with round caps and joins: no gradient, shadow or glow.
-
-Usage (from the project folder): python tool/icon_gen.py [--variant a|b|c]
+Usage (from the project folder): python tool/icon_gen.py
 Needs Pillow (image previews only; the app itself gets no new package).
 """
 
 from __future__ import annotations
 
-import argparse
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "android" / "app" / "src" / "main" / "res"
 DOCS = ROOT / "docs" / "design" / "icon"
 
-BACKGROUND = (0, 0, 0)  # AMOLED black
-MARK = (0xD9, 0xB4, 0x4A)  # matte yellow
-MARK_HEX = "#FFD9B44A"
-SAFE_RADIUS = 33.0  # 66 / 2 dp
-CENTRE = 54.0
+BLACK = (0, 0, 0)
+YELLOW = (0xD9, 0xB4, 0x4A)  # matte yellow
+RED = (0xC8, 0x5A, 0x4B)  # matte red, status widget "tight" (C39)
+
+# --- geometry (108 x 108 adaptive-icon viewport, dp) -----------------------
+
+VIEW = 108.0
+CENTRE = (54.0, 54.0)
+SAFE_RADIUS = 33.0  # the 66 dp safe zone
+STROKE = 6.5  # circle and tick
+RING_OUTER = 25.0  # outer edge of the circle, dp from the centre
+RING_RADIUS = RING_OUTER - STROKE / 2  # centre line of the circle
+TICK_GAP = 4.5  # free space between the tick and the inside of the circle
+ARM_RATIO = 2.0  # long arm / short arm
+ELBOW_DEG = 90.0
+SHORT_ANGLE_DEG = 45.0  # the short arm runs down-right at this angle
 
 
-# --------------------------------------------------------------------------
-# Geometry: a stroke is a list of segments; each segment knows its XML path
-# command and how to flatten itself into points for the raster previews.
-# --------------------------------------------------------------------------
-
-
-@dataclass
-class Stroke:
-    width: float
+@dataclass(frozen=True)
+class Tick:
     start: tuple[float, float]
-    commands: list[str] = field(default_factory=list)
-    points: list[tuple[float, float]] = field(default_factory=list)
+    elbow: tuple[float, float]
+    end: tuple[float, float]
 
-    def __post_init__(self) -> None:
-        self.points = [self.start]
-        self.commands = [f"M{_f(self.start[0])},{_f(self.start[1])}"]
 
-    def line(self, x: float, y: float) -> "Stroke":
-        self.commands.append(f"L{_f(x)},{_f(y)}")
-        self.points.append((x, y))
-        return self
+def _unit(deg: float) -> tuple[float, float]:
+    rad = math.radians(deg)
+    return (math.cos(rad), math.sin(rad))  # screen coordinates, y down
 
-    def quad(self, cx: float, cy: float, x: float, y: float) -> "Stroke":
-        self.commands.append(f"Q{_f(cx)},{_f(cy)} {_f(x)},{_f(y)}")
-        x0, y0 = self.points[-1]
-        for i in range(1, 25):
-            t = i / 24
-            u = 1 - t
-            self.points.append(
-                (
-                    u * u * x0 + 2 * u * t * cx + t * t * x,
-                    u * u * y0 + 2 * u * t * cy + t * t * y,
-                )
-            )
-        return self
 
-    def arc(self, cx: float, cy: float, r: float, a0: float, a1: float) -> "Stroke":
-        """Clockwise (screen) arc from angle a0 to a1, degrees, a1 > a0.
+def tick_for(short: float) -> Tick:
+    """The tick with a short arm of [short] dp, optically centred."""
+    d1 = _unit(SHORT_ANGLE_DEG)  # into the elbow
+    d2 = _unit(SHORT_ANGLE_DEG - ELBOW_DEG)  # out of the elbow, upwards
+    long = short * ARM_RATIO
+    # Centre of mass of the two arms (weighted by length), relative to the
+    # elbow; the elbow is then placed so that it lands on CENTRE.
+    m1 = (-d1[0] * short / 2, -d1[1] * short / 2)
+    m2 = (d2[0] * long / 2, d2[1] * long / 2)
+    cx = (m1[0] * short + m2[0] * long) / (short + long)
+    cy = (m1[1] * short + m2[1] * long) / (short + long)
+    elbow = (CENTRE[0] - cx, CENTRE[1] - cy)
+    start = (elbow[0] - d1[0] * short, elbow[1] - d1[1] * short)
+    end = (elbow[0] + d2[0] * long, elbow[1] + d2[1] * long)
+    return Tick(start, elbow, end)
 
-        The stroke must already stand at the a0 point.
-        """
-        end = _polar(cx, cy, r, a1)
-        large = 1 if (a1 - a0) > 180 else 0
-        self.commands.append(f"A{_f(r)},{_f(r)} 0 {large},1 {_f(end[0])},{_f(end[1])}")
-        steps = max(8, int((a1 - a0) / 3))
-        for i in range(1, steps + 1):
-            self.points.append(_polar(cx, cy, r, a0 + (a1 - a0) * i / steps))
-        return self
 
-    def path_data(self) -> str:
-        return " ".join(self.commands)
+def _reach(t: Tick) -> float:
+    """How far the tick's stroke edge gets from the centre."""
+    pts = [t.start, t.elbow, t.end]
+    return max(math.dist(p, CENTRE) for p in pts) + STROKE / 2
+
+
+def fitted_tick() -> Tick:
+    """The largest tick that keeps TICK_GAP from the inside of the circle."""
+    limit = RING_RADIUS - STROKE / 2 - TICK_GAP
+    lo, hi = 1.0, 40.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if _reach(tick_for(mid)) <= limit:
+            lo = mid
+        else:
+            hi = mid
+    return tick_for(lo)
+
+
+TICK = fitted_tick()
 
 
 def _f(v: float) -> str:
-    text = f"{v:.2f}".rstrip("0").rstrip(".")
-    return text if text not in ("-0", "") else "0"
+    text = f"{v:.3f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
 
 
-def _polar(cx: float, cy: float, r: float, deg: float) -> tuple[float, float]:
-    rad = math.radians(deg)
-    return (cx + r * math.cos(rad), cy + r * math.sin(rad))
+def ring_path(off: float = 0.0) -> str:
+    cx, cy = CENTRE[0] - off, CENTRE[1] - off
+    r = RING_RADIUS
+    return (f"M{_f(cx - r)},{_f(cy)} A{_f(r)},{_f(r)} 0 1,1 {_f(cx + r)},{_f(cy)} "
+            f"A{_f(r)},{_f(r)} 0 1,1 {_f(cx - r)},{_f(cy)} Z")
 
 
-def _fit(strokes: list[Stroke], reach: float) -> list[Stroke]:
-    """Centres the strokes' bounding box and scales the geometry (not the
-    stroke widths) so the outermost stroke edge sits [reach] dp from the
-    centre: every variant gets the same optical size."""
-    xs = [p[0] for s in strokes for p in s.points]
-    ys = [p[1] for s in strokes for p in s.points]
-    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    far = max(
-        math.hypot(x - cx, y - cy) + s.width / 2 for s in strokes for x, y in s.points
-    )
-    widest = max(s.width for s in strokes) / 2
-    k = (reach - widest) / (far - widest)
-
-    def move(x: float, y: float) -> tuple[float, float]:
-        return (CENTRE + (x - cx) * k, CENTRE + (y - cy) * k)
-
-    out = []
-    for s in strokes:
-        moved = Stroke(s.width, move(*s.start))
-        moved.commands = [_move_command(c, move, k) for c in s.commands]
-        moved.points = [move(x, y) for x, y in s.points]
-        out.append(moved)
-    return out
+def tick_path(off: float = 0.0) -> str:
+    (x0, y0), (x1, y1), (x2, y2) = TICK.start, TICK.elbow, TICK.end
+    return (f"M{_f(x0 - off)},{_f(y0 - off)} L{_f(x1 - off)},{_f(y1 - off)} "
+            f"L{_f(x2 - off)},{_f(y2 - off)}")
 
 
-def _move_command(cmd: str, move, k: float) -> str:
-    kind, rest = cmd[0], cmd[1:]
-    if kind == "A":
-        rx_ry, flags_a, flags_b, end = rest.split(" ")
-        rx, ry = (float(v) * k for v in rx_ry.split(","))
-        x, y = move(*(float(v) for v in end.split(",")))
-        return f"A{_f(rx)},{_f(ry)} {flags_a} {flags_b} {_f(x)},{_f(y)}"
-    pairs = []
-    for pair in rest.split(" "):
-        x, y = move(*(float(v) for v in pair.split(",")))
-        pairs.append(f"{_f(x)},{_f(y)}")
-    return kind + " ".join(pairs)
+# --- vector drawables ------------------------------------------------------
 
 
-REACH = 24.0  # outermost stroke edge, dp from the centre (safe zone 33)
+def _hex(rgb: tuple[int, int, int]) -> str:
+    return "#FF%02X%02X%02X" % rgb
 
 
-W = 8.0  # bold stroke: about 5 dp on a 48 dp icon
-
-
-def variant_a() -> list[Stroke]:
-    """A: the tick's rising arm bends into a forward-flowing line."""
-    corner = (62.0, 44.0)
-    bend = 9.0
-    back = (corner[0] - bend / math.sqrt(2), corner[1] + bend / math.sqrt(2))
-    s = Stroke(W, (30.0, 53.0)).line(41.0, 64.0).line(*back)
-    s.quad(corner[0], corner[1], corner[0] + bend, corner[1]).line(81.0, 44.0)
-    return _fit([s], REACH)
-
-
-def variant_b() -> list[Stroke]:
-    """B: a ring that runs forward into an arrowhead, with a tick inside."""
-    r = 21.0
-    a0, a1 = -20.0, 270.0 + 5.0
-    ring = Stroke(6.5, _polar(CENTRE, CENTRE, r, a0)).arc(CENTRE, CENTRE, r, a0, a1)
-    tip = _polar(CENTRE, CENTRE, r, a1)
-    # Tangent of a clockwise arc at a1, then a chevron behind the tip.
-    t = math.radians(a1)
-    dirx, diry = -math.sin(t), math.cos(t)
-    arm = 8.0
-    bx, by = -dirx, -diry  # back along the ring, turned +-45 degrees
-    k = math.sqrt(0.5)
-    left = (tip[0] + arm * k * (bx - by), tip[1] + arm * k * (bx + by))
-    right = (tip[0] + arm * k * (bx + by), tip[1] + arm * k * (by - bx))
-    head = Stroke(6.5, left).line(*tip).line(*right)
-    tick = Stroke(6.5, (45.0, 55.0)).line(51.0, 61.0).line(63.0, 49.0)
-    return _fit([ring, head, tick], REACH)
-
-
-def variant_c() -> list[Stroke]:
-    """C (implementer's proposal): a tick whose rising arm is an arrow."""
-    tip = (74.0, 39.0)
-    s = Stroke(W, (30.0, 56.0)).line(43.0, 69.0).line(*tip)
-    head = Stroke(W, (tip[0] - 14.0, tip[1])).line(*tip).line(tip[0], tip[1] + 14.0)
-    return _fit([s, head], REACH)
-
-
-VARIANTS = {"a": variant_a, "b": variant_b, "c": variant_c}
-
-
-def check_safe_zone(name: str, strokes: list[Stroke]) -> float:
-    worst = 0.0
-    for s in strokes:
-        for x, y in s.points:
-            worst = max(worst, math.hypot(x - CENTRE, y - CENTRE) + s.width / 2)
-    if worst > SAFE_RADIUS:
-        raise SystemExit(f"variant {name}: reaches {worst:.1f} dp, outside the safe zone")
-    return worst
-
-
-# --------------------------------------------------------------------------
-# Outputs
-# --------------------------------------------------------------------------
-
-
-def vector_xml(strokes: list[Stroke], color: str, comment: str) -> str:
-    paths = "\n".join(
-        f"""    <path
+def _path(color: str, data: str) -> str:
+    return f"""    <path
         android:strokeColor="{color}"
-        android:strokeWidth="{_f(s.width)}"
+        android:strokeWidth="{_f(STROKE)}"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="{s.path_data()}" />"""
-        for s in strokes
-    )
+        android:pathData="{data}" />"""
+
+
+def vector(paths: list[str], comment: str, size: float = VIEW) -> str:
+    body = "\n".join(paths)
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <!-- {comment}
      Generated by tool/icon_gen.py (DNT-33); edit the generator, not this file. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-{paths}
+    android:width="{_f(size)}dp"
+    android:height="{_f(size)}dp"
+    android:viewportWidth="{_f(size)}"
+    android:viewportHeight="{_f(size)}">
+{body}
 </vector>
 """
 
 
-def render_layer(strokes: list[Stroke], size: int, visible: float = 72.0) -> Image.Image:
-    """Background + mark, cropped to the visible [visible] dp of 108."""
+# --- raster previews -------------------------------------------------------
+
+
+def render(size: int, ring: tuple[int, int, int] | None = YELLOW,
+           visible: float = 72.0) -> Image.Image:
+    """Black square with the mark, cropped to the visible [visible] dp."""
     ss = 4
     px = size * ss
     scale = px / visible
-    off = (108.0 - visible) / 2
-    img = Image.new("RGB", (px, px), BACKGROUND)
-    draw = ImageDraw.Draw(img)
-    for s in strokes:
-        pts = [((x - off) * scale, (y - off) * scale) for x, y in s.points]
-        w = s.width * scale
-        draw.line(pts, fill=MARK, width=round(w))
-        for x, y in pts:  # round caps and joins
-            draw.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=MARK)
+    off = (VIEW - visible) / 2
+    img = Image.new("RGB", (px, px), BLACK)
+    d = ImageDraw.Draw(img)
+    w = STROKE * scale
+
+    def p(pt: tuple[float, float]) -> tuple[float, float]:
+        return ((pt[0] - off) * scale, (pt[1] - off) * scale)
+
+    if ring is not None:
+        cx, cy = p(CENTRE)
+        r_out = (RING_RADIUS + STROKE / 2) * scale
+        r_in = (RING_RADIUS - STROKE / 2) * scale
+        d.ellipse([cx - r_out, cy - r_out, cx + r_out, cy + r_out], fill=ring)
+        d.ellipse([cx - r_in, cy - r_in, cx + r_in, cy + r_in], fill=BLACK)
+    pts = [p(TICK.start), p(TICK.elbow), p(TICK.end)]
+    d.line(pts, fill=YELLOW, width=round(w))
+    for x, y in pts:
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=YELLOW)
     return img.resize((size, size), Image.LANCZOS)
 
 
@@ -250,77 +190,57 @@ def mask(size: int, shape: str) -> Image.Image:
     elif shape == "rounded":
         d.rounded_rectangle([0, 0, px - 1, px - 1], radius=px * 0.22, fill=255)
     else:  # squircle, superellipse n = 4
-        n = 4.0
         pts = []
         for i in range(720):
             t = 2 * math.pi * i / 720
             c, s = math.cos(t), math.sin(t)
-            x = math.copysign(abs(c) ** (2 / n), c)
-            y = math.copysign(abs(s) ** (2 / n), s)
+            x = math.copysign(abs(c) ** 0.5, c)
+            y = math.copysign(abs(s) ** 0.5, s)
             pts.append(((x + 1) / 2 * (px - 1), (y + 1) / 2 * (px - 1)))
         d.polygon(pts, fill=255)
     return m.resize((size, size), Image.LANCZOS)
 
 
-def masked(strokes: list[Stroke], size: int, shape: str) -> Image.Image:
-    icon = render_layer(strokes, size).convert("RGBA")
+def masked(size: int, shape: str, ring=YELLOW) -> Image.Image:
+    icon = render(size, ring).convert("RGBA")
     icon.putalpha(mask(size, shape))
     return icon
 
 
-def wallpaper(w: int, h: int) -> Image.Image:
-    """A plain two-tone backdrop so the black icon edge is visible."""
+def backdrop(w: int, h: int) -> Image.Image:
     img = Image.new("RGB", (w, h), (0x3A, 0x41, 0x4C))
     ImageDraw.Draw(img).rectangle([0, h // 2, w, h], fill=(0xE6, 0xE2, 0xDA))
     return img
 
 
-def masks_sheet(strokes: list[Stroke]) -> Image.Image:
-    shapes = ["circle", "rounded", "squircle"]
+def sheet(rings: list, shapes: list[str]) -> Image.Image:
     big, small, gap = 192, 48, 40
-    w = gap + len(shapes) * (big + gap)
+    cols = len(rings) * len(shapes)
+    w = gap + cols * (big + gap)
     h = 2 * (big + small + 3 * gap)
-    sheet = wallpaper(w, h)
+    out = backdrop(w, h)
     for row in range(2):
         top = row * (big + small + 3 * gap) + gap
-        for i, shape in enumerate(shapes):
-            x = gap + i * (big + gap)
-            sheet.paste(masked(strokes, big, shape), (x, top), masked(strokes, big, shape))
-            sx = x + (big - small) // 2
-            sy = top + big + gap
-            sheet.paste(masked(strokes, small, shape), (sx, sy), masked(strokes, small, shape))
-    return sheet
+        col = 0
+        for ring in rings:
+            for shape in shapes:
+                x = gap + col * (big + gap)
+                a = masked(big, shape, ring)
+                out.paste(a, (x, top), a)
+                b = masked(small, shape, ring)
+                out.paste(b, (x + (big - small) // 2, top + big + gap), b)
+                col += 1
+    return out
 
 
-def overview(all_variants: dict[str, list[Stroke]], chosen: str) -> Image.Image:
-    cell, gap = 256, 32
-    w = gap + len(all_variants) * (cell + gap)
-    h = cell + 2 * gap + 120
-    sheet = wallpaper(w, h)
-    draw = ImageDraw.Draw(sheet)
-    font = ImageFont.load_default()
-    for i, (name, strokes) in enumerate(all_variants.items()):
-        x = gap + i * (cell + gap)
-        icon = masked(strokes, cell, "squircle")
-        sheet.paste(icon, (x, gap), icon)
-        small = masked(strokes, 48, "circle")
-        sheet.paste(small, (x + (cell - 48) // 2, cell + gap + 24), small)
-        label = name.upper() + (" (varsayilan)" if name == chosen else "")
-        draw.text((x, cell + gap + 84), label, fill=(20, 20, 20), font=font)
-    return sheet
-
-
-def relative_luminance(rgb: tuple[int, int, int]) -> float:
-    def lin(c: int) -> float:
-        v = c / 255
-        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
-
-    r, g, b = (lin(c) for c in rgb)
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b
-
-
-def contrast(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
-    la, lb = sorted((relative_luminance(a), relative_luminance(b)), reverse=True)
+def contrast(a, b) -> float:
+    def lum(rgb):
+        def lin(c):
+            v = c / 255
+            return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+        r, g, b_ = (lin(c) for c in rgb)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b_
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
     return (la + 0.05) / (lb + 0.05)
 
 
@@ -328,44 +248,53 @@ LEGACY = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--variant", default="a", choices=sorted(VARIANTS))
-    chosen = parser.parse_args().variant
+    reach = max(RING_OUTER, _reach(TICK))
+    if reach > SAFE_RADIUS:
+        raise SystemExit(f"the mark reaches {reach:.1f} dp, outside the safe zone")
+    short = math.dist(TICK.start, TICK.elbow)
+    long = math.dist(TICK.elbow, TICK.end)
+    v1 = (TICK.start[0] - TICK.elbow[0], TICK.start[1] - TICK.elbow[1])
+    v2 = (TICK.end[0] - TICK.elbow[0], TICK.end[1] - TICK.elbow[1])
+    angle = math.degrees(math.acos((v1[0] * v2[0] + v1[1] * v2[1]) / (short * long)))
+    print(f"circle r={RING_RADIUS:.2f} dp, stroke {STROKE} dp, outer edge {RING_OUTER} dp "
+          f"(safe zone {SAFE_RADIUS})")
+    print(f"tick arms {short:.2f} / {long:.2f} dp (1:{long / short:.2f}), elbow {angle:.1f} deg, "
+          f"elbow at ({TICK.elbow[0]:.2f}, {TICK.elbow[1]:.2f})")
 
-    all_variants = {name: build() for name, build in VARIANTS.items()}
-    DOCS.mkdir(parents=True, exist_ok=True)
-    for name, strokes in all_variants.items():
-        reach = check_safe_zone(name, strokes)
-        print(f"variant {name}: outermost point {reach:.1f} dp of {SAFE_RADIUS} (safe)")
-        (DOCS / f"variant_{name}_foreground.xml").write_text(
-            vector_xml(strokes, MARK_HEX, f"Launcher icon variant {name.upper()}."),
-            encoding="utf-8",
-        )
-        render_layer(strokes, 512).save(DOCS / f"variant_{name}_512.png")
-        masks_sheet(strokes).save(DOCS / f"variant_{name}_masks.png")
-    overview(all_variants, chosen).save(DOCS / "variants.png")
-
-    strokes = all_variants[chosen]
     drawable = RES / "drawable"
+    ring, tick = ring_path(), tick_path()
     (drawable / "ic_launcher_foreground.xml").write_text(
-        vector_xml(strokes, MARK_HEX, f"Launcher icon foreground, variant {chosen.upper()}."),
-        encoding="utf-8",
-    )
+        vector([_path(_hex(YELLOW), ring), _path(_hex(YELLOW), tick)],
+               "Launcher icon foreground: a circle with a tick."),
+        encoding="utf-8", newline="\n")
     (drawable / "ic_launcher_monochrome.xml").write_text(
-        vector_xml(
-            strokes,
-            "#FF000000",
-            f"Themed icon (Android 13+) of variant {chosen.upper()}; the system tints it.",
-        ),
-        encoding="utf-8",
-    )
+        vector([_path("#FF000000", ring), _path("#FF000000", tick)],
+               "Themed icon (Android 13+); the system tints it."),
+        encoding="utf-8", newline="\n")
+    # The status widget shows the visible 72 dp of the icon; its circle is
+    # white and tinted by state (C39).
+    (drawable / "widget_status_ring.xml").write_text(
+        vector([_path("#FFFFFFFF", ring_path(18.0))],
+               "Status widget circle, tinted by the day's state (C39).", 72.0),
+        encoding="utf-8", newline="\n")
+    (drawable / "widget_status_tick.xml").write_text(
+        vector([_path(_hex(YELLOW), tick_path(18.0))],
+               "Status widget tick, always matte yellow (C39).", 72.0),
+        encoding="utf-8", newline="\n")
     for density, size in LEGACY.items():
         folder = RES / f"mipmap-{density}"
         folder.mkdir(exist_ok=True)
-        masked(strokes, size, "rounded").save(folder / "ic_launcher.png")
-        masked(strokes, size, "circle").save(folder / "ic_launcher_round.png")
-    print(f"chosen variant: {chosen}")
-    print(f"contrast {MARK_HEX[3:]} on #000000: {contrast(MARK, BACKGROUND):.2f}:1")
+        masked(size, "rounded").save(folder / "ic_launcher.png")
+        masked(size, "circle").save(folder / "ic_launcher_round.png")
+
+    DOCS.mkdir(parents=True, exist_ok=True)
+    for old in DOCS.glob("variant*"):
+        old.unlink()
+    render(512).save(DOCS / "icon_512.png")
+    sheet([YELLOW], ["circle", "rounded", "squircle"]).save(DOCS / "icon_masks.png")
+    sheet([YELLOW, None, RED], ["rounded"]).save(DOCS / "widget_status.png")
+    print(f"contrast #D9B44A on #000000: {contrast(YELLOW, BLACK):.2f}:1")
+    print(f"contrast #{'%02X%02X%02X' % RED} on #000000: {contrast(RED, BLACK):.2f}:1")
 
 
 if __name__ == "__main__":

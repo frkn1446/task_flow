@@ -21,7 +21,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The six home screen widgets (ROADMAP 4.4). Dart sends one snapshot of
+ * The seven home screen widgets (ROADMAP 4.4; the status widget, C39). Dart sends one snapshot of
  * ready-made texts and colours; this file keeps it in SharedPreferences and
  * draws it. The timer widget reads the stored timer spec instead, so it is
  * right with the app closed. Every tap opens a `taskflow://` link; the
@@ -57,7 +57,46 @@ object AppWidgets {
         TodayWidget::class.java,
         PaceWidget::class.java,
         RoutinesWidget::class.java,
+        StatusWidget::class.java,
     )
+
+    /** Whether any of the app's widgets is on a home screen. */
+    fun anyPlaced(c: Context): Boolean {
+        val m = AppWidgetManager.getInstance(c)
+        return providers.any { m.getAppWidgetIds(ComponentName(c, it)).isNotEmpty() }
+    }
+
+    /**
+     * Runs `widgetActionMain(args)` of background_entry.dart in a headless
+     * engine (the app may be closed) with the timer and widget channels, and
+     * finishes [pending] when Dart says it is done (at the latest after 9 s).
+     */
+    fun runHeadless(app: Context, args: List<String>, pending: BroadcastReceiver.PendingResult) {
+        val handler = Handler(Looper.getMainLooper())
+        val loader = FlutterInjector.instance().flutterLoader()
+        loader.startInitialization(app)
+        loader.ensureInitializationComplete(app, null)
+        val engine = FlutterEngine(app)
+        var finished = false
+        val finish = {
+            if (!finished) {
+                finished = true
+                engine.destroy()
+                pending.finish()
+            }
+        }
+        TimerChannel.register(engine, app, onDone = { handler.post(finish) })
+        WidgetChannel.register(engine, app)
+        engine.dartExecutor.executeDartEntrypoint(
+            DartExecutor.DartEntrypoint(
+                loader.findAppBundlePath(),
+                "package:task_flow/core/notifications/background_entry.dart",
+                "widgetActionMain",
+            ),
+            args,
+        )
+        handler.postDelayed(finish, 9000)
+    }
 
     /** Redraws every placed widget. */
     fun refreshAll(c: Context) {
@@ -72,6 +111,7 @@ object AppWidgets {
                 m.notifyAppWidgetViewDataChanged(ids, R.id.list)
             }
         }
+        DayRefresh.arm(c)
     }
 
     /** Takes a task off the stored Bugün list at once (the Dart side catches up). */
@@ -283,29 +323,7 @@ class WidgetActionReceiver : BroadcastReceiver() {
         }
         val id = intent.getStringExtra("complete") ?: return
         AppWidgets.dropTask(app, id)
-        val pending = goAsync()
-        val handler = Handler(Looper.getMainLooper())
-        val loader = FlutterInjector.instance().flutterLoader()
-        loader.startInitialization(app)
-        loader.ensureInitializationComplete(app, null)
-        val engine = FlutterEngine(app)
-        var finished = false
-        val finish = {
-            if (!finished) {
-                finished = true
-                engine.destroy()
-                pending.finish()
-            }
-        }
-        TimerChannel.register(engine, app, onDone = { handler.post(finish) })
-        engine.dartExecutor.executeDartEntrypoint(
-            DartExecutor.DartEntrypoint(
-                loader.findAppBundlePath(),
-                "package:task_flow/core/notifications/background_entry.dart",
-                "widgetActionMain",
-            ),
-            listOf("complete", id),
-        )
-        handler.postDelayed(finish, 9000)
+        // Dart ticks the task and works the snapshot (and the status) out.
+        AppWidgets.runHeadless(app, listOf("complete", id), goAsync())
     }
 }

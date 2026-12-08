@@ -8,4 +8,5 @@
     <string name="widget_today_label">Bugün listesi</string>
     <string name="widget_pace_label">Tempo kartı</string>
     <string name="widget_routines_label">Rutin ilerlemesi</string>
+    <string name="widget_status_label">Durum simgesi</string>
 </resources>
