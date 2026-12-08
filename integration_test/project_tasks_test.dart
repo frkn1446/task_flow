@@ -1,8 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 1.2 on a real Android system: a project with tasks is created, the
 // first task is finished and brought back with "Geri al", the state survives
@@ -14,7 +15,7 @@ void main() {
     $,
   ) async {
     final name = 'Patrol ${DateTime.now().millisecondsSinceEpoch}';
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
 
     // Create the project from the Projeler tab.
     await $('Projeler').tap();

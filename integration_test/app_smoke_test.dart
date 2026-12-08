@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 0.3 smoke test on a real Android system: the app boots through the
 // same bootstrap as `main` (log file, database, settings), the five tabs can
@@ -11,7 +12,7 @@ void main() {
   patrolTest('app boots, tabs work, theme change survives backgrounding', (
     $,
   ) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     expect($('Bugün'), findsWidgets);
 
     for (final tab in ['Takvim', 'Projeler', 'İstatistik', 'Ayarlar']) {

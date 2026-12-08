@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 3.6.3 on a real Android system. The tiles are registered by the
 // system (checked by `adb shell cmd statusbar add-tile
@@ -13,9 +14,12 @@ void main() {
   patrolTest('the app survives the Quick Settings panel with its tiles', (
     $,
   ) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     await $.platform.mobile.pressHome();
     await $.platform.mobile.openQuickSettings();
+    // openApp alone leaves the panel on top, where it would hide the next
+    // test's permission dialog; home closes it.
+    await $.platform.mobile.pressHome();
     await $.platform.mobile.openApp();
     await $.pump(const Duration(seconds: 1));
     expect(find.text('Bugün'), findsWidgets);

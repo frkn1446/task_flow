@@ -2,11 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/notifications/plan_notification_port.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 2.6.9 on a real Android system: tapping a planning notification
 // opens the planning screen, and a day planned in the evening gets no
@@ -33,14 +34,14 @@ void main() {
   patrolTest('tapping the planning notification opens "Günü planla"', (
     $,
   ) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     final granted = const ChannelTimerNotificationPort().requestPermission();
     if (await $.platform.mobile.isPermissionDialogVisible(
       timeout: const Duration(seconds: 10),
     )) {
       await $.platform.mobile.grantPermissionWhenInUse();
     }
-    expect(await granted, isTrue);
+    expect(await granted.timeout(permissionAnswerLimit), isTrue);
 
     await port.schedule([
       ScheduledNotification(
@@ -67,7 +68,7 @@ void main() {
   patrolTest('a day planned in the evening gets no morning notification', (
     $,
   ) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     final container = ProviderScope.containerOf(
       $.tester.element(find.byType(Scaffold).first),
     );

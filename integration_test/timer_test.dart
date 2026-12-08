@@ -2,12 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 1.8.13 on a real Android system: the ongoing notification, its
 // actions (the same PendingIntents System UI sends, run by the headless
@@ -38,7 +39,7 @@ void main() {
   }
 
   patrolTest('timer: actions, alert, chime, overtime, restore', ($) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     final container = ProviderScope.containerOf(
       $.tester.element(find.byType(Scaffold).first),
     );
@@ -55,7 +56,7 @@ void main() {
       isTrue,
     );
     await $.platform.mobile.grantPermissionWhenInUse();
-    expect(await granted, isTrue);
+    expect(await granted.timeout(permissionAnswerLimit), isTrue);
     await store.write(AppSettings.timerChimeInterval, 1);
 
     Future<TimerRecord?> reload(String id) => repo.get(id);

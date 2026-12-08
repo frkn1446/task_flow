@@ -2,12 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_providers.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachments_section.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+
+import 'app_support.dart';
 
 // DNT-22: the REAL system pickers. No fake picker: the system photo picker
 // (Galeri) and the document picker (SAF, Dosya) are driven on the emulator.
@@ -48,7 +49,7 @@ void main() {
     $,
   ) async {
     final name = 'Seçici ${DateTime.now().millisecondsSinceEpoch}';
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     await _openTaskAttachments($, name);
     await $('Galeri').tap();
     await Future<void>.delayed(const Duration(seconds: 4));
@@ -75,7 +76,7 @@ void main() {
     $,
   ) async {
     final name = 'Dosya ${DateTime.now().millisecondsSinceEpoch}';
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     await _openTaskAttachments($, name);
     await $('Dosya seç').tap();
     await Future<void>.delayed(const Duration(seconds: 4));

@@ -5,13 +5,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/tasks/data/attachments/attachment_picker.dart';
 import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_providers.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachments_section.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 1.3 on a real Android system: a photo is attached to a task (real
 // file store, real hashing, the real Android photo shrinker), shown as a
@@ -60,7 +61,7 @@ void main() {
     final originalSize = photo.lengthSync();
     final name = 'Patrol ${DateTime.now().millisecondsSinceEpoch}';
     await $.pumpWidgetAndSettle(
-      await bootstrapApp(
+      await bootstrapForTest(
         overrides: [
           attachmentPickerProvider.overrideWithValue(
             _OnePhotoPicker(photo.path),

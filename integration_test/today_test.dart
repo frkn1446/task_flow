@@ -2,12 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 1.7 on a real Android system: the app opens on Bugün, shows the
 // routines, a check item and a task planned for today, closes a routine and
@@ -15,7 +16,7 @@ import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 // background is covered by routines_test.dart.
 void main() {
   patrolTest('Bugün: opens, ticks a routine, closes a check item', ($) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     final container = ProviderScope.containerOf(
       $.tester.element(find.byType(Scaffold).first),
     );

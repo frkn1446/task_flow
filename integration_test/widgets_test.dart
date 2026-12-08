@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/notifications/widget_port.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 4.4.8 on a real Android system: the app hands the home screen
 // widgets their snapshot (texts, colours, today's open tasks) and the
@@ -10,7 +11,7 @@ void main() {
   const port = ChannelWidgetPort();
 
   patrolTest('the app keeps the widget snapshot up to date', ($) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     final end = DateTime.now().add(const Duration(seconds: 30));
     String? stored;
     while (DateTime.now().isBefore(end)) {

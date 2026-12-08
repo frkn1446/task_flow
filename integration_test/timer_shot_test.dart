@@ -2,12 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
+
+import 'app_support.dart';
 
 // ROADMAP 1.8.14: leaves a timer running and the notification shade open
 // for a while so `tool/timer_shot.ps1` can take the screenshot from outside.
@@ -16,7 +17,7 @@ void main() {
   const port = ChannelTimerNotificationPort();
 
   patrolTest('timer: notification shade for the screenshot', ($) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     final container = ProviderScope.containerOf(
       $.tester.element(find.byType(Scaffold).first),
     );
@@ -26,7 +27,7 @@ void main() {
     )) {
       await $.platform.mobile.grantPermissionWhenInUse();
     }
-    await granted;
+    await granted.timeout(permissionAnswerLimit);
     final project = await container
         .read(projectRepositoryProvider)
         .create(name: 'Tez');

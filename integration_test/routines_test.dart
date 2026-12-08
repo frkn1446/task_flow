@@ -2,19 +2,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_template.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 
+import 'app_support.dart';
+
 // ROADMAP 1.5 on a real Android system: a chain routine is created, run step
 // by step, survives going to the background in the middle of a run, and is
 // recorded as done when the last step is closed.
 void main() {
   patrolTest('routine chain: run, background, resume, finish', ($) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     final container = ProviderScope.containerOf(
       $.tester.element(find.byType(Scaffold).first),
     );
@@ -63,7 +64,7 @@ void main() {
   // DNT-23: the delete chip of the template sheet works with a real touch
   // (the sheet used to sit under the add button, which took the tap).
   patrolTest('template sheet: the delete chip takes a real tap', ($) async {
-    await $.pumpWidgetAndSettle(await bootstrapApp());
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
     final container = ProviderScope.containerOf(
       $.tester.element(find.byType(Scaffold).first),
     );

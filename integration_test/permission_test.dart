@@ -1,8 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
-import 'package:task_flow/app/bootstrap.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
+
+import 'app_support.dart';
 
 // The notification permission on a real Android system, from a clean install:
 // refused in the introduction, the strip on Bugün, then granted under
@@ -34,7 +35,7 @@ void main() {
       }
     }
 
-    await $.pumpWidgetAndSettle(await bootstrapApp(showOnboarding: true));
+    await $.pumpWidgetAndSettle(await bootstrapForTest(showOnboarding: true));
     await waitFor(find.text('Atla'));
     expect((await port.status()).enabled, isFalse);
     await $('Atla').tap();
