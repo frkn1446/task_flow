@@ -16,6 +16,9 @@
 ## 1. Mantıksal gün (`day_boundary`)
 - `logicalDate(now, dayStart)`: `dayStart` dakika (varsayılan 240 = 04:00). `now` yerel saatinin gece yarısından itibaren dakikası `< dayStart` ise **önceki gün**, değilse aynı gün.
 - `dayRange(date, dayStart)`: o mantıksal günün başlangıç ve bitiş anları.
+- `logicalDateOfInstant(an, dayStart)`: saklanan UTC an **önce yerel saate** çevrilir, sonra `logicalDate`. Bir anın gününü takvim alanlarından okumak yasak (DNT-31).
+- `minuteOfLogicalDay(now)` / `timeOnLogicalDay(date, dk)`: gün başlangıcından önceki saatler o mantıksal günün gecesidir (01:00 = dakika 1500 = ertesi takvim günü 01:00). Zaman çizelgesi, bütçe ("uyanık aralığı" kalanı) ve bildirim planı (rutin, hatırlatma, planlama saatleri) bunu kullanır (C37). Sessiz saatler düz yerel saattir.
+- Uygulama öne gelince ve gün sınırı açıkken geçince "bugün" yenilenir.
 - **Testler:** 03:59 → dün; 04:00 → bugün; 23:59 → bugün; `dayStart = 0` → takvim günü; yaz saati geçişi (Türkiye'de yok ama fonksiyon DST'li bölgede de doğru çalışmalı); ay/yıl sonu sınırları.
 
 ## 2. Tekrar motoru (`recurrence`)

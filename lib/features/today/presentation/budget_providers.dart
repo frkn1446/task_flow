@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/budget/budget.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/locked_days/locked_days.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
@@ -167,7 +168,11 @@ DayBudget dayBudget(Ref ref, int deviceBit) {
     defaultMinutes: defaultMin,
     usedMinutes: used,
     wake: wake,
-    nowMinute: now.hour * 60 + now.minute,
+    // After midnight the waking window of the day is behind, not ahead.
+    nowMinute: minuteOfLogicalDay(
+      now,
+      dayStartMinutes: ref.watch(settingProvider(AppSettings.dayStart)),
+    ),
   );
   return DayBudget(
     result: result,

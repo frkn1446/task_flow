@@ -1,9 +1,9 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
-import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/pace/pace.dart';
 import 'package:task_flow/core/engines/suggest/suggest.dart';
 import 'package:task_flow/core/settings/settings.dart';
@@ -59,6 +59,7 @@ SuggestResult suggestions(Ref ref, int deviceBit, int available, int? energy) {
     for (final e in ref.watch(routineEntriesProvider)) e.routine.id: e,
   };
   final defaultMin = ref.watch(settingProvider(AppSettings.defaultDuration));
+  final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
   final snoozed = ref.watch(todaySnoozesProvider).value ?? const <String>{};
   final tasks = data.tasks.values.toList();
 
@@ -70,7 +71,9 @@ SuggestResult suggestions(Ref ref, int deviceBit, int available, int? energy) {
         last = t.doneAt!;
       }
     }
-    return today.daysSince(LogicalDate.fromDateTime(last.toLocal()));
+    return today.daysSince(
+      logicalDateOfInstant(last, dayStartMinutes: dayStart),
+    );
   }
 
   final out = <SuggestCandidate>[];

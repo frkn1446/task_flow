@@ -4,10 +4,10 @@ import 'dart:io' show Platform;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
-import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/locked_days/locked_days.dart';
 import 'package:task_flow/core/engines/notification_plan/notification_plan.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
@@ -90,6 +90,7 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
   final now = ref.watch(clockProvider).now();
   final settings = ref.watch(notificationSettingsProvider);
   final ranges = ref.watch(lockedRangesProvider);
+  final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
   final window = [for (var i = 0; i < planHorizonDays; i++) today.addDays(i)];
 
   final days = <PlanDay>[];
@@ -146,7 +147,9 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
   DateTime? last;
   for (final t in tasks) {
     final done = t.doneAt;
-    if (t.isDone && done != null && LogicalDate.fromDateTime(done) == today) {
+    if (t.isDone &&
+        done != null &&
+        logicalDateOfInstant(done, dayStartMinutes: dayStart) == today) {
       if (last == null || done.isAfter(last)) last = done;
     }
   }
@@ -164,6 +167,7 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
       view.routines.isNotEmpty;
 
   return planNotifications(
+    dayStartMinutes: dayStart,
     lastActivity: last,
     hasOpenWork: hasOpenWork,
     now: now,

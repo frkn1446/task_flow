@@ -132,4 +132,42 @@ void main() {
       );
     });
   });
+  group('instants and night times', () {
+    final date = LogicalDate(2026, 12, 1);
+
+    test('a stored UTC instant is dated by its local time', () {
+      final night = DateTime(2026, 12, 2, 3, 30).toUtc();
+      expect(logicalDateOfInstant(night), date);
+      expect(
+        logicalDateOfInstant(night, dayStartMinutes: 0),
+        LogicalDate(2026, 12, 2),
+      );
+    });
+
+    test('minutes past midnight count on from the day before', () {
+      expect(minuteOfLogicalDay(DateTime(2026, 12, 2, 1)), 25 * 60);
+      expect(minuteOfLogicalDay(DateTime(2026, 12, 2, 4)), 4 * 60);
+      expect(
+        minuteOfLogicalDay(DateTime(2026, 12, 2, 1), dayStartMinutes: 0),
+        60,
+      );
+      expect(
+        () => minuteOfLogicalDay(DateTime(2026), dayStartMinutes: -1),
+        throwsRangeError,
+      );
+    });
+
+    test('a time before the day start falls on the following night', () {
+      expect(timeOnLogicalDay(date, 60), DateTime(2026, 12, 2, 1));
+      expect(timeOnLogicalDay(date, 240), DateTime(2026, 12, 1, 4));
+      expect(
+        timeOnLogicalDay(date, 60, dayStartMinutes: 0),
+        DateTime(2026, 12, 1, 1),
+      );
+      expect(
+        () => timeOnLogicalDay(date, 0, dayStartMinutes: 1440),
+        throwsRangeError,
+      );
+    });
+  });
 }

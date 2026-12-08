@@ -3,9 +3,11 @@ import 'package:task_flow/core/backup/backup.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/stats/stats.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
+import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
@@ -77,6 +79,7 @@ List<StatSession> statSessions(Ref ref) {
 List<StatTask> statTasks(Ref ref) {
   final records = ref.watch(finishedSessionsProvider).value ?? const [];
   final nowMs = ref.watch(clockProvider).now().toUtc().millisecondsSinceEpoch;
+  final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
   final minutes = <String, int>{};
   for (final r in records) {
     if (r.targetType == TimerTargetType.task && r.targetId != null) {
@@ -89,7 +92,7 @@ List<StatTask> statTasks(Ref ref) {
     for (final t in ref.watch(allTasksProvider).value ?? const <Task>[])
       if (t.isDone && t.doneAt != null)
         StatTask(
-          doneOn: LogicalDate.fromDateTime(t.doneAt!.toLocal()),
+          doneOn: logicalDateOfInstant(t.doneAt!, dayStartMinutes: dayStart),
           actualMin: minutes[t.id] ?? 0,
           projectId: t.projectId,
           estimateMin: t.estimateMin,

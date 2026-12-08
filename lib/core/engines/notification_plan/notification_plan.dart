@@ -2,6 +2,7 @@
 // ignore_for_file: avoid_equals_and_hash_code_on_mutable_classes
 
 import 'package:task_flow/core/clock/logical_date.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 
 /// The channels the plan uses (ENGINES §15). Timer channels are handled by
 /// the timer itself.
@@ -213,7 +214,8 @@ final class PlanDay {
   final int minutesWork;
 }
 
-DateTime _at(LogicalDate day, int minutes) =>
+/// A time on a calendar day (quiet hours are plain clock time).
+DateTime _onCalendarDay(LogicalDate day, int minutes) =>
     DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60);
 
 /// Moves [at] out of quiet hours (or drops it: `null`). Quiet hours may
@@ -230,14 +232,15 @@ DateTime? applyQuietHours(DateTime at, NotificationSettings s) {
   final day = LogicalDate(at.year, at.month, at.day);
   // After the start but before midnight, the end is tomorrow morning.
   final endDay = wraps && minute >= s.quietStartMin ? day.addDays(1) : day;
-  return _at(endDay, s.quietEndMin);
+  return _onCalendarDay(endDay, s.quietEndMin);
 }
 
 /// The notifications to have set up from [now] on (ENGINES §15).
 ///
-/// [days] are the days of the look-ahead window with their facts; days
-/// outside it are not planned. Every result is in the future, outside quiet
-/// hours, sorted by time then id.
+/// [days] are the logical days of the look-ahead window with their facts;
+/// days outside it are not planned. A time before [dayStartMinutes] belongs
+/// to the night after its day (ENGINES §1). Every result is in the future,
+/// outside quiet hours, sorted by time then id.
 List<PlannedNotification> planNotifications({
   required DateTime now,
   required NotificationSettings settings,
@@ -247,7 +250,10 @@ List<PlannedNotification> planNotifications({
   List<RoutineStartInput> routines = const [],
   DateTime? lastActivity,
   bool hasOpenWork = false,
+  int dayStartMinutes = defaultDayStartMinutes,
 }) {
+  DateTime at(LogicalDate day, int minutes) =>
+      timeOnLogicalDay(day, minutes, dayStartMinutes: dayStartMinutes);
   final byDate = {for (final d in days) d.date: d};
   final out = <PlannedNotification>[];
 
@@ -281,7 +287,7 @@ List<PlannedNotification> planNotifications({
       add(
         PlannedNotification(
           id: 'plan-evening:$iso',
-          at: _at(day.date, settings.eveningMin),
+          at: at(day.date, settings.eveningMin),
           channel: NotifChannel.planning,
           kind: NotifKind.planEvening,
           target: '/plan',
@@ -292,7 +298,7 @@ List<PlannedNotification> planNotifications({
       add(
         PlannedNotification(
           id: 'plan-morning:$iso',
-          at: _at(day.date, settings.morningMin),
+          at: at(day.date, settings.morningMin),
           channel: NotifChannel.planning,
           kind: NotifKind.planMorning,
           target: '/plan',
@@ -303,7 +309,7 @@ List<PlannedNotification> planNotifications({
       add(
         PlannedNotification(
           id: 'summary:$iso',
-          at: _at(day.date, settings.summaryMin),
+          at: at(day.date, settings.summaryMin),
           channel: NotifChannel.dailySummary,
           kind: NotifKind.summary,
           minutesFree: day.minutesFree,
@@ -316,7 +322,7 @@ List<PlannedNotification> planNotifications({
       add(
         PlannedNotification(
           id: 'weekly:$iso',
-          at: _at(day.date, settings.weeklyMin),
+          at: at(day.date, settings.weeklyMin),
           channel: NotifChannel.weekly,
           kind: NotifKind.weekly,
           target: '/weekly',
@@ -330,7 +336,7 @@ List<PlannedNotification> planNotifications({
       add(
         PlannedNotification(
           id: 'reminder:${r.id}',
-          at: _at(r.date, r.timeMin ?? settings.deadlineMin),
+          at: at(r.date, r.timeMin ?? settings.deadlineMin),
           channel: NotifChannel.reminders,
           kind: NotifKind.reminder,
           title: r.title,
@@ -343,7 +349,7 @@ List<PlannedNotification> planNotifications({
         add(
           PlannedNotification(
             id: 'deadline:${d.id}',
-            at: _at(
+            at: at(
               d.date.addDays(-settings.deadlineDays),
               settings.deadlineMin,
             ),
@@ -359,7 +365,7 @@ List<PlannedNotification> planNotifications({
       add(
         PlannedNotification(
           id: 'routine:${r.id}:${r.date.toIso()}',
-          at: _at(r.date, r.timeMin),
+          at: at(r.date, r.timeMin),
           channel: NotifChannel.reminders,
           kind: NotifKind.routine,
           title: r.title,
@@ -376,9 +382,8 @@ List<PlannedNotification> planNotifications({
       hasOpenWork &&
       todayFacts != null &&
       !todayFacts.locked) {
-    final base = (lastActivity != null && lastActivity.isAfter(now))
-        ? lastActivity
-        : (lastActivity ?? now);
+    // Quiet hours are wall-clock time; a stored activity instant is UTC.
+    final base = (lastActivity ?? now).toLocal();
     add(
       PlannedNotification(
         id: 'nudge',

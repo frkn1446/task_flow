@@ -4,9 +4,11 @@ import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/pace/pace.dart';
 import 'package:task_flow/core/engines/stats/stats.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
+import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/pace/data/progress_log_repository.dart';
 import 'package:task_flow/features/pace/domain/progress_log.dart';
@@ -58,6 +60,12 @@ Future<double?> projectMinutesPerUnit(Ref ref, String projectId) =>
       ref.watch(projectProgressProvider(projectId)).value ?? const [],
     );
 
+/// The logical day something stored at [instant] was made on.
+LogicalDate _dayOf(Ref ref, DateTime instant) => logicalDateOfInstant(
+  instant,
+  dayStartMinutes: ref.watch(settingProvider(AppSettings.dayStart)),
+);
+
 /// The pace of a project with a target and a deadline, else `null`.
 @riverpod
 PaceResult? projectPace(Ref ref, Project project) {
@@ -68,7 +76,7 @@ PaceResult? projectPace(Ref ref, Project project) {
   final perUnit = ref.watch(projectMinutesPerUnitProvider(project.id)).value;
   return computePace(
     total: total,
-    start: LogicalDate.fromDateTime(project.createdAt),
+    start: _dayOf(ref, project.createdAt),
     deadline: deadline,
     today: ref.watch(todayProvider),
     logs: [for (final l in logs) PaceLog(date: l.date, amount: l.amount)],
@@ -100,7 +108,7 @@ PaceResult? taskPace(Ref ref, Task task) {
   final perUnit = ref.watch(taskMinutesPerUnitProvider(task.id)).value;
   return computePace(
     total: total,
-    start: task.targetStart ?? LogicalDate.fromDateTime(task.createdAt),
+    start: task.targetStart ?? _dayOf(ref, task.createdAt),
     deadline: deadline,
     today: ref.watch(todayProvider),
     logs: [for (final l in logs) PaceLog(date: l.date, amount: l.amount)],
@@ -119,7 +127,7 @@ List<PacePoint> projectPaceSeries(Ref ref, Project project) {
   final logs = ref.watch(projectProgressProvider(project.id)).value ?? const [];
   return paceSeries(
     total: total,
-    start: LogicalDate.fromDateTime(project.createdAt),
+    start: _dayOf(ref, project.createdAt),
     deadline: deadline,
     today: ref.watch(todayProvider),
     logs: [for (final l in logs) (date: l.date, amount: l.amount)],

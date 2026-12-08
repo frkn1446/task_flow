@@ -141,10 +141,6 @@ class CarryoverShown extends _$CarryoverShown {
   }
 }
 
-/// The logical day [doneAt] falls on.
-LogicalDate _doneOn(DateTime doneAt, int dayStartMinutes) =>
-    logicalDate(doneAt.toLocal(), dayStartMinutes: dayStartMinutes);
-
 TodayRoutineKind _kind(RoutineKind kind) => switch (kind) {
   RoutineKind.single => TodayRoutineKind.single,
   RoutineKind.chain => TodayRoutineKind.chain,
@@ -206,7 +202,9 @@ TodayData todayData(Ref ref, int deviceBit) {
           status: t.status.flow,
           plannedDate: t.plannedDate,
           deadline: t.deadline,
-          doneOn: t.doneAt == null ? null : _doneOn(t.doneAt!, dayStart),
+          doneOn: t.doneAt == null
+              ? null
+              : logicalDateOfInstant(t.doneAt!, dayStartMinutes: dayStart),
           doneAtMs: t.doneAt?.millisecondsSinceEpoch,
           estimateMin: t.estimateMin,
           repeatable: t.repeatable,

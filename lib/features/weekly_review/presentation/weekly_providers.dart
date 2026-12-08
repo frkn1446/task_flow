@@ -4,8 +4,10 @@ import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/engines/weekly/weekly.dart';
+import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
@@ -34,6 +36,7 @@ ReviewWeek reviewWeek(Ref ref) => reviewedWeek(ref.watch(todayProvider));
 @riverpod
 WeekSummary weekSummary(Ref ref) {
   final week = ref.watch(reviewWeekProvider);
+  final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
   final tasks = ref.watch(allTasksProvider).value ?? const [];
   final logs = ref.watch(routineLogsProvider).value ?? const [];
   final focus = <LogicalDate, int>{};
@@ -51,7 +54,7 @@ WeekSummary weekSummary(Ref ref) {
     completedOn: [
       for (final t in tasks)
         if (t.isDone && t.doneAt != null)
-          LogicalDate.fromDateTime(t.doneAt!.toLocal()),
+          logicalDateOfInstant(t.doneAt!, dayStartMinutes: dayStart),
     ],
     focusByDay: focus,
     routines: [for (final l in logs) (date: l.date, outcome: l.outcome)],

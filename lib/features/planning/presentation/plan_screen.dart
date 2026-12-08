@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/format/format.dart';
+import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_grid.dart';
@@ -39,6 +41,11 @@ class PlanScreen extends ConsumerStatefulWidget {
   ConsumerState<PlanScreen> createState() => _PlanScreenState();
 }
 
+/// From noon on the planning screen opens on tomorrow, and so it does after
+/// midnight: the day that is still "today" then is as good as over.
+bool plansTomorrowByDefault(DateTime now, {required int dayStartMinutes}) =>
+    minuteOfLogicalDay(now, dayStartMinutes: dayStartMinutes) >= 12 * 60;
+
 class _PlanScreenState extends ConsumerState<PlanScreen> {
   bool? _tomorrow;
 
@@ -50,7 +57,10 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final tomorrow =
         _tomorrow ??
         widget.tomorrow ??
-        ref.watch(clockProvider).now().hour >= 12;
+        plansTomorrowByDefault(
+          ref.watch(clockProvider).now(),
+          dayStartMinutes: ref.watch(settingProvider(AppSettings.dayStart)),
+        );
     final day = tomorrow ? today.addDays(1) : today;
     final info = ref.watch(dayInfoProvider(day));
     final plan = ref.watch(dayPlanProvider(day)).value;

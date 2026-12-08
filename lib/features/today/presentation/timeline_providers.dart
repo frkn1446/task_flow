@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/timeline/timeline.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/app_theme_id.dart';
@@ -38,9 +39,7 @@ TimelineData todayTimeline(Ref ref, int deviceBit) {
   final defaultMin = ref.watch(settingProvider(AppSettings.defaultDuration));
   final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
   final now = ref.watch(clockProvider).now();
-  var nowMin = now.hour * 60 + now.minute;
-  // After midnight but before the day starts it is still the old day.
-  if (nowMin < dayStart) nowMin += 24 * 60;
+  final nowMin = minuteOfLogicalDay(now, dayStartMinutes: dayStart);
 
   final fixed = <TimelineFixed>[];
   final flow = <TimelineFlow>[];

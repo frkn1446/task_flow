@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
+import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/theme.dart';
@@ -34,10 +36,14 @@ class TaskFlowApp extends ConsumerStatefulWidget {
 
 class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     with WidgetsBindingObserver {
+  /// Fires when the logical day ends while the app stays open.
+  Timer? _dayChange;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _armDayChange();
     _resyncTimer();
     _housekeeping();
     unawaited(_firstStart());
@@ -51,6 +57,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
 
   @override
   void dispose() {
+    _dayChange?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -58,6 +65,8 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      // A night may have passed while the app sat in the background.
+      _refreshDay();
       _resyncTimer();
       _housekeeping();
       // The clock moved on: the look-ahead window is worked out again.
@@ -66,6 +75,24 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
       _syncWidgets();
       _takeShare();
     }
+  }
+
+  /// Moves "today" on (ENGINES §1): every screen and engine hangs on it.
+  void _refreshDay() {
+    if (!mounted) return;
+    ref.invalidate(todayProvider);
+    _armDayChange();
+  }
+
+  void _armDayChange() {
+    _dayChange?.cancel();
+    final now = ref.read(clockProvider).now();
+    final dayStart = ref.read(settingProvider(AppSettings.dayStart));
+    final end = dayRange(
+      logicalDate(now, dayStartMinutes: dayStart),
+      dayStartMinutes: dayStart,
+    ).end;
+    _dayChange = Timer(end.difference(now), _refreshDay);
   }
 
   /// At start and when the app comes back to the front the notification, its
@@ -158,6 +185,11 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
 
   @override
   Widget build(BuildContext context) {
+    // Another day start moves the end of the day.
+    ref.listen(
+      settingProvider(AppSettings.dayStart),
+      (_, _) => _armDayChange(),
+    );
     if (ref.watch(planSyncEnabledProvider)) {
       ref.listen(plannedNotificationsProvider, (_, _) => _syncPlan());
     }
