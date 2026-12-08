@@ -412,7 +412,7 @@ Sıradaki: 1.7 — Bugün ekranı (liste görünümü)
   - `ScaffoldMessenger` temanın üstünde; undo servisi tema/l10n için ayrı `rootContextKey` kullanıyor.
   - testWidgets'ta Drift: kapatmadan önce `pumpWidget(SizedBox)` + `pump(Duration.zero)` şart, yoksa askıda kalır; DB işleri `runAsync` ile.
   - Test ortamında `initialSettings` ile DB içeriği farklıysa DB akışı onu ezer; golden testi ayarı DB'ye yazar.
-  - `patrol` PATH'te değildi; `...\Pub\Cachein\patrol.bat -d emulator-5554` ile koşuldu.
+  - `patrol` PATH'te değildi; `...\Pub\Cache\bin\patrol.bat -d emulator-5554` ile koşuldu.
 - Bilinen sınırlar: derin bağlantı (`taskflow://`) yönlendirme birim/widget testli, gerçek Android intent doğrulaması 1.8 Patrol'ünde; geçici Material kabuk bileşenleri (C6).
 
 ### 2026-12-01 — 0.2 Teknik doğrulama (spike) — TAMAM

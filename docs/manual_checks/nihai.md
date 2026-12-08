@@ -5,14 +5,14 @@
 
 ## Telefona kurulum
 
-APK: `task_flowuildpp\outputslutter-apkpp-release.apk` (kalıcı anahtarla imzalı). İki yoldan biri yeter.
+APK: `task_flow\build\app\outputs\flutter-apk\app-release.apk` (kalıcı anahtarla imzalı). İki yoldan biri yeter.
 
 **Yol A — USB ile (`adb install -r`)**
 1. Telefonda Ayarlar → **Telefon hakkında** → **Yazılım bilgileri** → **Yapım numarası**'na 7 kez dokun (Geliştirici seçenekleri açılır).
 2. Ayarlar → **Geliştirici seçenekleri** → **USB ile hata ayıklama**'yı aç.
 3. Telefonu USB ile bilgisayara bağla; telefonda çıkan «USB hata ayıklamasına izin verilsin mi?» sorusuna **İzin ver** de.
-4. `..\kurulum_TERMINAL.cmd` ile terminal aç, `task_flow` klasöründe `adb devices` yaz: telefon listede `device` olarak görünmeli. Emülatör de açıksa kapat.
-5. `adb install -r buildpp\outputslutter-apkpp-release.apk` → `Success` yazmalı.
+4. `..\kurulum\6_TERMINAL.cmd` ile terminal aç, `task_flow` klasöründe `adb devices` yaz: telefon listede `device` olarak görünmeli. Emülatör de açıksa kapat.
+5. `adb install -r build\app\outputs\flutter-apk\app-release.apk` → `Success` yazmalı.
 
 **Yol B — APK'yı telefona kopyalayıp açma**
 1. `app-release.apk` dosyasını USB (dosya aktarımı) ile telefonun **İndirilenler** klasörüne kopyala.
@@ -23,7 +23,7 @@ APK: `task_flowuildpp\outputslutter-apkpp-release.apk` (kalıcı anahtarla i
 
 **Not:** Telefonda daha önce deneme anahtarıyla imzalı bir task_flow varsa üzerine kurulmaz («uygulama yüklenmedi»). Önce uygulamada **Yedek al**, sonra kaldır, yenisini kur, yedekten geri yükle.
 
-**Yedek:** `..nahtar` klasörünü USB/harici diske kopyala; kaybolursa uygulama güncellenemez.
+**Yedek:** `..\anahtar` klasörünü USB/harici diske kopyala; kaybolursa uygulama güncellenemez.
 
 ## Kontrol listesi
 
@@ -59,3 +59,4 @@ APK: `task_flowuildpp\outputslutter-apkpp-release.apk` (kalıcı anahtarla i
 25. **Paylaş (4.6).** Tarayıcıda bir sayfada Paylaş → **task_flow**: Inbox'ta yeni görev (başlık = sayfa başlığı, bağlantı görevde). Galeriden bir fotoğraf paylaş: görev + ek olmalı. Bir uygulamadan düz metin paylaş: ilk satır başlık, tamamı not.
 26. **Erişilebilirlik (4.7).** Telefon ayarlarında yazı boyutunu en büyük yap: Bugün, Takvim, Ayarlar taşmadan kullanılabilmeli. TalkBack açıkken sekmeler ve düğmeler anlamlı okunmalı. Ayarlar → Erişilebilirlik'ten «animasyonları kaldır» açıkken geçişler anında olmalı.
 27. **Bildirim izni ve yazı tipi.** Temiz kurulumda tanıtımın son ekranında **İzin ver** görünmeli (istemezsen doğrudan başla). İzin vermediysen Bugün'de uyarı şeridi çıkar (**Kapat** ile gider), Ayarlar → Bildirimler'de **İzin ver** satırı durur. Ayarlar → Görünüm → **Yazı tipi**: Inter, Manrope, Plus Jakarta Sans'ı dene; **Tema varsayılanı** ile geri dön.
+28. **Uygulama simgesi (DNT-33).** Ana ekranda ve uygulama çekmecesinde task_flow simgesi: siyah zemin üzerinde mat sarı «tik + ileri akan çizgi» (`docs/design/icon/variants.png`, A). Ana ekranda uzun bas → Simgeler: Samsung'un daire/yuvarlatılmış kare/squircle biçimlerinden birini seç, işaret kesilmeden ortada kalmalı. Açarken bir an siyah zemin üzerinde aynı işaret (açılış ekranı) görünmeli. Ayarlar → Duvar kâğıdı ve stil → **Tema simgeleri** açıkken simge telefonun renklerine bürünmeli. Beğenmezsen B ya da C varyantı tek komutla geçer.

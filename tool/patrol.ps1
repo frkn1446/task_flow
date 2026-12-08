@@ -21,6 +21,15 @@ function Stop-OnDevice {
 # A panel left open by an earlier run would hide permission dialogs.
 & adb -s $Device shell cmd statusbar collapse | Out-Null
 $installed = & adb -s $Device shell pm list packages $package
+# A release build (other signing key) blocks the debug install: remove it.
+if ($installed -contains "package:$package") {
+  $flags = (& adb -s $Device shell dumpsys package $package) -match 'pkgFlags=' | Select-Object -First 1
+  if ("$flags" -notmatch 'DEBUGGABLE') {
+    Write-Host "$package is a release build on $Device; uninstalling it."
+    & adb -s $Device uninstall $package | Out-Host
+    $installed = @()
+  }
+}
 if ($installed -contains "package:$package") {
   & adb -s $Device shell pm clear $package | Out-Host
 } else {
