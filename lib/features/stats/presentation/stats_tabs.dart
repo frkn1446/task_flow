@@ -17,6 +17,8 @@ import 'package:task_flow/features/stats/presentation/stats_providers.dart';
 import 'package:task_flow/features/today/presentation/today_header.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
+part 'stats_overview_tab.dart';
+
 String _mins(int m) => formatMinutes(Minutes(m));
 
 Widget _empty(BuildContext context) => Padding(
@@ -27,54 +29,6 @@ Widget _empty(BuildContext context) => Padding(
     style: context.tokens.typography.meta,
   ),
 );
-
-/// "Genel": completed, focus, budget use and focus per day (ROADMAP 3.3.2).
-class OverviewTab extends ConsumerWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final tokens = context.tokens;
-    final l10n = AppLocalizations.of(context);
-    final o = ref.watch(statsOverviewProvider);
-    final peak = o.focusByDay.fold<int>(
-      0,
-      (a, e) => e.minutes > a ? e.minutes : a,
-    );
-    final use = o.usage;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          spacing: tokens.space.xs,
-          runSpacing: tokens.space.xs,
-          children: [
-            StatTile(label: l10n.statsCompleted, value: '${o.completed}'),
-            StatTile(label: l10n.statsFocus, value: _mins(o.focusMin)),
-            StatTile(
-              label: l10n.statsBudgetUse,
-              value: use == null
-                  ? l10n.statsNoPlanned
-                  : l10n.statsBudgetUseValue(
-                      '${(use * 100).round()}',
-                      _mins(o.usedMin),
-                      _mins(o.plannedMin),
-                    ),
-            ),
-          ],
-        ),
-        SectionHeader(l10n.statsFocusByDay),
-        if (o.focusByDay.isEmpty) _empty(context),
-        for (final e in o.focusByDay.reversed.take(14))
-          BarRow(
-            label: todayDateText(l10n, e.date),
-            value: _mins(e.minutes),
-            fraction: peak == 0 ? 0 : e.minutes / peak,
-          ),
-      ],
-    );
-  }
-}
 
 /// "Projeler": time per project and the pace charts (ROADMAP 3.3.3).
 class ProjectsTab extends ConsumerWidget {

@@ -78,15 +78,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              tokens.space.pageGutter,
-              tokens.space.xl,
-              tokens.space.pageGutter,
-              tokens.space.sm,
-            ),
-            child: Text(l10n.settingsTitle, style: tokens.typography.display),
-          ),
+          PageHeader(l10n.settingsTitle),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: tokens.space.pageGutter),
             child: AppSearchField(
@@ -109,23 +101,55 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     children: [
                       for (final (group, defs) in sections) ...[
                         SectionHeader(labels.group(group)),
-                        if (group == SettingGroup.notifications)
-                          const NotificationPermissionRow(),
-                        for (final def in defs)
-                          SettingRow(key: ValueKey(def.key), def: def),
+                        _GroupCard(
+                          children: [
+                            if (group == SettingGroup.notifications)
+                              const NotificationPermissionRow(),
+                            for (final (i, def) in defs.indexed)
+                              SettingRow(
+                                key: ValueKey(def.key),
+                                def: def,
+                                divider: i < defs.length - 1,
+                              ),
+                          ],
+                        ),
                       ],
                       if (links.isNotEmpty) ...[
                         SectionHeader(l10n.settingsTools),
-                        for (final (label, location) in links)
-                          _LinkRow(label: label, location: location),
-                        if (ref.watch(sampleDataExistsProvider).value ?? false)
-                          _SampleRemoveRow(label: l10n.sampleRemove),
-                        const _SettingsTools(),
+                        _GroupCard(
+                          children: [
+                            for (final (label, location) in links)
+                              _LinkRow(label: label, location: location),
+                            if (ref.watch(sampleDataExistsProvider).value ??
+                                false)
+                              _SampleRemoveRow(label: l10n.sampleRemove),
+                            const _SettingsTools(),
+                          ],
+                        ),
                       ],
                     ],
                   ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The rows of one settings group on a common surface.
+class _GroupCard extends StatelessWidget {
+  const new({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    // The rows keep room for their reset button at the right end.
+    return AppCard(
+      padding: EdgeInsets.only(left: context.tokens.space.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
       ),
     );
   }

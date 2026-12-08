@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 
 /// A labelled horizontal bar: [fraction] of the width (0–1) and a value text.
 class BarRow extends StatelessWidget {
@@ -70,12 +71,8 @@ class StatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    return Container(
-      padding: EdgeInsets.all(tokens.space.sm),
-      decoration: BoxDecoration(
-        border: Border.all(color: tokens.colors.divider),
-        borderRadius: BorderRadius.circular(tokens.radii.card - 4),
-      ),
+    return AppCard(
+      margin: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

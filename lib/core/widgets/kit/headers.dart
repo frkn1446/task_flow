@@ -42,7 +42,7 @@ class SectionHeader extends StatelessWidget {
       header: true,
       child: Padding(
         padding: EdgeInsets.only(
-          top: tokens.space.xs,
+          top: tokens.space.sectionGap,
           bottom: layout == SectionLayout.uppercase
               ? tokens.space.xxs
               : tokens.space.xs,
@@ -160,6 +160,13 @@ class ProjectHeader extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
+              if (progress != null) ...[
+                SizedBox(
+                  width: 36,
+                  child: AppProgressBar(value: progress!, color: projectColor),
+                ),
+                SizedBox(width: tokens.space.xs),
+              ],
               if (meta != null) _quiet(meta!, box.maxWidth * 0.5, type),
             ],
           ),
@@ -282,7 +289,7 @@ class ProjectHeader extends StatelessWidget {
               ),
               if (progress != null) ...[
                 SizedBox(height: tokens.space.sm - 2),
-                _ProgressBar(value: progress!, color: tone.solid),
+                AppProgressBar(value: progress!, color: tone.solid),
               ],
             ],
           ),
@@ -317,8 +324,8 @@ class ProjectHeader extends StatelessWidget {
 }
 
 /// The full-width track with the filled part from the start edge.
-class _ProgressBar extends StatelessWidget {
-  const new({required this.value, required this.color});
+class AppProgressBar extends StatelessWidget {
+  const new({required this.value, required this.color, super.key});
 
   final double value;
   final Color color;

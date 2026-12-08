@@ -102,66 +102,77 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
                   ? l10n.weeklyThisWeek
                   : l10n.weeklyLastWeek,
             ),
-            Text(
-              l10n.weeklyCompleted('${s.completedTasks}'),
-              key: const ValueKey('weekly-completed'),
-              style: tokens.typography.bodyStrong,
-            ),
-            Text(
-              l10n.weeklyFocus(formatMinutes(Minutes(s.focusMinutes))),
-              key: const ValueKey('weekly-focus'),
-              style: tokens.typography.bodyStrong,
-            ),
-            Text(
-              s.routineRate == null
-                  ? l10n.weeklyNoRoutines
-                  : l10n.weeklyRoutines(
-                      '${s.routinesDone}',
-                      '${s.routinesTotal}',
-                      '$percent',
-                    ),
-              key: const ValueKey('weekly-routines'),
-              style: tokens.typography.bodyStrong,
-            ),
-            SizedBox(height: tokens.space.sm),
-            SizedBox(
-              height: 56,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (var i = 0; i < 7; i++)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 3),
-                        child: FractionallySizedBox(
-                          heightFactor: peak == 0
-                              ? 0.06
-                              : (s.focusPerDay[i] / peak).clamp(0.06, 1),
-                          child: DecoratedBox(
-                            key: ValueKey('weekly-bar-$i'),
-                            decoration: BoxDecoration(
-                              color: tokens.colors.accent,
-                              borderRadius: BorderRadius.circular(3),
+                  Text(
+                    l10n.weeklyCompleted('${s.completedTasks}'),
+                    key: const ValueKey('weekly-completed'),
+                    style: tokens.typography.bodyStrong,
+                  ),
+                  Text(
+                    l10n.weeklyFocus(formatMinutes(Minutes(s.focusMinutes))),
+                    key: const ValueKey('weekly-focus'),
+                    style: tokens.typography.bodyStrong,
+                  ),
+                  Text(
+                    s.routineRate == null
+                        ? l10n.weeklyNoRoutines
+                        : l10n.weeklyRoutines(
+                            '${s.routinesDone}',
+                            '${s.routinesTotal}',
+                            '$percent',
+                          ),
+                    key: const ValueKey('weekly-routines'),
+                    style: tokens.typography.bodyStrong,
+                  ),
+                  SizedBox(height: tokens.space.sm),
+                  SizedBox(
+                    height: 56,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        for (var i = 0; i < 7; i++)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 3,
+                              ),
+                              child: FractionallySizedBox(
+                                heightFactor: peak == 0
+                                    ? 0.06
+                                    : (s.focusPerDay[i] / peak).clamp(0.06, 1),
+                                child: DecoratedBox(
+                                  key: ValueKey('weekly-bar-$i'),
+                                  decoration: BoxDecoration(
+                                    color: s.focusPerDay[i] == 0
+                                        ? tokens.colors.divider
+                                        : tokens.colors.accent,
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      for (var d = 1; d <= 7; d++)
+                        Expanded(
+                          child: Center(
+                            child: Text(
+                              l10n.weekdayShort('$d'),
+                              style: tokens.typography.caption,
                             ),
                           ),
                         ),
-                      ),
-                    ),
+                    ],
+                  ),
                 ],
               ),
-            ),
-            Row(
-              children: [
-                for (var d = 1; d <= 7; d++)
-                  Expanded(
-                    child: Center(
-                      child: Text(
-                        l10n.weekdayShort('$d'),
-                        style: tokens.typography.caption,
-                      ),
-                    ),
-                  ),
-              ],
             ),
             SectionHeader(l10n.weeklyUpcoming),
             if (upcoming.isEmpty)

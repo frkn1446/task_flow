@@ -40,7 +40,11 @@ List<Widget> todayRoutineWidgets(
     ),
     for (final item in group.items)
       if (entries[item.routineId] case final entry?)
-        RoutineRow(key: ValueKey('routine:${item.routineId}'), entry: entry),
+        RoutineRow(
+          key: ValueKey('routine:${item.routineId}'),
+          entry: entry,
+          onToday: true,
+        ),
   ],
 ];
 
@@ -54,7 +58,11 @@ List<Widget> todayCheckWidgets(
     SectionHeader(l10n.todaySectionChecks, count: '${data.view.checks.length}'),
   for (final item in data.view.checks)
     if (entries[item.routineId] case final entry?)
-      RoutineRow(key: ValueKey('check:${item.routineId}'), entry: entry),
+      RoutineRow(
+        key: ValueKey('check:${item.routineId}'),
+        entry: entry,
+        onToday: true,
+      ),
 ];
 
 /// The active projects with their indented tasks (DESIGN §3.1): tap folds a
@@ -153,7 +161,13 @@ List<Widget> todayDoneWidgets(
     if (task != null) {
       rows.add(TodayTaskItem(task: task));
     } else if (entry != null) {
-      rows.add(RoutineRow(key: ValueKey('done:$routineId'), entry: entry));
+      rows.add(
+        RoutineRow(
+          key: ValueKey('done:$routineId'),
+          entry: entry,
+          onToday: true,
+        ),
+      );
     }
   }
   if (rows.isEmpty) return const [];

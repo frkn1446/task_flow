@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence_rule.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -39,6 +40,8 @@ void main() {
     ) async {
       await launchRoutines(
         tester,
+        // Tall enough for every section to be built at once.
+        size: const Size(400, 1400),
         seed: (app) async {
           await app.routine('Su iç', estimateMin: 2);
           final morning = await app.routine(
@@ -70,7 +73,7 @@ void main() {
       expect(sectionHeader('Gün içinde'), findsOneWidget);
       expect(sectionHeader('Pasif'), findsOneWidget);
       // Chain: duration from the steps, rule and status in the quiet line.
-      expect(find.text('5 dk'), findsOneWidget);
+      expect(find.textContaining('5 dk · '), findsOneWidget);
       expect(find.textContaining('Her gün · Sabah · Bugün'), findsOneWidget);
       // A weekly Thursday routine is not due on Tuesday.
       expect(find.textContaining('Per · Sıradaki: Per 3 Aralık'), findsNothing);

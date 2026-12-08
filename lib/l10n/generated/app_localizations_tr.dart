@@ -429,6 +429,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get projectTypePool => 'Havuz';
 
   @override
+  String get projectNoTasks => 'Henüz görev yok';
+
+  @override
   String get projectRestoreFromArchive => 'Arşivden çıkar';
 
   @override
@@ -1880,12 +1883,15 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String todayPlanned(String duration) {
-    return 'Planlanan: $duration';
+  String todayGreeting(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'morning': 'Günaydın',
+      'day': 'İyi günler',
+      'evening': 'İyi akşamlar',
+      'other': 'İyi geceler',
+    });
+    return '$_temp0';
   }
-
-  @override
-  String get todayPlannedNone => 'Planlanan süre yok';
 
   @override
   String get todayWhatNow => 'Şimdi ne yapsam?';
@@ -2706,6 +2712,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get budgetItems => 'Bugünün kalemleri';
+
+  @override
+  String get budgetItemDone => 'Bitti';
 
   @override
   String get budgetItemsEmpty => 'Bugün için kalem yok';

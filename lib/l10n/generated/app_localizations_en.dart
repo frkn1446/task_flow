@@ -430,6 +430,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTypePool => 'Pool';
 
   @override
+  String get projectNoTasks => 'No tasks yet';
+
+  @override
   String get projectRestoreFromArchive => 'Restore';
 
   @override
@@ -1886,12 +1889,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String todayPlanned(String duration) {
-    return 'Planned: $duration';
+  String todayGreeting(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'morning': 'Good morning',
+      'day': 'Hello',
+      'evening': 'Good evening',
+      'other': 'Good night',
+    });
+    return '$_temp0';
   }
-
-  @override
-  String get todayPlannedNone => 'No planned time';
 
   @override
   String get todayWhatNow => 'What now?';
@@ -2714,6 +2720,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetItems => 'Today\'s items';
+
+  @override
+  String get budgetItemDone => 'Done';
 
   @override
   String get budgetItemsEmpty => 'No items for today';

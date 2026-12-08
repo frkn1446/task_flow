@@ -30,32 +30,3 @@ final class TodayData {
       view.completed.isEmpty &&
       view.ifTimeAllows.taskIds.isEmpty;
 }
-
-/// The simple planned total of the day (ROADMAP 1.7.7): the estimates of the
-/// open tasks (the tasks of each project block and the Inbox) plus
-/// [routineMinutes] of the open routines and checks. Items without an
-/// estimate count nothing; the full budget comes with phase 2.
-int plannedMinutes(
-  TodayView view,
-  Map<String, Task> tasks,
-  Map<String, int> routineMinutes,
-) {
-  var total = 0;
-  for (final block in view.projects) {
-    for (final id in block.taskIds) {
-      total += tasks[id]?.estimateMin ?? 0;
-    }
-  }
-  for (final id in view.inbox) {
-    total += tasks[id]?.estimateMin ?? 0;
-  }
-  for (final group in view.routines) {
-    for (final item in group.items) {
-      total += routineMinutes[item.routineId] ?? 0;
-    }
-  }
-  for (final item in view.checks) {
-    total += routineMinutes[item.routineId] ?? 0;
-  }
-  return total;
-}

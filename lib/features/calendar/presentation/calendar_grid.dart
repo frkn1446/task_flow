@@ -84,6 +84,10 @@ class MonthGrid extends StatelessWidget {
   }
 }
 
+/// Rounded, never a circle: the load bar sits at the bottom of the cell.
+double _cellRadius(ThemeTokens tokens) =>
+    tokens.radii.chip.clamp(0, 10).toDouble();
+
 /// One day of the month grid: number, deadline and reminder marks, the lock
 /// hatch and the budget fill bar (DESIGN §3.7).
 class DayCell extends ConsumerWidget {
@@ -131,10 +135,10 @@ class DayCell extends ConsumerWidget {
           border: Border.all(
             color: selected ? colors.accentStrong : Colors.transparent,
           ),
-          borderRadius: BorderRadius.circular(tokens.radii.chip),
+          borderRadius: BorderRadius.circular(_cellRadius(tokens)),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(tokens.radii.chip),
+          borderRadius: BorderRadius.circular(_cellRadius(tokens)),
           child: CustomPaint(
             painter: info.lock == DayLock.none
                 ? null
@@ -241,12 +245,13 @@ class FillBar extends StatelessWidget {
       key: ValueKey('cal-fill-${level.name}'),
       height: 3,
       decoration: BoxDecoration(
-        color: colors.divider,
+        color: ratio > 0 ? colors.divider : null,
         borderRadius: BorderRadius.circular(2),
       ),
       alignment: Alignment.centerLeft,
       child: FractionallySizedBox(
-        widthFactor: ratio.clamp(0, 1).toDouble(),
+        // A light day still shows a bar, not a speck.
+        widthFactor: ratio <= 0 ? 0 : ratio.clamp(0.15, 1).toDouble(),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: color,

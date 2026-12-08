@@ -62,13 +62,12 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: EdgeInsets.fromLTRB(gutter, tokens.space.sm, gutter, 96),
+        padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 96),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(l10n.tabStats, style: tokens.typography.heading),
-              ),
+          PageHeader(
+            l10n.tabStats,
+            gutter: 0,
+            actions: [
               AppButton(
                 label: l10n.achievementsEntry,
                 small: true,
@@ -77,10 +76,14 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               ),
             ],
           ),
+          AppTabStrip(
+            labels: labels,
+            selected: _tab,
+            onSelected: (i) => setState(() => _tab = i),
+          ),
           SizedBox(height: tokens.space.xs),
           Wrap(
             spacing: tokens.space.xs,
-            runSpacing: tokens.space.xs,
             children: [
               for (final (p, label) in [
                 (StatsPeriod.day, l10n.statsPeriodDay),
@@ -96,37 +99,27 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 ),
             ],
           ),
-          SizedBox(height: tokens.space.xs),
-          Wrap(
-            spacing: tokens.space.xs,
-            runSpacing: tokens.space.xs,
-            children: [
-              AppChip(
-                l10n.statsAllProjects,
-                accent: project == null,
-                onTap: () =>
-                    ref.read(statsProjectChoiceProvider.notifier).set(null),
-              ),
-              for (final p in projects)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
                 AppChip(
-                  p.name,
-                  accent: project == p.id,
+                  l10n.statsAllProjects,
+                  accent: project == null,
                   onTap: () =>
-                      ref.read(statsProjectChoiceProvider.notifier).set(p.id),
+                      ref.read(statsProjectChoiceProvider.notifier).set(null),
                 ),
-            ],
-          ),
-          SizedBox(height: tokens.space.sm),
-          Wrap(
-            spacing: tokens.space.xs,
-            children: [
-              for (var i = 0; i < labels.length; i++)
-                AppChip(
-                  labels[i],
-                  accent: _tab == i,
-                  onTap: () => setState(() => _tab = i),
-                ),
-            ],
+                for (final p in projects) ...[
+                  SizedBox(width: tokens.space.xs),
+                  AppChip(
+                    p.name,
+                    accent: project == p.id,
+                    onTap: () =>
+                        ref.read(statsProjectChoiceProvider.notifier).set(p.id),
+                  ),
+                ],
+              ],
+            ),
           ),
           SizedBox(height: tokens.space.sm),
           switch (_tab) {

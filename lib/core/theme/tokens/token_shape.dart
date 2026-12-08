@@ -154,6 +154,18 @@ enum TimerLayout { darkCard, note, bordered, card, tonal }
 /// How the day budget is drawn.
 enum BudgetLayout { segmentedBar, properties, strip, barLine, ring }
 
+/// How the title block of the Today screen is laid out.
+enum TodayHeaderLayout {
+  /// Date above a large title, the main button on the right.
+  standard,
+
+  /// Title and date on one line (Gece).
+  inline,
+
+  /// A greeting, with the main button over the full width (Pastel).
+  greeting,
+}
+
 /// Per-theme structural choices that components read (DNT-6, DNT: themes
 /// differ by structure, not only colour).
 class TokenStructure {
@@ -175,6 +187,7 @@ class TokenStructure {
     this.showPriorityBars = false,
     this.tabLabelBold = false,
     this.rowIndent = 0,
+    this.todayHeader = TodayHeaderLayout.standard,
   });
 
   final CheckShape checkShape;
@@ -206,4 +219,6 @@ class TokenStructure {
 
   /// Extra left padding of rows under a heading (Belge).
   final double rowIndent;
+
+  final TodayHeaderLayout todayHeader;
 }

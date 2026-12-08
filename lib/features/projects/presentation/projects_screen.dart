@@ -11,6 +11,7 @@ import 'package:task_flow/features/inbox/presentation/inbox_providers.dart';
 import 'package:task_flow/features/inbox/presentation/inbox_view.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_groups.dart';
+import 'package:task_flow/features/projects/domain/project_stats.dart';
 import 'package:task_flow/features/projects/presentation/detail/project_detail_screen.dart';
 import 'package:task_flow/features/projects/presentation/project_card.dart';
 import 'package:task_flow/features/projects/presentation/project_create_sheet.dart';
@@ -91,41 +92,26 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              tokens.space.pageGutter,
-              tokens.space.xl,
-              tokens.space.pageGutter,
-              tokens.space.sm,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.tabProjects,
-                    style: tokens.typography.display,
-                  ),
+          PageHeader(
+            l10n.tabProjects,
+            actions: [
+              if (onProjects && projects != null && projects.length > 1)
+                AppButton(
+                  label: _reordering
+                      ? l10n.projectsSortDone
+                      : l10n.projectsSort,
+                  kind: ButtonKind.soft,
+                  small: true,
+                  onPressed: () => setState(() => _reordering = !_reordering),
                 ),
-                if (onProjects && projects != null && projects.length > 1) ...[
-                  AppButton(
-                    label: _reordering
-                        ? l10n.projectsSortDone
-                        : l10n.projectsSort,
-                    kind: ButtonKind.soft,
-                    small: true,
-                    onPressed: () => setState(() => _reordering = !_reordering),
-                  ),
-                  SizedBox(width: tokens.space.xs),
-                ],
-                if (onProjects)
-                  AppButton(
-                    label: l10n.projectsNew,
-                    small: true,
-                    icon: AppIcons.add,
-                    onPressed: () => showProjectCreateSheet(context),
-                  ),
-              ],
-            ),
+              if (onProjects)
+                AppButton(
+                  label: l10n.projectsNew,
+                  small: true,
+                  icon: AppIcons.add,
+                  onPressed: () => showProjectCreateSheet(context),
+                ),
+            ],
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(
@@ -259,7 +245,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                         project: project,
                         today: today,
                         reorderIndex: i,
-                        stats: stats[project.id],
+                        stats: stats[project.id] ?? ProjectStats.none,
                         onOpen: () =>
                             context.push(projectEditLocation(project.id)),
                       ),
@@ -272,7 +258,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   key: ValueKey(project.id),
                   project: project,
                   today: today,
-                  stats: stats[project.id],
+                  stats: stats[project.id] ?? ProjectStats.none,
                   selected: wide && _selected == project.id,
                   onOpen: () => wide
                       ? setState(() => _selected = project.id)
@@ -291,7 +277,6 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   () => repo.unarchive(project.id),
                 ),
               ),
-          SizedBox(height: tokens.space.sectionGap),
         ],
       ],
     );

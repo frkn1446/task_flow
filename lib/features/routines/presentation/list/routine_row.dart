@@ -26,9 +26,13 @@ String routineRunLocation(String id) => '/routines/$id/run';
 /// a quiet line with the rule, time and status, a streak badge, and for an
 /// open check item its two buttons (ROADMAP 1.5.4, 1.5.6).
 class RoutineRow extends ConsumerWidget {
-  const new({required this.entry, super.key});
+  const new({required this.entry, this.onToday = false, super.key});
 
   final RoutineEntry entry;
+
+  /// On the Today screen the section already says the day, the part of the
+  /// day and "check", so the quiet line leaves them out.
+  final bool onToday;
 
   static TaskRowState _rowState(RoutineStatus status) => switch (status) {
     // "Gerek yok" closes a check item exactly like "Yaptım" (DECISIONS X5).
@@ -56,11 +60,13 @@ class RoutineRow extends ConsumerWidget {
     final steps = routine.kind.hasSteps;
     final meta = [
       l10n.ruleSummary(routine.rule),
-      ?l10n.routineTimeText(routine),
+      if (!onToday || routine.timeMode == TimeMode.exact)
+        ?l10n.routineTimeText(routine),
       if (routine.kind != RoutineKind.single &&
-          routine.kind != RoutineKind.chain)
+          routine.kind != RoutineKind.chain &&
+          !(onToday && routine.kind == RoutineKind.check))
         l10n.kindTitle(routine.kind),
-      l10n.statusText(entry),
+      if (!onToday || entry.status != RoutineStatus.due) l10n.statusText(entry),
     ].join(' · ');
     final title = routine.emoji == null || routine.emoji!.isEmpty
         ? routine.title

@@ -23,6 +23,7 @@ const _structure = TokenStructure(
   buttonSmallHeight: 30,
   tabBarHeight: 82,
   fabSize: 56,
+  todayHeader: TodayHeaderLayout.greeting,
 );
 
 const _radii = TokenRadii(

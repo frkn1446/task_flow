@@ -14,9 +14,12 @@ String _clock(int minutes) => formatTimeOfDay(minutes % (24 * 60));
 /// The Bugün timeline (DESIGN §3.1, ROADMAP 2.5.2): blocks in time order,
 /// fixed-time routines outlined, the "now" line and the end time of the day.
 class TimelineView extends ConsumerWidget {
-  const new({required this.deviceBit, super.key});
+  const new({required this.deviceBit, this.leading = const [], super.key});
 
   final int deviceBit;
+
+  /// Slivers that scroll with the timeline, above it (the page's title).
+  final List<Widget> leading;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,29 +30,34 @@ class TimelineView extends ConsumerWidget {
     var nowAt = entries.indexWhere((e) => e.startMin > data.nowMin);
     if (nowAt < 0) nowAt = entries.length;
     final end = data.endMin;
-    return ListView(
-      key: const ValueKey('today-timeline'),
-      padding: EdgeInsets.fromLTRB(
-        tokens.space.pageGutter,
-        tokens.space.xs,
-        tokens.space.pageGutter,
-        fabClearance(tokens),
+    final blocks = [
+      for (var i = 0; i <= entries.length; i++) ...[
+        if (i == nowAt) _NowLine(label: l10n.timelineNow(_clock(data.nowMin))),
+        if (i < entries.length) _Block(entry: entries[i]),
+      ],
+      SizedBox(height: tokens.space.md),
+      Text(
+        end == null
+            ? l10n.timelineEmpty
+            : end > 24 * 60
+            ? l10n.timelineEndNextDay(_clock(end))
+            : l10n.timelineEnd(_clock(end)),
+        key: const ValueKey('timeline-end'),
+        style: tokens.typography.bodyStrong,
       ),
-      children: [
-        for (var i = 0; i <= entries.length; i++) ...[
-          if (i == nowAt)
-            _NowLine(label: l10n.timelineNow(_clock(data.nowMin))),
-          if (i < entries.length) _Block(entry: entries[i]),
-        ],
-        SizedBox(height: tokens.space.md),
-        Text(
-          end == null
-              ? l10n.timelineEmpty
-              : end > 24 * 60
-              ? l10n.timelineEndNextDay(_clock(end))
-              : l10n.timelineEnd(_clock(end)),
-          key: const ValueKey('timeline-end'),
-          style: tokens.typography.bodyStrong,
+    ];
+    return CustomScrollView(
+      key: const ValueKey('today-timeline'),
+      slivers: [
+        ...leading,
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(
+            tokens.space.pageGutter,
+            tokens.space.xs,
+            tokens.space.pageGutter,
+            fabClearance(tokens),
+          ),
+          sliver: SliverList.list(children: blocks),
         ),
       ],
     );

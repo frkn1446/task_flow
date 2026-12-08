@@ -710,6 +710,24 @@ void main() {
       expect(find.byType(TimerRing), findsOneWidget);
     });
 
+    testWidgets('BudgetMeter draws its bars at full height', (tester) async {
+      const meter = BudgetMeter(
+        routineMinutes: 100,
+        taskMinutes: 180,
+        availableMinutes: 360,
+      );
+      await pumpKit(tester, sadeLight, meter);
+      for (final part in ['routines', 'tasks', 'free']) {
+        final size = tester.getSize(find.byKey(ValueKey('budget-bar-$part')));
+        expect(size.height, 6, reason: part);
+        expect(size.width, greaterThan(0), reason: part);
+      }
+      await pumpKit(tester, akisLight, meter);
+      final planned = find.byKey(const ValueKey('budget-bar-planned'));
+      expect(tester.getSize(planned).height, 6);
+      expect(tester.getSize(planned).width, greaterThan(0));
+    });
+
     testWidgets('BudgetMeter edge cases: over budget and nothing planned', (
       tester,
     ) async {

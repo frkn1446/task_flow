@@ -15,9 +15,12 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 /// and, when the value differs from the default, a "varsayılana dön" button.
 /// Tapping edits the value (toggles flip right away, accent swatches pick).
 class SettingRow extends ConsumerWidget {
-  const new({required this.def, super.key});
+  const new({required this.def, this.divider = true, super.key});
 
   final SettingDef<Object> def;
+
+  /// A line under the row; off for the last row of a group.
+  final bool divider;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -92,7 +95,9 @@ class SettingRow extends ConsumerWidget {
         def.type != SettingType.toggle && def.type != SettingType.swatch;
     return Container(
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: tokens.colors.dividerRow)),
+        border: divider
+            ? Border(bottom: BorderSide(color: tokens.colors.dividerRow))
+            : null,
       ),
       child: Row(
         children: [

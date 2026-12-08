@@ -125,7 +125,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   header,
                   body,
                   SizedBox(height: tokens.space.md),
-                  DayPanel(day: selected),
+                  AppCard(child: DayPanel(day: selected)),
                 ],
               ),
       ),
@@ -155,35 +155,28 @@ class _Header extends StatelessWidget {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: tokens.space.xs),
+      padding: EdgeInsets.only(bottom: tokens.space.xs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Tappable(
-                onTap: onPrev,
+          PageHeader(
+            title,
+            titleKey: const ValueKey('cal-title'),
+            gutter: 0,
+            actions: [
+              AppIconButton(
+                icon: AppIcons.chevronLeft,
+                onPressed: onPrev,
                 semanticLabel: l10n.calendarPrev,
-                minSize: 40,
-                child: AppIcon(AppIcons.chevronLeft, color: tokens.colors.text),
+                size: 36,
+                style: IconButtonStyle.soft,
               ),
-              Expanded(
-                child: Center(
-                  child: Text(
-                    title,
-                    key: const ValueKey('cal-title'),
-                    style: tokens.typography.heading,
-                  ),
-                ),
-              ),
-              Tappable(
-                onTap: onNext,
+              AppIconButton(
+                icon: AppIcons.chevronRight,
+                onPressed: onNext,
                 semanticLabel: l10n.calendarNext,
-                minSize: 40,
-                child: AppIcon(
-                  AppIcons.chevronRight,
-                  color: tokens.colors.text,
-                ),
+                size: 36,
+                style: IconButtonStyle.soft,
               ),
             ],
           ),

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/stats/presentation/stats_providers.dart';
@@ -166,8 +167,12 @@ void main() {
     await _settle(tester);
     expect(find.byKey(const ValueKey('stats-heat')), findsOneWidget);
     expect(find.byKey(const ValueKey('heat-1-7')), findsOneWidget);
-    await tester.ensureVisible(find.text('Hafta').last);
-    await tester.tap(find.text('Hafta').last);
+    final weekTab = find.descendant(
+      of: find.byType(AppTabStrip),
+      matching: find.text('Hafta'),
+    );
+    await tester.ensureVisible(weekTab);
+    await tester.tap(weekTab);
     await _settle(tester);
     expect(find.text('Son 7 gün'), findsWidgets);
     expect(find.text('Önceki 7 gün'), findsWidgets);

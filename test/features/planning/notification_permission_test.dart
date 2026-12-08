@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/engines/notification_plan/notification_plan.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/planning/presentation/plan_sync_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
@@ -109,7 +110,11 @@ void main() {
 
     testWidgets('closing the strip is remembered', (tester) async {
       final app = await open(tester, _Port());
-      await tester.tap(find.text('Kapat'));
+      await tester.tap(
+        find.byWidgetPredicate(
+          (w) => w is Tappable && w.semanticLabel == 'Kapat',
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.text(banner), findsNothing);
       app.app.container.read(appRouterProvider).go('/settings');

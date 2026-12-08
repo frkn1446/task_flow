@@ -206,6 +206,21 @@ Gruplar ve arama (X9). Her satır: ad, kısa açıklama, değer, "varsayılana d
 8. Boş durumlar sade metin + ince çizgi illüstrasyon; çizgi film/çocuksu görsel yok.
 **Gömülü fontlar:** Inter, Manrope, Plus Jakarta Sans, JetBrains Mono (OFL). Önceden gömülen Nunito, Roboto, Source Serif, Caveat 0.4'te değerlendirilip kullanılmayanlar kaldırılır.
 
+### 6.1 Görsel cila ve şema karşılaştırması (DNT-31, 2026-12-08)
+`docs/design/ref` şemalarıyla ekran ekran karşılaştırıldı. Ortak kurallar: sekme başlığı her sekmede aynı (`PageHeader`); bilgi grupları kartta (`AppCard`: temanın gölgesi, gölgesiz temada ince çerçeve); bölüm başlığının üstünde `sectionGap`; satırlarda dikey `rowPaddingV − 4`; sayfa içi görünümler altı çizili sekme (`AppTabStrip`), süzgeçler çip; satır bilgisi "…" ile kesilmez, sarılır.
+
+| Ekran | Şemadan fark / düzeltme (neden) |
+|---|---|
+| **Güvenli alan** | Bugün ve İstatistik durum çubuğunun altından başlıyordu; her rota, dört yerleşimde (telefon/tablet, dikey/yatay) `test/accessibility/safe_area_test.dart` ile denetlenir. Alt sayfalar sistem gezinme çubuğunun üstünde biter. |
+| **Bugün başlığı** | Şemadaki gibi tarih + büyük «Bugün» + ana düğme; Gece'de tek satır, Pastel'de selamlama ve tam genişlik düğme. «Planlanan: X» satırı kaldırıldı: bütçe özetindeki rakamdan farklıydı (C20 (8) geçiciydi). Pastel selamlamasında ad yok (ad ayarı yok). Belge'nin yol çubuğu/sayfa ikonu ve Akış'ın hafta şeridi yapılmadı (üstte yer kaplar; hafta Takvim'de). |
+| **Bugün gövdesi** | Sayfa tek parça kayar, yalnız çalışan zamanlayıcı kartı yapışkan (§3.1). Bütçe çubuğunun dolgusu hiç çizilmiyordu (yükseklik 0) — düzeltildi; «Kalan zaman/iş» özetin içinde. Rutin satırı iki satır: bölümün söylediği («Bugün», gün dilimi) tekrarlanmaz. Belge ve Gece'de «Projeler» etiketi yok, her proje kendi bölümüdür. İzin şeridi tam genişlik, tek satır. Pastel'in 2 sütunlu rutin kartları yapılmadı (seri rozeti, ▶ ve 1.5× yazı sığmıyor). |
+| **Projeler** | Satır yerine kart: sol renk şeridi, ilerleme çubuğu, görev/kalan süre ve son tarih ayrı satırlarda (gecikmiş kırmızı); görevsiz projede «Henüz görev yok». |
+| **Takvim** | Ay adı sekme başlığı, oklar sağda; seçili gün paneli kartta; hücre yuvarlatılmış kare (tam daire doluluk çubuğunu kesiyordu); boş günde çubuk izi yok. |
+| **İstatistik** | Sekmeler üstte (altı çizili), dönem ve proje süzgeci altında; sayı kutuları eşit genişlikte. |
+| **Ayarlar** | Her grup bir kartta. |
+| **Proje sayfası** | Büyük ad + renk noktası, tam genişlik ilerleme çubuğu, sarılan bilgi satırı. |
+| **Diğer** | Haftalık değerlendirme, süre bütçesi ve yedekleme blokları kartta; bütçedeki «✓» yazısı yerine ikon (bazı temaların yazı tipinde glif yok); büyüyen liste satırı artık yalnız büyürken kırpar (kart gölgesi kesiliyordu). Görev sayfası ve tanıtım şema ilkelerine zaten uyuyordu. |
+
 ## 7. Masaüstü (Windows) özel davranışlar (Faz 5)
 - Pencere boyutu/konumu hatırlanır; minimum 800×600.
 - Klavye: `Ctrl+N` hızlı ekle · `Ctrl+K` komut çubuğu (ara, git, başlat) · `Space` seçili görevi başlat/duraklat · `Ctrl+Enter` tamamla · `1–5` sekmeler · `Ctrl+F` ara.

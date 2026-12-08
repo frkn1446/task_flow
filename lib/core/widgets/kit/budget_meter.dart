@@ -19,12 +19,17 @@ class BudgetMeter extends StatelessWidget {
     required this.routineMinutes,
     required this.taskMinutes,
     required this.availableMinutes,
+    this.footer = const [],
     super.key,
   });
 
   final int routineMinutes;
   final int taskMinutes;
   final int availableMinutes;
+
+  /// More lines of the same summary (time left, warnings); the card layout
+  /// keeps them inside its card.
+  final List<Widget> footer;
 
   int get _planned => routineMinutes + taskMinutes;
 
@@ -35,13 +40,24 @@ class BudgetMeter extends StatelessWidget {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     String d(int minutes) => formatMinutes(Minutes(minutes));
-    return switch (tokens.structure.budgetLayout) {
+    final body = switch (tokens.structure.budgetLayout) {
       BudgetLayout.segmentedBar => _segmented(tokens, l10n, d),
       BudgetLayout.properties => _properties(tokens, l10n, d),
       BudgetLayout.strip => _strip(tokens, l10n),
       BudgetLayout.barLine => _barLine(tokens, l10n),
       BudgetLayout.ring => _ring(tokens, l10n, d),
     };
+    if (footer.isEmpty || tokens.structure.budgetLayout == BudgetLayout.ring) {
+      return body;
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        body,
+        SizedBox(height: tokens.space.xs),
+        ...footer,
+      ],
+    );
   }
 
   Widget _segmented(
@@ -74,22 +90,29 @@ class BudgetMeter extends StatelessWidget {
         SizedBox(
           height: 6,
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (flex(routineMinutes) > 0)
                 Expanded(
                   flex: flex(routineMinutes),
-                  child: _segment(colors.accentGraphic),
+                  child: _segment('routines', colors.accentGraphic),
                 ),
               if (routineMinutes > 0 && taskMinutes > 0)
                 const SizedBox(width: 3),
               if (flex(taskMinutes) > 0)
                 Expanded(
                   flex: flex(taskMinutes),
-                  child: _segment(colors.accentGraphic.withValues(alpha: 0.45)),
+                  child: _segment(
+                    'tasks',
+                    colors.accentGraphic.withValues(alpha: 0.45),
+                  ),
                 ),
               if (_planned > 0 && _free > 0) const SizedBox(width: 3),
               if (_free > 0)
-                Expanded(flex: _free, child: _segment(colors.budgetFree)),
+                Expanded(
+                  flex: _free,
+                  child: _segment('free', colors.budgetFree),
+                ),
             ],
           ),
         ),
@@ -106,7 +129,8 @@ class BudgetMeter extends StatelessWidget {
     );
   }
 
-  Widget _segment(Color color) => DecoratedBox(
+  Widget _segment(String part, Color color) => DecoratedBox(
+    key: ValueKey('budget-bar-$part'),
     decoration: BoxDecoration(
       color: color,
       borderRadius: BorderRadius.circular(3),
@@ -221,7 +245,11 @@ class BudgetMeter extends StatelessWidget {
                   ),
                   FractionallySizedBox(
                     widthFactor: fraction,
-                    child: ColoredBox(color: tokens.colors.accentGraphic),
+                    heightFactor: 1,
+                    child: ColoredBox(
+                      key: const ValueKey('budget-bar-planned'),
+                      color: tokens.colors.accentGraphic,
+                    ),
                   ),
                 ],
               ),
@@ -257,23 +285,35 @@ class BudgetMeter extends StatelessWidget {
         borderRadius: BorderRadius.circular(tokens.radii.card + 2),
         boxShadow: tokens.cardShadow,
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TimerRing(progress: fraction, size: 64, strokeWidth: 8),
-          SizedBox(width: tokens.space.md - 2),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.budgetPlannedShort(d(_planned)), style: type.heading),
-                SizedBox(height: tokens.space.xxs / 2),
-                Text(
-                  l10n.budgetAvailableFree(d(availableMinutes), d(_free)),
-                  style: type.meta,
+          Row(
+            children: [
+              TimerRing(progress: fraction, size: 64, strokeWidth: 8),
+              SizedBox(width: tokens.space.md - 2),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.budgetPlannedShort(d(_planned)),
+                      style: type.heading,
+                    ),
+                    SizedBox(height: tokens.space.xxs / 2),
+                    Text(
+                      l10n.budgetAvailableFree(d(availableMinutes), d(_free)),
+                      style: type.meta,
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
+          if (footer.isNotEmpty) ...[
+            SizedBox(height: tokens.space.sm),
+            ...footer,
+          ],
         ],
       ),
     );

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence_rule.dart';
 import 'package:task_flow/core/settings/settings.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
@@ -28,7 +29,6 @@ void main() {
     testWidgets('an empty day shows the empty state', (tester) async {
       await TodayApp.open(tester);
       expect(find.text('Salı, 1 Aralık'), findsOneWidget);
-      expect(find.text('Planlanan süre yok'), findsOneWidget);
       expect(find.text('Bugün için plan boş'), findsOneWidget);
       expect(find.text('Şimdi ne yapsam?'), findsOneWidget);
     });
@@ -38,6 +38,8 @@ void main() {
     ) async {
       await TodayApp.open(
         tester,
+        // Tall enough for every section to be built at once.
+        size: const Size(400, 1600),
         seed: (a) async {
           final r = await a.routines.create(
             title: 'Su iç',
@@ -77,8 +79,8 @@ void main() {
       expect(find.text('Inbox işi'), findsOneWidget);
       expect(sectionHeader('Bugün tamamlananlar'), findsOneWidget);
       expect(find.text('Bitmiş iş'), findsOneWidget);
-      // The header adds the estimates: 5 + 60 minutes.
-      expect(find.text('Planlanan: 1 sa 5 dk'), findsOneWidget);
+      // The day budget is the one place that totals the plan.
+      expect(find.byType(BudgetMeter), findsOneWidget);
       // Nothing else: no "Vakit kalırsa" without a pool.
       expect(sectionHeader('Vakit kalırsa'), findsNothing);
 

@@ -152,35 +152,35 @@ class TodayPermissionBanner extends ConsumerWidget {
         tokens.space.pageGutter,
         tokens.space.xs,
       ),
-      padding: EdgeInsets.all(tokens.space.sm),
+      padding: EdgeInsets.only(left: tokens.space.sm),
       decoration: BoxDecoration(
         color: tokens.colors.surfaceMuted,
         borderRadius: BorderRadius.circular(tokens.radii.card),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(l10n.notifPermBanner, style: tokens.typography.meta),
-          SizedBox(height: tokens.space.xs),
-          Wrap(
-            spacing: tokens.space.xs,
-            children: [
-              AppButton(
-                label: l10n.timerPermAllow,
-                small: true,
-                onPressed: () => unawaited(_allow(context, ref)),
-              ),
-              AppButton(
-                label: l10n.notifPermDismiss,
-                small: true,
-                kind: ButtonKind.soft,
-                onPressed: () => unawaited(
-                  ref
-                      .read(uiStateStoreProvider)
-                      .setFlag(permissionBannerDismissedKey, value: true),
-                ),
-              ),
-            ],
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: tokens.space.xs),
+              child: Text(l10n.notifPermBanner, style: tokens.typography.meta),
+            ),
+          ),
+          SizedBox(width: tokens.space.xs),
+          AppButton(
+            label: l10n.timerPermAllow,
+            small: true,
+            onPressed: () => unawaited(_allow(context, ref)),
+          ),
+          AppIconButton(
+            icon: AppIcons.close,
+            semanticLabel: l10n.notifPermDismiss,
+            size: 36,
+            style: IconButtonStyle.soft,
+            onPressed: () => unawaited(
+              ref
+                  .read(uiStateStoreProvider)
+                  .setFlag(permissionBannerDismissedKey, value: true),
+            ),
           ),
         ],
       ),

@@ -593,6 +593,10 @@
   "@projectTypePool": {
     "description": "Project type: a pool of things to do some day."
   },
+  "projectNoTasks": "Henüz görev yok",
+  "@projectNoTasks": {
+    "description": "Project card of a project without tasks."
+  },
   "projectRestoreFromArchive": "Arşivden çıkar",
   "@projectRestoreFromArchive": {
     "description": "Button that brings an archived project back."
@@ -2635,18 +2639,14 @@
       }
     }
   },
-  "todayPlanned": "Planlanan: {duration}",
-  "@todayPlanned": {
-    "description": "Today header: total planned time.",
+  "todayGreeting": "{part, select, morning{Günaydın} day{İyi günler} evening{İyi akşamlar} other{İyi geceler}}",
+  "@todayGreeting": {
+    "description": "Pastel theme: greeting that titles the Today screen.",
     "placeholders": {
-      "duration": {
+      "part": {
         "type": "String"
       }
     }
-  },
-  "todayPlannedNone": "Planlanan süre yok",
-  "@todayPlannedNone": {
-    "description": "Today header: nothing with a duration."
   },
   "todayWhatNow": "Şimdi ne yapsam?",
   "@todayWhatNow": {
@@ -3769,6 +3769,10 @@
   "budgetItems": "Bugünün kalemleri",
   "@budgetItems": {
     "description": "Budget text."
+  },
+  "budgetItemDone": "Bitti",
+  "@budgetItemDone": {
+    "description": "Spoken label of the check mark of a finished budget item."
   },
   "budgetItemsEmpty": "Bugün için kalem yok",
   "@budgetItemsEmpty": {

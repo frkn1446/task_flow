@@ -24,6 +24,9 @@ final class ProjectStats {
     );
   }
 
+  /// A project without tasks.
+  static const none = ProjectStats(done: 0, total: 0, remainingMinutes: 0);
+
   final int done;
   final int total;
   final int remainingMinutes;

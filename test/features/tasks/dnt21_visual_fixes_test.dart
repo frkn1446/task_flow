@@ -13,7 +13,7 @@ import 'tasks_support.dart';
 void main() {
   group('(1) project page header keeps only the name', () {
     for (final scale in [1.0, 1.5]) {
-      testWidgets('meta sits on one line with the facts, ${scale}x', (
+      testWidgets('the facts sit under the name and are not cut, ${scale}x', (
         tester,
       ) async {
         await TasksApp.open(
@@ -21,19 +21,12 @@ void main() {
           textScale: scale,
           size: const Size(360, 800),
         );
-        final header = tester.widget<ProjectHeader>(find.byType(ProjectHeader));
-        expect(header.meta, isNull, reason: 'meta moved to the facts line');
-
         final flow = find.textContaining('0/3 görev');
         expect(flow, findsOneWidget);
+        // DNT-31: the line wraps instead of ending in "…".
         final text = tester.widget<Text>(flow);
-        expect(text.maxLines, 1);
-        expect(text.overflow, TextOverflow.ellipsis);
-        // One line: the box is no taller than a single line of the style.
-        final lineHeight =
-            (text.style?.fontSize ?? 12) * scale * (text.style?.height ?? 1.6);
-        expect(tester.getSize(flow).height, lessThan(lineHeight * 1.9));
-        // It sits below the name, never beside the title row.
+        expect(text.maxLines, isNull);
+        expect(text.overflow, isNull);
         expect(
           tester.getTopLeft(flow).dy,
           greaterThan(tester.getBottomLeft(find.text('Tez')).dy - 1),

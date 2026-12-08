@@ -872,6 +872,12 @@ abstract class AppLocalizations {
   /// **'Havuz'**
   String get projectTypePool;
 
+  /// Project card of a project without tasks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz görev yok'**
+  String get projectNoTasks;
+
   /// Button that brings an archived project back.
   ///
   /// In tr, this message translates to:
@@ -3446,17 +3452,11 @@ abstract class AppLocalizations {
   /// **'{weekday}, {date}'**
   String todayHeaderDate(String weekday, String date);
 
-  /// Today header: total planned time.
+  /// Pastel theme: greeting that titles the Today screen.
   ///
   /// In tr, this message translates to:
-  /// **'Planlanan: {duration}'**
-  String todayPlanned(String duration);
-
-  /// Today header: nothing with a duration.
-  ///
-  /// In tr, this message translates to:
-  /// **'Planlanan süre yok'**
-  String get todayPlannedNone;
+  /// **'{part, select, morning{Günaydın} day{İyi günler} evening{İyi akşamlar} other{İyi geceler}}'**
+  String todayGreeting(String part);
 
   /// Today header button.
   ///
@@ -4897,6 +4897,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bugünün kalemleri'**
   String get budgetItems;
+
+  /// Spoken label of the check mark of a finished budget item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get budgetItemDone;
 
   /// Budget text.
   ///

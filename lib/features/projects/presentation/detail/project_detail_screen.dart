@@ -183,12 +183,8 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
                     ),
                   if (value != null && stats != null)
                     Expanded(
-                      child: ProjectHeader(
-                        name: value.emoji == null
-                            ? value.name
-                            : '${value.emoji} ${value.name}',
-                        colorIndex: value.color ?? 0,
-                        progress: stats.isEmpty ? null : stats.progress,
+                      child: _Title(
+                        project: value,
                         collapsed: collapsed,
                         onTap: _editing
                             ? null
@@ -217,6 +213,21 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
                 ],
               ),
             ),
+            if (value != null && stats != null && !stats.isEmpty)
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  tokens.space.pageGutter,
+                  0,
+                  tokens.space.pageGutter,
+                  tokens.space.xs,
+                ),
+                child: AppProgressBar(
+                  value: stats.progress,
+                  color:
+                      tokens.projectPalette[(value.color ?? 0) %
+                          tokens.projectPalette.length],
+                ),
+              ),
             if (value != null)
               _FactsLine(
                 facts: [
@@ -240,6 +251,61 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
   }
 }
 
+/// The name of the project with its colour dot: a tap folds the list, a long
+/// press starts editing (DECISIONS D6).
+class _Title extends StatelessWidget {
+  const new({
+    required this.project,
+    required this.collapsed,
+    required this.onTap,
+    required this.onLongPress,
+  });
+
+  final Project project;
+  final bool collapsed;
+  final VoidCallback? onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
+    final palette = tokens.projectPalette;
+    final emoji = project.emoji;
+    return Tappable(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      semanticLabel: project.name,
+      child: Row(
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: palette[(project.color ?? 0) % palette.length],
+              shape: BoxShape.circle,
+            ),
+          ),
+          SizedBox(width: tokens.space.xs),
+          Expanded(
+            child: Text(
+              emoji == null ? project.name : '$emoji ${project.name}',
+              style: tokens.typography.heading,
+            ),
+          ),
+          if (collapsed)
+            AppIcon(
+              AppIcons.chevronRight,
+              size: 16,
+              color: tokens.colors.textSecondary,
+              semanticLabel: l10n.projectExpand,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The quiet line under the header: deadline and pick mode of the project.
 class _FactsLine extends StatelessWidget {
   const new({required this.facts});
@@ -252,17 +318,12 @@ class _FactsLine extends StatelessWidget {
     final tokens = context.tokens;
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        tokens.space.pageGutter + tokens.space.xs,
+        tokens.space.pageGutter,
         0,
         tokens.space.pageGutter,
         tokens.space.xs,
       ),
-      child: Text(
-        facts.join(' · '),
-        style: tokens.typography.caption,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      child: Text(facts.join(' · '), style: tokens.typography.meta),
     );
   }
 }

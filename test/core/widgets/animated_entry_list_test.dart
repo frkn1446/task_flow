@@ -50,11 +50,14 @@ void main() {
     await tester.pumpWidget(_host(['a', 'b', 'c']));
     await tester.pump(const Duration(milliseconds: 150));
     final growing = find
-        .ancestor(of: find.text('b'), matching: find.byType(SizeTransition))
+        .ancestor(of: find.text('b'), matching: find.byType(ClipRect))
         .first;
     expect(tester.getSize(growing).height, lessThan(40));
+    expect(tester.widget<ClipRect>(growing).clipBehavior, Clip.hardEdge);
     await tester.pumpAndSettle();
     expect(tester.getSize(find.text('b')).height, lessThanOrEqualTo(40));
+    // Done growing: nothing cuts the shadow of a card row.
+    expect(tester.widget<ClipRect>(growing).clipBehavior, Clip.none);
     expect(_onScreen(tester, ['a', 'b', 'c']), ['a', 'b', 'c']);
   });
 

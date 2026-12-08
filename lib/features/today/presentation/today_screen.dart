@@ -9,6 +9,7 @@ import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/platform/device_class.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
+import 'package:task_flow/core/theme/tokens/token_shape.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/planning/presentation/notification_permission.dart';
 import 'package:task_flow/features/planning/presentation/plan_screen.dart';
@@ -78,19 +79,17 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     _maybeOpenCarryover(today, pending);
 
     final timeline = ref.watch(todayTimelineSelectedProvider).value ?? false;
-    final planned = plannedMinutes(data.view, data.tasks, {
-      for (final MapEntry(:key, :value) in entries.entries)
-        if (value.minutes != null) key: value.minutes!,
-    });
-
-    // The strip above the list scrolls by itself when a big text size makes
-    // it taller than 55% of the screen (ROADMAP 4.7.2).
-    final top = Column(
+    final header = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TodayHeader(date: today, plannedMin: planned),
+        TodayHeader(date: today),
         BudgetStrip(deviceBit: deviceVisibleBit(context)),
+      ],
+    );
+    final controls = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         _ViewSwitch(timeline: timeline),
-        const ActiveTimerCard(),
         const TodayPermissionBanner(),
         if (pending)
           Padding(
@@ -112,77 +111,116 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ),
       ],
     );
+
+    // On a tablet the list stays beside the timeline, under a shared top.
+    final sideBySide =
+        timeline &&
+        !data.isEmpty &&
+        MediaQuery.sizeOf(context).width >= tabletShortestSideDp;
+    if (sideBySide) {
+      return SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            // Big text can make the top taller than the screen allows
+            // (ROADMAP 4.7.2): it then scrolls by itself.
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [header, const ActiveTimerCard(), controls],
+                ),
+              ),
+            ),
+            Expanded(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CustomScrollView(
+                      slivers: [_sections(context, l10n, data, entries)],
+                    ),
+                  ),
+                  Container(width: 1, color: tokens.colors.divider),
+                  Expanded(
+                    child: TimelineView(deviceBit: deviceVisibleBit(context)),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // The page scrolls as one; only a running timer stays on top.
+    final top = [
+      SliverToBoxAdapter(child: header),
+      PinnedHeaderSliver(
+        child: ColoredBox(
+          color: tokens.colors.background,
+          child: const ActiveTimerCard(),
+        ),
+      ),
+      SliverToBoxAdapter(child: controls),
+    ];
     return SafeArea(
       bottom: false,
-      child: Column(
-        children: [
-          ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+      child: timeline && !data.isEmpty
+          ? TimelineView(deviceBit: deviceVisibleBit(context), leading: top)
+          : CustomScrollView(
+              key: const ValueKey('today-list'),
+              slivers: [
+                ...top,
+                if (data.isEmpty)
+                  SliverToBoxAdapter(
+                    child: EmptyState(
+                      title: l10n.todayEmptyTitle,
+                      message: l10n.todayEmptyMessage,
+                    ),
+                  )
+                else
+                  _sections(context, l10n, data, entries),
+              ],
             ),
-            child: SingleChildScrollView(child: top),
-          ),
-          Expanded(child: _body(context, l10n, data, entries, timeline)),
-        ],
-      ),
     );
   }
 
-  Widget _body(
-    BuildContext context,
-    AppLocalizations l10n,
-    TodayData data,
-    Map<String, RoutineEntry> entries,
-    bool timeline,
-  ) {
-    if (data.isEmpty) {
-      return EmptyState(
-        title: l10n.todayEmptyTitle,
-        message: l10n.todayEmptyMessage,
-      );
-    }
-    final bit = deviceVisibleBit(context);
-    if (!timeline) return _list(context, l10n, data, entries);
-    // On a tablet the list stays beside the timeline.
-    if (MediaQuery.sizeOf(context).width >= tabletShortestSideDp) {
-      return Row(
-        children: [
-          Expanded(child: _list(context, l10n, data, entries)),
-          Container(width: 1, color: context.tokens.colors.divider),
-          Expanded(child: TimelineView(deviceBit: bit)),
-        ],
-      );
-    }
-    return TimelineView(deviceBit: bit);
-  }
-
-  Widget _list(
+  /// The sections of the day as one sliver.
+  Widget _sections(
     BuildContext context,
     AppLocalizations l10n,
     TodayData data,
     Map<String, RoutineEntry> entries,
   ) {
     final tokens = context.tokens;
-    return ListView(
+    return SliverPadding(
       padding: EdgeInsets.fromLTRB(
         tokens.space.pageGutter,
         0,
         tokens.space.pageGutter,
         fabClearance(tokens),
       ),
-      children: [
-        ...todayRoutineWidgets(l10n, data, entries),
-        ...todayCheckWidgets(l10n, data, entries),
-        if (data.view.projects.isNotEmpty)
-          SectionHeader(
-            l10n.todaySectionProjects,
-            count: '${data.view.projects.length}',
-          ),
-        TodayProjects(data: data),
-        ...todayInboxWidgets(l10n, data),
-        ...todayDoneWidgets(l10n, data, entries),
-        TodayIfTimeAllows(data: data),
-      ],
+      sliver: SliverList.list(
+        children: [
+          ...todayRoutineWidgets(l10n, data, entries),
+          ...todayCheckWidgets(l10n, data, entries),
+          // Belge and Gece let each project head its own section, as in
+          // their references.
+          if (data.view.projects.isNotEmpty &&
+              (tokens.structure.headerLayout == HeaderLayout.dot ||
+                  tokens.structure.headerLayout == HeaderLayout.card))
+            SectionHeader(
+              l10n.todaySectionProjects,
+              count: '${data.view.projects.length}',
+            ),
+          TodayProjects(data: data),
+          ...todayInboxWidgets(l10n, data),
+          ...todayDoneWidgets(l10n, data, entries),
+          TodayIfTimeAllows(data: data),
+        ],
+      ),
     );
   }
 }

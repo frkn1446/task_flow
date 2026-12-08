@@ -27,6 +27,7 @@ const _structure = TokenStructure(
   showTaskIds: true,
   showPriorityBars: true,
   tabLabelBold: true,
+  todayHeader: TodayHeaderLayout.inline,
 );
 
 const _radii = TokenRadii(

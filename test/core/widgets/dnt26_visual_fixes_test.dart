@@ -23,7 +23,10 @@ void main() {
         );
         final row = tester.getRect(find.byType(TaskRow)).inflate(1);
         final title = tester.getRect(find.text('Sabah rutini'));
-        final sub = tester.getRect(find.text('Her gün · Sabah · Bugün'));
+        // Two-line themes put the duration and the rule on one line.
+        final sub = tester.getRect(
+          find.textContaining('Her gün · Sabah · Bugün'),
+        );
         final badge = tester.getRect(find.text('4 gün seri'));
         expect(sub.left, closeTo(title.left, 0.5), reason: 'aligned');
         expect(sub.top, greaterThanOrEqualTo(title.bottom - 1));

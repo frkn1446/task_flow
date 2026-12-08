@@ -120,8 +120,8 @@ class BackupScreen extends ConsumerWidget {
     final status = ref.watch(backupStatusProvider).value;
     final auto = ref.read(autoBackupProvider);
 
-    Widget block(String title, String hint, List<Widget> buttons) => Padding(
-      padding: EdgeInsets.only(bottom: tokens.space.lg),
+    Widget block(String title, String hint, List<Widget> buttons) => AppCard(
+      margin: EdgeInsets.only(bottom: tokens.space.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

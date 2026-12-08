@@ -34,19 +34,16 @@ class BudgetStrip extends ConsumerWidget {
         tokens.space.pageGutter,
         0,
         tokens.space.pageGutter,
-        tokens.space.xs,
+        tokens.space.sm,
       ),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => unawaited(context.push(budgetLocation)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            BudgetMeter(
-              routineMinutes: r.routines,
-              taskMinutes: r.jobs,
-              availableMinutes: r.available,
-            ),
+        child: BudgetMeter(
+          routineMinutes: r.routines,
+          taskMinutes: r.jobs,
+          availableMinutes: r.available,
+          footer: [
             Text(
               l10n.budgetRemaining(d(r.remainingTime), d(r.remainingWork)),
               style: tokens.typography.meta,

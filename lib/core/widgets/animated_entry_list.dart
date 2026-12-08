@@ -72,11 +72,21 @@ class _AnimatedEntryListState extends State<AnimatedEntryList> {
     setState(() {});
   }
 
+  /// Grows and fades in. It clips only while it grows: a `SizeTransition`
+  /// clips for good, which cut the shadow of card rows.
   Widget _enter(Widget child, Animation<double> animation) {
     final curved = CurvedAnimation(parent: animation, curve: Curves.easeOut);
-    return SizeTransition(
-      sizeFactor: curved,
+    return AnimatedBuilder(
+      animation: curved,
       child: FadeTransition(opacity: curved, child: child),
+      builder: (context, child) => ClipRect(
+        clipBehavior: curved.value < 1 ? Clip.hardEdge : Clip.none,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          heightFactor: curved.value,
+          child: child,
+        ),
+      ),
     );
   }
 

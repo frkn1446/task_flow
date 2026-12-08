@@ -66,11 +66,28 @@ class BudgetScreen extends ConsumerWidget {
     final r = budget.result;
     String d(int minutes) => formatMinutes(Minutes(minutes));
 
-    Widget row(String label, String value, {bool bad = false}) => Padding(
+    // [done] marks a finished item with the icon: not every embedded font
+    // has a check mark glyph.
+    Widget row(
+      String label,
+      String value, {
+      bool bad = false,
+      bool done = false,
+    }) => Padding(
       padding: EdgeInsets.symmetric(vertical: tokens.space.xxs),
       child: Row(
         children: [
           Expanded(child: Text(label, style: tokens.typography.body)),
+          if (done)
+            Padding(
+              padding: EdgeInsets.only(right: tokens.space.xs),
+              child: AppIcon(
+                AppIcons.check,
+                size: 14,
+                color: tokens.colors.textSecondary,
+                semanticLabel: l10n.budgetItemDone,
+              ),
+            ),
           Text(
             value,
             style: tokens.typography.bodyStrong.copyWith(
@@ -119,20 +136,26 @@ class BudgetScreen extends ConsumerWidget {
                   tokens.space.xxl,
                 ),
                 children: [
-                  row(l10n.budgetAvailableName, d(r.available)),
-                  row(l10n.budgetRoutinesName, d(r.routines)),
-                  row(l10n.budgetJobs, d(r.jobs)),
-                  row(
-                    l10n.budgetFreeName,
-                    r.free < 0 ? '-${d(-r.free)}' : d(r.free),
-                    bad: r.free < 0,
-                  ),
-                  row(l10n.budgetUsed, d(r.used)),
-                  row(l10n.budgetTimeLeft, d(r.remainingTime)),
-                  row(
-                    l10n.budgetWorkLeft,
-                    d(r.remainingWork),
-                    bad: r.mayNotFinish,
+                  AppCard(
+                    child: Column(
+                      children: [
+                        row(l10n.budgetAvailableName, d(r.available)),
+                        row(l10n.budgetRoutinesName, d(r.routines)),
+                        row(l10n.budgetJobs, d(r.jobs)),
+                        row(
+                          l10n.budgetFreeName,
+                          r.free < 0 ? '-${d(-r.free)}' : d(r.free),
+                          bad: r.free < 0,
+                        ),
+                        row(l10n.budgetUsed, d(r.used)),
+                        row(l10n.budgetTimeLeft, d(r.remainingTime)),
+                        row(
+                          l10n.budgetWorkLeft,
+                          d(r.remainingWork),
+                          bad: r.mayNotFinish,
+                        ),
+                      ],
+                    ),
                   ),
                   if (r.overPlanned)
                     Text(
@@ -172,10 +195,18 @@ class BudgetScreen extends ConsumerWidget {
                   SectionHeader(l10n.budgetItems),
                   if (budget.lines.isEmpty)
                     Text(l10n.budgetItemsEmpty, style: tokens.typography.meta),
-                  for (final line in budget.lines)
-                    row(
-                      line.isOpen ? line.title : '${line.title} ✓',
-                      d(line.minutes),
+                  if (budget.lines.isNotEmpty)
+                    AppCard(
+                      child: Column(
+                        children: [
+                          for (final line in budget.lines)
+                            row(
+                              line.title,
+                              d(line.minutes),
+                              done: !line.isOpen,
+                            ),
+                        ],
+                      ),
                     ),
                 ],
               ),
