@@ -4,10 +4,10 @@
 
 ## Şu an
 - **Faz:** 4 — Görünüm, widget, tablet (bitti); uzun koşu (DNT-26/27/28/29)
-- **Alt faz:** DNT-31 görsel cila — bitti (denetçi onayı bekliyor: C36, C37)
+- **Alt faz:** DNT-33 simge + dayanıklılık testi — bitti (denetçi onayı bekliyor: C38, C39)
 - **Sıradaki adım:** Faz 6.0 (senkron yöntemi — denetçi kararı bekleniyor)
 - **Genel ilerleme:** %89,7 (226/252 adım; `tool/progress.dart`)
-- **Son güncelleme:** 2026-12-08
+- **Son güncelleme:** 2026-12-09
 
 ### 1.7 Patrol teşhisi (2026-12-03)
 - Belirti: `today_test` «Gerek yok»tan sonra zaman aşımı. Ölçüm (logcat, `logs/diag-logcat.log`): `transientCallbackCount=0`, `hasScheduledFrame=false`; sonsuz/tekrarlayan animasyon yok. Kök neden: testin görev dokunuşu `find.bySemanticsLabel(taskName)` animasyonlu listede iki widget'a (liste öğesi + onay düğmesi) eşleşti; `tap()` istisna fırlattı, düzeltilince de ilk dokunuş satır ortasına gitti ve `isDone` iddiası düştü. Bu Patrol düzeninde başarısız her `expect`/istisna `flutter_test` işleyici hatasına dönüp koşuyu zaman aşımı gibi gösteriyor. Düzeltme: `.last` (onay düğmesi). Üretim kodu değişmedi.
@@ -67,6 +67,13 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-09 — DNT-33 Uygulama simgesi + dayanıklılık testi (+ kapsam değişikliği) — TAMAM
+Simge: çember + geometrik tik (parametrik `tool/icon_gen.py`; #D9B44A/siyah kontrast 10,58:1), uyarlanabilir + monochrome + yuvarlak + eski mipmap, siyah açılış ekranı; «Durum simgesi» widget'ı (sarı/yalnız tik/kırmızı #C85A4B, 5,02:1; durum `day_status` motorunda; uygulama kapalıyken gün sonunda başsız yenileme) — C38, C39. Görüntüler `docs/design/icon/`, `docs/screenshots/dnt33/`.
+Hızlı testler 20 tur rastgele sıra (1967 test/tur, her tur farklı tohum): 0 başarısız. Yeni kalıcı testler: veri dokunulmazlığı (widget + Patrol), yedek döngüsü + gerçek şema 8 yedeği + bozuk dosyalar, `tool/device_checks.py` (güncelleme `install -r`, `am kill`, son uygulamalardan kaydırma, yeniden başlatmada 34/34 alarm), durum widget'ı (motor, anlık görüntü, başsız yenileme, Patrol piksel testi), kapatma (13 sayfa).
+Bulunup düzeltilen uygulama hataları (önce başarısız testle): (1) tablo verisi bozuk yedek ham istisna atıyor, mesaj yoktu; (2) eşzamanlı puan uzlaştırmaları aynı satırı iki kez yazıyor, bakiye iki kat; (3) yarım yüklenmiş girdilerle uzlaştırma her açılışta/geri yüklemede tüm puan satırlarını geri alıp bugünün tarihiyle yeniden yazıyordu; (4) bağlantıyla (bildirim/widget/kutucuk) açılan sayfada «Kapat» hiçbir şey yapmıyor, `GoError` (monkey 4404); (5) belgelerde ters bölülü yollar kontrol karakterine dönmüştü.
+Kararsız/ortam bulguları, kök nedenleriyle: Patrol izin diyaloğu dokunuşunu Android düşürüyordu (yanıt doğrulanıp yineleniyor); `today_test` 300 ms önizleme zamanlayıcısını beklemiyordu; Patrol CLI açılışta pub.dev'e erişemeyince çöküyor (DNS kesintisi; `patrol.ps1` 30 dk bekliyor); 7,5 saatlik emülatörde system_server watchdog çöküşü (test geçmişti); monkey 2202 ANR + 5505 Impeller/OpenGLES raster çökmesi aynı uzun ömürlü süreçte, sistem grafik donmasından sonra — temiz kurulumdan yeniden üretilmedi.
+Patrol: 3 tam tur (tur başı ~36 dk; kullanıcı kararıyla 10 yerine 3). Monkey: son yapıda 5 tohumun tam koşusu bulgusuz. `check -Full` yeşil (2013 test); release APK v2 imzalı, CN=task_flow, RSA 4096.
 
 ### 2026-12-08 — DNT-31 Görsel cila (+ DNT-32 Patrol koşum kuralı) — TAMAM
 Güvenli alan (tüm rotalar, 4 yerleşim, otomatik test); 5 temada ekran cilası (`DESIGN §6.1`); yoğunluk/köşe/liste/hafta başı/saat biçimi (C36); mantıksal gün tutarsızlıkları önce başarısız testle, sonra düzeltme (C37). Emülatörde görülen Akış hap biçimli blok hatası düzeltildi. Görüntüler: `docs/screenshots/dnt31/` (35).
