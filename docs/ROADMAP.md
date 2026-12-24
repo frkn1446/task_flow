@@ -387,6 +387,16 @@ Ref: D §9
 - [x] 4.7.2 Metin ölçeği 1.0/1.5/2.0 golden'ları; taşma olmaması
 - [x] 4.7.3 Dokunma alanı ≥ 48 dp testi
 
+### 4.8 DNT-34 — Sadeleştirme ve dinamik onarımı
+Ref: `docs/DINAMIK_DENETIM.md`, K DNT-34
+- [x] 4.8.A Denetim: eylem × yüzey tablosu, ek hatalar, başarısız teşhis testleri
+- [ ] 4.8.B Zamanlayıcı ve durum: tek servis, Bitir/Bırak/Baştan, adımlı rutinde tek oturum, gün kapanışı ve açılış temizliği
+- [ ] 4.8.C Süre hesabı: yeni bütçe motoru, tek süre satırı, tüm tüketiciler aynı motorda
+- [ ] 4.8.D Rutin atlama: «Bugün atla», «Kalanları atla», kapananlardan geri açma
+- [ ] 4.8.E Ekleme ve düzenleme: tek sayfa, tür sorulmaz, «Gelişmiş»
+- [ ] 4.8.F Sadeleştirme ve widget: dört sekme, sade Bugün ve Ayarlar, 3 widget
+- [ ] 4.8.G Baştan sona kontrol: tablo testleri, Patrol tam gün, güncelleme/yedek, görüntüler, sürüm
+
 **→ Faz 4 sonu:** maddeler `docs/manual_checks/nihai.md` (DNT-26) (tema seçimi dahil).
 
 ---
