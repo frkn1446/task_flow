@@ -19,6 +19,7 @@ import 'package:task_flow/features/onboarding/presentation/onboarding_providers.
 import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:task_flow/features/planning/presentation/plan_sync_providers.dart';
 import 'package:task_flow/features/share/presentation/share_providers.dart';
+import 'package:task_flow/features/timer/presentation/timer_actions.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/trash/presentation/trash_providers.dart';
 import 'package:task_flow/features/widgets/presentation/widget_providers.dart';
@@ -113,6 +114,20 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     if (!ref.read(timerResyncEnabledProvider)) return;
     unawaited(ref.read(timerServiceProvider).sync());
     ref.invalidate(notificationStatusProvider);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _askPendingAmount());
+  }
+
+  /// "Kaç sayfa?" for a session finished from the notification or a widget
+  /// while the app was closed (DNT-34 B2).
+  void _askPendingAmount() {
+    if (!mounted) return;
+    final context = ref
+        .read(appRouterProvider)
+        .routerDelegate
+        .navigatorKey
+        .currentContext;
+    if (context == null) return;
+    unawaited(ref.read(timerActionsProvider).askPendingAmount(context));
   }
 
   /// Keeps the planning, summary and reminder notifications in step with the

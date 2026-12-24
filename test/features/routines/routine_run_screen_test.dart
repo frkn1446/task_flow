@@ -4,8 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
+import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
-import 'package:task_flow/features/routines/presentation/run/routine_run_screen.dart';
+import 'package:task_flow/features/routines/domain/routine_run.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
 import '../projects/projects_support.dart';
 import 'routines_support.dart';
@@ -31,6 +33,25 @@ Finder clock(RegExp pattern) => find.byWidgetPredicate(
   (w) => w is Text && pattern.hasMatch(w.data ?? ''),
   description: 'countdown $pattern',
 );
+
+/// A running timer ticks for ever, so `pumpAndSettle` would not end.
+Future<void> settleRun(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 40)),
+    );
+    await tester.pump(const Duration(seconds: 1));
+  }
+}
+
+/// Moves the clock on by [seconds] and shows it.
+Future<void> wait(ProjectsApp app, WidgetTester tester, int seconds) async {
+  app.harness.clock.jumpTo(
+    app.harness.clock.now().add(Duration(seconds: seconds)),
+  );
+  await tester.pump(const Duration(seconds: 1));
+  await tester.pump();
+}
 
 void main() {
   group('the executor (ROADMAP 1.5.5)', () {
@@ -102,35 +123,111 @@ void main() {
       expect(log.progress.done, hasLength(1));
     });
 
-    testWidgets('the countdown runs and turns negative when time is over', (
+    testWidgets('the countdown follows the session and turns negative', (
       tester,
     ) async {
-      await openRun(tester, steps: [('Yüz', 60)]);
+      final (app, routine) = await openRun(tester, steps: [('Yüz', 60)]);
+      // Nothing counts before the routine is started.
       await tester.pump(const Duration(seconds: 10));
+      expect(find.text('1:00'), findsOneWidget);
+      await tester.tap(find.text('Başlat'));
+      await settleRun(tester);
+      await wait(app, tester, 10);
       expect(find.text('0:50'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 55));
+      await tester.tap(find.text('Duraklat'));
+      await settleRun(tester);
+      await wait(app, tester, 30);
+      expect(find.text('0:50'), findsOneWidget);
+      await tester.tap(find.text('Devam'));
+      await settleRun(tester);
+      await wait(app, tester, 55);
       expect(find.text('-0:05'), findsOneWidget);
       // Manual advance: nothing moved on by itself.
       expect(find.text('Yüz'), findsOneWidget);
       expect(find.text('Rutin tamamlandı'), findsNothing);
+      // One session, on the routine itself (DNT-34 B5).
+      final sub = app.container.listen(openTimersProvider, (_, _) {});
+      await settleRun(tester);
+      final open = sub.read().value!;
+      sub.close();
+      expect(open.single.targetType, TimerTargetType.routine);
+      expect(open.single.targetId, routine.id);
     });
 
-    testWidgets('with automatic advance the next step starts by itself', (
+    testWidgets('oldur-adimli: leaving the screen does not lose step time', (
+      tester,
+    ) async {
+      final (app, routine) = await openRun(tester);
+      await tester.tap(find.text('Başlat'));
+      await settleRun(tester);
+      await wait(app, tester, 40);
+      await tester.tap(find.text('Tamam'));
+      await settleRun(tester);
+      await wait(app, tester, 15);
+      expect(find.text('Diş'), findsOneWidget);
+      expect(find.text('1:45'), findsOneWidget);
+      app.router.go(neutralLocation);
+      await settleRun(tester);
+      app.harness.clock.jumpTo(
+        app.harness.clock.now().add(const Duration(seconds: 30)),
+      );
+      app.router.go('/routines/${routine.id}/run');
+      await settleRun(tester);
+      expect(find.text('Diş'), findsOneWidget);
+      expect(find.text('1:15'), findsOneWidget);
+    });
+
+    testWidgets('with automatic advance a run left alone catches up', (
       tester,
     ) async {
       final (app, routine) = await openRun(
         tester,
-        steps: [('Birinci', 2), ('İkinci', 2)],
+        steps: [('Birinci', 60), ('İkinci', 60)],
         advance: AdvanceMode.auto,
       );
       expect(find.text('Birinci'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 3));
-      await tester.pumpAndSettle();
+      await tester.tap(find.text('Başlat'));
+      await settleRun(tester);
+      await wait(app, tester, 70);
       expect(find.text('İkinci'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('0:50'), findsOneWidget);
+      await wait(app, tester, 600);
+      await settleRun(tester);
+      expect(find.text('Rutin tamamlandı'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(await app.outcomeOf(routine.id, testToday), RoutineOutcome.done);
+      // Its time is that of the steps, not of the wait.
+      final worked = await app.run(
+        () => app.container
+            .read(timerRepositoryProvider)
+            .workedMs(TimerTargetType.routine, routine.id),
+      );
+      expect(worked, 2 * minuteMs);
+    });
+
+    testWidgets('a finished run opens again and can start over', (
+      tester,
+    ) async {
+      final (app, routine) = await openRun(tester, steps: [('Yüz', 60)]);
+      await tester.tap(find.text('Tamam'));
       await tester.pumpAndSettle();
       expect(find.text('Rutin tamamlandı'), findsOneWidget);
-      expect(await app.outcomeOf(routine.id, testToday), RoutineOutcome.done);
+      await tester.tap(find.text('Geri aç'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bütün adımlar bitti.'), findsOneWidget);
+      await tester.tap(find.text('Bitir'));
+      await tester.pumpAndSettle();
+      expect(find.text('Rutin tamamlandı'), findsOneWidget);
+      await tester.tap(find.text('Baştan'));
+      await settleRun(tester);
+      expect(find.text('Yüz'), findsOneWidget);
+      expect(find.text('Duraklat'), findsOneWidget);
+      await tester.tap(find.text('Bırak'));
+      await settleRun(tester);
+      expect(find.text('Yüz'), findsOneWidget);
+      expect(find.text('Başlat'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(await app.outcomeOf(routine.id, testToday), isNull);
     });
 
     testWidgets('Süre değiştir changes the length for this run only', (
@@ -280,7 +377,7 @@ void main() {
       await app.steps(routine.id, [('Yüz', 60)]);
       await app.openRoutinesTab();
       await tester.tap(bySpokenLabel('Başlat'));
-      await tester.pumpAndSettle();
+      await settleRun(tester);
       expect(find.text('Yüz'), findsOneWidget);
       expect(find.text('Tamam'), findsOneWidget);
     });

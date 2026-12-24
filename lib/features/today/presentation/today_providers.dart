@@ -20,6 +20,7 @@ import 'package:task_flow/features/routines/presentation/routine_entries_provide
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/today/data/day_close_service.dart';
 import 'package:task_flow/features/today/data/day_plan_repository.dart';
 import 'package:task_flow/features/today/domain/day_plan.dart';
@@ -63,6 +64,9 @@ DayCloseService dayCloseService(Ref ref) => DayCloseService(
 Future<List<LogicalDate>> dayClose(Ref ref) async {
   final today = ref.watch(todayProvider);
   try {
+    await ref.read(workServiceProvider).cleanUp();
+    // Before the early return for "no routines": tasks have timers too.
+    await ref.read(workServiceProvider).closeStale(today);
     return await ref.read(dayCloseServiceProvider).run(today);
   } on Object catch (error, stack) {
     ref

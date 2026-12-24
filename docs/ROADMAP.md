@@ -390,7 +390,7 @@ Ref: D §9
 ### 4.8 DNT-34 — Sadeleştirme ve dinamik onarımı
 Ref: `docs/DINAMIK_DENETIM.md`, K DNT-34
 - [x] 4.8.A Denetim: eylem × yüzey tablosu, ek hatalar, başarısız teşhis testleri
-- [ ] 4.8.B Zamanlayıcı ve durum: tek servis, Bitir/Bırak/Baştan, adımlı rutinde tek oturum, gün kapanışı ve açılış temizliği
+- [x] 4.8.B Zamanlayıcı ve durum: tek servis, Bitir/Bırak/Baştan, adımlı rutinde tek oturum, gün kapanışı ve açılış temizliği
 - [ ] 4.8.C Süre hesabı: yeni bütçe motoru, tek süre satırı, tüm tüketiciler aynı motorda
 - [ ] 4.8.D Rutin atlama: «Bugün atla», «Kalanları atla», kapananlardan geri açma
 - [ ] 4.8.E Ekleme ve düzenleme: tek sayfa, tür sorulmaz, «Gelişmiş»

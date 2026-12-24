@@ -47,6 +47,6 @@ void main() {
     await Future<void>.delayed(const Duration(seconds: 12));
     await $.platform.mobile.closeNotifications();
     final id = (await container.read(timerRepositoryProvider).active())!.id;
-    await container.read(timerServiceProvider).finish(id);
+    await container.read(workServiceProvider).finish(id);
   });
 }

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_database.dart';
+import 'package:task_flow/core/db/session_closer.dart';
 import 'package:task_flow/core/engines/fractional_index/fractional_index.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence_rule.dart';
 import 'package:task_flow/core/ids/ids.dart';
@@ -176,10 +177,18 @@ class RoutineRepository {
 
   /// Turns a routine on or off without losing anything.
   Future<void> setActive(String id, {required bool active}) =>
-      _write(id, RoutinesCompanion(active: Value(active)));
+      _db.transaction(() async {
+        if (!active) {
+          await SessionCloser(_db, _deviceId).closeRoutines([id], _nowMs);
+        }
+        await _write(id, RoutinesCompanion(active: Value(active)));
+      });
 
-  Future<void> softDelete(String id) =>
-      _write(id, RoutinesCompanion(deletedAt: Value(_nowMs)));
+  /// Moves the routine to the trash; its open timer ends with it (DNT-34).
+  Future<void> softDelete(String id) => _db.transaction(() async {
+    await SessionCloser(_db, _deviceId).closeRoutines([id], _nowMs);
+    await _write(id, RoutinesCompanion(deletedAt: Value(_nowMs)));
+  });
 
   /// Takes a routine back out of the trash.
   Future<void> restore(String id) => _write(

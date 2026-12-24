@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_database.dart';
+import 'package:task_flow/core/db/session_closer.dart';
 import 'package:task_flow/core/engines/fractional_index/fractional_index.dart';
 import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
@@ -155,6 +156,13 @@ class ProjectRepository {
   /// [restore] can tell them from tasks deleted earlier.
   Future<void> softDelete(String id) => _db.transaction(() async {
     final now = _nowMs;
+    final tasks = await (_db.select(
+      _db.tasks,
+    )..where((t) => t.projectId.equals(id) & t.deletedAt.isNull())).get();
+    await SessionCloser(
+      _db,
+      _deviceId,
+    ).closeTasks([for (final t in tasks) t.id], now);
     await _write(id, ProjectsCompanion(deletedAt: Value(now)));
     await (_db.update(_db.tasks)
           ..where((t) => t.projectId.equals(id) & t.deletedAt.isNull()))

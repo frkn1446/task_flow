@@ -87,12 +87,20 @@ RoutineSection sectionOf(Routine routine) {
   };
 }
 
-/// Minutes a routine takes: the estimate of a single or check routine, the
-/// whole minutes of the steps (rounded up) of a chain or workout. `null`
-/// when nothing is known.
-int? routineMinutes(Routine routine, List<RoutineStep> steps) {
-  if (!routine.kind.hasSteps) return routine.estimateMin;
-  final seconds = steps.fold<int>(0, (sum, s) => sum + (s.durationSec ?? 0));
+/// Minutes a routine takes on [weekday] (1 = Monday): its own estimate, else
+/// the whole minutes (rounded up) of the steps that apply that day. `null`
+/// when nothing is known; no length is made up (DNT-34).
+int? routineMinutes(
+  Routine routine,
+  List<RoutineStep> steps, {
+  required int weekday,
+}) {
+  if (routine.estimateMin != null || !routine.kind.hasSteps) {
+    return routine.estimateMin;
+  }
+  final seconds = steps
+      .where((s) => s.appliesOn(weekday))
+      .fold<int>(0, (sum, s) => sum + (s.durationSec ?? 0));
   return seconds == 0 ? null : (seconds / 60).ceil();
 }
 
@@ -108,7 +116,7 @@ RoutineEntry buildEntry(
   List<PauseSpan> pauses = const [],
   Set<LogicalDate> lockedDays = const {},
 }) {
-  final minutes = routineMinutes(routine, steps);
+  final minutes = routineMinutes(routine, steps, weekday: today.weekday);
   RoutineEntry entry(RoutineStatus status, {LogicalDate? carriedFrom}) =>
       RoutineEntry(
         routine: routine,

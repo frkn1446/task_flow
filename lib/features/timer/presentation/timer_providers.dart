@@ -16,6 +16,7 @@ import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/timer/data/timer_repository.dart';
 import 'package:task_flow/features/timer/data/timer_service.dart';
 import 'package:task_flow/features/timer/data/timer_target_resolver.dart';
+import 'package:task_flow/features/timer/data/work_service.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/domain/timer_target_info.dart';
 
@@ -53,6 +54,25 @@ TimerService timerService(Ref ref) => TimerService(
     routines: ref.watch(routineRepositoryProvider),
   ),
 );
+
+/// The one service behind every action on a job (DNT-34 B).
+@Riverpod(keepAlive: true)
+WorkService workService(Ref ref) {
+  final db = ref.watch(appDatabaseProvider);
+  final meta = AppMetaStore(db);
+  return WorkService(
+    db: db,
+    clock: ref.watch(clockProvider),
+    deviceId: () async =>
+        await meta.get(AppMetaKeys.deviceId) ?? 'unknown-device',
+    timer: ref.watch(timerServiceProvider),
+    tasks: ref.watch(taskRepositoryProvider),
+    projects: ref.watch(projectRepositoryProvider),
+    routines: ref.watch(routineRepositoryProvider),
+    logs: ref.watch(routineLogRepositoryProvider),
+    ui: ref.watch(uiStateStoreProvider),
+  );
+}
 
 /// The timer that counts as running now: the running session, else the most
 /// recently paused one.
@@ -115,6 +135,17 @@ Map<String, TimerRecord> openTaskTimers(Ref ref) {
   return {
     for (final r in open)
       if (r.targetType == TimerTargetType.task && r.targetId != null)
+        r.targetId!: r,
+  };
+}
+
+/// The open timer of each routine (by routine id).
+@riverpod
+Map<String, TimerRecord> openRoutineTimers(Ref ref) {
+  final open = ref.watch(openTimersProvider).value ?? const <TimerRecord>[];
+  return {
+    for (final r in open)
+      if (r.targetType == TimerTargetType.routine && r.targetId != null)
         r.targetId!: r,
   };
 }

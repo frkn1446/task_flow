@@ -1,5 +1,11 @@
+import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/features/routines/domain/routine_log.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
+
+/// Where the unfinished run of a routine on a day is kept (`ui_state`, per
+/// device).
+String routineRunKey(String routineId, LogicalDate day) =>
+    'routine_run:$routineId:${day.toIso()}';
 
 /// One step of a run: a step of the routine or a one-off extra.
 final class RunStep {
@@ -55,19 +61,50 @@ List<RunStep> remainingSteps(List<RunStep> run, StepProgress progress) => [
 bool isRunFinished(List<RunStep> run, StepProgress progress) =>
     remainingSteps(run, progress).isEmpty;
 
-/// [progress] with [stepId] done.
-StepProgress withDone(StepProgress progress, String stepId) =>
-    progress.copyWith(
-      done: [...progress.done.where((id) => id != stepId), stepId],
-      skipped: [...progress.skipped.where((id) => id != stepId)],
-    );
+/// Milliseconds spent on the current step: what was worked since it began.
+/// Never negative, also when a session was edited or thrown away.
+int stepElapsedMs(StepProgress progress, int workedMs) =>
+    workedMs > progress.markMs ? workedMs - progress.markMs : 0;
+
+/// Moves a run whose steps change by themselves on to where [workedMs] puts
+/// it: every step whose time is up is done and the next one begins at that
+/// instant, so a run that was left alone catches up exactly. A step without
+/// a length waits for the user.
+StepProgress advanceRun(
+  List<RunStep> run,
+  StepProgress progress, {
+  required int workedMs,
+}) {
+  var at = progress;
+  for (final step in remainingSteps(run, progress)) {
+    final length = step.durationSec;
+    if (length == null || stepElapsedMs(at, workedMs) < length * 1000) break;
+    at = withDone(at, step.id, workedMs: at.markMs + length * 1000);
+  }
+  return at;
+}
+
+/// [progress] with [stepId] done; the next step begins at [workedMs].
+StepProgress withDone(
+  StepProgress progress,
+  String stepId, {
+  int workedMs = 0,
+}) => progress.copyWith(
+  markMs: workedMs,
+  done: [...progress.done.where((id) => id != stepId), stepId],
+  skipped: [...progress.skipped.where((id) => id != stepId)],
+);
 
 /// [progress] with [stepId] skipped.
-StepProgress withSkipped(StepProgress progress, String stepId) =>
-    progress.copyWith(
-      skipped: [...progress.skipped.where((id) => id != stepId), stepId],
-      done: [...progress.done.where((id) => id != stepId)],
-    );
+StepProgress withSkipped(
+  StepProgress progress,
+  String stepId, {
+  int workedMs = 0,
+}) => progress.copyWith(
+  markMs: workedMs,
+  skipped: [...progress.skipped.where((id) => id != stepId), stepId],
+  done: [...progress.done.where((id) => id != stepId)],
+);
 
 /// [progress] with the length of [stepId] set to [seconds] for this run.
 StepProgress withDuration(StepProgress progress, String stepId, int seconds) =>

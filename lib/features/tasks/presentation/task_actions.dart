@@ -10,6 +10,8 @@ import 'package:task_flow/core/widgets/undo_snackbar.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+import 'package:task_flow/features/timer/data/work_service.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 part 'task_actions.g.dart';
@@ -21,6 +23,14 @@ class TaskActions {
   const new(this._ref);
 
   final Ref _ref;
+
+  WorkService get _work => _ref.read(workServiceProvider);
+
+  void _offerUndo(String message, WorkChange change) => unawaited(
+    _ref
+        .read(undoSnackbarServiceProvider)
+        .show(message, onUndo: () => _guard('Undoing failed', change.undo)),
+  );
 
   /// A short buzz when a task is done, unless switched off in the settings.
   Future<void> haptic() async {
@@ -39,23 +49,16 @@ class TaskActions {
   }
 
   /// Ticks [task] and offers "Geri al" for four seconds (DECISIONS D3).
-  Future<void> complete(Task task, AppLocalizations l10n) => _guard(
-    'Completing task ${task.id} failed',
-    () async {
-      final repo = _ref.read(taskRepositoryProvider);
-      final before = await repo.complete(task.id);
-      await _celebrateIfProjectDone(task);
-      unawaited(
-        _ref
-            .read(undoSnackbarServiceProvider)
-            .show(l10n.taskCompleted, onUndo: () => repo.restoreState(before)),
-      );
-    },
-  );
+  Future<void> complete(Task task, AppLocalizations l10n) =>
+      _guard('Completing task ${task.id} failed', () async {
+        final change = await _work.completeTask(task.id);
+        await celebrateIfProjectDone(task);
+        _offerUndo(l10n.taskCompleted, change);
+      });
 
   /// Confetti when [task] was the last open one of its project (ROADMAP
   /// 3.5.6); off by the setting.
-  Future<void> _celebrateIfProjectDone(Task task) async {
+  Future<void> celebrateIfProjectDone(Task task) async {
     final projectId = task.projectId;
     if (projectId == null) return;
     if (!_ref.read(settingProvider(AppSettings.confetti))) return;
@@ -69,63 +72,41 @@ class TaskActions {
 
   /// Unticks a done task.
   Future<void> reopen(Task task) =>
-      _guard('Reopening task ${task.id} failed', () {
-        return _ref.read(taskRepositoryProvider).reopen(task.id);
+      _guard('Reopening task ${task.id} failed', () async {
+        await _work.reopenTask(task.id);
       });
 
   /// "Atla": the active task goes behind the next one.
   Future<void> skip(Task task, AppLocalizations l10n) =>
       _guard('Skipping task ${task.id} failed', () async {
-        final repo = _ref.read(taskRepositoryProvider);
-        final before = await repo.skip(task.id);
-        if (before == null) return;
-        unawaited(
-          _ref
-              .read(undoSnackbarServiceProvider)
-              .show(l10n.taskSkipped, onUndo: () => repo.restoreState(before)),
-        );
+        final change = await _work.skipTask(task.id);
+        if (change != null) _offerUndo(l10n.taskSkipped, change);
       });
 
   /// "Ertele": plans [task] for [date].
   Future<void> postpone(Task task, LogicalDate date, AppLocalizations l10n) =>
       _guard('Postponing task ${task.id} failed', () async {
-        final repo = _ref.read(taskRepositoryProvider);
-        final before = await repo.postpone(task.id, date);
-        unawaited(
-          _ref
-              .read(undoSnackbarServiceProvider)
-              .show(
-                l10n.taskPostponed(l10n.shortDate(date)),
-                onUndo: () => repo.restoreState(before),
-              ),
-        );
+        final change = await _work.postponeTask(task.id, date);
+        _offerUndo(l10n.taskPostponed(l10n.shortDate(date)), change);
       });
 
   /// "Beklemeye al" / "Devam ettir".
   Future<void> setWaiting(Task task, {required bool waiting}) =>
-      _guard('Changing the hold of task ${task.id} failed', () {
-        return _ref
-            .read(taskRepositoryProvider)
-            .setWaiting(task.id, waiting: waiting);
+      _guard('Changing the hold of task ${task.id} failed', () async {
+        await _work.setWaiting(task.id, waiting: waiting);
       });
 
   /// Moves tasks to the trash, with "Geri al".
-  Future<void> delete(List<Task> tasks, AppLocalizations l10n) =>
-      _guard('Deleting ${tasks.length} task(s) failed', () async {
-        final repo = _ref.read(taskRepositoryProvider);
-        final ids = [for (final task in tasks) task.id];
-        await repo.softDeleteMany(ids);
-        unawaited(
-          _ref
-              .read(undoSnackbarServiceProvider)
-              .show(
-                ids.length == 1
-                    ? l10n.taskDeleted
-                    : l10n.tasksDeleted(ids.length),
-                onUndo: () => repo.restoreMany(ids),
-              ),
-        );
-      });
+  Future<void> delete(List<Task> tasks, AppLocalizations l10n) => _guard(
+    'Deleting ${tasks.length} task(s) failed',
+    () async {
+      final change = await _work.deleteTasks({for (final t in tasks) t.id});
+      _offerUndo(
+        tasks.length == 1 ? l10n.taskDeleted : l10n.tasksDeleted(tasks.length),
+        change,
+      );
+    },
+  );
 }
 
 @Riverpod(keepAlive: true)

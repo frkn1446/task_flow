@@ -10,6 +10,7 @@ import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/suggest/presentation/suggest_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
 import 'package:task_flow/features/today/presentation/today_screen.dart';
@@ -59,14 +60,25 @@ class _SuggestScreenState extends ConsumerState<SuggestScreen> {
 
   Future<void> _start(SuggestCandidate c) async {
     final id = c.id.substring(2);
-    if (c.id.startsWith('r:')) {
-      unawaited(context.push('/routines/$id/run'));
-      return;
-    }
+    final isRoutine = c.id.startsWith('r:');
     await ref
         .read(timerActionsProvider)
-        .startOrToggle(context, TimerTargetType.task, id);
-    if (mounted && context.canPop()) context.pop();
+        .start(
+          context,
+          isRoutine ? TimerTargetType.routine : TimerTargetType.task,
+          targetId: id,
+        );
+    if (!mounted) return;
+    // Only a stepped routine has a page of its own (DNT-34).
+    final stepped =
+        isRoutine &&
+        (await ref.read(routineRepositoryProvider).get(id))!.kind.hasSteps;
+    if (!mounted) return;
+    if (stepped) {
+      unawaited(context.push('/routines/$id/run'));
+    } else if (context.canPop()) {
+      context.pop();
+    }
   }
 
   Future<void> _snooze(SuggestCandidate c) => ref

@@ -16,6 +16,7 @@ import 'package:task_flow/features/routines/presentation/routine_actions.dart';
 import 'package:task_flow/features/routines/presentation/routine_labels.dart';
 import 'package:task_flow/features/routines/presentation/streak/streak_badge.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the executor of routine [id].
@@ -43,6 +44,18 @@ class RoutineRow extends ConsumerWidget {
     RoutineStatus.due || RoutineStatus.carried => TaskRowState.open,
   };
 
+  /// ▶ starts or pauses the routine's timer; a stepped routine also opens
+  /// its page, where the steps are.
+  Future<void> _start(BuildContext context, WidgetRef ref) async {
+    final routine = entry.routine;
+    final runs = await ref
+        .read(timerActionsProvider)
+        .startOrToggle(context, TimerTargetType.routine, routine.id);
+    if (runs && routine.kind.hasSteps && context.mounted) {
+      unawaited(context.push(routineRunLocation(routine.id)));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
@@ -56,7 +69,6 @@ class RoutineRow extends ConsumerWidget {
       RoutineStatus.skipped => true,
       _ => false,
     };
-    final steps = routine.kind.hasSteps;
     final meta = [
       l10n.ruleSummary(routine.rule),
       if (!onToday || routine.timeMode == TimeMode.exact)
@@ -71,23 +83,24 @@ class RoutineRow extends ConsumerWidget {
         ? routine.title
         : '${routine.emoji} ${routine.title}';
 
-    VoidCallback? onToggle;
-    if (routine.kind == RoutineKind.single) {
-      if (open) {
-        onToggle = () => unawaited(
-          markRoutine(context, ref, routine, today, RoutineOutcome.done),
-        );
-      } else if (closed) {
-        onToggle = () => unawaited(reopenRoutine(ref, routine, today));
-      }
-    }
+    final running =
+        ref.watch(openRoutineTimersProvider)[routine.id]?.isRunning ?? false;
+    final onToggle = open
+        ? () => unawaited(
+            markRoutine(context, ref, routine, today, RoutineOutcome.done),
+          )
+        : closed
+        ? () => unawaited(reopenRoutine(ref, routine, today))
+        : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TaskRow(
           title: title,
-          state: _rowState(entry.status),
+          state: open && running
+              ? TaskRowState.running
+              : _rowState(entry.status),
           duration: entry.minutes == null
               ? null
               : formatMinutes(Minutes(entry.minutes!)),
@@ -98,19 +111,7 @@ class RoutineRow extends ConsumerWidget {
           subtitle: meta,
           badge: StreakBadge(routineId: routine.id),
           onToggle: onToggle,
-          onStart: open && routine.kind == RoutineKind.single
-              ? () => unawaited(
-                  ref
-                      .read(timerActionsProvider)
-                      .startOrToggle(
-                        context,
-                        TimerTargetType.routine,
-                        routine.id,
-                      ),
-                )
-              : steps && open
-              ? () => unawaited(context.push(routineRunLocation(routine.id)))
-              : null,
+          onStart: open ? () => unawaited(_start(context, ref)) : null,
           onTap: () => unawaited(context.push(routineEditLocation(routine.id))),
         ),
         if (routine.kind == RoutineKind.check && open)

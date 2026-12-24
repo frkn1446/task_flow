@@ -22,6 +22,7 @@ import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachments_section.dart';
 import 'package:task_flow/features/tasks/presentation/task_labels.dart';
 import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the edit page of routine [id].
@@ -190,12 +191,12 @@ class _RoutineEditScreenState extends ConsumerState<RoutineEditScreen> {
     );
     if (!confirmed || !mounted) return;
     final id = widget.routineId;
-    final repo = ref.read(routineRepositoryProvider);
+    final work = ref.read(workServiceProvider);
     final undo = ref.read(undoSnackbarServiceProvider);
     await _guard('Deleting routine $id failed', () async {
-      await repo.softDelete(id);
+      final change = await work.deleteRoutine(id);
       if (mounted) context.closeScreen();
-      await undo.show(l10n.routineDeleted, onUndo: () => repo.restore(id));
+      await undo.show(l10n.routineDeleted, onUndo: change.undo);
     });
   }
 

@@ -2254,26 +2254,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timerOtherPaused => 'Paused timers';
 
   @override
-  String get timerFinishTitle => 'Timer finished';
-
-  @override
-  String get timerFinishCompleteTask => 'Also complete the task';
-
-  @override
-  String get timerFinishKeepOpen => 'Keep it open';
-
-  @override
-  String timerNextTitle(String title) {
-    return 'Next: $title';
-  }
-
-  @override
-  String get timerNextStart => 'Start';
-
-  @override
-  String get timerNextLater => 'Not now';
-
-  @override
   String get timerPermTitle => 'Allow notifications';
 
   @override
@@ -2338,9 +2318,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timerPomodoroPhaseChange => 'Pomodoro: phase changed';
-
-  @override
-  String get runStartTimer => 'Also count in the notification';
 
   @override
   String get settingTasksTrashDaysTitle => 'Trash keeps items for';
@@ -3813,4 +3790,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingAppearanceFontOptionJakarta => 'Plus Jakarta Sans';
+
+  @override
+  String get actionLeave => 'Leave';
+
+  @override
+  String get actionRestart => 'Start over';
+
+  @override
+  String get actionReopen => 'Reopen';
+
+  @override
+  String timerFinished(String title) {
+    return '“$title” is done';
+  }
+
+  @override
+  String timerLeft(String time) {
+    return '$time saved, still open';
+  }
+
+  @override
+  String get timerLeftShort => 'Under a minute, not saved';
+
+  @override
+  String get timerRestarted => 'Started over';
+
+  @override
+  String get runSkippedTitle => 'Skipped today';
+
+  @override
+  String get runAllStepsDone => 'All steps are done.';
+
+  @override
+  String routinesSkippedAll(int count) {
+    return '$count routines skipped';
+  }
 }

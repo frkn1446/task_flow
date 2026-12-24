@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_database.dart';
+import 'package:task_flow/core/db/session_closer.dart';
 import 'package:task_flow/core/engines/fractional_index/fractional_index.dart';
 import 'package:task_flow/core/engines/project_flow/project_flow.dart';
 import 'package:task_flow/core/ids/ids.dart';
@@ -26,6 +27,8 @@ class TaskRepository {
 
   /// Id of this installation (`app_meta.device_id`).
   final Future<String> Function() _deviceId;
+
+  SessionCloser get _sessions => SessionCloser(_db, _deviceId);
 
   int get _nowMs => _clock.now().toUtc().millisecondsSinceEpoch;
 
@@ -202,9 +205,10 @@ class TaskRepository {
 
   /// Ticks the task. A one-off task becomes done; a repeatable pool item
   /// stays open and goes to the end of its pool (DNT-14). Returns the task
-  /// as it was, for [restoreState].
-  Future<Task> complete(String id) async {
+  /// as it was, for [restoreState]. Its open timer ends with it (DNT-34).
+  Future<Task> complete(String id) => _db.transaction(() async {
     final before = await _require(id);
+    await _sessions.closeTasks([id], _nowMs);
     if (before.repeatable) {
       final rest = (await _siblings(before)).where((t) => t.id != id);
       await _write(
@@ -222,7 +226,7 @@ class TaskRepository {
       );
     }
     return before;
-  }
+  });
 
   /// Unticks a done task: open again, in the place its key says.
   Future<void> reopen(String id) => _write(
@@ -232,43 +236,54 @@ class TaskRepository {
 
   /// Puts the task on hold, or takes it back ("Beklemede", DECISIONS D5).
   Future<void> setWaiting(String id, {required bool waiting}) =>
-      _write(id, TasksCompanion(status: Value(waiting ? 'waiting' : 'open')));
+      _db.transaction(() async {
+        if (waiting) await _sessions.closeTasks([id], _nowMs);
+        await _write(
+          id,
+          TasksCompanion(status: Value(waiting ? 'waiting' : 'open')),
+        );
+      });
 
   /// Moves the active task behind the next open one ("Atla", DECISIONS D5).
   /// Returns the task as it was, or `null` when there is nothing to skip to.
-  Future<Task?> skip(String id) async {
+  Future<Task?> skip(String id) => _db.transaction(() async {
     final before = await _require(id);
     final key = skipSortKey([
       for (final t in await _siblings(before)) t.flowTask,
     ], id);
     if (key == null) return null;
+    await _sessions.closeTasks([id], _nowMs);
     await _write(id, TasksCompanion(sortKey: Value(key)));
     if (needsRebalance(key)) await _rebalance(before);
     return before;
-  }
+  });
 
   /// Plans the task for [date] and counts the postponement. Returns the
   /// task as it was.
-  Future<Task> postpone(String id, LogicalDate date) async {
-    final before = await _require(id);
-    await _write(
-      id,
-      TasksCompanion(
-        plannedDate: Value(date.toIso()),
-        postponeCount: Value(before.postponeCount + 1),
-      ),
-    );
-    return before;
-  }
+  Future<Task> postpone(String id, LogicalDate date) =>
+      _db.transaction(() async {
+        final before = await _require(id);
+        await _sessions.closeTasks([id], _nowMs);
+        await _write(
+          id,
+          TasksCompanion(
+            plannedDate: Value(date.toIso()),
+            postponeCount: Value(before.postponeCount + 1),
+          ),
+        );
+        return before;
+      });
 
   /// Sets the planned day of the task to [date] (`null` clears it) without
   /// counting a postponement ("Bugün'e ekle", "Devret", "Bırak"). Returns the
   /// task as it was, for [restoreState].
-  Future<Task> plan(String id, LogicalDate? date) async {
+  Future<Task> plan(String id, LogicalDate? date) => _db.transaction(() async {
     final before = await _require(id);
+    // Taken out of the plan: it is not being worked on either.
+    if (date == null) await _sessions.closeTasks([id], _nowMs);
     await _write(id, TasksCompanion(plannedDate: Value(date?.toIso())));
     return before;
-  }
+  });
 
   /// Writes back what [complete], [skip] or [postpone] changed: status,
   /// done time, order, planned date and postpone count of [before].
@@ -310,13 +325,13 @@ class TaskRepository {
       });
 
   /// Moves the task to the trash.
-  Future<void> softDelete(String id) =>
-      _write(id, TasksCompanion(deletedAt: Value(_nowMs)));
+  Future<void> softDelete(String id) => softDeleteMany([id]);
 
   /// Moves every task in [ids] to the trash in one step.
   Future<void> softDeleteMany(Iterable<String> ids) =>
       _db.transaction(() async {
         final now = _nowMs;
+        await _sessions.closeTasks(ids, now);
         for (final id in ids) {
           await _write(id, TasksCompanion(deletedAt: Value(now)));
         }

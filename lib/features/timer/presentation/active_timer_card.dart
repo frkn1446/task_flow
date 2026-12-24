@@ -7,6 +7,7 @@ import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/format/clock_format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -30,6 +31,14 @@ class ActiveTimerCard extends ConsumerWidget {
     final info = ref
         .watch(timerTargetInfoProvider(record.targetType, record.targetId))
         .value;
+    final stepped =
+        record.targetType == TimerTargetType.routine &&
+        (ref
+                .watch(routineByIdProvider(record.targetId!))
+                .value
+                ?.kind
+                .hasSteps ??
+            false);
     final title = info?.title ?? l10n.timerFreeTitle;
     final where = info?.subtitle ?? l10n.screenTimerTitle;
     final over = isOvertime(session, now);
@@ -43,7 +52,12 @@ class ActiveTimerCard extends ConsumerWidget {
       ),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => unawaited(context.push(timerLocation)),
+        // A stepped routine has its own page with the current step.
+        onTap: () => unawaited(
+          context.push(
+            stepped ? '/routines/${record.targetId}/run' : timerLocation,
+          ),
+        ),
         child: TimerCard(
           title: title,
           caption: record.isRunning

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_database.dart';
+import 'package:task_flow/core/db/session_closer.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
@@ -135,7 +136,7 @@ class TimerRepository {
     final running = await (_live()..where((t) => t.state.equals('running')))
         .get();
     for (final row in running) {
-      await _write(row.id, pauseSession(_session(row), now));
+      await _write(row.id, pauseSession(sessionOfRow(row), now));
     }
   }
 
@@ -149,7 +150,7 @@ class TimerRepository {
     if (row == null) return null;
     if (row.state == 'paused') {
       await _pauseRunning(now);
-      await _write(id, resumeSession(_session(row), now));
+      await _write(id, resumeSession(sessionOfRow(row), now));
     }
     return await get(id);
   });
@@ -164,7 +165,9 @@ class TimerRepository {
   Future<TimerRecord?> plusFiveMinutes(String id) =>
       _change(id, (s, now) => plusFive(s));
 
-  Future<TimerRecord?> finish(String id) => _change(id, finishSession);
+  /// Ends the session, [earlierMs] before now when it is noticed late.
+  Future<TimerRecord?> finish(String id, {int earlierMs = 0}) =>
+      _change(id, (s, now) => finishSession(s, now - earlierMs));
 
   Future<TimerRecord?> cancel(String id) => _change(id, cancelSession);
 
@@ -262,7 +265,7 @@ class TimerRepository {
   ) async {
     final row = await _row(id);
     if (row == null) return null;
-    await _write(id, apply(_session(row), _nowMs));
+    await _write(id, apply(sessionOfRow(row), _nowMs));
     return await get(id);
   }
 
@@ -281,6 +284,40 @@ class TimerRepository {
     );
   }
 
+  /// Worked time of a target in ms, open sessions up to now included; only
+  /// the sessions of the logical [date] when given. Cancelled ones do not
+  /// count.
+  Future<int> workedMs(
+    TimerTargetType type,
+    String targetId, {
+    LogicalDate? date,
+  }) async {
+    final rows =
+        await (_live()..where(
+              (t) =>
+                  t.targetType.equals(_typeName(type)) &
+                  t.targetId.equals(targetId) &
+                  t.state.equals('cancelled').not() &
+                  (date == null
+                      ? const Constant(true)
+                      : t.date.equals(date.toIso())),
+            ))
+            .get();
+    final now = _nowMs;
+    return rows.fold<int>(0, (sum, r) => sum + elapsedMs(sessionOfRow(r), now));
+  }
+
+  /// The open session of a target, or `null`.
+  Future<TimerRecord?> openFor(TimerTargetType type, String? targetId) async =>
+      (await open())
+          .where((r) => r.targetType == type && r.targetId == targetId)
+          .firstOrNull;
+
+  /// "Bırak" (DNT-34): ends the session and keeps its time; less than a
+  /// minute is not worth a record and is thrown away.
+  Future<TimerRecord?> leave(String id, {int earlierMs = 0}) =>
+      _change(id, (s, now) => leaveSession(s, now - earlierMs));
+
   static String _typeName(TimerTargetType t) => switch (t) {
     TimerTargetType.task => 'task',
     TimerTargetType.routine => 'routine',
@@ -295,23 +332,11 @@ class TimerRepository {
     _ => TimerTargetType.task,
   };
 
-  static TimerSession _session(TimerSessionRow r) => TimerSession(
-    state: TimerState.values.byName(r.state),
-    startedAt: r.startedAt,
-    plannedMs: r.plannedMs,
-    pauseStartedAt: r.pauseStartedAt,
-    pausedTotalMs: r.pausedTotalMs,
-    endedAt: r.endedAt,
-    mode: TimerMode.values.byName(r.mode),
-    pomodoroRound: r.pomodoroRound,
-    manual: r.manual,
-  );
-
   static TimerRecord _toRecord(TimerSessionRow r) => TimerRecord(
     id: r.id,
     targetType: _typeOf(r.targetType),
     targetId: r.targetId,
     date: LogicalDate.parse(r.date),
-    session: _session(r),
+    session: sessionOfRow(r),
   );
 }

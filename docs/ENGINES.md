@@ -104,7 +104,15 @@ Girdi: hedef (`unit`, `total`), `progress_logs`, son tarih `T`, bugün `t`, kili
 - **Dayanıklılık (H9):** ekranda gösterilen süre her zaman bu formülden hesaplanır; sayaç değişkeni yoktur. Uygulama açılışında ve `BOOT_COMPLETED`'da açık oturum varsa bildirim ve zamanlanmış uyarılar yeniden kurulur.
 - **Zamanlanmış olaylar** (motor sadece listeyi üretir, bildirim katmanı kurar): `endAt = started_at + paused_total + planned_ms` → "süre doldu" (ses + titreşim); hatırlatma çanı (H5) varsa her `chimeInterval` (varsayılan 10 dk) için sonraki 12 çan; duraklatmada hepsi iptal, devamda yeniden.
 - **Pomodoro (H7):** 25/5 (ayarlanabilir) turlar; tur sayısı oturuma yazılır.
-- **Bitir:** `finished`, `ended_at`; hedef görev tamamlansın mı? (görevde ✓ ile aynı akış) + tempo hedefi varsa "kaç [birim] yaptın?" sorusu (X3) + sıradaki öneri (H6).
+- **Eylemlerin anlamı (DNT-34, her yüzeyde aynı; `WorkService`):**
+  - **Bitir** = `finished` + iş tamamlanır (görev `done`, rutin o oturumun **başladığı günde** `done`). Yalnız miktar hedefi olan işte «Kaç [birim]?» sorulur (görevin kendi hedefi, yoksa projesininki); uygulama dışından bitirilirse uygulama açılınca sorulur.
+  - **Bırak** = `finished`, iş açık kalır. Çalışılan < 1 dk ise `cancelled` (kayıt sayılmaz).
+  - **Baştan** = `cancelled` + aynı işe yeni oturum; kapalı iş önce açılır, adımlı rutinin ilerlemesi sıfırlanır.
+  - Üçünde de **Geri al** her satırı (iş, oturum, ilerleme, miktar kaydı) eski hâline getirir; bu arada başka oturum çalışıyorsa dönen oturum duraklatılmış gelir.
+- **Kapanan işin oturumu:** görev tamamlanınca, atlanınca, ertelenince, beklemeye/plandan alınınca, silinince; rutin kapanınca, kapatılınca, silinince açık oturumu **aynı işlemde** biter ve süresi kaydedilir (`SessionCloser`, depoların içinde). `missed` yazmak oturumu kapatmaz.
+- **Bir işin tek açık oturumu olur:** ▶ açık oturumu sürdürür, yoksa başlatır. Planlanan süre = tahminden **kalan** (görev: tüm günler, rutin: bugün); kalan yoksa varsayılan süre.
+- **Adımlı rutin** tek oturumla (`target_type = routine`) çalışır. Adım süresi = o günkü rutin oturumlarının toplamı − adımın başladığı andaki toplam (`step_progress.mark`). Otomatik geçişte `advanceRun`, geçen süreye göre biten bütün adımları sırayla kapatır; son adım bitince oturum o anda bitmiş sayılır.
+- **Temizlik:** gün kapanışında önceki günlerin duraklatılmış oturumları biter. Açılışta hedefi kapalı/silinmiş oturumlar ve eski `routine_step` oturumları, işin kapandığı anda bitmiş sayılarak kapatılır.
 - **Elle düzenleme (H8):** başlangıç/bitiş/süre düzenlenebilir, `manual = 1`.
 - **Testler:** duraklat/devam zinciri; aşım; +5; yeni başlatınca öncekinin duraklaması; saat ileri/geri alınırsa (sistem saati değişimi) davranış; çan listesinin doğru üretimi; gün sınırını geçen oturumun hangi güne yazıldığı (başlangıç günü).
 

@@ -8,7 +8,8 @@ import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
-import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+import 'package:task_flow/features/timer/data/work_service.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -20,6 +21,14 @@ class TodayActions {
   const new(this._ref);
 
   final Ref _ref;
+
+  WorkService get _work => _ref.read(workServiceProvider);
+
+  void _offerUndo(String message, WorkChange change) => unawaited(
+    _ref
+        .read(undoSnackbarServiceProvider)
+        .show(message, onUndo: () => _guard('Undoing failed', change.undo)),
+  );
 
   LogicalDate get _today => _ref.read(todayProvider);
 
@@ -36,31 +45,15 @@ class TodayActions {
   /// "Bugün'e ekle": plans [task] for today (ROADMAP 1.7.3).
   Future<void> addToToday(Task task, AppLocalizations l10n) =>
       _guard('Adding task ${task.id} to today failed', () async {
-        final repo = _ref.read(taskRepositoryProvider);
-        final before = await repo.plan(task.id, _today);
-        unawaited(
-          _ref
-              .read(undoSnackbarServiceProvider)
-              .show(
-                l10n.taskAddedToToday,
-                onUndo: () => repo.restoreState(before),
-              ),
-        );
+        final change = await _work.planTasks({task.id}, _today);
+        _offerUndo(l10n.taskAddedToToday, change);
       });
 
   /// "Bugünden çıkar": clears the planned day of [task].
   Future<void> removeFromToday(Task task, AppLocalizations l10n) =>
       _guard('Removing task ${task.id} from today failed', () async {
-        final repo = _ref.read(taskRepositoryProvider);
-        final before = await repo.plan(task.id, null);
-        unawaited(
-          _ref
-              .read(undoSnackbarServiceProvider)
-              .show(
-                l10n.taskRemovedFromToday,
-                onUndo: () => repo.restoreState(before),
-              ),
-        );
+        final change = await _work.planTasks({task.id}, null);
+        _offerUndo(l10n.taskRemovedFromToday, change);
       });
 
   /// Applies [choice] to one left-over task (ENGINES §11).
@@ -70,14 +63,10 @@ class TodayActions {
     AppLocalizations l10n, {
     LogicalDate? postponeTo,
   }) => _guard('Resolving task ${task.id} failed', () async {
-    final repo = _ref.read(taskRepositoryProvider);
     final result = resolveCarry(choice, today: _today, postponeTo: postponeTo);
-    final Task before;
-    if (result.postponeDelta > 0) {
-      before = await repo.postpone(task.id, result.plannedDate!);
-    } else {
-      before = await repo.plan(task.id, result.plannedDate);
-    }
+    final change = result.postponeDelta > 0
+        ? await _work.postponeTask(task.id, result.plannedDate!)
+        : await _work.planTasks({task.id}, result.plannedDate);
     final message = switch (choice) {
       CarryChoice.carry => l10n.carryoverCarried,
       CarryChoice.postpone => l10n.taskPostponed(
@@ -85,33 +74,16 @@ class TodayActions {
       ),
       CarryChoice.drop => l10n.carryoverDropped,
     };
-    unawaited(
-      _ref
-          .read(undoSnackbarServiceProvider)
-          .show(message, onUndo: () => repo.restoreState(before)),
-    );
+    _offerUndo(message, change);
   });
 
   /// "Hepsini devret": plans every task in [tasks] for today in one go.
   Future<void> carryAll(List<Task> tasks, AppLocalizations l10n) =>
       _guard('Carrying ${tasks.length} tasks over failed', () async {
-        final repo = _ref.read(taskRepositoryProvider);
-        final before = <Task>[];
-        for (final task in tasks) {
-          before.add(await repo.plan(task.id, _today));
-        }
-        unawaited(
-          _ref
-              .read(undoSnackbarServiceProvider)
-              .show(
-                l10n.carryoverCarriedAll(tasks.length),
-                onUndo: () async {
-                  for (final task in before) {
-                    await repo.restoreState(task);
-                  }
-                },
-              ),
-        );
+        final change = await _work.planTasks({
+          for (final t in tasks) t.id,
+        }, _today);
+        _offerUndo(l10n.carryoverCarriedAll(tasks.length), change);
       });
 
   /// Records that the carry-over screen of today was settled.

@@ -147,6 +147,52 @@ final class TimerServiceProvider
 
 String _$timerServiceHash() => r'450b70e2699875b70828c43fab27d08015a97ad1';
 
+/// The one service behind every action on a job (DNT-34 B).
+
+@ProviderFor(workService)
+final workServiceProvider = WorkServiceProvider._();
+
+/// The one service behind every action on a job (DNT-34 B).
+
+final class WorkServiceProvider
+    extends $FunctionalProvider<WorkService, WorkService, WorkService>
+    with $Provider<WorkService> {
+  /// The one service behind every action on a job (DNT-34 B).
+  WorkServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'workServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$workServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<WorkService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  WorkService create(Ref ref) {
+    return workService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(WorkService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WorkService>(value),
+    );
+  }
+}
+
+String _$workServiceHash() => r'7404dc6f73c9d9c67188fbda8dfdd921bc01487e';
+
 /// The timer that counts as running now: the running session, else the most
 /// recently paused one.
 
@@ -609,6 +655,58 @@ final class OpenTaskTimersProvider
 }
 
 String _$openTaskTimersHash() => r'31b246477887e60057021e11de78f4592b5bbe9e';
+
+/// The open timer of each routine (by routine id).
+
+@ProviderFor(openRoutineTimers)
+final openRoutineTimersProvider = OpenRoutineTimersProvider._();
+
+/// The open timer of each routine (by routine id).
+
+final class OpenRoutineTimersProvider
+    extends
+        $FunctionalProvider<
+          Map<String, TimerRecord>,
+          Map<String, TimerRecord>,
+          Map<String, TimerRecord>
+        >
+    with $Provider<Map<String, TimerRecord>> {
+  /// The open timer of each routine (by routine id).
+  OpenRoutineTimersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'openRoutineTimersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$openRoutineTimersHash();
+
+  @$internal
+  @override
+  $ProviderElement<Map<String, TimerRecord>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  Map<String, TimerRecord> create(Ref ref) {
+    return openRoutineTimers(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Map<String, TimerRecord> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Map<String, TimerRecord>>(value),
+    );
+  }
+}
+
+String _$openRoutineTimersHash() => r'c7d0cc2f3dd1880f0abd0f57c75f55ee1d761ecc';
 
 /// Whether the app rebuilds the timer notification at start and on resume.
 /// Only Android has one; tests override it to check the wiring.

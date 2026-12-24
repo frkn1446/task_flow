@@ -35,6 +35,7 @@ final class StepProgress {
     this.skipped = const [],
     this.extras = const [],
     this.durations = const {},
+    this.markMs = 0,
   });
 
   factory parse(String? text) {
@@ -51,6 +52,7 @@ final class StepProgress {
           ExtraStep.fromJson((e as Map).cast<String, Object?>()),
       ],
       durations: (json['durations'] as Map?)?.cast<String, int>() ?? const {},
+      markMs: json['mark'] as int? ?? 0,
     );
   }
 
@@ -69,6 +71,11 @@ final class StepProgress {
   /// Step id → changed duration in seconds, for this run only.
   final Map<String, int> durations;
 
+  /// The worked time of the routine that day (ms) at which the current step
+  /// began (DNT-34): the time of the step is what was worked since, so it
+  /// survives leaving the screen, a killed app and a reboot.
+  final int markMs;
+
   bool get isEmpty =>
       done.isEmpty && skipped.isEmpty && extras.isEmpty && durations.isEmpty;
 
@@ -77,11 +84,13 @@ final class StepProgress {
     List<String>? skipped,
     List<ExtraStep>? extras,
     Map<String, int>? durations,
+    int? markMs,
   }) => StepProgress(
     done: done ?? this.done,
     skipped: skipped ?? this.skipped,
     extras: extras ?? this.extras,
     durations: durations ?? this.durations,
+    markMs: markMs ?? this.markMs,
   );
 
   String encode() => jsonEncode({
@@ -89,6 +98,7 @@ final class StepProgress {
     'skipped': skipped,
     'extras': [for (final e in extras) e.toJson()],
     'durations': durations,
+    if (markMs > 0) 'mark': markMs,
   });
 }
 

@@ -10,6 +10,7 @@ import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
 import 'package:task_flow/features/timer/data/timer_factory.dart';
 import 'package:task_flow/features/timer/data/timer_service.dart';
+import 'package:task_flow/features/timer/data/work_service.dart';
 
 import '../../support/fake_timer_port.dart';
 import '../../support/harness.dart';
@@ -19,6 +20,7 @@ const int _min = minuteMs;
 void main() {
   late AppHarness harness;
   late FakeTimerNotificationPort port;
+  late WorkService work;
   late TimerService service;
   late SettingsStore settings;
   late TaskRepository tasks;
@@ -28,12 +30,13 @@ void main() {
   setUp(() {
     harness = AppHarness();
     port = FakeTimerNotificationPort();
-    service = buildTimerService(
+    work = buildWorkService(
       db: harness.db,
       clock: harness.clock,
       logger: harness.logger,
       port: port,
     );
+    service = work.timer;
     settings = SettingsStore(harness.db, harness.clock, harness.logger);
     final ids = UuidV7Generator(harness.clock);
     Future<String> device() async => 'd';
@@ -119,14 +122,14 @@ void main() {
       await service.plusFive(r.id);
       expect(port.last!.plannedMs, planned + 5 * _min);
       final before = port.clears;
-      await service.finish(r.id);
+      await work.finish(r.id);
       expect(port.clears, before + 1);
       expect(port.dndOffs, greaterThan(0));
     });
 
     test('cancel clears the notification', () async {
       final r = await service.start(TimerTargetType.free);
-      await service.cancel(r.id);
+      await work.leave(r.id);
       expect(port.clears, 1);
     });
 

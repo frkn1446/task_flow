@@ -13,6 +13,7 @@ import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/notification_banner.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
+import 'package:task_flow/features/timer/presentation/timer_controls.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -142,7 +143,6 @@ class _Running extends ConsumerWidget {
     final progress = session.plannedMs <= 0
         ? 1.0
         : elapsedMs(session, now) / session.plannedMs;
-    final service = ref.read(timerServiceProvider);
     final pomodoro = session.mode == TimerMode.pomodoro;
     String? phaseLine;
     if (pomodoro) {
@@ -217,31 +217,7 @@ class _Running extends ConsumerWidget {
           ),
           if (phaseLine != null) Text(phaseLine, style: tokens.typography.meta),
           SizedBox(height: tokens.space.lg),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: tokens.space.xs,
-            runSpacing: tokens.space.xs,
-            children: [
-              AppButton(
-                label: record.isRunning ? l10n.actionPause : l10n.actionResume,
-                icon: record.isRunning ? AppIcons.pause : AppIcons.play,
-                onPressed: () => unawaited(service.toggle(record.id)),
-              ),
-              AppButton(
-                label: l10n.actionPlusFive,
-                kind: ButtonKind.soft,
-                onPressed: () => unawaited(service.plusFive(record.id)),
-              ),
-              AppButton(
-                label: l10n.actionFinish,
-                kind: ButtonKind.soft,
-                icon: AppIcons.check,
-                onPressed: () => unawaited(
-                  ref.read(timerActionsProvider).finish(context, record),
-                ),
-              ),
-            ],
-          ),
+          TimerControls(record: record),
         ],
       ),
     );

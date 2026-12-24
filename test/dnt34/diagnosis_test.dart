@@ -86,10 +86,12 @@ void main() {
       advance(5);
       await timer.pause(s.id);
       advance(24 * 60);
-      await c.read(dayCloseServiceProvider).run(today.addDays(1));
+      final close = c.listen(dayCloseProvider.future, (_, _) {});
+      await close.read();
+      close.close();
       expect(await timer.repository.open(), isEmpty);
     });
-  }, skip: 'fixed in 4.8.B');
+  });
 
   group('C', () {
     Future<int> work() async {
@@ -107,7 +109,7 @@ void main() {
       final timer = c.read(timerServiceProvider);
       final s = await timer.start(TimerTargetType.task, targetId: task.id);
       advance(20);
-      await timer.finish(s.id);
+      await timer.repository.finish(s.id);
       expect(await work(), 40);
     });
 
@@ -150,7 +152,7 @@ void main() {
         targetId: step.id,
       );
       advance(10);
-      await timer.finish(s.id);
+      await timer.repository.finish(s.id);
       await c
           .read(routineLogRepositoryProvider)
           .setOutcome(r.id, today, RoutineOutcome.done);

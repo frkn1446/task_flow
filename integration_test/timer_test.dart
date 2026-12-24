@@ -142,7 +142,7 @@ void main() {
     await service.sync();
     expect((await port.status()).posted, isTrue);
 
-    await service.finish(record.id);
+    await container.read(workServiceProvider).finish(record.id);
     await until(
       $,
       () async => (await port.status()).posted ? null : true,

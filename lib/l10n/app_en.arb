@@ -722,20 +722,6 @@
   "timerNothingRunning": "No timer is running",
   "timerStartFree": "Start a free timer",
   "timerOtherPaused": "Paused timers",
-  "timerFinishTitle": "Timer finished",
-  "timerFinishCompleteTask": "Also complete the task",
-  "timerFinishKeepOpen": "Keep it open",
-  "timerNextTitle": "Next: {title}",
-  "@timerNextTitle": {
-    "description": "Timer text.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "timerNextStart": "Start",
-  "timerNextLater": "Not now",
   "timerPermTitle": "Allow notifications",
   "timerPermBody": "The timer runs live in a notification; you can pause, finish or add 5 minutes even with the app closed. It also warns you when time is up.",
   "timerPermAllow": "Allow",
@@ -772,7 +758,6 @@
     }
   },
   "timerPomodoroPhaseChange": "Pomodoro: phase changed",
-  "runStartTimer": "Also count in the notification",
   "settingTasksTrashDaysTitle": "Trash keeps items for",
   "settingTasksTrashDaysDescription": "Deleted items can be restored for this many days, then are removed for good",
   "trashTitle": "Trash",
@@ -1180,9 +1165,15 @@
   "@paceProgressOnly": {
     "description": "Progress of a target without pace.",
     "placeholders": {
-      "done": {"type": "String"},
-      "total": {"type": "String"},
-      "unit": {"type": "String"}
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "calendarModeMonth": "Month",
@@ -2499,5 +2490,15 @@
   "settingAppearanceFontOptionJakarta": "Plus Jakarta Sans",
   "@settingAppearanceFontOptionJakarta": {
     "description": "Font option."
-  }
+  },
+  "actionLeave": "Leave",
+  "actionRestart": "Start over",
+  "actionReopen": "Reopen",
+  "timerFinished": "“{title}” is done",
+  "timerLeft": "{time} saved, still open",
+  "timerLeftShort": "Under a minute, not saved",
+  "timerRestarted": "Started over",
+  "runSkippedTitle": "Skipped today",
+  "runAllStepsDone": "All steps are done.",
+  "routinesSkippedAll": "{count} routines skipped"
 }

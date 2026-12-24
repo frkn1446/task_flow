@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_database.dart';
+import 'package:task_flow/core/db/session_closer.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/features/routines/domain/routine_log.dart';
@@ -53,14 +54,19 @@ class RoutineLogRepository {
   }
 
   /// Records the result of a day. An earlier result of that day is replaced.
-  /// `done` and `not_needed` get a completion time.
+  /// `done` and `not_needed` get a completion time. Its open timer ends in
+  /// the same transaction (DNT-34), except for `missed`: that is written by
+  /// the closing run while last night's timer may still count.
   Future<RoutineLog> setOutcome(
     String routineId,
     LogicalDate date,
     RoutineOutcome outcome, {
     StepProgress progress = StepProgress.empty,
-  }) async {
+  }) => _db.transaction(() async {
     final now = _nowMs;
+    if (outcome != RoutineOutcome.missed) {
+      await SessionCloser(_db, _deviceId).closeRoutines([routineId], now);
+    }
     final completed =
         outcome == RoutineOutcome.done || outcome == RoutineOutcome.notNeeded
         ? now
@@ -97,7 +103,7 @@ class RoutineLogRepository {
       );
     }
     return (await get(routineId, date))!;
-  }
+  });
 
   /// Takes the result of a day back (the day is open again). Does nothing
   /// when there is none.

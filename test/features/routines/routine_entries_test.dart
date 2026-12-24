@@ -225,15 +225,29 @@ void main() {
     });
 
     test('chain and workout add the steps, rounded up to whole minutes', () {
-      final chain = routine(kind: RoutineKind.chain, estimateMin: 99);
+      final chain = routine(kind: RoutineKind.chain);
       expect(entry(chain, steps: [step(120), step(90)]).minutes, 4);
       expect(entry(chain, steps: [step(null), step(30)]).minutes, 1);
       expect(entry(chain, steps: [step(null)]).minutes, isNull);
       expect(entry(chain).minutes, isNull);
       expect(
-        routineMinutes(routine(kind: RoutineKind.workout), [step(600)]),
+        routineMinutes(routine(kind: RoutineKind.workout), [
+          step(600),
+        ], weekday: 1),
         10,
       );
+    });
+
+    test('its own estimate wins over the steps', () {
+      final chain = routine(kind: RoutineKind.chain, estimateMin: 20);
+      expect(entry(chain, steps: [step(120)]).minutes, 20);
+    });
+
+    test('ek-gunluk-adim: steps of other weekdays do not count', () {
+      final monday = step(1800).copyWith(weekdayMask: 1);
+      final chain = routine(kind: RoutineKind.workout);
+      expect(routineMinutes(chain, [monday, step(600)], weekday: 1), 40);
+      expect(routineMinutes(chain, [monday, step(600)], weekday: 2), 10);
     });
   });
 }

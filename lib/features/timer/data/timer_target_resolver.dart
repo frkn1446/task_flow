@@ -1,6 +1,7 @@
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/projects/data/project_repository.dart';
 import 'package:task_flow/features/routines/data/routine_repository.dart';
+import 'package:task_flow/features/routines/domain/routine_entries.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
 import 'package:task_flow/features/timer/domain/timer_target_info.dart';
 
@@ -16,11 +17,13 @@ class TimerTargetResolver {
   final ProjectRepository projects;
   final RoutineRepository routines;
 
+  /// The estimate of a stepped routine is that of the steps of [weekday].
   /// `null` when the target is free or no longer exists.
   Future<TimerTargetInfo?> resolve(
     TimerTargetType type,
-    String? targetId,
-  ) async {
+    String? targetId, {
+    required int weekday,
+  }) async {
     if (targetId == null) return null;
     switch (type) {
       case TimerTargetType.free:
@@ -43,7 +46,11 @@ class TimerTargetResolver {
             ? null
             : TimerTargetInfo(
                 title: routine.title,
-                estimateMin: routine.estimateMin,
+                estimateMin: routineMinutes(
+                  routine,
+                  await routines.getSteps(routine.id),
+                  weekday: weekday,
+                ),
               );
       case TimerTargetType.routineStep:
         final step = await routines.getStep(targetId);

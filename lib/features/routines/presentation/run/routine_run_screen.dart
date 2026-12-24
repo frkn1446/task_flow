@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
-import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/logging/logging.dart';
@@ -15,23 +14,26 @@ import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_log.dart';
 import 'package:task_flow/features/routines/domain/routine_run.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
+import 'package:task_flow/features/routines/presentation/routine_actions.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
-import 'package:task_flow/features/routines/presentation/run/run_clock.dart';
 import 'package:task_flow/features/routines/presentation/run/run_providers.dart';
 import 'package:task_flow/features/routines/presentation/run/run_sheets.dart';
-import 'package:task_flow/features/routines/presentation/run/workout_sets_panel.dart';
+import 'package:task_flow/features/routines/presentation/run/run_step_view.dart';
+import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
+import 'package:task_flow/features/timer/presentation/timer_controls.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
-/// Where the unfinished run of a routine on a day is kept (per device).
-String routineRunKey(String routineId, LogicalDate day) =>
-    'routine_run:$routineId:${day.toIso()}';
-
-/// The executor of a chain or workout (ROADMAP 1.5.5, DESIGN §3.6): the
-/// current step big with its picture and a countdown, the next step, and
-/// Tamam / Atla / Süre değiştir / Adım ekle. With `advance_mode = auto` the
-/// next step starts when the time runs out. The run survives leaving the
-/// screen; finishing records the day as done with the step progress.
+/// The page of a chain or workout while it is done (ROADMAP 1.5.5, DESIGN
+/// §3.6): the current step big with its picture and a countdown, the next
+/// step, and Tamam / Atla / Süre değiştir / Adım ekle.
+///
+/// The routine runs on ONE timer session (DNT-34 B5): the time of the step
+/// is what that session worked since the step began, read from the stored
+/// timestamps. Nothing counts in memory, so leaving the screen, a killed app
+/// or a reboot changes nothing. With `advance_mode = auto` the next step
+/// starts when the time runs out, and a run left alone catches up.
 class RoutineRunScreen extends ConsumerStatefulWidget {
   const new({required this.routineId, super.key});
 
@@ -42,171 +44,125 @@ class RoutineRunScreen extends ConsumerStatefulWidget {
 }
 
 class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
-  Routine? _routine;
-  List<RoutineStep> _steps = const [];
-  StepProgress _progress = StepProgress.empty;
-  late LogicalDate _day;
-  bool _missing = false;
-  bool _finished = false;
-  int _elapsed = 0;
-  String? _currentId;
-  Timer? _timer;
-  int _extraCounter = 0;
+  /// The day this run belongs to: that of the open session (last night's
+  /// goes on after midnight), else today. Known once [_findDay] is through.
+  LogicalDate? _day;
+
+  /// A progress the clock has reached and that is being saved.
+  StepProgress? _catchingUp;
 
   @override
   void initState() {
     super.initState();
-    _day = ref.read(todayProvider);
-    unawaited(_load());
+    unawaited(_findDay());
   }
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  Future<void> _guard(String what, Future<void> Function() action) async {
+  Future<T?> _guard<T>(String what, Future<T?> Function() action) async {
     try {
-      await action();
+      return await action();
     } on Object catch (error, stack) {
       ref
           .read(appLoggerProvider)
           .error('routines', what, error: error, stackTrace: stack);
+      return null;
     }
   }
 
-  Future<void> _load() => _guard('Opening the run failed', () async {
-    final repo = ref.read(routineRepositoryProvider);
-    final routine = await repo.get(widget.routineId);
-    if (routine == null || !routine.kind.hasSteps) {
-      if (mounted) setState(() => _missing = true);
-      return;
-    }
-    final steps = await repo.getSteps(widget.routineId);
-    final store = ref.read(uiStateStoreProvider);
-    final saved = await store.get(routineRunKey(routine.id, _day));
-    final log = await ref
-        .read(routineLogRepositoryProvider)
-        .get(routine.id, _day);
-    if (!mounted) return;
-    setState(() {
-      _routine = routine;
-      _steps = steps;
-      _progress = StepProgress.parse(saved);
-      _finished = log?.outcome == RoutineOutcome.done;
-      if (_finished && log != null) _progress = log.progress;
-    });
-    _syncTimer();
-  });
-
-  List<RunStep> get _run =>
-      buildRunSteps(_steps, _progress, weekday: _day.weekday);
-
-  RunStep? get _current => remainingSteps(_run, _progress).firstOrNull;
-
-  /// Starts the countdown of a new current step, or stops it.
-  void _syncTimer() {
-    final current = _finished ? null : _current;
-    if (current?.id == _currentId && _timer != null) return;
-    _currentId = current?.id;
-    _elapsed = 0;
-    _timer?.cancel();
-    _timer = null;
-    if (current == null) return;
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
-  }
-
-  void _tick() {
-    if (!mounted) return;
-    final current = _current;
-    if (current == null) return;
-    setState(() => _elapsed++);
-    final length = current.durationSec;
-    if (_routine?.advanceMode == AdvanceMode.auto &&
-        length != null &&
-        _elapsed >= length) {
-      unawaited(_complete(current));
-    }
-  }
-
-  Future<void> _persist() => ref
-      .read(uiStateStoreProvider)
-      .set(routineRunKey(widget.routineId, _day), _progress.encode());
-
-  Future<void> _apply(StepProgress next) async {
-    setState(() => _progress = next);
-    _syncTimer();
-    await _guard('Saving the run failed', _persist);
-    if (!_finished && isRunFinished(_run, _progress)) await _finish();
-  }
-
-  Future<void> _complete(RunStep step) => _apply(withDone(_progress, step.id));
-
-  Future<void> _skip(RunStep step) => _apply(withSkipped(_progress, step.id));
-
-  Future<void> _finish() => _guard('Finishing the run failed', () async {
-    await ref
-        .read(routineLogRepositoryProvider)
-        .setOutcome(
-          widget.routineId,
-          _day,
-          RoutineOutcome.done,
-          progress: _progress,
-        );
-    await ref
-        .read(uiStateStoreProvider)
-        .set(routineRunKey(widget.routineId, _day), null);
-    if (!mounted) return;
-    setState(() => _finished = true);
-    _syncTimer();
-  });
-
-  Future<void> _changeDuration(RunStep step) async {
-    final seconds = await showRunDurationSheet(
-      context,
-      currentSec: step.durationSec,
+  Future<void> _findDay() async {
+    final open = await _guard(
+      'Opening the run failed',
+      () => ref
+          .read(timerRepositoryProvider)
+          .openFor(TimerTargetType.routine, widget.routineId),
     );
-    if (seconds == null || !mounted) return;
-    await _apply(withDuration(_progress, step.id, seconds));
+    if (!mounted) return;
+    setState(() => _day = open?.date ?? ref.read(todayProvider));
   }
 
-  Future<void> _addExtra() async {
-    final extra = await showRunExtraSheet(context);
-    if (extra == null || !mounted) return;
-    _extraCounter++;
-    await _apply(
-      withExtra(
-        _progress,
-        ExtraStep(
-          id: 'extra-${_progress.extras.length}-$_extraCounter',
-          title: extra.title,
-          durationSec: extra.durationSec,
+  /// Stores [next]; the last step finishes the routine.
+  Future<void> _save(
+    Routine routine,
+    List<RoutineStep> steps,
+    StepProgress next, {
+    int overrunMs = 0,
+  }) async {
+    final day = _day!;
+    final run = buildRunSteps(steps, next, weekday: day.weekday);
+    final finished = isRunFinished(run, next);
+    final change = await _guard(
+      'Saving the run failed',
+      () => ref
+          .read(workServiceProvider)
+          .saveRun(
+            routine.id,
+            day,
+            next,
+            finished: finished,
+            overrunMs: overrunMs,
+          ),
+    );
+    if (change == null || !mounted) return;
+    unawaited(
+      ref
+          .read(undoSnackbarServiceProvider)
+          .show(
+            AppLocalizations.of(context).routineMarkedDone(routine.title),
+            onUndo: () => _guard<void>('Undoing failed', change.undo),
+          ),
+    );
+  }
+
+  /// Saves the steps whose time ran out by themselves.
+  void _catchUp(
+    Routine routine,
+    List<RoutineStep> steps,
+    StepProgress reached,
+    int workedMs,
+  ) {
+    if (_catchingUp?.markMs == reached.markMs) return;
+    _catchingUp = reached;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(
+        _save(
+          routine,
+          steps,
+          reached,
+          overrunMs: stepElapsedMs(reached, workedMs),
         ),
-      ),
-    );
+      );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
-    final routine = _routine;
-    final Widget body;
-    if (_missing) {
+    final day = _day;
+    final routineValue = ref.watch(routineByIdProvider(widget.routineId));
+    final stepsValue = ref.watch(routineStepsProvider(widget.routineId));
+    final routine = routineValue.value;
+    final steps = stepsValue.value;
+
+    Widget body = const SizedBox.shrink();
+    String? position;
+    if (routineValue.hasValue && !(routine?.kind.hasSteps ?? false)) {
       body = EmptyState(title: l10n.routineNotFound);
-    } else if (routine == null) {
-      body = const SizedBox.shrink();
-    } else if (_finished) {
-      body = _finishedView(context, routine);
-    } else if (_current == null) {
-      body = EmptyState(
-        title: routine.title,
-        message: l10n.runNoStepsToday,
-        action: AppButton(label: l10n.runClose, onPressed: context.closeScreen),
+    } else if (routine != null && steps != null && day != null) {
+      final progress = ref.watch(
+        routineRunProgressProvider(widget.routineId, day),
       );
-    } else {
-      body = _stepView(context, _current!);
+      final log = ref.watch(routineLogOnProvider(widget.routineId, day));
+      if (progress.hasValue && log.hasValue) {
+        final outcome = log.value?.outcome;
+        if (outcome != null && outcome != RoutineOutcome.missed) {
+          body = _closedView(routine, day, outcome);
+        } else {
+          final (view, at) = _openView(routine, steps, progress.value!, day);
+          body = view;
+          position = at;
+        }
+      }
     }
     return Scaffold(
       backgroundColor: tokens.colors.background,
@@ -231,13 +187,12 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
                     child: Text(
                       routine?.title ?? '',
                       style: tokens.typography.heading,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  if (routine != null && !_finished && _current != null)
-                    Text(() {
-                      final p = runPosition(_run, _current!);
-                      return l10n.runPosition(p.position, p.total);
-                    }(), style: tokens.typography.meta),
+                  if (position != null)
+                    Text(position, style: tokens.typography.meta),
                 ],
               ),
             ),
@@ -248,152 +203,183 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
     );
   }
 
-  Widget _finishedView(BuildContext context, Routine routine) {
+  /// Done or skipped today: open it again or start over (DNT-34 B6).
+  Widget _closedView(Routine routine, LogicalDate day, RoutineOutcome outcome) {
     final l10n = AppLocalizations.of(context);
+    final tokens = context.tokens;
+    final skipped = outcome == RoutineOutcome.skipped;
     return EmptyState(
-      title: l10n.runFinishedTitle,
-      message: l10n.runFinishedMessage(routine.title),
-      action: AppButton(
-        label: l10n.runClose,
-        icon: AppIcons.check,
-        onPressed: context.closeScreen,
+      title: skipped ? l10n.runSkippedTitle : l10n.runFinishedTitle,
+      message: skipped ? routine.title : l10n.runFinishedMessage(routine.title),
+      action: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: tokens.space.xs,
+        runSpacing: tokens.space.xs,
+        children: [
+          AppButton(
+            label: l10n.runClose,
+            icon: AppIcons.check,
+            onPressed: context.closeScreen,
+          ),
+          AppButton(
+            label: l10n.actionReopen,
+            kind: ButtonKind.soft,
+            onPressed: () => unawaited(reopenRoutine(ref, routine, day)),
+          ),
+          AppButton(
+            label: l10n.actionRestart,
+            kind: ButtonKind.soft,
+            onPressed: () => unawaited(_restart()),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _stepView(BuildContext context, RunStep step) {
-    final tokens = context.tokens;
-    final l10n = AppLocalizations.of(context);
-    final remaining = remainingSteps(_run, _progress);
-    final next = remaining.length > 1 ? remaining[1] : null;
-    final length = step.durationSec;
-    final left = length == null ? null : length - _elapsed;
-    final image = ref.watch(stepImageProvider(step.id)).value;
-    final workoutStep = _routine?.kind == RoutineKind.workout && !step.isExtra
-        ? _steps.where((s) => s.id == step.id).firstOrNull
-        : null;
+  Future<void> _restart() => ref
+      .read(timerActionsProvider)
+      .restart(context, TimerTargetType.routine, widget.routineId);
 
-    return ListView(
-      padding: EdgeInsets.fromLTRB(
-        tokens.space.pageGutter,
-        tokens.space.md,
-        tokens.space.pageGutter,
-        tokens.space.xxl,
-      ),
-      children: [
-        if (step.isExtra)
-          Padding(
-            padding: EdgeInsets.only(bottom: tokens.space.xs),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: AppChip(l10n.runExtraBadge, tonalIndex: 2),
-            ),
-          ),
-        Text(step.title, style: tokens.typography.display),
-        SizedBox(height: tokens.space.md),
-        if (image != null)
-          ClipRRect(
-            borderRadius: BorderRadius.circular(tokens.radii.control),
-            child: Image.file(
-              image,
-              height: 220,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-            ),
-          ),
-        if (image != null) SizedBox(height: tokens.space.md),
-        // An exercise without a time limit shows its sets instead of a ring.
-        if (workoutStep == null || length != null) ...[
-          Center(
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                TimerRing(
-                  progress: length == null || length == 0
-                      ? 0
-                      : _elapsed / length,
-                  size: 200,
-                  strokeWidth: 10,
-                ),
-                Semantics(
-                  label: left == null ? l10n.runNoLimit : formatRunClock(left),
-                  child: Text(
-                    left == null ? '—' : formatRunClock(left),
-                    style: tokens.typography.display,
+  (Widget, String?) _openView(
+    Routine routine,
+    List<RoutineStep> steps,
+    StepProgress stored,
+    LogicalDate day,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final sessions = [
+      for (final r
+          in ref.watch(daySessionsProvider(day)).value ?? const <TimerRecord>[])
+        if (r.targetType == TimerTargetType.routine &&
+            r.targetId == widget.routineId)
+          r,
+    ];
+    final open = sessions.where((r) => r.isOpen).firstOrNull;
+    // Only a running session needs the second hand.
+    final now = open != null && open.isRunning
+        ? ref.watch(timerNowProvider).value ?? 0
+        : 0;
+    final worked = sessions.fold<int>(
+      0,
+      (sum, r) => sum + elapsedMs(r.session, now),
+    );
+    final run = buildRunSteps(steps, stored, weekday: day.weekday);
+    var progress = stored;
+    if (routine.advanceMode == AdvanceMode.auto && now > 0) {
+      progress = advanceRun(run, stored, workedMs: worked);
+      if (progress.done.length > stored.done.length) {
+        _catchUp(routine, steps, progress, worked);
+      }
+    }
+    final remaining = remainingSteps(run, progress);
+    final controls = open == null
+        ? AppButton(
+            label: l10n.actionStart,
+            icon: AppIcons.play,
+            onPressed: () => unawaited(
+              ref
+                  .read(timerActionsProvider)
+                  .start(
+                    context,
+                    TimerTargetType.routine,
+                    targetId: widget.routineId,
                   ),
+            ),
+          )
+        : TimerControls(record: open);
+    if (remaining.isEmpty) {
+      return (
+        EmptyState(
+          title: routine.title,
+          message: run.isEmpty ? l10n.runNoStepsToday : l10n.runAllStepsDone,
+          action: run.isEmpty
+              ? AppButton(label: l10n.runClose, onPressed: context.closeScreen)
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (open == null)
+                      AppButton(
+                        label: l10n.actionFinish,
+                        icon: AppIcons.check,
+                        onPressed: () =>
+                            unawaited(_save(routine, steps, progress)),
+                      )
+                    else
+                      controls,
+                  ],
                 ),
-              ],
-            ),
+        ),
+        null,
+      );
+    }
+    final step = remaining.first;
+    final at = runPosition(run, step);
+    return (
+      RunStepView(
+        step: step,
+        next: remaining.length > 1 ? remaining[1] : null,
+        elapsedSec: stepElapsedMs(progress, worked) ~/ 1000,
+        workoutStep: routine.kind == RoutineKind.workout && !step.isExtra
+            ? steps.where((s) => s.id == step.id).firstOrNull
+            : null,
+        routineId: widget.routineId,
+        day: day,
+        controls: controls,
+        onDone: () => unawaited(
+          _save(routine, steps, withDone(progress, step.id, workedMs: worked)),
+        ),
+        onSkip: () => unawaited(
+          _save(
+            routine,
+            steps,
+            withSkipped(progress, step.id, workedMs: worked),
           ),
-          if (length == null)
-            Padding(
-              padding: EdgeInsets.only(top: tokens.space.xs),
-              child: Center(
-                child: Text(l10n.runNoLimit, style: tokens.typography.meta),
-              ),
-            ),
-        ],
-        if (workoutStep != null) ...[
-          SizedBox(height: tokens.space.md),
-          WorkoutSetsPanel(
-            key: ValueKey(workoutStep.id),
-            routineId: widget.routineId,
-            step: workoutStep,
-            day: _day,
-          ),
-        ],
-        SizedBox(height: tokens.space.md),
-        Text(
-          next == null ? l10n.runLastStep : l10n.runNext(next.title),
-          style: tokens.typography.meta,
         ),
-        SizedBox(height: tokens.space.lg),
-        AppButton(
-          label: l10n.runDone,
-          icon: AppIcons.check,
-          expand: true,
-          onPressed: () => unawaited(_complete(step)),
+        onDuration: () => unawaited(_changeDuration(routine, steps, step)),
+        onExtra: () => unawaited(_addExtra(routine, steps)),
+      ),
+      l10n.runPosition(at.position, at.total),
+    );
+  }
+
+  /// The progress as stored now: a sheet was open in the meantime.
+  StepProgress get _stored =>
+      ref.read(routineRunProgressProvider(widget.routineId, _day!)).value ??
+      StepProgress.empty;
+
+  Future<void> _changeDuration(
+    Routine routine,
+    List<RoutineStep> steps,
+    RunStep step,
+  ) async {
+    final seconds = await showRunDurationSheet(
+      context,
+      currentSec: step.durationSec,
+    );
+    if (seconds == null || !mounted) return;
+    await _save(routine, steps, withDuration(_stored, step.id, seconds));
+  }
+
+  Future<void> _addExtra(Routine routine, List<RoutineStep> steps) async {
+    final extra = await showRunExtraSheet(context);
+    if (extra == null || !mounted) return;
+    final progress = _stored;
+    final used = {for (final e in progress.extras) e.id};
+    var n = used.length;
+    while (used.contains('extra-$n')) {
+      n++;
+    }
+    await _save(
+      routine,
+      steps,
+      withExtra(
+        progress,
+        ExtraStep(
+          id: 'extra-$n',
+          title: extra.title,
+          durationSec: extra.durationSec,
         ),
-        SizedBox(height: tokens.space.sm),
-        Wrap(
-          spacing: tokens.space.xs,
-          runSpacing: tokens.space.xs,
-          children: [
-            AppButton(
-              label: l10n.runSkip,
-              kind: ButtonKind.soft,
-              onPressed: () => unawaited(_skip(step)),
-            ),
-            AppButton(
-              label: l10n.runChangeDuration,
-              kind: ButtonKind.soft,
-              onPressed: () => unawaited(_changeDuration(step)),
-            ),
-            if (!step.isExtra)
-              AppButton(
-                label: l10n.runStartTimer,
-                kind: ButtonKind.soft,
-                icon: AppIcons.play,
-                onPressed: () => unawaited(
-                  ref
-                      .read(timerActionsProvider)
-                      .startOrToggle(
-                        context,
-                        TimerTargetType.routineStep,
-                        step.id,
-                      ),
-                ),
-              ),
-            AppButton(
-              label: l10n.runAddStep,
-              kind: ButtonKind.soft,
-              icon: AppIcons.add,
-              onPressed: () => unawaited(_addExtra()),
-            ),
-          ],
-        ),
-      ],
+      ),
     );
   }
 }

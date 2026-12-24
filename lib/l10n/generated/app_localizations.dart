@@ -4079,42 +4079,6 @@ abstract class AppLocalizations {
   /// Timer text.
   ///
   /// In tr, this message translates to:
-  /// **'Süreyi bitirdin'**
-  String get timerFinishTitle;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Görevi de tamamla'**
-  String get timerFinishCompleteTask;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Açık kalsın'**
-  String get timerFinishKeepOpen;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sıradaki: {title}'**
-  String timerNextTitle(String title);
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başlat'**
-  String get timerNextStart;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şimdi değil'**
-  String get timerNextLater;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
   /// **'Bildirimlere izin ver'**
   String get timerPermTitle;
 
@@ -4231,12 +4195,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Pomodoro: faz değişti'**
   String get timerPomodoroPhaseChange;
-
-  /// Executor button.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bildirimde de say'**
-  String get runStartTimer;
 
   /// Setting title.
   ///
@@ -6793,6 +6751,66 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Plus Jakarta Sans'**
   String get settingAppearanceFontOptionJakarta;
+
+  /// Timer: keep the time, leave the job open.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bırak'**
+  String get actionLeave;
+
+  /// Timer: forget this session and start from zero.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan'**
+  String get actionRestart;
+
+  /// Open a closed job again.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri aç'**
+  String get actionReopen;
+
+  /// Snackbar after Bitir.
+  ///
+  /// In tr, this message translates to:
+  /// **'«{title}» bitti'**
+  String timerFinished(String title);
+
+  /// Snackbar after Bırak.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} kaydedildi, iş açık'**
+  String timerLeft(String time);
+
+  /// Snackbar after Bırak under a minute.
+  ///
+  /// In tr, this message translates to:
+  /// **'1 dakikadan kısa, kaydedilmedi'**
+  String get timerLeftShort;
+
+  /// Snackbar after Baştan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan başladı'**
+  String get timerRestarted;
+
+  /// Stepped routine: skipped today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün atlandı'**
+  String get runSkippedTitle;
+
+  /// Stepped routine: nothing left to do.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün adımlar bitti.'**
+  String get runAllStepsDone;
+
+  /// Snackbar after skipping several routines.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} rutin atlandı'**
+  String routinesSkippedAll(int count);
 }
 
 class _AppLocalizationsDelegate

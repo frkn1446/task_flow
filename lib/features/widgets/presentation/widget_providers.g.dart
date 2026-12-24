@@ -139,4 +139,4 @@ final class WidgetSnapshotProvider
   }
 }
 
-String _$widgetSnapshotHash() => r'25fe11f6ab3b90cb451a59173ce698ecd45745f5';
+String _$widgetSnapshotHash() => r'3803575fafe518ae66e8c2d0014bf1c93b3161fe';

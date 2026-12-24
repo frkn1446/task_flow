@@ -236,7 +236,7 @@ final class DayCloseProvider
   }
 }
 
-String _$dayCloseHash() => r'3d35346ff895465a3ded826ab891b806d7bd86f9';
+String _$dayCloseHash() => r'f4e9206f3858cf7ff4993bbeaff43a3194c32cd4';
 
 /// How far "Başka göster" has moved the pool choice of the current day.
 

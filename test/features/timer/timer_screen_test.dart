@@ -5,6 +5,7 @@ import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
+import 'package:task_flow/features/today/presentation/today_providers.dart';
 
 import '../../support/fake_timer_port.dart';
 import '../projects/projects_support.dart' show sectionHeader;
@@ -239,7 +240,7 @@ void main() {
       expect(port.last!.running, isFalse);
     });
 
-    testWidgets('finish asks to complete the task, then offers the next', (
+    testWidgets('Bitir completes the task without asking anything', (
       tester,
     ) async {
       final app = await withTasks(tester);
@@ -248,31 +249,43 @@ void main() {
       app.app.router.go('/timer');
       await settle(tester);
       await tester.tap(find.text('Bitir'));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 60)),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('Çalışan zamanlayıcı yok'), findsOneWidget);
+      expect(find.textContaining('Sıradaki'), findsNothing);
+      expect(find.textContaining('bitti'), findsOneWidget);
+      await tester.tap(find.text('Geri al'));
       await settle(tester);
-      expect(find.text('Süreyi bitirdin'), findsOneWidget);
-      await tester.tap(find.text('Görevi de tamamla'));
-      await settle(tester);
-      expect(find.text('Sıradaki: Kaynakça'), findsOneWidget);
-      await tester.tap(find.text('Başlat'));
-      await settle(tester);
-      expect(port.last!.title, 'Kaynakça');
-      expect(port.last!.running, isTrue);
+      expect(find.text('Duraklat'), findsOneWidget);
     });
 
-    testWidgets('"Açık kalsın" leaves the task open and offers nothing', (
+    testWidgets('Bırak keeps the job open, Baştan starts from zero', (
       tester,
     ) async {
       final app = await withTasks(tester);
       await tester.tap(find.bySemanticsLabel('Başlat').first);
       await settle(tester);
       app.app.router.go('/timer');
+      advance(app, 3);
       await settle(tester);
-      await tester.tap(find.text('Bitir'));
+      final first = app.app.container.read(activeTimerProvider).value!;
+      await tester.tap(find.text('Baştan'));
       await settle(tester);
-      await tester.tap(find.text('Açık kalsın'));
+      final second = app.app.container.read(activeTimerProvider).value!;
+      expect(second.id, isNot(first.id));
+      expect(second.targetId, first.targetId);
+      advance(app, 2);
       await settle(tester);
-      expect(find.textContaining('Sıradaki'), findsNothing);
+      await tester.tap(find.text('Bırak'));
+      await settle(tester);
       expect(find.text('Çalışan zamanlayıcı yok'), findsOneWidget);
+      app.app.router.go('/today');
+      await settle(tester);
+      final view = app.app.container.read(todayDataProvider(1));
+      expect(view.tasks[first.targetId]!.isDone, isFalse);
     });
   });
 

@@ -171,6 +171,15 @@ TimerSession finishSession(TimerSession s, int now) {
 TimerSession cancelSession(TimerSession s, int now) =>
     s.state.isOpen ? s.copyWith(state: TimerState.cancelled, endedAt: now) : s;
 
+/// "Bırak" (DNT-34): ends an open session and keeps its worked time, unless
+/// that is less than a minute; then the session does not count.
+TimerSession leaveSession(TimerSession s, int now) {
+  final done = finishSession(s, now);
+  return s.state.isOpen && elapsedMs(done, now) < minuteMs
+      ? cancelSession(s, now)
+      : done;
+}
+
 /// Starting a new session pauses the one that runs (H2); a paused or closed
 /// session is returned unchanged.
 TimerSession pauseForNewStart(TimerSession previous, int now) =>

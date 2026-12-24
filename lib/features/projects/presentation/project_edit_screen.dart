@@ -13,6 +13,7 @@ import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachments_section.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The edit page of one project (ROADMAP 1.1.3): every field, status and
@@ -157,12 +158,12 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
     );
     if (!confirmed || !mounted) return;
     final id = widget.projectId;
-    final repo = ref.read(projectRepositoryProvider);
+    final work = ref.read(workServiceProvider);
     final undo = ref.read(undoSnackbarServiceProvider);
     await _guard('Deleting project $id failed', () async {
-      await repo.softDelete(id);
+      final change = await work.deleteProject(id);
       if (mounted) context.closeScreen();
-      await undo.show(l10n.projectDeleted, onUndo: () => repo.restore(id));
+      await undo.show(l10n.projectDeleted, onUndo: change.undo);
     });
   }
 

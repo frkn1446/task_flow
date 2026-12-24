@@ -1,6 +1,8 @@
 import 'dart:ui' show Locale;
 
 import 'package:task_flow/core/clock/clock.dart';
+import 'package:task_flow/core/clock/logical_date.dart';
+import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
@@ -43,20 +45,47 @@ class TimerService {
     TimerTargetType type,
     String? targetId,
   ) async =>
-      await _resolver.resolve(type, targetId) ??
+      await _resolver.resolve(
+        type,
+        targetId,
+        weekday: (await today()).weekday,
+      ) ??
       TimerTargetInfo(title: _l10n.timerFreeTitle);
 
   int get _now => _clock.now().toUtc().millisecondsSinceEpoch;
 
-  /// Starts a timer on a target. [plannedMin] defaults to the target's
-  /// estimate, else the default duration setting; in pomodoro mode the
-  /// plan is all the rounds.
+  /// The logical day now.
+  Future<LogicalDate> today() async => logicalDate(
+    _clock.now(),
+    dayStartMinutes: await _settings.read(AppSettings.dayStart),
+  );
+
+  /// Starts a timer on a target, or resumes the one that is still open on
+  /// it: a job never has two (DNT-34).
   Future<TimerRecord> start(
     TimerTargetType type, {
     String? targetId,
     int? plannedMin,
   }) async {
-    final info = await _resolver.resolve(type, targetId);
+    final open = targetId == null ? null : await _repo.openFor(type, targetId);
+    final record = open == null
+        ? await begin(type, targetId: targetId, plannedMin: plannedMin)
+        : (await _repo.resume(open.id))!;
+    await sync();
+    return record;
+  }
+
+  /// Writes a new running session without touching the notification.
+  /// [plannedMin] defaults to what is left of the target's estimate, else
+  /// the default duration setting; in pomodoro mode the plan is all the
+  /// rounds.
+  Future<TimerRecord> begin(
+    TimerTargetType type, {
+    String? targetId,
+    int? plannedMin,
+  }) async {
+    final day = await today();
+    final info = await _resolver.resolve(type, targetId, weekday: day.weekday);
     final pomodoro = await _settings.read(AppSettings.timerPomodoro);
     final dayStart = await _settings.read(AppSettings.dayStart);
     final TimerMode mode;
@@ -68,17 +97,28 @@ class TimerService {
     } else {
       mode = TimerMode.normal;
       final fallback = await _settings.read(AppSettings.defaultDuration);
-      plannedMs = (plannedMin ?? info?.estimateMin ?? fallback) * minuteMs;
+      final estimate = info?.estimateMin;
+      final left = estimate == null || targetId == null
+          ? 0
+          : estimate * minuteMs -
+                await _repo.workedMs(
+                  type,
+                  targetId,
+                  date: type == TimerTargetType.task ? null : day,
+                );
+      plannedMs = plannedMin != null
+          ? plannedMin * minuteMs
+          : left >= minuteMs
+          ? left
+          : fallback * minuteMs;
     }
-    final record = await _repo.start(
+    return await _repo.start(
       targetType: type,
       targetId: targetId,
       plannedMs: plannedMs,
       dayStartMinutes: dayStart,
       mode: mode,
     );
-    await sync();
-    return record;
   }
 
   Future<(int, int, int)> _pomodoroSettings() async => (
@@ -94,10 +134,6 @@ class TimerService {
   Future<TimerRecord?> toggle(String id) => _then(_repo.togglePause(id));
 
   Future<TimerRecord?> plusFive(String id) => _then(_repo.plusFiveMinutes(id));
-
-  Future<TimerRecord?> finish(String id) => _then(_repo.finish(id));
-
-  Future<TimerRecord?> cancel(String id) => _then(_repo.cancel(id));
 
   Future<TimerRecord?> _then(Future<TimerRecord?> change) async {
     final record = await change;

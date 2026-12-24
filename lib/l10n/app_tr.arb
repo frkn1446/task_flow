@@ -3128,35 +3128,6 @@
   "@timerOtherPaused": {
     "description": "Timer text."
   },
-  "timerFinishTitle": "Süreyi bitirdin",
-  "@timerFinishTitle": {
-    "description": "Timer text."
-  },
-  "timerFinishCompleteTask": "Görevi de tamamla",
-  "@timerFinishCompleteTask": {
-    "description": "Timer text."
-  },
-  "timerFinishKeepOpen": "Açık kalsın",
-  "@timerFinishKeepOpen": {
-    "description": "Timer text."
-  },
-  "timerNextTitle": "Sıradaki: {title}",
-  "@timerNextTitle": {
-    "description": "Timer text.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "timerNextStart": "Başlat",
-  "@timerNextStart": {
-    "description": "Timer text."
-  },
-  "timerNextLater": "Şimdi değil",
-  "@timerNextLater": {
-    "description": "Timer text."
-  },
   "timerPermTitle": "Bildirimlere izin ver",
   "@timerPermTitle": {
     "description": "Timer text."
@@ -3246,10 +3217,6 @@
   "timerPomodoroPhaseChange": "Pomodoro: faz değişti",
   "@timerPomodoroPhaseChange": {
     "description": "Timer text."
-  },
-  "runStartTimer": "Bildirimde de say",
-  "@runStartTimer": {
-    "description": "Executor button."
   },
   "settingTasksTrashDaysTitle": "Çöp kutusu süresi",
   "@settingTasksTrashDaysTitle": {
@@ -4087,9 +4054,15 @@
   "@paceProgressOnly": {
     "description": "Progress of a target without pace.",
     "placeholders": {
-      "done": {"type": "String"},
-      "total": {"type": "String"},
-      "unit": {"type": "String"}
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "calendarModeMonth": "Ay",
@@ -5406,5 +5379,60 @@
   "settingAppearanceFontOptionJakarta": "Plus Jakarta Sans",
   "@settingAppearanceFontOptionJakarta": {
     "description": "Font option."
+  },
+  "actionLeave": "Bırak",
+  "@actionLeave": {
+    "description": "Timer: keep the time, leave the job open."
+  },
+  "actionRestart": "Baştan",
+  "@actionRestart": {
+    "description": "Timer: forget this session and start from zero."
+  },
+  "actionReopen": "Geri aç",
+  "@actionReopen": {
+    "description": "Open a closed job again."
+  },
+  "timerFinished": "«{title}» bitti",
+  "@timerFinished": {
+    "description": "Snackbar after Bitir.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timerLeft": "{time} kaydedildi, iş açık",
+  "@timerLeft": {
+    "description": "Snackbar after Bırak.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerLeftShort": "1 dakikadan kısa, kaydedilmedi",
+  "@timerLeftShort": {
+    "description": "Snackbar after Bırak under a minute."
+  },
+  "timerRestarted": "Baştan başladı",
+  "@timerRestarted": {
+    "description": "Snackbar after Baştan."
+  },
+  "runSkippedTitle": "Bugün atlandı",
+  "@runSkippedTitle": {
+    "description": "Stepped routine: skipped today."
+  },
+  "runAllStepsDone": "Bütün adımlar bitti.",
+  "@runAllStepsDone": {
+    "description": "Stepped routine: nothing left to do."
+  },
+  "routinesSkippedAll": "{count} rutin atlandı",
+  "@routinesSkippedAll": {
+    "description": "Snackbar after skipping several routines.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

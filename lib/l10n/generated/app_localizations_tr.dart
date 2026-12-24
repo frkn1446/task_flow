@@ -2247,26 +2247,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get timerOtherPaused => 'Duraklatılmış zamanlayıcılar';
 
   @override
-  String get timerFinishTitle => 'Süreyi bitirdin';
-
-  @override
-  String get timerFinishCompleteTask => 'Görevi de tamamla';
-
-  @override
-  String get timerFinishKeepOpen => 'Açık kalsın';
-
-  @override
-  String timerNextTitle(String title) {
-    return 'Sıradaki: $title';
-  }
-
-  @override
-  String get timerNextStart => 'Başlat';
-
-  @override
-  String get timerNextLater => 'Şimdi değil';
-
-  @override
   String get timerPermTitle => 'Bildirimlere izin ver';
 
   @override
@@ -2331,9 +2311,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get timerPomodoroPhaseChange => 'Pomodoro: faz değişti';
-
-  @override
-  String get runStartTimer => 'Bildirimde de say';
 
   @override
   String get settingTasksTrashDaysTitle => 'Çöp kutusu süresi';
@@ -3806,4 +3783,40 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingAppearanceFontOptionJakarta => 'Plus Jakarta Sans';
+
+  @override
+  String get actionLeave => 'Bırak';
+
+  @override
+  String get actionRestart => 'Baştan';
+
+  @override
+  String get actionReopen => 'Geri aç';
+
+  @override
+  String timerFinished(String title) {
+    return '«$title» bitti';
+  }
+
+  @override
+  String timerLeft(String time) {
+    return '$time kaydedildi, iş açık';
+  }
+
+  @override
+  String get timerLeftShort => '1 dakikadan kısa, kaydedilmedi';
+
+  @override
+  String get timerRestarted => 'Baştan başladı';
+
+  @override
+  String get runSkippedTitle => 'Bugün atlandı';
+
+  @override
+  String get runAllStepsDone => 'Bütün adımlar bitti.';
+
+  @override
+  String routinesSkippedAll(int count) {
+    return '$count rutin atlandı';
+  }
 }
