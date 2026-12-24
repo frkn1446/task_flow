@@ -272,9 +272,9 @@ def main() -> None:
                "Themed icon (Android 13+); the system tints it."),
         encoding="utf-8", newline="\n")
     # The status widget shows the visible 72 dp of the icon; its circle is
-    # white and tinted by state (C39).
+    # tinted by state (C39); yellow in the widget picker.
     (drawable / "widget_status_ring.xml").write_text(
-        vector([_path("#FFFFFFFF", ring_path(18.0))],
+        vector([_path(_hex(YELLOW), ring_path(18.0))],
                "Status widget circle, tinted by the day's state (C39).", 72.0),
         encoding="utf-8", newline="\n")
     (drawable / "widget_status_tick.xml").write_text(

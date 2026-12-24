@@ -99,10 +99,6 @@ class SettingLabels {
         l.settingTasksDefaultDurationTitle,
     'settingTasksDefaultDurationDescription': (l) =>
         l.settingTasksDefaultDurationDescription,
-    'settingTodayRowTapTitle': (l) => l.settingTodayRowTapTitle,
-    'settingTodayRowTapDescription': (l) => l.settingTodayRowTapDescription,
-    'settingTodayRowTapOptionDetail': (l) => l.settingTodayRowTapOptionDetail,
-    'settingTodayRowTapOptionStart': (l) => l.settingTodayRowTapOptionStart,
     'settingTodaySwipeRightTitle': (l) => l.settingTodaySwipeRightTitle,
     'settingTodaySwipeRightDescription': (l) =>
         l.settingTodaySwipeRightDescription,

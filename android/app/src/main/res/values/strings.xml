@@ -2,11 +2,16 @@
 <resources>
     <string name="tile_suggest_label">Şimdi ne yapsam?</string>
     <string name="tile_timer_label">Zamanlayıcı</string>
-    <string name="widget_suggest_label">Şimdi ne yapsam?</string>
-    <string name="widget_timer_label">Zamanlayıcı</string>
-    <string name="widget_budget_label">Süre bütçesi</string>
-    <string name="widget_today_label">Bugün listesi</string>
-    <string name="widget_pace_label">Tempo kartı</string>
-    <string name="widget_routines_label">Rutin ilerlemesi</string>
+    <string name="widget_timer_label">Şimdi</string>
+    <string name="widget_today_label">Bugün</string>
     <string name="widget_status_label">Durum simgesi</string>
+    <string name="widget_timer_description">Çalışan sayaç ya da sıradaki iş</string>
+    <string name="widget_today_description">Bugünün rutinleri ve işleri, çalışan sayaç</string>
+    <string name="widget_status_description">Günün durumu tek simgede</string>
+    <!-- What the widget picker shows. -->
+    <string name="widget_preview_summary">Kalan 1 sa 10 dk · bitiş 11:30</string>
+    <string name="widget_preview_first">Sabah rutini</string>
+    <string name="widget_preview_first_detail">25 dk</string>
+    <string name="widget_preview_second">Raporu bitir</string>
+    <string name="widget_preview_second_detail">45 dk</string>
 </resources>

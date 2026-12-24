@@ -154,7 +154,7 @@ void main() {
     await finger.tap(find.text('Ayrıntılar'));
     // No day, no hour.
     expect(find.text('Saat'), findsNothing);
-    await finger.tap(find.text('Inbox'));
+    await finger.tap(find.text('Gelen kutusu'));
     await finger.tap(find.text('Tez').last);
     await finger.tap(find.byKey(_save));
     task = (await _tasks(app)).firstWhere((t) => t.title == 'Taslak');

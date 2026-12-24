@@ -47,7 +47,7 @@ class TimerTileService : TileService() {
 
     private fun refresh() {
         val tile = qsTile ?: return
-        val spec = TimerSpec.load(this)
+        val spec = SurfaceActions.view(this).timer
         if (spec == null) {
             tile.state = Tile.STATE_INACTIVE
             tile.label = getString(R.string.tile_timer_label)
@@ -59,16 +59,18 @@ class TimerTileService : TileService() {
     }
 
     override fun onClick() {
-        val spec = TimerSpec.load(this)
+        val spec = SurfaceActions.view(this).timer
         if (spec == null) {
             openLink("taskflow://suggest")
             return
         }
         sendBroadcast(
-            Intent(this, TimerActionReceiver::class.java)
-                .setAction("com.furkan.task_flow.TILE_TOGGLE")
-                .putExtra("action", if (spec.running) "pause" else "resume")
-                .putExtra("sessionId", spec.sessionId),
+            SurfaceActions.intent(
+                this,
+                "tile",
+                if (spec.running) "pause" else "resume",
+                listOf(spec.sessionId),
+            ),
         )
     }
 

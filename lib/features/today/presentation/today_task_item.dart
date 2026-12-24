@@ -13,19 +13,17 @@ import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_actions.dart';
 import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
-import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
+import 'package:task_flow/features/tasks/presentation/task_menu.dart';
 import 'package:task_flow/features/tasks/presentation/task_tile.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
-import 'package:task_flow/features/today/presentation/today_actions.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the detail page of task [id].
 String todayTaskLocation(String id) => '/task/$id';
 
 /// One task on the Today screen: the themed row with swipe actions, the
-/// "just done" preview (DECISIONS D3), and a long-press menu with the
-/// Today-specific actions ("Bugünden çıkar").
+/// "just done" preview (DECISIONS D3) and the shared long-press menu.
 class TodayTaskItem extends ConsumerStatefulWidget {
   const new({
     required this.task,
@@ -71,94 +69,17 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
       .read(timerActionsProvider)
       .startOrToggle(context, TimerTargetType.task, widget.task.id);
 
-  void _open(TaskListSettings settings) {
-    if (settings.tapStarts) {
-      unawaited(_start());
-      return;
-    }
-    unawaited(context.push(todayTaskLocation(widget.task.id)));
-  }
-
-  Future<void> _postpone(AppLocalizations l10n) async {
-    final date = await showPostponeSheet(
-      context,
-      today: ref.read(todayProvider),
-    );
-    if (date == null || !mounted) return;
-    await ref.read(taskActionsProvider).postpone(widget.task, date, l10n);
-  }
+  void _open() => unawaited(context.push(todayTaskLocation(widget.task.id)));
 
   Future<void> _swipe(SwipeAction action, AppLocalizations l10n) async {
     switch (action) {
       case SwipeAction.complete:
         await _toggle(l10n);
       case SwipeAction.postpone:
-        await _postpone(l10n);
+        await postponeTask(context, ref, widget.task);
       case SwipeAction.none:
         break;
     }
-  }
-
-  Future<void> _showActions(
-    AppLocalizations l10n,
-    TaskListSettings settings,
-  ) async {
-    final task = widget.task;
-    final today = ref.read(todayProvider);
-    final planned =
-        task.plannedDate != null && !task.plannedDate!.isAfter(today);
-    await showAppBottomSheet<void>(
-      context,
-      title: task.title,
-      builder: (sheet) {
-        void close(VoidCallback action) {
-          Navigator.of(sheet).pop();
-          action();
-        }
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SheetRow(
-              label: l10n.taskActionOpen,
-              onTap: () => close(() => _open(settings)),
-            ),
-            if (!planned && task.isOpen)
-              SheetRow(
-                label: l10n.taskActionAddToToday,
-                onTap: () => close(
-                  () => unawaited(
-                    ref.read(todayActionsProvider).addToToday(task, l10n),
-                  ),
-                ),
-              ),
-            if (planned)
-              SheetRow(
-                label: l10n.taskActionRemoveFromToday,
-                onTap: () => close(
-                  () => unawaited(
-                    ref.read(todayActionsProvider).removeFromToday(task, l10n),
-                  ),
-                ),
-              ),
-            if (task.isOpen)
-              SheetRow(
-                label: l10n.taskActionPostpone,
-                onTap: () => close(() => unawaited(_postpone(l10n))),
-              ),
-            SheetRow(
-              label: l10n.taskActionDelete,
-              destructive: true,
-              onTap: () => close(
-                () => unawaited(
-                  ref.read(taskActionsProvider).delete([task], l10n),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
   }
 
   @override
@@ -191,8 +112,8 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
           ? l10n.deadlineRelative(task.deadline!.daysSince(today))
           : null,
       onToggle: () => unawaited(_toggle(l10n)),
-      onTap: () => _open(settings),
-      onLongPress: () => unawaited(_showActions(l10n, settings)),
+      onTap: _open,
+      onLongPress: () => unawaited(showTaskMenu(context, ref, task)),
       onSwipe: (action) => unawaited(_swipe(action, l10n)),
     );
     if (task.targetTotal == null || task.isDone) return tile;

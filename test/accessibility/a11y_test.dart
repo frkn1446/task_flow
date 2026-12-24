@@ -12,6 +12,11 @@ const _screens = [
   '/calendar',
   '/stats',
   '/settings',
+  '/settings/advanced',
+  '/routines',
+  '/more',
+  '/inbox',
+  '/timeline',
   '/suggest',
   '/plan?day=today',
   '/weekly',
@@ -78,7 +83,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await _open(tester, '/today');
     expect(find.bySemanticsLabel(RegExp('Rapor')), findsWidgets);
-    expect(find.bySemanticsLabel('Takvim'), findsWidgets);
+    expect(find.bySemanticsLabel('Rutinler'), findsWidgets);
     handle.dispose();
   });
 }

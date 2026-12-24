@@ -178,7 +178,7 @@ void main() {
     ) async {
       final app = await openImport(tester);
       await typePlan(tester, _plan);
-      await tester.tap(find.widgetWithText(AppChip, 'Inbox'));
+      await tester.tap(find.widgetWithText(AppChip, 'Gelen kutusu'));
       await tester.pumpAndSettle();
       expect(find.text('1 proje · 2 görev · 2 alt adım'), findsNothing);
       expect(find.text('0 proje · 2 görev · 2 alt adım'), findsOneWidget);
@@ -200,7 +200,7 @@ void main() {
     testWidgets('text before any heading lands in the Inbox', (tester) async {
       final app = await openImport(tester);
       await typePlan(tester, '- Süt al\n# Yeni\n- İş');
-      expect(find.text('Inbox'), findsWidgets);
+      expect(find.text('Gelen kutusu'), findsWidgets);
       await tester.tap(find.widgetWithText(AppButton, 'Ekle'));
       await settleDb(tester);
       expect((await inboxOf(app)).map((t) => t.title), ['Süt al']);

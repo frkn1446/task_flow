@@ -7,7 +7,6 @@ import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/budget/budget.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
-import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/features/calendar/presentation/day_info_provider.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
@@ -173,16 +172,23 @@ void main() {
         final plan = app.container.read(dayInfoProvider(workDay)).budget;
         expect(plan.remainingWork, after.remainingWork, reason: reason);
         expect(plan.finishMinute, after.finishMinute, reason: reason);
-        if (after.remainingWork > 0) {
-          expect(
-            app.container.read(widgetSnapshotProvider).budgetText,
-            l10n.budgetLine(
-              formatMinutes(Minutes(after.remainingWork)),
-              l10n.atTime(after.finishMinute, clock12: false),
-            ),
-            reason: reason,
-          );
-        }
+        final widget = app.container.read(widgetSnapshotProvider)!;
+        expect(
+          widget.remainingAt(app.now),
+          after.remainingWork,
+          reason: reason,
+        );
+        expect(
+          widget.finishAt(app.now) ~/ minuteMs,
+          DateTime(2026, 12, 1, 0, after.finishMinute).millisecondsSinceEpoch ~/
+              minuteMs,
+          reason: reason,
+        );
+        expect(
+          widget.statusAt(app.now) == 'tight',
+          after.mayNotFinish,
+          reason: reason,
+        );
 
         if (change != null && random.nextBool()) {
           await change.undo();

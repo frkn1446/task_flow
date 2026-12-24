@@ -9,7 +9,7 @@ import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/features/gamification/data/gamification_repository.dart';
 import 'package:task_flow/features/gamification/presentation/gamification_providers.dart';
-import 'package:task_flow/features/settings/presentation/settings_screen.dart';
+import 'package:task_flow/features/settings/presentation/advanced_settings_screen.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
 
 import '../../support/harness.dart';

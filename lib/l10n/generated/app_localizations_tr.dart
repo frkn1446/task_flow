@@ -588,18 +588,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gallerySectionForm => 'Form alanları';
 
   @override
-  String get settingTodayRowTapTitle => 'Satıra dokunma';
-
-  @override
-  String get settingTodayRowTapDescription => 'Bir göreve dokununca ne olsun';
-
-  @override
-  String get settingTodayRowTapOptionDetail => 'Ayrıntıyı aç';
-
-  @override
-  String get settingTodayRowTapOptionStart => 'Doğrudan başlat';
-
-  @override
   String get settingTodaySwipeRightTitle => 'Sağa kaydır';
 
   @override
@@ -772,9 +760,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get taskActionOpen => 'Ayrıntıyı aç';
-
-  @override
   String get taskActionSkip => 'Atla';
 
   @override
@@ -784,7 +769,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get taskActionResume => 'Devam ettir';
 
   @override
-  String get taskActionPostpone => 'Ertele…';
+  String get taskActionPostpone => 'Ertele';
 
   @override
   String get taskActionDelete => 'Sil';
@@ -941,15 +926,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deviceLocalOnlyHint => 'Senkron edilmez; yalnız bu cihazda kalır';
 
   @override
-  String get inboxTitle => 'Inbox';
+  String get inboxTitle => 'Gelen kutusu';
 
   @override
-  String inboxChip(int count) {
-    return 'Inbox · $count';
-  }
-
-  @override
-  String get inboxEmptyTitle => 'Inbox boş';
+  String get inboxEmptyTitle => 'Gelen kutusu boş';
 
   @override
   String get inboxEmptyMessage =>
@@ -1001,7 +981,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get importTargetHeadings => 'Metne göre';
 
   @override
-  String get importTargetInbox => 'Inbox';
+  String get importTargetInbox => 'Gelen kutusu';
 
   @override
   String get importPreviewTitle => 'Önizleme';
@@ -1015,7 +995,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get importGroupInbox => 'Inbox';
+  String get importGroupInbox => 'Gelen kutusu';
 
   @override
   String get importGroupPool => 'Havuz';
@@ -1346,7 +1326,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get routinesPause => 'Duraklat';
+  String get routinesPause => 'Rutinleri duraklat';
 
   @override
   String get routinesFromTemplate => 'Şablondan ekle';
@@ -1691,19 +1671,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todayEmptyMessage =>
-      'Rutin, proje ya da Inbox işi eklediğinde burada görünür.';
+      '+ ile bir iş ekle; bugünün işleri burada görünür.';
 
   @override
   String get taskActionAddToToday => 'Bugüne al';
 
   @override
-  String get taskActionRemoveFromToday => 'Bugünden çıkar';
-
-  @override
   String get taskAddedToToday => 'Bugüne alındı';
-
-  @override
-  String get taskRemovedFromToday => 'Bugünden çıkarıldı';
 
   @override
   String get carryoverTitle => 'Dünden kalanlar';
@@ -1734,17 +1708,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get carryoverEmptyMessage => 'Her şey yerli yerinde.';
-
-  @override
-  String get carryoverCarried => 'Bugüne devredildi';
-
-  @override
-  String get carryoverDropped => 'Plan kaldırıldı';
-
-  @override
-  String carryoverCarriedAll(int count) {
-    return '$count iş bugüne devredildi';
-  }
 
   @override
   String get settingTimerChimeTitle => 'Hatırlatma çanı';
@@ -2010,9 +1973,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsLogbookLink => 'Geçmiş';
-
-  @override
-  String get settingsTrashLink => 'Çöp kutusu';
 
   @override
   String get searchTitle => 'Ara';
@@ -2515,9 +2475,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get todayViewList => 'Liste';
-
-  @override
   String get todayViewTimeline => 'Zaman çizelgesi';
 
   @override
@@ -2710,9 +2667,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get planConfirmed => 'Plan onaylandı';
-
-  @override
-  String get planMenu => 'Günü planla';
 
   @override
   String get weeklyTitle => 'Haftalık değerlendirme';
@@ -3164,42 +3118,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsExported => 'Ayarlar kaydedildi';
 
   @override
-  String get widgetTodayTitle => 'Bugün';
-
-  @override
-  String get widgetBudgetTitle => 'Süre bütçesi';
-
-  @override
-  String get widgetPaceTitle => 'Tempo';
-
-  @override
-  String get widgetPaceNone => 'Tempo hedefi yok';
-
-  @override
-  String get widgetRoutinesTitle => 'Rutinler';
-
-  @override
-  String widgetRoutinesText(String done, String total) {
-    return '$done/$total tamam';
-  }
-
-  @override
-  String get widgetSuggestNone => 'Şu an önerecek bir şey yok';
-
-  @override
-  String widgetSuggestLine(String title, String time) {
-    return '$title · $time';
-  }
-
-  @override
-  String get widgetEmpty => 'Bugün için iş yok';
-
-  @override
   String get shareImageTitle => 'Paylaşılan görsel';
 
   @override
   String shareAdded(String title) {
-    return 'Inbox\'a eklendi: $title';
+    return 'Gelen kutusuna eklendi: $title';
   }
 
   @override
@@ -3461,4 +3384,40 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get jobMenu => 'Menü';
+
+  @override
+  String get tabMore => 'Diğer';
+
+  @override
+  String get todayMenu => 'Bugün menüsü';
+
+  @override
+  String get settingsAdvanced => 'Gelişmiş';
+
+  @override
+  String get carryoverCarried => 'Bugüne devredildi';
+
+  @override
+  String get carryoverDropped => 'Plan kaldırıldı';
+
+  @override
+  String carryoverCarriedAll(int count) {
+    return '$count iş bugüne devredildi';
+  }
+
+  @override
+  String get widgetFinish => 'bitiş';
+
+  @override
+  String widgetLeft(String time) {
+    return 'Kalan $time';
+  }
+
+  @override
+  String widgetFinishRunning(String time) {
+    return 'Bitiş $time';
+  }
+
+  @override
+  String get widgetNothing => 'Sırada iş yok';
 }

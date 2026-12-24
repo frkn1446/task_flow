@@ -15,7 +15,6 @@ object TimerChannel {
     fun register(
         engine: FlutterEngine,
         context: Context,
-        onDone: (() -> Unit)? = null,
         onPermission: ((MethodChannel.Result) -> Unit)? = null,
         openSettings: ((String) -> Unit)? = null,
     ) {
@@ -54,10 +53,6 @@ object TimerChannel {
                         if (onPermission == null) result.success(false) else onPermission(result)
                     "openSettings" -> {
                         openSettings?.invoke(call.argument<String>("kind")!!)
-                        result.success(null)
-                    }
-                    "done" -> {
-                        onDone?.invoke()
                         result.success(null)
                     }
                     else -> result.notImplemented()

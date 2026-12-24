@@ -291,6 +291,9 @@ void main() {
         seed: (a) async {
           final p = await a.project('Bitecek');
           taskId = (await a.tasks.create(title: 'Son', projectId: p.id)).id;
+          await a.app.container
+              .read(settingsStoreProvider)
+              .write(AppSettings.confetti, true);
         },
       );
       final l10n = lookupAppLocalizations(const Locale('tr'));
@@ -304,18 +307,13 @@ void main() {
       expect(find.byKey(const ValueKey('confetti')), findsNothing);
     });
 
-    testWidgets('the setting turns it off; a plain task throws none', (
-      tester,
-    ) async {
+    testWidgets('without the setting there is none', (tester) async {
       late String taskId;
       final app = await TodayApp.open(
         tester,
         seed: (a) async {
           final p = await a.project('Bitecek');
           taskId = (await a.tasks.create(title: 'Son', projectId: p.id)).id;
-          await a.app.container
-              .read(settingsStoreProvider)
-              .write(AppSettings.confetti, false);
         },
       );
       final l10n = lookupAppLocalizations(const Locale('tr'));

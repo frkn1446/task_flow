@@ -20,13 +20,33 @@ final workedTimeProvider = WorkedTimeProvider._();
 final class WorkedTimeProvider
     extends
         $FunctionalProvider<
-          ({Map<String, int> routines, Map<String, int> tasks, int todayMs}),
-          ({Map<String, int> routines, Map<String, int> tasks, int todayMs}),
-          ({Map<String, int> routines, Map<String, int> tasks, int todayMs})
+          ({
+            int atMs,
+            Map<String, int> routines,
+            Map<String, int> tasks,
+            int todayMs,
+          }),
+          ({
+            int atMs,
+            Map<String, int> routines,
+            Map<String, int> tasks,
+            int todayMs,
+          }),
+          ({
+            int atMs,
+            Map<String, int> routines,
+            Map<String, int> tasks,
+            int todayMs,
+          })
         >
     with
         $Provider<
-          ({Map<String, int> routines, Map<String, int> tasks, int todayMs})
+          ({
+            int atMs,
+            Map<String, int> routines,
+            Map<String, int> tasks,
+            int todayMs,
+          })
         > {
   /// The time already worked, by task over all days and by routine today; the
   /// running timer counts up to now.
@@ -47,32 +67,37 @@ final class WorkedTimeProvider
   @$internal
   @override
   $ProviderElement<
-    ({Map<String, int> routines, Map<String, int> tasks, int todayMs})
+    ({int atMs, Map<String, int> routines, Map<String, int> tasks, int todayMs})
   >
   $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
-  ({Map<String, int> routines, Map<String, int> tasks, int todayMs}) create(
-    Ref ref,
-  ) {
+  ({int atMs, Map<String, int> routines, Map<String, int> tasks, int todayMs})
+  create(Ref ref) {
     return workedTime(ref);
   }
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(
-    ({Map<String, int> routines, Map<String, int> tasks, int todayMs}) value,
+    ({int atMs, Map<String, int> routines, Map<String, int> tasks, int todayMs})
+    value,
   ) {
     return $ProviderOverride(
       origin: this,
       providerOverride:
           $SyncValueProvider<
-            ({Map<String, int> routines, Map<String, int> tasks, int todayMs})
+            ({
+              int atMs,
+              Map<String, int> routines,
+              Map<String, int> tasks,
+              int todayMs,
+            })
           >(value),
     );
   }
 }
 
-String _$workedTimeHash() => r'fc8f3337ae500e120d8260b038645fe45381a703';
+String _$workedTimeHash() => r'a6518e9713eb95fa02336475bfb20b4c1fbd28da';
 
 /// The time of today for a device class. Bugün, the plan, the notifications
 /// and the widgets all take their numbers from here (DNT-34 C6).
@@ -139,7 +164,7 @@ final class DayBudgetProvider
   }
 }
 
-String _$dayBudgetHash() => r'ec2675e342d6b476d17f3465a53fb8141eef5c21';
+String _$dayBudgetHash() => r'8e16c4e2d2f647ba9a302b4d64c580478bff7b36';
 
 /// The time of today for a device class. Bugün, the plan, the notifications
 /// and the widgets all take their numbers from here (DNT-34 C6).

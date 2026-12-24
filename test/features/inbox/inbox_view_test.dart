@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 
@@ -8,27 +9,30 @@ import 'inbox_support.dart';
 
 void main() {
   group('the Inbox (ROADMAP 1.4.1)', () {
-    testWidgets('the switch shows the open count and an empty Inbox', (
+    testWidgets('the first line of Projeler opens the empty Gelen kutusu', (
       tester,
     ) async {
       await openInbox(tester);
-      expect(find.text('Inbox'), findsOneWidget);
-      await tester.tap(find.text('Inbox'));
+      await tester.tap(find.text('Gelen kutusu'));
       await tester.pumpAndSettle();
-      expect(find.text('Inbox boş'), findsOneWidget);
+      expect(find.text('Gelen kutusu boş'), findsOneWidget);
       expect(find.text('Toplu ekle'), findsOneWidget);
 
       // Back to the projects.
-      await tester.tap(find.widgetWithText(AppChip, 'Projeler'));
+      await tester.tap(find.byType(AppIcon).first);
       await tester.pumpAndSettle();
       expect(find.text('Tez'), findsOneWidget);
-      expect(find.text('Inbox boş'), findsNothing);
+      expect(find.text('Gelen kutusu boş'), findsNothing);
     });
 
     testWidgets('lists the open tasks without a project', (tester) async {
       final app = await openInbox(tester, inbox: const ['Süt al', 'Fatura']);
-      expect(find.text('Inbox · 2'), findsOneWidget);
-      await tester.tap(find.text('Inbox · 2'));
+      final row = find.byKey(const ValueKey('inbox-row'));
+      expect(
+        find.descendant(of: row, matching: find.text('2')),
+        findsOneWidget,
+      );
+      await tester.tap(row);
       await tester.pumpAndSettle();
       expect(find.text('Süt al'), findsOneWidget);
       expect(find.text('Fatura'), findsOneWidget);
@@ -48,7 +52,6 @@ void main() {
       await settleDb(tester);
       expect(find.text('Süt al'), findsNothing);
       expect(find.text('Fatura'), findsOneWidget);
-      expect(find.text('Inbox · 1'), findsOneWidget);
       final done = (await inboxOf(app)).firstWhere((t) => t.title == 'Süt al');
       expect(done.isDone, isTrue);
       await tester.pump(const Duration(seconds: 5));

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/calendar/calendar.dart';
@@ -17,7 +18,10 @@ import 'package:task_flow/features/calendar/presentation/week_view.dart';
 import 'package:task_flow/features/weekly_review/presentation/weekly_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
-/// The Takvim tab (DESIGN §3.7, ROADMAP 2.4): month and week views with the
+/// Location of the calendar.
+const calendarLocation = '/calendar';
+
+/// The calendar (DESIGN §3.7, ROADMAP 2.4): month and week views with the
 /// selected day beside (tablet) or under (phone) them.
 class CalendarScreen extends ConsumerStatefulWidget {
   const new({super.key});
@@ -163,6 +167,7 @@ class _Header extends StatelessWidget {
           PageHeader(
             title,
             titleKey: const ValueKey('cal-title'),
+            onBack: context.closeScreen,
             gutter: 0,
             actions: [
               AppIconButton(

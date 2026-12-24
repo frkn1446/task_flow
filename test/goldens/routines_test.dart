@@ -22,7 +22,7 @@ void main() {
     await pumpScreens(
       tester,
       theme: theme,
-      specs: [ScreenSpec(dark: dark, location: (_) => '/projects')],
+      specs: [ScreenSpec(dark: dark, location: (_) => '/routines')],
       columns: 1,
       textScale: scale,
       extraSeed: (db, clock) async {
@@ -100,7 +100,7 @@ void main() {
         await pumpScreens(
           tester,
           theme: 'sade',
-          specs: [ScreenSpec(dark: dark, location: (_) => '/projects')],
+          specs: [ScreenSpec(dark: dark, location: (_) => '/routines')],
           columns: 1,
           cellSize: const Size(400, 2100),
           extraSeed: (db, clock) async {

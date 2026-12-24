@@ -4,7 +4,7 @@ import android.content.Context
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-/** The MethodChannel that hands the widget snapshot to [AppWidgets] (ROADMAP 4.4.8). */
+/** The MethodChannel that hands the widget snapshot to the widgets (ROADMAP 4.4.8). */
 object WidgetChannel {
     const val NAME = "task_flow/widgets"
 
@@ -14,12 +14,21 @@ object WidgetChannel {
             try {
                 when (call.method) {
                     "update" -> {
-                        val json = org.json.JSONObject(call.arguments as Map<*, *>).toString()
-                        AppWidgets.save(app, json)
-                        AppWidgets.refreshAll(app)
+                        WidgetSnapshot.save(app, call.arguments as String)
+                        AppWidgets.draw(app)
                         result.success(null)
                     }
-                    "stored" -> result.success(AppWidgets.load(app)?.toString())
+                    // Test hooks: what is stored, what is shown, and a tap.
+                    "stored" -> result.success(WidgetSnapshot.stored(app))
+                    "shown" -> result.success(shown(app))
+                    "tap" -> result.success(
+                        SurfaceActions.submit(
+                            app,
+                            call.argument<String>("surface") ?: "widget",
+                            call.argument<String>("action")!!,
+                            call.argument<String>("arg")!!.split(":"),
+                        ),
+                    )
                     // Test hook: the status widget drawn for a state.
                     "statusPixels" -> result.success(
                         StatusWidget.samplePixels(
@@ -34,5 +43,18 @@ object WidgetChannel {
                 result.error("widgets", e.message, null)
             }
         }
+    }
+
+    private fun shown(app: Context): Map<String, Any?> {
+        val view = SurfaceActions.view(app)
+        val now = System.currentTimeMillis()
+        return mapOf(
+            "jobs" to view.rows.map { it.key },
+            "timer" to view.timer?.title,
+            "running" to view.timer?.running,
+            "leftMs" to view.timer?.leftAt(now),
+            "status" to view.today?.statusAt(now),
+            "remaining" to view.today?.remainingAt(now),
+        )
     }
 }

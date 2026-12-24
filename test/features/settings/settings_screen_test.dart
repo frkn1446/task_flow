@@ -29,7 +29,10 @@ class _Screen {
   Future<void> settle() => tester.pumpAndSettle();
 }
 
-Future<_Screen> _open(WidgetTester tester) async {
+Future<_Screen> _open(
+  WidgetTester tester, {
+  String location = '/settings/advanced',
+}) async {
   tester.view
     // Tall enough for every row: the list builds only what is on screen.
     ..physicalSize = const Size(400, 2400)
@@ -43,7 +46,7 @@ Future<_Screen> _open(WidgetTester tester) async {
   final container = ProviderScope.containerOf(
     tester.element(find.byType(Scaffold)),
   );
-  container.read(appRouterProvider).go('/settings');
+  container.read(appRouterProvider).go(location);
   await tester.pumpAndSettle();
   return _Screen(tester, harness, container);
 }
@@ -146,14 +149,13 @@ void main() {
   group('settings screen', () {
     testWidgets('lists the registry grouped, with values', (tester) async {
       await _open(tester);
-      expect(find.text('Ayarlar'), findsWidgets);
       expect(find.text('GÖRÜNÜM'), findsOneWidget);
       expect(find.text('GÖREVLER'), findsOneWidget);
       expect(find.text('ZAMAN'), findsOneWidget);
       // Groups without settings are not shown.
       expect(find.text('MASAÜSTÜ'), findsNothing);
-      expect(find.text('Tema'), findsOneWidget);
-      expect(find.text('Sade'), findsOneWidget);
+      // What the first page has is not repeated here.
+      expect(find.text('Tema'), findsNothing);
       expect(find.text('Gün başlangıcı'), findsOneWidget);
       expect(find.text('04:00'), findsOneWidget);
       expect(find.text('25 dk'), findsOneWidget);
@@ -176,7 +178,7 @@ void main() {
 
       await tester.tap(find.bySemanticsLabel('Aramayı temizle'));
       await tester.pumpAndSettle();
-      expect(find.text('Tema'), findsOneWidget);
+      expect(find.text('Açık / koyu'), findsNothing);
       expect(find.text('Gün başlangıcı'), findsOneWidget);
     });
 
@@ -191,7 +193,7 @@ void main() {
     testWidgets('choosing a theme mode persists and applies at once', (
       tester,
     ) async {
-      final screen = await _open(tester);
+      final screen = await _open(tester, location: '/settings');
       await tester.tap(find.text('Açık / koyu'));
       await tester.pumpAndSettle();
       expect(find.text('Koyu'), findsOneWidget);
@@ -326,15 +328,18 @@ void main() {
     expect(tester.widget<AppSwitch>(find.byType(AppSwitch)).value, isTrue);
   });
 
-  testWidgets('router still reaches the settings tab from the tab bar', (
-    tester,
-  ) async {
+  testWidgets('Diğer still reaches the settings', (tester) async {
     final screen = await _open(tester);
     final router = screen.container.read(appRouterProvider)..go('/today');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Ayarlar').last);
+    await tester.tap(find.text('Diğer'));
     await tester.pumpAndSettle();
-    expect(router.routerDelegate.currentConfiguration.uri.path, '/settings');
-    expect(find.text('GÖRÜNÜM'), findsOneWidget);
+    await tester.tap(find.text('Ayarlar'));
+    await tester.pumpAndSettle();
+    expect(
+      router.routerDelegate.currentConfiguration.last.matchedLocation,
+      '/settings',
+    );
+    expect(find.text('Tema'), findsOneWidget);
   });
 }

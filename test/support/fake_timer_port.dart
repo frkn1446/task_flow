@@ -43,7 +43,4 @@ class FakeTimerNotificationPort implements TimerNotificationPort {
 
   @override
   Future<void> openSettings(SystemSettingsPage page) async => opened.add(page);
-
-  @override
-  Future<void> done() async {}
 }

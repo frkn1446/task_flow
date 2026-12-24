@@ -3,17 +3,14 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:task_flow/core/format/duration_format.dart';
-import 'package:task_flow/core/format/minutes.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/inbox/presentation/inbox_providers.dart';
 import 'package:task_flow/features/inbox/presentation/move_to_project_sheet.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
-import 'package:task_flow/features/tasks/presentation/task_actions.dart';
-import 'package:task_flow/features/tasks/presentation/task_labels.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
+import 'package:task_flow/features/today/presentation/today_task_item.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the bulk import page; [projectId] makes it add to that
@@ -90,19 +87,7 @@ class InboxView extends ConsumerWidget {
           Row(
             key: ValueKey(task.id),
             children: [
-              Expanded(
-                child: TaskRow(
-                  title: task.title,
-                  duration: task.estimateMin == null
-                      ? null
-                      : formatMinutes(Minutes(task.estimateMin!)),
-                  priority: rowPriority(task.priority),
-                  onToggle: () => unawaited(
-                    ref.read(taskActionsProvider).complete(task, l10n),
-                  ),
-                  onTap: () => unawaited(context.push('/task/${task.id}')),
-                ),
-              ),
+              Expanded(child: TodayTaskItem(task: task)),
               AppIconButton(
                 icon: AppIcons.projects,
                 semanticLabel: l10n.inboxMove,

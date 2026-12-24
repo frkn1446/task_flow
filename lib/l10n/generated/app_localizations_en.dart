@@ -588,19 +588,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gallerySectionForm => 'Form fields';
 
   @override
-  String get settingTodayRowTapTitle => 'Tapping a row';
-
-  @override
-  String get settingTodayRowTapDescription =>
-      'What happens when a task is tapped';
-
-  @override
-  String get settingTodayRowTapOptionDetail => 'Open details';
-
-  @override
-  String get settingTodayRowTapOptionStart => 'Start right away';
-
-  @override
   String get settingTodaySwipeRightTitle => 'Swipe right';
 
   @override
@@ -774,9 +761,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get taskActionOpen => 'Open details';
-
-  @override
   String get taskActionSkip => 'Skip';
 
   @override
@@ -786,7 +770,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskActionResume => 'Resume';
 
   @override
-  String get taskActionPostpone => 'Postpone…';
+  String get taskActionPostpone => 'Postpone';
 
   @override
   String get taskActionDelete => 'Delete';
@@ -944,11 +928,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxTitle => 'Inbox';
-
-  @override
-  String inboxChip(int count) {
-    return 'Inbox · $count';
-  }
 
   @override
   String get inboxEmptyTitle => 'Inbox is empty';
@@ -1349,7 +1328,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get routinesPause => 'Pause';
+  String get routinesPause => 'Pause routines';
 
   @override
   String get routinesFromTemplate => 'Add from template';
@@ -1695,19 +1674,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayEmptyMessage =>
-      'Routines, projects and Inbox tasks show up here.';
+      'Add a job with +; the jobs of today show up here.';
 
   @override
   String get taskActionAddToToday => 'Add to today';
 
   @override
-  String get taskActionRemoveFromToday => 'Remove from today';
-
-  @override
   String get taskAddedToToday => 'Added to today';
-
-  @override
-  String get taskRemovedFromToday => 'Removed from today';
 
   @override
   String get carryoverTitle => 'Left over';
@@ -1738,17 +1711,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carryoverEmptyMessage => 'Everything is in its place.';
-
-  @override
-  String get carryoverCarried => 'Carried over to today';
-
-  @override
-  String get carryoverDropped => 'Plan dropped';
-
-  @override
-  String carryoverCarriedAll(int count) {
-    return '$count tasks carried over to today';
-  }
 
   @override
   String get settingTimerChimeTitle => 'Reminder chime';
@@ -2015,9 +1977,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLogbookLink => 'History';
-
-  @override
-  String get settingsTrashLink => 'Trash';
 
   @override
   String get searchTitle => 'Search';
@@ -2519,9 +2478,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get todayViewList => 'List';
-
-  @override
   String get todayViewTimeline => 'Timeline';
 
   @override
@@ -2715,9 +2671,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planConfirmed => 'Plan confirmed';
-
-  @override
-  String get planMenu => 'Plan the day';
 
   @override
   String get weeklyTitle => 'Weekly review';
@@ -3169,37 +3122,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsExported => 'Settings saved';
 
   @override
-  String get widgetTodayTitle => 'Today';
-
-  @override
-  String get widgetBudgetTitle => 'Time budget';
-
-  @override
-  String get widgetPaceTitle => 'Pace';
-
-  @override
-  String get widgetPaceNone => 'No pace target';
-
-  @override
-  String get widgetRoutinesTitle => 'Routines';
-
-  @override
-  String widgetRoutinesText(String done, String total) {
-    return '$done/$total done';
-  }
-
-  @override
-  String get widgetSuggestNone => 'Nothing to suggest right now';
-
-  @override
-  String widgetSuggestLine(String title, String time) {
-    return '$title · $time';
-  }
-
-  @override
-  String get widgetEmpty => 'Nothing for today';
-
-  @override
   String get shareImageTitle => 'Shared picture';
 
   @override
@@ -3473,4 +3395,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobMenu => 'Menu';
+
+  @override
+  String get tabMore => 'More';
+
+  @override
+  String get todayMenu => 'Today menu';
+
+  @override
+  String get settingsAdvanced => 'Advanced';
+
+  @override
+  String get carryoverCarried => 'Carried over to today';
+
+  @override
+  String get carryoverDropped => 'Plan dropped';
+
+  @override
+  String carryoverCarriedAll(int count) {
+    return '$count tasks carried over to today';
+  }
+
+  @override
+  String get widgetFinish => 'ends';
+
+  @override
+  String widgetLeft(String time) {
+    return 'Left $time';
+  }
+
+  @override
+  String widgetFinishRunning(String time) {
+    return 'Ends $time';
+  }
+
+  @override
+  String get widgetNothing => 'Nothing next';
 }

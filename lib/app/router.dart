@@ -9,8 +9,10 @@ import 'package:task_flow/features/backup/presentation/logs_screen.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_screen.dart';
 import 'package:task_flow/features/gamification/presentation/achievements_screen.dart';
 import 'package:task_flow/features/import/presentation/bulk_import_screen.dart';
+import 'package:task_flow/features/inbox/presentation/inbox_screen.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_days_screen.dart';
 import 'package:task_flow/features/logbook/presentation/logbook_screen.dart';
+import 'package:task_flow/features/more/presentation/more_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/battery_guide_screen.dart';
 import 'package:task_flow/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:task_flow/features/planning/presentation/plan_screen.dart';
@@ -18,8 +20,10 @@ import 'package:task_flow/features/projects/presentation/detail/project_detail_s
 import 'package:task_flow/features/projects/presentation/project_edit_screen.dart';
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
 import 'package:task_flow/features/routines/presentation/form/routine_edit_screen.dart';
+import 'package:task_flow/features/routines/presentation/list/routines_screen.dart';
 import 'package:task_flow/features/routines/presentation/run/routine_run_screen.dart';
 import 'package:task_flow/features/search/presentation/search_screen.dart';
+import 'package:task_flow/features/settings/presentation/advanced_settings_screen.dart';
 import 'package:task_flow/features/settings/presentation/gallery/component_gallery_screen.dart';
 import 'package:task_flow/features/settings/presentation/settings_screen.dart';
 import 'package:task_flow/features/settings/presentation/theme_gallery_screen.dart';
@@ -31,6 +35,7 @@ import 'package:task_flow/features/timer/presentation/timer_screen.dart';
 import 'package:task_flow/features/today/presentation/budget_screen.dart';
 import 'package:task_flow/features/today/presentation/budget_strip.dart';
 import 'package:task_flow/features/today/presentation/carryover_screen.dart';
+import 'package:task_flow/features/today/presentation/timeline_screen.dart';
 import 'package:task_flow/features/today/presentation/today_screen.dart';
 import 'package:task_flow/features/trash/presentation/trash_screen.dart';
 import 'package:task_flow/features/weekly_review/presentation/weekly_screen.dart';
@@ -54,7 +59,7 @@ String? deepLinkLocation(Uri uri) {
   return uri.hasQuery ? '$path?${uri.query}' : path;
 }
 
-/// Builds the app router: five tabs inside a [StatefulShellRoute] (each tab
+/// Builds the app router: four tabs inside a [StatefulShellRoute] (each tab
 /// keeps its own navigation stack) plus the deep-link destinations.
 GoRouter buildRouter({
   String initialLocation = '/today',
@@ -79,16 +84,41 @@ GoRouter buildRouter({
                 GoRoute(
                   path: tab.path,
                   builder: (context, state) => switch (tab) {
-                    AppTab.settings => const SettingsScreen(),
-                    AppTab.projects => const ProjectsScreen(),
                     AppTab.today => const TodayScreen(),
-                    AppTab.calendar => const CalendarScreen(),
-                    AppTab.stats => const StatsScreen(),
+                    AppTab.routines => const RoutinesScreen(),
+                    AppTab.projects => const ProjectsScreen(),
+                    AppTab.more => const MoreScreen(),
                   },
                 ),
               ],
             ),
         ],
+      ),
+      // Tabs until DNT-34; now pages of "Diğer" under their old paths, so
+      // every link to them keeps working.
+      GoRoute(
+        path: calendarLocation,
+        builder: (context, state) => const CalendarScreen(),
+      ),
+      GoRoute(
+        path: statsLocation,
+        builder: (context, state) => const StatsScreen(),
+      ),
+      GoRoute(
+        path: settingsLocation,
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: advancedSettingsLocation,
+        builder: (context, state) => const AdvancedSettingsScreen(),
+      ),
+      GoRoute(
+        path: inboxLocation,
+        builder: (context, state) => const InboxScreen(),
+      ),
+      GoRoute(
+        path: timelineLocation,
+        builder: (context, state) => const TimelineScreen(),
       ),
       GoRoute(
         path: galleryLocation,

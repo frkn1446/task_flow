@@ -123,8 +123,45 @@ void main() {
   test('exactly full still fits, one minute later it does not', () {
     final full = _at(22, 0, [_task(60)]);
     expect(full.mayNotFinish, isFalse);
-    expect(full.tightAfterMinute, 22 * 60);
     expect(_at(22, 1, [_task(60)]).excess, 1);
+  });
+
+  group('when the day turns tight by itself', () {
+    test('no work, or already too much', () {
+      expect(tightFromMinute(_at(9, 0, [])), isNull);
+      expect(tightFromMinute(_at(22, 30, [_task(60)])), 22 * 60 + 30);
+    });
+
+    test('nobody works: the last start that still fits', () {
+      expect(tightFromMinute(_at(9, 0, [_task(60)])), 22 * 60 + 1);
+      // A limit does not melt while nobody works.
+      expect(
+        tightFromMinute(_at(9, 0, [_task(60)], limit: 70), limitMinutes: 70),
+        22 * 60 + 1,
+      );
+    });
+
+    test('a running item alone never turns it', () {
+      final r = _at(9, 0, [_task(60)]);
+      expect(tightFromMinute(r, running: true, runningLeft: 60), isNull);
+    });
+
+    test('a running item: only the rest has to fit', () {
+      final r = _at(9, 0, [_task(60), _task(30)]);
+      expect(
+        tightFromMinute(r, running: true, runningLeft: 60),
+        22 * 60 + 30 + 1,
+      );
+    });
+
+    test('a running timer uses up the limit', () {
+      final r = _at(9, 0, [_task(60), _task(30)], usedMin: 20, limit: 130);
+      // 110 left, 90 to do: 20 minutes over the estimate are fine.
+      expect(
+        tightFromMinute(r, limitMinutes: 130, running: true, runningLeft: 60),
+        9 * 60 + 80 + 1,
+      );
+    });
   });
 
   test('the limit of a day', () {

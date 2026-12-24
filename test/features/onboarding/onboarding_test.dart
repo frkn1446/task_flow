@@ -112,11 +112,14 @@ void main() {
     testWidgets('Ayarlar offers the one-button removal', (tester) async {
       final app = await TodayApp.open(
         tester,
-        location: '/settings',
+        location: '/settings/advanced',
         size: const Size(400, 7000),
         seed: (a) => a.app.container.read(sampleDataServiceProvider).add(),
       );
       expect(find.text('Örnek verileri sil'), findsOneWidget);
+      // The search finds the row too, on its own.
+      await tester.enterText(find.byType(EditableText).first, 'örnek veri');
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Örnek verileri sil'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Örnek verileri sil').last);
@@ -147,7 +150,7 @@ void main() {
     testWidgets('Ayarlar → Samsung pil rehberi opens it', (tester) async {
       final app = await TodayApp.open(
         tester,
-        location: '/settings',
+        location: '/settings/advanced',
         size: const Size(400, 7000),
       );
       await tester.tap(find.text('Samsung pil rehberi'));

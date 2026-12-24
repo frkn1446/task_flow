@@ -24,6 +24,7 @@ export 'kit/checklist_item_row.dart';
 export 'kit/choice_row.dart';
 export 'kit/color_swatch_row.dart';
 export 'kit/headers.dart';
+export 'kit/link_row.dart';
 export 'kit/page_header.dart';
 export 'kit/swipe_actions.dart';
 export 'kit/tab_strip.dart';

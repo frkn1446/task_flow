@@ -168,7 +168,7 @@ void main() {
     testWidgets('Ayarlar → Kilitli günler opens the screen', (tester) async {
       final app = await TodayApp.open(
         tester,
-        location: '/settings',
+        location: '/settings/advanced',
         size: const Size(400, 7000),
       );
       await tester.tap(find.text('Kilitli günler'));

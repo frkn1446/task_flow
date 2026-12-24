@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
 import 'package:task_flow/core/notifications/timer_notification_port.dart';
 
@@ -7,7 +6,7 @@ import 'app_support.dart';
 
 // The notification permission on a real Android system, from a clean install:
 // refused in the introduction, the strip on Bugün, then granted under
-// Ayarlar → Bildirimler.
+// Diğer → Ayarlar.
 void main() {
   const banner = 'Bildirim izni yok: plan bildirimleri gelmeyecek.';
   const port = ChannelTimerNotificationPort();
@@ -37,9 +36,9 @@ void main() {
     await $('Boş başla').tap();
     await waitFor(find.text(banner));
 
-    await $('Ayarlar').tap();
+    await $('Diğer').tap();
     await $.pumpAndSettle();
-    await $.tester.enterText(find.byType(EditableText).first, 'Bildirim');
+    await $('Ayarlar').tap();
     await $.pumpAndSettle();
     await waitFor(find.text('Bildirim izni'));
     await $('İzin ver').tap(settlePolicy: SettlePolicy.noSettle);
@@ -47,6 +46,8 @@ void main() {
     await waitFor(find.text('Bildirim izni'), gone: true);
     expect((await port.status()).enabled, isTrue);
 
+    await $.platform.android.pressBack();
+    await $.pumpAndSettle();
     await $('Bugün').tap();
     await $.pumpAndSettle();
     expect(find.text(banner), findsNothing);

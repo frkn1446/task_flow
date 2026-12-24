@@ -203,6 +203,11 @@ class TimerService {
           : _l10n.timerChimeText,
       chimes: chimes,
       liveUpdate: await _settings.read(AppSettings.timerLiveUpdate),
+      targetKey: switch (record.targetType) {
+        TimerTargetType.task => 'task:${record.targetId}',
+        TimerTargetType.routine => 'routine:${record.targetId}',
+        _ => '',
+      },
     );
   }
 

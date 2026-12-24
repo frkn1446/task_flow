@@ -56,7 +56,7 @@
 | `title` | TEXT | Tek zorunlu alan |
 | `notes` | TEXT? | Sınırsız; URL'ler otomatik bağlantı olur |
 | `url` | TEXT? | |
-| `estimate_min` | INT? | Boşsa ayardaki varsayılan süre kullanılır (hesaplarda) |
+| `estimate_min` | INT? | Boşsa süre hesabına girmez (ENGINES §5); yalnız sayaç varsayılan süreyle açılır |
 | `priority` | INT? | Kanonik 1–4 (1 en yüksek). Gösterim ENGINES §9'a göre |
 | `deadline` | TEXT? | |
 | `planned_date` | TEXT? | "Bu gün yapacağım" (Bugün'e elle ekleme) |
@@ -217,7 +217,7 @@ Sürüm 14'te (3.5) gelir; üç tablo da `SyncColumns` taşır, silme yumuşakt�
 - Her ayarın anahtarı, tipi, varsayılanı, kapsamı, grubu ve açıklaması kod içindeki **ayar kayıt defterinde** (settings registry) tanımlıdır; tabloda yalnızca varsayılandan farklı değerler tutulur.
 
 ### `ui_state` (her zaman cihaza özel, senkron edilmez, yedeğe girer)
-`key TEXT PK` · `value TEXT` — ör. `project_collapsed:<id>` (`'1'` = proje katlı; kayıt yoksa açık), son seçilen görünüm.
+`key TEXT PK` · `value TEXT` — ör. `project_collapsed:<id>` (`'1'` = proje katlı; kayıt yoksa açık), `routine_run:<rutin>:<gün>` biçimindeki yarım adımlı rutin (biten adımlar + adımın başladığı andaki çalışma toplamı), `pending_amount_session` (uygulama dışından bitirilen, miktarı sorulacak oturum).
 
 ### `app_meta`
 `key TEXT PK` · `value TEXT` — `device_id`, `device_class`, `last_backup_at`, `last_purge_at`, `onboarding_done`, `sample_data_ids`.

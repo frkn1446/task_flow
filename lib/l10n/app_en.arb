@@ -174,10 +174,6 @@
   "weekdayShort": "{day, select, 1{Mon} 2{Tue} 3{Wed} 4{Thu} 5{Fri} 6{Sat} 7{Sun} other{}}",
   "actionBack": "Back",
   "gallerySectionForm": "Form fields",
-  "settingTodayRowTapTitle": "Tapping a row",
-  "settingTodayRowTapDescription": "What happens when a task is tapped",
-  "settingTodayRowTapOptionDetail": "Open details",
-  "settingTodayRowTapOptionStart": "Start right away",
   "settingTodaySwipeRightTitle": "Swipe right",
   "settingTodaySwipeRightDescription": "When a task is swiped to the right",
   "settingTodaySwipeRightOptionComplete": "Complete",
@@ -230,11 +226,10 @@
   "taskPostponed": "Postponed to {date}",
   "taskDeleted": "Task deleted",
   "tasksDeleted": "{count} tasks deleted",
-  "taskActionOpen": "Open details",
   "taskActionSkip": "Skip",
   "taskActionWait": "Put on hold",
   "taskActionResume": "Resume",
-  "taskActionPostpone": "Postpone…",
+  "taskActionPostpone": "Postpone",
   "taskActionDelete": "Delete",
   "actionComplete": "Complete",
   "actionPostpone": "Postpone",
@@ -286,7 +281,6 @@
   "deviceLocalOnly": "Only this device",
   "deviceLocalOnlyHint": "Not synced; stays on this device only",
   "inboxTitle": "Inbox",
-  "inboxChip": "Inbox · {count}",
   "inboxEmptyTitle": "Inbox is empty",
   "inboxEmptyMessage": "Add whatever comes to mind with +; move it into a project later.",
   "inboxMove": "Move to project",
@@ -404,7 +398,7 @@
   "routineStatusNone": "No next day",
   "routineMarkedDone": "\"{name}\" done",
   "routineMarkedSkipped": "\"{name}\" skipped",
-  "routinesPause": "Pause",
+  "routinesPause": "Pause routines",
   "routinesFromTemplate": "Add from template",
   "routinePauseTitle": "Pause routines",
   "routinePauseScopeLabel": "Scope",
@@ -498,11 +492,9 @@
   "todaySectionRoutines": "Routines",
   "todaySectionDone": "Closed",
   "todayEmptyTitle": "Nothing planned today",
-  "todayEmptyMessage": "Routines, projects and Inbox tasks show up here.",
+  "todayEmptyMessage": "Add a job with +; the jobs of today show up here.",
   "taskActionAddToToday": "Add to today",
-  "taskActionRemoveFromToday": "Remove from today",
   "taskAddedToToday": "Added to today",
-  "taskRemovedFromToday": "Removed from today",
   "carryoverTitle": "Left over",
   "carryoverMessage": "Tasks not done on their planned day. Choose something for each.",
   "carryoverCarry": "Carry over",
@@ -512,9 +504,6 @@
   "carryoverPlannedOn": "Was planned for {date}",
   "carryoverEmptyTitle": "Nothing left over",
   "carryoverEmptyMessage": "Everything is in its place.",
-  "carryoverCarried": "Carried over to today",
-  "carryoverDropped": "Plan dropped",
-  "carryoverCarriedAll": "{count} tasks carried over to today",
   "settingTimerChimeTitle": "Reminder chime",
   "settingTimerChimeDescription": "A soft sound at intervals while you work",
   "settingTimerChimeIntervalTitle": "Chime interval",
@@ -698,7 +687,6 @@
   "settingsTools": "Tools",
   "settingsSearchLink": "Search",
   "settingsLogbookLink": "History",
-  "settingsTrashLink": "Trash",
   "searchTitle": "Search",
   "searchHint": "Search tasks, projects, routines and notes",
   "searchEmptyTitle": "Type something or filter",
@@ -1157,10 +1145,6 @@
       }
     }
   },
-  "todayViewList": "List",
-  "@todayViewList": {
-    "description": "Bugün view switch."
-  },
   "todayViewTimeline": "Timeline",
   "@todayViewTimeline": {
     "description": "Bugün view switch."
@@ -1420,10 +1404,6 @@
   "planConfirmed": "Plan confirmed",
   "@planConfirmed": {
     "description": "Planning snackbar."
-  },
-  "planMenu": "Plan the day",
-  "@planMenu": {
-    "description": "Bugün switch row button."
   },
   "weeklyTitle": "Weekly review",
   "@weeklyTitle": {
@@ -2096,58 +2076,6 @@
   "@settingsExported": {
     "description": "Snackbar."
   },
-  "widgetTodayTitle": "Today",
-  "@widgetTodayTitle": {
-    "description": "Widget title."
-  },
-  "widgetBudgetTitle": "Time budget",
-  "@widgetBudgetTitle": {
-    "description": "Widget title."
-  },
-  "widgetPaceTitle": "Pace",
-  "@widgetPaceTitle": {
-    "description": "Widget title."
-  },
-  "widgetPaceNone": "No pace target",
-  "@widgetPaceNone": {
-    "description": "Widget text."
-  },
-  "widgetRoutinesTitle": "Routines",
-  "@widgetRoutinesTitle": {
-    "description": "Widget title."
-  },
-  "widgetRoutinesText": "{done}/{total} done",
-  "@widgetRoutinesText": {
-    "description": "Widget text.",
-    "placeholders": {
-      "done": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "widgetSuggestNone": "Nothing to suggest right now",
-  "@widgetSuggestNone": {
-    "description": "Widget text."
-  },
-  "widgetSuggestLine": "{title} · {time}",
-  "@widgetSuggestLine": {
-    "description": "Widget text.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "widgetEmpty": "Nothing for today",
-  "@widgetEmpty": {
-    "description": "Widget text."
-  },
   "shareImageTitle": "Shared picture",
   "@shareImageTitle": {
     "description": "Title of a task made from a shared picture."
@@ -2272,5 +2200,15 @@
   "jobSpecialRuleNone": "None",
   "jobDayPart": "Part of the day",
   "jobDayPartNone": "Any time",
-  "jobMenu": "Menu"
+  "jobMenu": "Menu",
+  "tabMore": "More",
+  "todayMenu": "Today menu",
+  "settingsAdvanced": "Advanced",
+  "carryoverCarried": "Carried over to today",
+  "carryoverDropped": "Plan dropped",
+  "carryoverCarriedAll": "{count} tasks carried over to today",
+  "widgetFinish": "ends",
+  "widgetLeft": "Left {time}",
+  "widgetFinishRunning": "Ends {time}",
+  "widgetNothing": "Nothing next"
 }

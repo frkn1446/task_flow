@@ -65,23 +65,17 @@ void main() {
   });
 
   group('phone shell', () {
-    testWidgets('five tabs in a bottom bar, starting on Bugün', (tester) async {
+    testWidgets('four tabs in a bottom bar, starting on Bugün', (tester) async {
       _phone(tester);
       final router = await _pumpApp(tester, AppHarness(tester));
 
       expect(find.byType(AppTabBar), findsOneWidget);
       expect(find.byType(AppNavRail), findsNothing);
       final bar = tester.widget<AppTabBar>(find.byType(AppTabBar));
-      expect(bar.items, hasLength(5));
+      expect(bar.items, hasLength(4));
       expect(bar.selectedIndex, 0);
       expect(_location(router), '/today');
-      for (final label in [
-        'Bugün',
-        'Takvim',
-        'Projeler',
-        'İstatistik',
-        'Ayarlar',
-      ]) {
+      for (final label in ['Bugün', 'Rutinler', 'Projeler', 'Diğer']) {
         expect(
           find.descendant(
             of: find.byType(AppTabBar),
@@ -128,17 +122,15 @@ void main() {
       router.pop();
       await tester.pumpAndSettle();
       expect(_location(router), '/projects');
-      await tester.tap(find.text('Takvim').last);
+      await tester.tap(find.text('Rutinler').last);
       await tester.pumpAndSettle();
-      expect(_location(router), '/calendar');
+      expect(_location(router), '/routines');
       await tester.tap(find.text('Projeler').last);
       await tester.pumpAndSettle();
       expect(_location(router), '/projects');
     });
 
-    testWidgets('floating + only on Bugün, Takvim and Projeler', (
-      tester,
-    ) async {
+    testWidgets('floating + on every tab but Diğer', (tester) async {
       _phone(tester);
       await _pumpApp(tester, AppHarness(tester));
 
@@ -172,16 +164,16 @@ void main() {
       expect(find.byType(AppNavRail), findsOneWidget);
       expect(find.byType(AppTabBar), findsNothing);
       final rail = tester.widget<AppNavRail>(find.byType(AppNavRail));
-      expect(rail.items, hasLength(5));
+      expect(rail.items, hasLength(4));
 
       await tester.tap(
         find.descendant(
           of: find.byType(AppNavRail),
-          matching: find.text('İstatistik'),
+          matching: find.text('Diğer'),
         ),
       );
       await tester.pumpAndSettle();
-      expect(_location(router), '/stats');
+      expect(_location(router), '/more');
       expect(find.byType(AddFab), findsNothing);
     });
 

@@ -2,12 +2,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/minute_provider.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
-import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/timeline/timeline.dart';
 import 'package:task_flow/core/settings/settings.dart';
-import 'package:task_flow/core/theme/app_theme_id.dart';
-import 'package:task_flow/core/theme/theme_providers.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_providers.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/today/domain/timeline_entry.dart';
@@ -15,22 +12,6 @@ import 'package:task_flow/features/today/presentation/budget_providers.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 
 part 'timeline_providers.g.dart';
-
-/// `ui_state` key of the chosen Bugün view.
-const todayViewKey = 'today_view';
-
-/// The remembered Bugün view: `true` = timeline (ROADMAP 2.5.2).
-///
-/// Until a choice is made the Akış theme opens on the timeline and the others
-/// on the list (ROADMAP 4.1.2).
-@riverpod
-Stream<bool> todayTimelineSelected(Ref ref) {
-  final byTheme = ref.watch(selectedThemeIdProvider) == AppThemeId.akis;
-  return ref
-      .watch(uiStateStoreProvider)
-      .watch(todayViewKey)
-      .map((value) => value == null ? byTheme : value == 'timeline');
-}
 
 /// The Bugün timeline: items with an exact time keep their hour, every
 /// other open item flows from now in the order of the list (ROADMAP 2.5.1).

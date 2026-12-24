@@ -35,8 +35,12 @@ Future<bool> runSurfaceAction(
   List<String> args,
 ) async {
   if (!surfaceActions[surface]!.contains(action) || args.isEmpty) return false;
-  final id = args.first;
   final sessions = work.timer.repository;
+  // A widget starts to show a timer before its session has an id; a tap on
+  // that timer means the one that runs by now.
+  final id = args.first.isNotEmpty
+      ? args.first
+      : (await sessions.active())?.id ?? '';
   switch (action) {
     case 'pause' || 'resume' || 'plus5':
       final record = await sessions.get(id);

@@ -47,8 +47,8 @@ void main() {
     expect(v('notify.quietStart'), 23 * 60);
     expect(v('notify.quietEnd'), 7 * 60);
     expect(v('notify.deadlineDays'), 1);
-    expect(v('gamification.level'), 'light');
-    expect(v('gamification.confetti'), true);
+    expect(v('gamification.level'), 'off');
+    expect(v('gamification.confetti'), false);
     expect(v('budget.wakeEnd'), 23 * 60);
     expect(v('tasks.trashDays'), 30);
   });

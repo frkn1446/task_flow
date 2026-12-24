@@ -184,7 +184,8 @@ void main() {
       expect(await app.picture(), before);
     });
 
-    test('a deleted project comes back with its tasks and the timer', () async {
+    // A deleted project comes back with its tasks and the timer.
+    test('ek-proje-sil', () async {
       final id = await app.job(JobKind.proje);
       final project =
           (await app.container.read(projectRepositoryProvider).getAll()).single;
@@ -267,7 +268,8 @@ void main() {
       expect((await app.sessions.active())!.isRunning, isTrue);
     });
 
-    test("the timer is as long as the steps of today's weekday", () async {
+    // The timer is as long as the steps of today's weekday.
+    test('ek-adimli-plan', () async {
       final id = await app.job(JobKind.spor, min: null);
       final routines = app.container.read(routineRepositoryProvider);
       await routines.addStep(id, title: 'salı', durationSec: 900);

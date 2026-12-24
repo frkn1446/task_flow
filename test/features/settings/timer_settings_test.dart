@@ -34,7 +34,7 @@ void main() {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(Scaffold)),
     );
-    container.read(appRouterProvider).go('/settings');
+    container.read(appRouterProvider).go('/settings/advanced');
     await tester.pumpAndSettle();
     return (port, container);
   }
@@ -47,8 +47,6 @@ void main() {
       for (final title in [
         'Hatırlatma çanı',
         'Çan aralığı',
-        'Süre dolunca ses',
-        'Süre dolunca titreşim',
         'Pomodoro',
         'Rahatsız Etme',
         'Canlı bildirim',

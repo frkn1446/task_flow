@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence_rule.dart';
-import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 
 import '../projects/projects_support.dart';
@@ -10,28 +9,12 @@ import 'routines_support.dart';
 
 void main() {
   group('the Rutinler view (ROADMAP 1.5.4)', () {
-    testWidgets('sits between Projeler and Inbox in the switch', (
-      tester,
-    ) async {
-      await ProjectsApp.launch(tester);
-      expect(find.text('Projeler'), findsWidgets);
-      expect(find.text('Rutinler'), findsOneWidget);
-      expect(find.text('Inbox'), findsOneWidget);
-      double chip(String label) =>
-          tester.getTopLeft(find.widgetWithText(AppChip, label)).dx;
-      final projects = chip('Projeler');
-      final routines = chip('Rutinler');
-      final inbox = chip('Inbox');
-      expect(routines, greaterThan(projects));
-      expect(inbox, greaterThan(routines));
-    });
-
     testWidgets('an empty list invites to add the first routine', (
       tester,
     ) async {
       await launchRoutines(tester);
       expect(find.text('Henüz rutin yok'), findsOneWidget);
-      expect(find.text('Yeni rutin'), findsNWidgets(2)); // header + empty
+      expect(find.text('Yeni rutin'), findsOneWidget);
       expect(find.text('Yeni proje'), findsNothing);
     });
 

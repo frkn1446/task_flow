@@ -125,8 +125,8 @@ class JobFormService {
     if (task == null) return null;
     if (draft.repeats) return await _toRoutine(task, draft, today, advance);
     final date = _dateOf(draft, task.plannedDate, today);
-    // Out of the plan closes its timer as well.
-    if (date != task.plannedDate) await _tasks.plan(id, date);
+    // Out of the plan or a later day closes its timer as well.
+    if (date != task.plannedDate) await _tasks.plan(id, date, today: today);
     if (draft.projectId != task.projectId) {
       await _tasks.moveToProject(id, draft.projectId);
     }

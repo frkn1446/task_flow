@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +10,7 @@ import 'package:task_flow/core/platform/device_class.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/inbox/presentation/inbox_providers.dart';
-import 'package:task_flow/features/inbox/presentation/inbox_view.dart';
+import 'package:task_flow/features/inbox/presentation/inbox_screen.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/domain/project_groups.dart';
 import 'package:task_flow/features/projects/domain/project_stats.dart';
@@ -18,17 +20,12 @@ import 'package:task_flow/features/projects/presentation/project_create_sheet.da
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/projects/presentation/project_stats_provider.dart';
-import 'package:task_flow/features/routines/presentation/list/routines_view.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// Location of the edit page of project [id].
 String projectEditLocation(String id) => '/projects/$id/edit';
 
-/// The views of the Projeler tab (DESIGN §3.8).
-enum _Section { projects, routines, inbox }
-
-/// The Projeler tab (DESIGN §3.8): a switch between Projeler, Rutinler and
-/// Inbox;
+/// The Projeler tab (DESIGN §3.8, DNT-34 F1): Gelen kutusu first, then the
 /// projects in status groups (Aktif, Beklemede, Bir gün, Vakit kalırsa
 /// pools, a collapsed Arşiv), a way to create one, and a reorder mode with
 /// drag handles.
@@ -43,7 +40,6 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   /// The project open in the right pane (two-pane layout).
   String? _selected;
 
-  _Section _section = _Section.projects;
   bool _reordering = false;
   bool _archiveOpen = false;
 
@@ -81,9 +77,6 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     final projects = ref.watch(projectsProvider).value;
     final today = ref.watch(todayProvider);
     final inboxCount = ref.watch(inboxOpenCountProvider);
-    final inbox = _section == _Section.inbox;
-    final routines = _section == _Section.routines;
-    final onProjects = _section == _Section.projects;
     // From 840 dp the list and the open project sit side by side.
     final wide = MediaQuery.sizeOf(context).width >= twoPaneWidthDp;
 
@@ -95,7 +88,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
           PageHeader(
             l10n.tabProjects,
             actions: [
-              if (onProjects && projects != null && projects.length > 1)
+              if (projects != null && projects.length > 1)
                 AppButton(
                   label: _reordering
                       ? l10n.projectsSortDone
@@ -104,13 +97,12 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   small: true,
                   onPressed: () => setState(() => _reordering = !_reordering),
                 ),
-              if (onProjects)
-                AppButton(
-                  label: l10n.projectsNew,
-                  small: true,
-                  icon: AppIcons.add,
-                  onPressed: () => showProjectCreateSheet(context),
-                ),
+              AppButton(
+                label: l10n.projectsNew,
+                small: true,
+                icon: AppIcons.add,
+                onPressed: () => showProjectCreateSheet(context),
+              ),
             ],
           ),
           Padding(
@@ -120,35 +112,16 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               tokens.space.pageGutter,
               tokens.space.xs,
             ),
-            child: Wrap(
-              spacing: tokens.space.xs,
-              children: [
-                AppChip(
-                  l10n.tabProjects,
-                  accent: onProjects,
-                  onTap: () => setState(() => _section = _Section.projects),
-                ),
-                AppChip(
-                  l10n.tabRoutines,
-                  accent: routines,
-                  onTap: () => setState(() => _section = _Section.routines),
-                ),
-                AppChip(
-                  inboxCount == 0
-                      ? l10n.inboxTitle
-                      : l10n.inboxChip(inboxCount),
-                  accent: inbox,
-                  onTap: () => setState(() => _section = _Section.inbox),
-                ),
-              ],
+            child: LinkRow(
+              key: const ValueKey('inbox-row'),
+              label: l10n.inboxTitle,
+              icon: AppIcons.document,
+              count: inboxCount == 0 ? null : '$inboxCount',
+              onTap: () => unawaited(context.push(inboxLocation)),
             ),
           ),
           Expanded(
-            child: inbox
-                ? const InboxView()
-                : routines
-                ? const RoutinesView()
-                : projects == null
+            child: projects == null
                 ? const SizedBox.shrink()
                 : projects.isEmpty
                 ? EmptyState(
@@ -160,7 +133,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                       onPressed: () => showProjectCreateSheet(context),
                     ),
                   )
-                : onProjects && wide
+                : wide
                 ? Row(
                     children: [
                       Expanded(

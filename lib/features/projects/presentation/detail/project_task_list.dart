@@ -13,8 +13,8 @@ import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_actions.dart';
 import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
+import 'package:task_flow/features/tasks/presentation/task_menu.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
-import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
 import 'package:task_flow/features/tasks/presentation/task_tile.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
@@ -93,13 +93,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     if (mounted) setState(() => _completing.remove(task.id));
   }
 
-  void _open(Task task, TaskListSettings settings) {
-    if (settings.tapStarts) {
-      unawaited(_start(task));
-      return;
-    }
-    unawaited(context.push(taskLocation(task.id)));
-  }
+  void _open(Task task) => unawaited(context.push(taskLocation(task.id)));
 
   /// ▶ on a row: starts the task's timer, or pauses/resumes it.
   Future<void> _start(Task task) => ref
@@ -115,90 +109,37 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
       case SwipeAction.complete:
         await _toggle(task, l10n);
       case SwipeAction.postpone:
-        await _postpone(task, l10n);
+        await postponeTask(context, ref, task);
       case SwipeAction.none:
         break;
     }
   }
 
-  Future<void> _postpone(Task task, AppLocalizations l10n) async {
-    final date = await showPostponeSheet(
-      context,
-      today: ref.read(todayProvider),
-    );
-    if (date == null || !mounted) return;
-    await ref.read(taskActionsProvider).postpone(task, date, l10n);
-  }
-
-  Future<void> _showActions(
-    Task task,
-    FlowView flow,
-    TaskListSettings settings,
-  ) async {
+  /// The shared menu, with what only the project page has.
+  Future<void> _showActions(Task task) {
     final l10n = AppLocalizations.of(context);
     final actions = ref.read(taskActionsProvider);
-    final canSkip =
-        _mode == FlowMode.sequential &&
-        flow.active.firstOrNull == task.id &&
-        flow.later.isNotEmpty;
-    await showAppBottomSheet<void>(
+    return showTaskMenu(
       context,
-      title: task.title,
-      builder: (sheet) {
-        void close(VoidCallback action) {
-          Navigator.of(sheet).pop();
-          action();
-        }
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SheetRow(
-              label: l10n.taskActionOpen,
-              onTap: () => close(() => _open(task, settings)),
+      ref,
+      task,
+      extra: [
+        if (task.isOpen && task.plannedDate != ref.read(todayProvider))
+          (
+            label: l10n.taskActionAddToToday,
+            onTap: () => unawaited(
+              ref.read(todayActionsProvider).addToToday(task, l10n),
             ),
-            if (canSkip)
-              SheetRow(
-                label: l10n.taskActionSkip,
-                onTap: () => close(() => unawaited(actions.skip(task, l10n))),
-              ),
-            if (task.isOpen)
-              SheetRow(
-                label: l10n.taskActionWait,
-                onTap: () => close(
-                  () => unawaited(actions.setWaiting(task, waiting: true)),
-                ),
-              ),
-            if (task.isWaiting)
-              SheetRow(
-                label: l10n.taskActionResume,
-                onTap: () => close(
-                  () => unawaited(actions.setWaiting(task, waiting: false)),
-                ),
-              ),
-            if (task.isOpen && task.plannedDate != ref.read(todayProvider))
-              SheetRow(
-                label: l10n.taskActionAddToToday,
-                onTap: () => close(
-                  () => unawaited(
-                    ref.read(todayActionsProvider).addToToday(task, l10n),
-                  ),
-                ),
-              ),
-            if (!task.isDone)
-              SheetRow(
-                label: l10n.taskActionPostpone,
-                onTap: () => close(() => unawaited(_postpone(task, l10n))),
-              ),
-            SheetRow(
-              label: l10n.taskActionDelete,
-              destructive: true,
-              onTap: () => close(() => unawaited(actions.delete([task], l10n))),
-            ),
-            SizedBox(height: sheet.tokens.space.md),
-          ],
-        );
-      },
+            destructive: false,
+          ),
+        if (!task.isDone)
+          (
+            label: task.isWaiting ? l10n.taskActionResume : l10n.taskActionWait,
+            onTap: () =>
+                unawaited(actions.setWaiting(task, waiting: !task.isWaiting)),
+            destructive: false,
+          ),
+      ],
     );
   }
 
@@ -225,7 +166,6 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
   TaskTile _tile(
     Task task,
     TaskRowState state,
-    FlowView flow,
     TaskListSettings settings,
     AppLocalizations l10n,
     Map<String, TimerRecord> timers,
@@ -241,8 +181,8 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     completing: _completing.contains(task.id),
     highlight: _highlight.contains(task.id),
     onToggle: () => unawaited(_toggle(task, l10n)),
-    onTap: () => _open(task, settings),
-    onLongPress: () => unawaited(_showActions(task, flow, settings)),
+    onTap: () => _open(task),
+    onLongPress: () => unawaited(_showActions(task)),
     onSwipe: (action) => unawaited(_swipe(task, action, l10n)),
     onStart: state == TaskRowState.open ? () => unawaited(_start(task)) : null,
   );
@@ -264,7 +204,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
       TaskRowState state, {
       Widget Function(Widget tile)? wrap,
     }) {
-      final tile = _tile(byId[id]!, state, flow, settings, l10n, timers);
+      final tile = _tile(byId[id]!, state, settings, l10n, timers);
       return AnimatedEntry('t:$id', wrap == null ? tile : wrap(tile));
     }
 

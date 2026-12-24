@@ -5,11 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
+import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/minute_provider.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/format/format.dart';
+import 'package:task_flow/core/platform/device_bit_provider.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/theme.dart';
 import 'package:task_flow/core/widgets/undo_snackbar.dart';
@@ -22,6 +24,7 @@ import 'package:task_flow/features/planning/presentation/plan_sync_providers.dar
 import 'package:task_flow/features/share/presentation/share_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
+import 'package:task_flow/features/today/presentation/today_screen.dart';
 import 'package:task_flow/features/trash/presentation/trash_providers.dart';
 import 'package:task_flow/features/widgets/presentation/widget_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -47,6 +50,11 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
   /// Waits for the game's inputs to stop changing (see [_syncGame]).
   Timer? _gameQuiet;
 
+  /// Waits for the widgets' inputs to calm down (see [_syncWidgets]).
+  Timer? _widgetQuiet;
+
+  static const widgetQuietTime = Duration(milliseconds: 200);
+
   /// How long the game's inputs must stay unchanged before a
   /// reconciliation. A restore or a change of the day updates the queries
   /// one after the other within milliseconds; a run in between would see
@@ -63,6 +71,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     _housekeeping();
     unawaited(_firstStart());
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measureDevice();
       _syncPlan();
       _syncGame();
       _syncWidgets();
@@ -75,6 +84,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     _dayChange?.cancel();
     _minute?.cancel();
     _gameQuiet?.cancel();
+    _widgetQuiet?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -117,6 +127,11 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
       _tickMinute,
     );
   }
+
+  LogicalDate _today() => logicalDate(
+    ref.read(clockProvider).now(),
+    dayStartMinutes: ref.read(settingProvider(AppSettings.dayStart)),
+  );
 
   void _armDayChange() {
     _dayChange?.cancel();
@@ -162,13 +177,33 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     );
   }
 
-  /// Hands the home screen widgets what they show (ROADMAP 4.4.8).
+  /// Hands the home screen widgets what they show (ROADMAP 4.4.8) once the
+  /// queries have calmed down: one change of the data reaches them one after
+  /// the other. Nothing is sent while the data still loads (DNT-34 F7).
   void _syncWidgets() {
     if (!mounted || !ref.read(widgetSyncEnabledProvider)) return;
-    unawaited(
-      ref.read(widgetPortProvider).update(ref.read(widgetSnapshotProvider)),
-    );
+    _widgetQuiet?.cancel();
+    _widgetQuiet = Timer(widgetQuietTime, () {
+      if (!mounted) return;
+      // The timer that moves "today" on sleeps with the device; a snapshot
+      // of yesterday must not reach the widgets.
+      if (_today() != ref.read(todayProvider)) _refreshDay();
+      final snapshot = ref.read(widgetSnapshotProvider);
+      if (snapshot == null) return;
+      unawaited(ref.read(widgetPortProvider).update(snapshot));
+    });
   }
+
+  /// Tells what has no screen (widgets, calendar, notifications) which kind
+  /// of device this is.
+  void _measureDevice() {
+    if (!mounted) return;
+    ref.read(deviceBitProvider.notifier).use(deviceVisibleBit(context));
+  }
+
+  @override
+  void didChangeMetrics() =>
+      WidgetsBinding.instance.addPostFrameCallback((_) => _measureDevice());
 
   /// Makes an Inbox task of what another app shared (ROADMAP 4.6.1).
   void _takeShare() {

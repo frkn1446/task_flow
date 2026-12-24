@@ -6,9 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/app.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
-import 'package:task_flow/core/format/turkish_case.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/settings/settings.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/data/project_repository.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
@@ -114,10 +114,7 @@ class ProjectsApp {
 
 /// Finds a section header whatever its letter case (Sade shows upper case).
 Finder sectionHeader(String label) => find.byWidgetPredicate(
-  (widget) =>
-      widget is Text &&
-      widget.data != null &&
-      lowerTr(widget.data!) == lowerTr(label),
+  (widget) => widget is SectionHeader && widget.label == label,
   description: 'section header "$label"',
 );
 

@@ -71,15 +71,7 @@ object TimerNotifications {
     }
 
     private fun actionIntent(c: Context, action: String, spec: TimerSpec): PendingIntent =
-        PendingIntent.getBroadcast(
-            c,
-            action.hashCode(),
-            Intent(c, TimerActionReceiver::class.java)
-                .setAction("com.furkan.task_flow.TIMER_$action")
-                .putExtra("action", action)
-                .putExtra("sessionId", spec.sessionId),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
+        SurfaceActions.pending(c, "notification", action, spec.sessionId)
 
     private fun openIntent(c: Context): PendingIntent =
         PendingIntent.getActivity(
@@ -95,8 +87,7 @@ object TimerNotifications {
     fun show(c: Context, spec: TimerSpec, persist: Boolean = true): Map<String, Any?> {
         if (persist) {
             TimerSpec.save(c, spec)
-            TimerTileService.refresh(c)
-            TimerWidget.refresh(c)
+            SurfaceActions.redraw(c)
         }
         ensureChannels(c)
         val now = System.currentTimeMillis()
@@ -157,13 +148,27 @@ object TimerNotifications {
 
     /** Removes the notification and every alarm; forgets the spec. */
     fun clear(c: Context) {
+        hide(c)
+        TimerSpec.clear(c)
+        SurfaceActions.redraw(c)
+    }
+
+    private fun hide(c: Context) {
         cancelAlarms(c)
         manager(c).cancel(ONGOING_ID)
         manager(c).cancel(ALERT_ID)
         manager(c).cancel(CHIME_ID)
-        TimerSpec.clear(c)
-        TimerTileService.refresh(c)
-        TimerWidget.refresh(c)
+    }
+
+    /**
+     * Shows [spec] before Dart has stored it, or again after a tap was taken
+     * back. A timer that has no session yet is left to Dart.
+     */
+    fun drawEarly(c: Context, spec: TimerSpec?) {
+        when {
+            spec == null -> hide(c)
+            spec.sessionId.isNotEmpty() -> show(c, spec, persist = false)
+        }
     }
 
     private fun alarmIntent(c: Context, kind: String, code: Int): PendingIntent =
@@ -208,6 +213,8 @@ object TimerNotifications {
         when (kind) {
             "end" -> {
                 show(c, spec, persist = false)
+                // From here on the widgets count up.
+                SurfaceActions.redraw(c)
                 val alert = Notification.Builder(c, alertChannel(spec.alertSound, spec.alertVibrate))
                     .setSmallIcon(R.drawable.ic_stat_timer)
                     .setContentTitle(spec.timeUpTitle)

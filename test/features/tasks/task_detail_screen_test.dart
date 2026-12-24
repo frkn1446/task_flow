@@ -547,7 +547,7 @@ void main() {
       final (app, task) = await _open(tester);
       await _tap(tester, bySpokenLabel('Menü'));
       await tester.pumpAndSettle();
-      await _tap(tester, find.text('Ertele…'));
+      await _tap(tester, find.text('Ertele'));
       await tester.pumpAndSettle();
       await _tap(tester, find.text('Hafta sonu'));
       await _settle(tester);

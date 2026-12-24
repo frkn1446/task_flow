@@ -60,21 +60,11 @@
                 <data android:scheme="taskflow"/>
             </intent-filter>
         </activity>
-        <receiver android:name=".TimerActionReceiver" android:exported="false"/>
+        <!-- Taps on the notification, the widgets and the timer tile. -->
+        <receiver android:name=".SurfaceActionReceiver" android:exported="false"/>
         <receiver android:name=".TimerAlarmReceiver" android:exported="false"/>
         <receiver android:name=".PlanAlarmReceiver" android:exported="false"/>
         <!-- Home screen widgets (DESIGN §4, ROADMAP 4.4). -->
-        <receiver
-            android:name=".SuggestWidget"
-            android:exported="true"
-            android:label="@string/widget_suggest_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_suggest"/>
-        </receiver>
         <receiver
             android:name=".TimerWidget"
             android:exported="true"
@@ -87,17 +77,6 @@
                 android:resource="@xml/widget_timer"/>
         </receiver>
         <receiver
-            android:name=".BudgetWidget"
-            android:exported="true"
-            android:label="@string/widget_budget_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_budget"/>
-        </receiver>
-        <receiver
             android:name=".TodayWidget"
             android:exported="true"
             android:label="@string/widget_today_label">
@@ -108,29 +87,7 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_today"/>
         </receiver>
-        <receiver
-            android:name=".PaceWidget"
-            android:exported="true"
-            android:label="@string/widget_pace_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_pace"/>
-        </receiver>
-        <receiver
-            android:name=".RoutinesWidget"
-            android:exported="true"
-            android:label="@string/widget_routines_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_routines"/>
-        </receiver>
-        <!-- "Durum simgesi" (DECISIONS C39) and its refresh at the day's end. -->
+        <!-- "Durum simgesi" (DECISIONS C39) and what keeps the widgets on time. -->
         <receiver
             android:name=".StatusWidget"
             android:exported="true"
@@ -142,12 +99,8 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_status"/>
         </receiver>
-        <receiver android:name=".DayRefreshReceiver" android:exported="false"/>
-        <receiver android:name=".WidgetActionReceiver" android:exported="false"/>
-        <service
-            android:name=".TodayWidgetService"
-            android:exported="false"
-            android:permission="android.permission.BIND_REMOTEVIEWS"/>
+        <receiver android:name=".WidgetClockReceiver" android:exported="false"/>
+        <receiver android:name=".WidgetRowReceiver" android:exported="false"/>
         <!-- Quick Settings tiles (DESIGN §4, ROADMAP 3.6). -->
         <service
             android:name=".SuggestTileService"
@@ -173,6 +126,12 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".ClockChangeReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
             </intent-filter>
         </receiver>
         <!-- Don't delete the meta-data below.

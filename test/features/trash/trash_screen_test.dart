@@ -84,10 +84,10 @@ void main() {
       expect(find.text('Çöp kutusu boş'), findsOneWidget);
     });
 
-    testWidgets('Ayarlar → Çöp kutusu opens it', (tester) async {
+    testWidgets('Diğer → Çöp kutusu opens it', (tester) async {
       final app = await TodayApp.open(
         tester,
-        location: '/settings',
+        location: '/more',
         size: const Size(400, 7000),
       );
       await tester.tap(find.text('Çöp kutusu'));

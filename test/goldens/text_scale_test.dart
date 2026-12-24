@@ -13,6 +13,9 @@ void main() {
     ('stats', '/stats'),
     ('settings', '/settings'),
     ('projects', '/projects'),
+    ('routines', '/routines'),
+    ('more', '/more'),
+    ('advanced', '/settings/advanced'),
   ]) {
     testWidgets('$name at 2.0x', (tester) async {
       enableBlurredShadows();

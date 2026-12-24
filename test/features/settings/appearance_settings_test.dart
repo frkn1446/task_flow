@@ -73,7 +73,7 @@ void main() {
     testWidgets('the accent swatches pick one of the four colours', (
       tester,
     ) async {
-      final app = await _open(tester);
+      final app = await _open(tester, location: '/settings/advanced');
       expect(app.tokens.colors.accent, const Color(0xFF3B6FF5));
       await tester.tap(find.bySemanticsLabel('Vurgu rengi 3'));
       await tester.pumpAndSettle();
@@ -88,7 +88,7 @@ void main() {
     testWidgets('high contrast makes text black and borders firm', (
       tester,
     ) async {
-      final app = await _open(tester);
+      final app = await _open(tester, location: '/settings/advanced');
       expect(app.tokens.colors.text, sadeLight.colors.text);
       await tester.tap(find.text('Yüksek kontrast'));
       await tester.pumpAndSettle();
@@ -135,7 +135,7 @@ void main() {
 
   group('component gallery (ROADMAP 0.4.5)', () {
     testWidgets('opens from the settings screen', (tester) async {
-      await _open(tester);
+      await _open(tester, location: '/settings/advanced');
       await tester.scrollUntilVisible(
         find.text('Bileşen galerisi'),
         200,
@@ -167,7 +167,7 @@ void main() {
     });
 
     testWidgets('the settings entry is searchable', (tester) async {
-      await _open(tester);
+      await _open(tester, location: '/settings/advanced');
       await tester.enterText(find.byType(TextField), 'galeri');
       await tester.pumpAndSettle();
       expect(find.text('Bileşen galerisi'), findsOneWidget);

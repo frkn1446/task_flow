@@ -71,10 +71,11 @@ test/  integration_test/  tool/
 
 ## 2. Navigasyon
 
-### 2.1 Telefon (dikey)
-Alt sekme çubuğu (5): **Bugün · Takvim · Projeler · İstatistik · Ayarlar**. Sağ altta yüzen **+** (hızlı ekleme) — Bugün, Takvim ve Projeler sekmelerinde görünür.
+### 2.1 Telefon (dikey) — DNT-34 F
+Alt sekme çubuğu (4): **Bugün · Rutinler · Projeler · Diğer**. Yüzen **+** Bugün, Rutinler, Projeler ve Gelen kutusu'nda.
 - Sekmeler kendi gezinme yığınlarını korur (StatefulShellRoute.indexedStack).
-- Derin bağlantılar: `taskflow://timer`, `taskflow://suggest`, `taskflow://task/<id>` (bildirim, widget ve kutucuklar için).
+- **Projeler:** en üstte Gelen kutusu satırı. **Diğer:** Takvim · Günü planla · Haftalık değerlendirme · İstatistik · Ayarlar · Yedekleme · Çöp kutusu; bunlar sekmenin üstüne açılan sayfalardır, eski adresleri (`/calendar`, `/stats`, `/settings`…) aynen çalışır.
+- Derin bağlantılar: `taskflow://timer`, `taskflow://suggest`, `taskflow://today`, `taskflow://task/<id>` (bildirim, widget ve kutucuklar için). Bağlantıyla açılan sayfada geri/kapat Bugün'e gider.
 
 ### 2.2 Tablet (≥ 600 dp) ve masaüstü
 - Alt çubuk yerine sol **NavigationRail**.
@@ -83,68 +84,65 @@ Alt sekme çubuğu (5): **Bugün · Takvim · Projeler · İstatistik · Ayarlar
 
 ## 3. Ekranlar
 
-### 3.1 Bugün
-**Üst şerit:** mantıksal tarih · bütçe çubuğu (Kullanılabilir · Rutinler · İşler · Boşta; dokununca ayrıntı) · **"Şimdi ne yapsam?"** butonu · görünüm geçişi **Liste | Zaman çizelgesi**.
-**Çalışan zamanlayıcı kartı** (varsa, yapışkan): görev, kalan/aşım süresi, Duraklat/Bitir/+5.
-**Bölümler** (ENGINES §4 sırasıyla, boş bölüm görünmez):
-1. Rutinler (gün dilimi başlıkları) — satır: emoji, ad, süre, ▶; zincir/spor rutininde dokununca **Rutin yürütücü** açılır.
-2. Kontroller — satır: ad + iki küçük buton **✓ Yaptım / — Gerek yok**.
-3. Projeler — proje başlığı (renk şeridi, emoji, ad, ilerleme mini çubuğu, kalan süre); **dokun = aç/kapa**, **basılı tut = düzenleme modu**; altında girintili işler (sıralı projede aktif iş net + sıradakiler soluk + "+N"); tempo hedefli projede başlık altında "Bugün: 3 sayfa (1/3)" satırı.
-4. Inbox (bugüne planlananlar).
-5. Bugün tamamlananlar (kapalı satır).
-6. Vakit kalırsa — havuzlardan 1 öğe (ayarlanabilir), soluk tonda; 'başka göster' ve ▶. Plan bitince vurgulu, 'Bugünlük plan tamam — vaktin varsa:' başlığıyla (DNT-14, ENGINES §4.7).
-**Görev satırı:** ✓ dairesi · başlık · (doluysa) süre çipi, öncelik işareti, son tarih rozeti (gecikmiş = kırmızı), ek simgesi · sağda **▶**.
-- Dokun → görev detayı (alttan açılan sayfa, telefonda tam ekrana genişler). Ayarda "dokununca başlat" seçiliyse dokunma ▶ gibi davranır, detay uzun basmayla.
-- Sağa kaydır → tamamla · sola kaydır → ertele menüsü (Yarın / Haftaya / Tarih seç / Inbox'a). Yönler ayarlanabilir.
-**Tamamlama animasyonu (D3):** hafif titreşim → üstü çizili + bulanıklaşma (300 ms) → "Tamamlananlar" satırına kayma (400 ms) → sıradaki iş yukarı kayar ve 1 sn vurgulanır → 4 sn "Geri al" çubuğu. Proje bitince konfeti (ayar).
-**Zaman çizelgesi görünümü:** dikey saat ekseni; kesin saatli rutinler sabit blok; diğer açık öğeler "şimdi"den başlayarak sırayla tahmini süreleriyle akar; en altta "Tüm işler ~19:40'ta biter". Tablette liste ile yan yana gösterilebilir.
+### 3.1 Bugün — DNT-34 F2/F3
+Yukarıdan aşağı: tarih ve ⋯ menüsü (Ara, Zaman çizelgesi…) · **«Şimdi ne yapsam?»** · **tek süre satırı** · çalışan iş kartı · rutinler · bugünkü işler · projelerden sıradaki · kapananlar (kapalı). Boş bölüm görünmez.
+- **Süre satırı:** «Kalan 1 sa 40 dk · 21:30'da biter»; altında küçük «Rutin 40 dk · İş 1 sa», gerekirse «2 işin süresi yok». Bitiş gün sonunu geçerse tek uyarı: «Bugüne 40 dk fazla» (ENGINES §5).
+- **Çalışan iş kartı:** ad, kalan/aşım, Duraklat/Devam · Bitir · Bırak · Baştan · +5 dk.
+- **Rutinler:** başlık menüsünde «Kalanları atla» (tek «Geri al» hepsini döndürür). Kontroller aynı satırı kullanır.
+- **Projelerden sıradaki:** proje başına bir iş; süreye katılmaz; satırda «Bugüne al».
+- **Kapananlar:** bitenler üstü çizili, atlananlar soluk; ikisi de ○'ye dokununca geri açılır.
+**Satır (görev ve rutinde aynı):** ○ tamamla · ▶ başlat/duraklat · dokun = düzenle · uzun bas = Baştan, Atla ya da Ertele, Sil · sağa kaydır = tamamla · sola kaydır = görevde ertele, rutinde «Bugün atla». Tek görevin «Atla»sı yoktur (yerine ertelenir); proje görevinde sıradakine geçilir.
+**Tamamlama animasyonu (D3):** hafif titreşim → üstü çizili + bulanıklaşma → kapananlara kayma → «Geri al» çubuğu.
+**Zaman çizelgesi** (⋯ menüsünden): kesin saatli rutinler sabit blok, diğer işler kalan süreleriyle «şimdi»den akar; süresi olmayan iş sırada görünür, yer kaplamaz.
 
 ### 3.2 Dünden kalanlar (gün ilk açılışında, varsa)
 Kart listesi: her görev için Devret / Ertele / Bırak; üstte "Hepsini devret". Tamamlanınca `carryover_resolved_at`.
 
-### 3.3 Günü planla (akşam/sabah bildiriminden veya Bugün menüsünden)
-1. Yarının (sabahsa bugünün) kullanılabilir süresi — tek dokunuşla değiştir.
-2. Otomatik gelenler: rutinler, projelerin sıradaki işleri, tempo kotaları.
-3. "Bugün'e ekle" — Inbox ve projelerden seçim.
-4. Bütçe önizlemesi + aşırı planlama uyarısı.
-5. **Planı onayla** → `planned_at`.
+### 3.3 Günü planla (bildirimden veya Diğer'den)
+1. Otomatik gelenler: rutinler ve o güne planlı işler.
+2. «Bugün'e ekle» — Gelen kutusu ve projelerden seçim.
+3. Toplam süre ve bitiş, Bugün'deki satırın aynısı; fazlaysa uyarı.
+4. **Planı onayla** → `planned_at`.
 
 ### 3.4 Şimdi ne yapsam?
-Alttan sayfa: **Ne kadar vaktin var?** (15 · 30 · 45 · 60 · 90 · özel; varsayılan "kalan boşta süre") → **Enerjin?** (atlanabilir) → tek **öneri kartı**: emoji + proje + başlık + süre + 1-2 "neden" etiketi · **▶ Başla** · **↻ Başka öner** · **✕ Bugün değil**. Sığmayan iş varsa "alt adımlara böl" önerisi.
+Alttan sayfa: **Ne kadar vaktin var?** (15 · 30 · 45 · 60 · 90 · özel; varsayılan 30 dk) → **Enerjin?** (atlanabilir) → tek **öneri kartı**: emoji + proje + başlık + süre + 1-2 "neden" etiketi · **▶ Başla** · **↻ Başka öner** · **✕ Bugün değil**. Sığmayan iş varsa "alt adımlara böl" önerisi.
 
-### 3.5 Zamanlayıcı ekranı
-Büyük halka sayaç (geri sayım → aşımda renk değişir ve ileri sayar), görev adı, alt adımlar (işaretlenebilir), Duraklat / Bitir / +5 / İptal; Pomodoro modunda tur göstergesi. Bitirince: görev tamamlansın mı → (tempo varsa) "Kaç [birim]?" → "Sıradaki: … Başlat?".
+### 3.5 Zamanlayıcı ekranı — DNT-34 B
+Büyük halka sayaç (geri sayım → aşımda renk değişir ve ileri sayar), iş adı, alt adımlar (işaretlenebilir), Duraklat/Devam · Bitir · Bırak · Baştan · +5 dk; Pomodoro modunda tur göstergesi. **Bitir** oturumu kapatır ve işi tamamlar, soru sormaz; yalnız miktar hedefi olan işte «Kaç [birim]?» gelir. Bitir, Bırak ve Baştan için «Geri al» vardır.
 
-### 3.6 Rutin yürütücü (zincir ve spor)
-Tam ekran adım adım: şu anki adım (görsel varsa büyük), süre sayacı, sıradaki adım önizlemesi; Tamam / Atla / Süre değiştir / Adım ekle. `advance_mode = auto` ise süre bitince otomatik geçer. **Spor:** adım = hareket; set satırları (hedef tekrar/ağırlık, yapılanı gir), set bitince dinlenme sayacı; o güne ait program (`weekday_mask`) uygulanır; geçen seferin değerleri gri yazılı gösterilir.
+### 3.6 Rutin yürütücü (adımlı rutin ve spor)
+Tam ekran adım adım: şu anki adım (görsel varsa büyük), süre sayacı, sıradaki adım; Tamam / Atla / Süre değiştir / Adım ekle; altta rutinin tek oturumu için Başlat/Duraklat · Bırak · Baştan. Süre kalıcı zaman damgasından gelir: ekrandan çıkmak, uygulamanın ölmesi ve yeniden başlatma bozmaz. `advance_mode = auto` ise süre bitince kendiliğinden geçer. Biten rutin aynı ekrandan **Geri aç** ya da **Baştan** ile sürer. **Spor:** adım = hareket; set satırları, dinlenme sayacı; o güne ait program (`weekday_mask`); geçen seferin değerleri gri.
 
 ### 3.7 Takvim
-Ay görünümü (varsayılan) + hafta görünümü. Gün hücresinde: proje bitiş noktaları (renkli), kilitli gün tarama deseni, hatırlatma işaretleri, bütçe doluluk mini çubuğu. Seçili gün alt panelde: o günün bitişleri ("Fizik — 4 gün kaldı · günde 3 sayfa"), planlanan görevler, rutin özeti. Uzun basma → **Günü kilitle** (tam/kısmi, aralık seç, not). Geriye dönük kilit en fazla 7 gün.
+Ay görünümü (varsayılan) + hafta görünümü. Gün hücresinde: proje bitiş noktaları (renkli), kilitli gün tarama deseni, hatırlatma işaretleri. Günün toplam süresi seçili gün panelinde yazıyla. Seçili gün alt panelde: o günün bitişleri ("Fizik — 4 gün kaldı · günde 3 sayfa"), planlanan görevler, rutin özeti. Uzun basma → **Günü kilitle** (tam/kısmi, aralık seç, not). Geriye dönük kilit en fazla 7 gün.
 
-### 3.8 Projeler sekmesi
-Üst geçiş: **Projeler | Rutinler | Inbox**. Arama çubuğu ve hızlı filtreler (durum, süre ≤ X, bağlam, öncelik).
-- **Projeler:** durum grupları (Aktif / Beklemede / Bir gün / Arşiv katlı); kart: renk, emoji, ad, ilerleme, kalan süre, bitiş tarihi + kalan gün, tempo durumu. Basılı tut → proje düzenleme sayfası (tüm alanlar).
-- **Proje detayı:** görev listesi (sıralı/serbest), "Beklemede" grubu, "✓ N tamamlandı" satırı, üst menü: düzenle, toplu ekle (yapıştır), şablon olarak kaydet, arşivle, sil. Düzenleme modunda ☰ ile sürükle, çoklu seçim, toplu süre.
-- **Rutinler:** tür ve gün dilimine göre liste; seri rozeti; duraklat (ileri/geri ≤7 gün); şablondan ekle.
-- **Inbox:** tarihsiz/tarihli tekil işler; projeye taşı.
+### 3.8 Projeler, Gelen kutusu, Rutinler
+- **Projeler sekmesi:** en üstte Gelen kutusu (sayısıyla), sonra durum grupları (Aktif / Beklemede / Bir gün / Arşiv katlı); kart: renk, emoji, ad, ilerleme, bitiş tarihi. Arama ve filtreler. Basılı tut → proje düzenleme.
+- **Proje detayı:** görev listesi (sıralı/serbest), «Beklemede» grubu, «✓ N tamamlandı» satırı, üst menü: düzenle, toplu ekle (yapıştır), şablon olarak kaydet, arşivle, sil. Düzenleme modunda ☰ ile sürükle, çoklu seçim, toplu süre.
+- **Gelen kutusu:** projesiz, günü olmayan işler.
+- **Rutinler sekmesi:** gün dilimine göre liste; seri; duraklat; menüde «Şablondan ekle» (spor yalnız buradan).
 
-### 3.9 Görev detayı / düzenleme
-Başlık (her zaman) + **"Alan ekle"** çip satırı: Süre · Not · Alt adımlar · Öncelik · Son tarih · Planlanan gün · Etiket · Enerji · Bağlam · Renk/Emoji · Bağlantı · Ek · Tempo hedefi · Cihazlar. Sadece doldurulan alanlar kart olarak görünür (C3 "boşsa görünmez"). Ekler: kamera / galeri / dosya; küçük resim ızgarası; dokununca tam ekran / harici uygulamada aç. Oturum geçmişi ve süre düzenleme bu sayfanın altında.
+### 3.9 Ekleme ve düzenleme — DNT-34 E
+Tek sayfa; görev mi rutin mi diye sorulmaz (tekrar varsa rutin, adımı da varsa adımlı rutin).
+- **Görünen alanlar:** Ad · Ne zaman (Bugün | Sonra | Tekrarla; Tekrarla'da Pzt–Paz) · Süre (Yok, 10, 25, 45, 60, Özel). **Kaydet** ekler ve kapatır.
+- **Ayrıntılar** (kapalı): saat, proje, adımlar (her satır bir adım), not. Sonra = Gelen kutusu ya da seçilen proje.
+- **Düzenleme** aynı sayfanın dolu hâlidir. Kalan alanlar **Gelişmiş** altında (kapalı): başka gün, son tarih, öncelik, etiket, enerji, bağlam, renk/emoji, bağlantı, ek, miktar hedefi, cihazlar, süre kayıtları; rutinde özel tekrar, seri, duraklatma. Dolu gelişmiş alan varsa kısa özet satırı bunu söyler.
+- «Ne zaman» Tekrarla'ya (ya da tersine) çevrilirse iş türü değişir: eski kayıt çöpe gider, «Geri al» döndürür, ekler taşınır.
 
-### 3.10 Hızlı ekleme (+)
-Tek satır metin + çip satırı (Süre · Proje · Tarih · Öncelik · Daha fazla). Hedef: Inbox (varsayılan) veya seçili proje. "Toplu" anahtarı → çok satırlı yapıştırma (ENGINES §13) + **"AI için istem kopyala"** + önizleme.
+### 3.10 Toplu ekleme
+Proje menüsünden: çok satırlı yapıştırma (ENGINES §13) + «AI için istem kopyala» + önizleme.
 
 ### 3.11 İstatistik
 Üstte aralık (Gün · Hafta · Ay · Tümü) ve proje filtresi. Sekmeler:
-- **Genel:** tamamlanan sayısı, odak süresi, bütçe kullanımı (planlanan vs kullanılan), seri özeti.
+- **Genel:** tamamlanan sayısı, odak süresi, seri özeti.
 - **Projeler:** proje başına süre, tempo grafikleri (beklenen vs gerçek).
 - **Zaman:** tahmin vs gerçek (doğruluk %), saat ısı haritası (Faz 3.4).
 - **Rutinler:** tamamlanma oranı, seriler, kontrol maddesi sıklığı (Faz 3.4).
 - **Haftalık özet** (Faz 3.4).
 Oyunlaştırma açıksa: seviye/XP çubuğu, rozetler, (ağır modda) puan bakiyesi ve **Ödül dükkânı** (kendi ödüllerini tanımla, puanla "satın al").
 
-### 3.12 Ayarlar
-Gruplar ve arama (X9). Her satır: ad, kısa açıklama, değer, "varsayılana dön". Ayar kayıt defterindeki tüm ayarlar burada otomatik listelenir. Gruplar ve içerik → §5.
+### 3.12 Ayarlar — DNT-34 F4
+Ana sayfada 10 satır: tema, açık/koyu, metin boyutu, gün sonu, hatırlatmalar, sabah ve akşam planlama bildirimi, süre dolunca ses ve titreşim, **Gelişmiş**. Gelişmiş: kayıt defterindeki diğer bütün ayarlar gruplu, arama (hepsinde arar) ve araçlar. Her satır: ad, kısa açıklama, değer, «varsayılana dön».
 
 ### 3.13 Diğer ekranlar
 Çöp kutusu (30 gün, geri yükle/kalıcı sil) · Geçmiş/Logbook (tarih gruplu tamamlananlar) · Arama (tüm içerik) · Haftalık değerlendirme · Tema galerisi · Onboarding (3 ekran + örnek veri) · Yedekleme/geri yükleme · Hata günlüğü görüntüleyici · Samsung pil rehberi.
@@ -153,33 +151,43 @@ Gruplar ve arama (X9). Her satır: ad, kısa açıklama, değer, "varsayılana d
 
 | Yüzey | Ayrıntı |
 |---|---|
-| Zamanlayıcı bildirimi | Sürekli; başlık = görev, metin = proje; geri sayan chronometer (aşımda ileri); eylemler: Duraklat/Devam · Bitir · +5 dk. Eylemler uygulama kapalıyken de çalışır (arka plan işleyici → DB). |
+| Zamanlayıcı bildirimi | Sürekli; başlık = görev, metin = proje; geri sayan chronometer (aşımda ileri); eylemler: Duraklat/Devam · Bitir · +5 dk. Bitir işi de tamamlar. Düğmeye basınca bildirim hemen değişir, veritabanını aynı servis yazar (uygulama kapalıyken de, §4.1). |
 | Android 16 Live Update | Aynı bildirim, ilerleme odaklı stil (ProgressStyle) ile kilit ekranı ve durum çubuğu çipinde; eski sürümlerde normal sürekli bildirim. Kotlin köprüsü. |
 | Süre doldu | `timer_alert` kanalı, ses + titreşim, tam ekran değil. |
 | Hatırlatma çanı | Varsayılan açık, 10 dk; kısa hafif ses. |
 | Planlama | Akşam 21:00 "Yarını planla" → dokununca Günü planla. Planlanmadıysa sabah 08:00 "Günü planla". |
-| Kalan süre özeti | 17:00 "Bugün 2 sa 10 dk boş zamanın, 3 sa 20 dk işin kaldı". |
+| Kalan süre özeti | 17:00, Bugün'deki süre satırının aynısı; sığmıyorsa fazlası. |
 | Hatırlatıcılar | Görev saati, son tarihten X gün önce, rutin başlangıcı. |
 | Sessiz saatler | 23:00–07:00 (zamanlayıcı hariç). |
 | Kesin zamanlama | Mağaza yok → `USE_EXACT_ALARM` izni (kurulumda verilir); yedek olarak `SCHEDULE_EXACT_ALARM` akışı. |
 | İzinler | Bildirim izni tanıtımın son ekranında (atlanabilir) ve ilk zamanlayıcıda açıklamayla; izin yoksa Ayarlar → Bildirimler'de «İzin ver», plan bildirimleri açıkken Bugün'de kapatılabilir şerit; "Live Update" izni Android 16'da. |
 | Yeniden başlatma | `BOOT_COMPLETED` alıcısı → açık zamanlayıcı ve tüm planlı bildirimler yeniden kurulur. |
 | Hızlı ayarlar kutucukları | 1) Şimdi ne yapsam? (uygulamayı öneri sayfasıyla açar) 2) Zamanlayıcı (çalışıyorsa duraklat/devam, değilse son görevi başlatma önerisi). |
-| Widget'lar (sırasıyla) | 1) Şimdi ne yapsam? butonu 2) Çalışan zamanlayıcı 3) Süre bütçesi 4) Bugün listesi (✓ ile tamamlama) 5) Tempo kartı 6) Rutin ilerlemesi. Ön ayar renklerine uyar. |
+| Widget'lar (3) | **Bugün** (boyutlanabilir; üstte çalışan sayaç, altında rutin + iş listesi, ✓ ve ▶) · **Şimdi** (küçük; çalışan sayaç ya da sıradaki iş + ▶) · **Durum simgesi** (1×1). Ayrıntı §4.1. |
 | Rahatsız Etme | Opsiyonel: zamanlayıcı başlayınca Rahatsız Etme'yi aç/kapat (izin gerekir). |
 
+### 4.1 Widget'lar ve dokunuş (DNT-34 F5–F8)
+- **Veri:** Dart yalnız gerçekleri yollar (`WidgetSnapshot`: işler, kalan süreler, sayacın bitiş anı, sığmamanın başladığı an, gün sınırı, metinler). Yarım yüklenmiş veri yollanmaz. Her veri değişikliğinden sonra tek yenileme üç widget'ı da çizer.
+- **Dokunuş:** Kotlin görünümü hemen değiştirir (saklı gerçek + yoldaki dokunuşlar), işi sıraya koyar; tek başsız motor (`surfaceActionMain`) `WorkService` ile veritabanını yazar ve yeni gerçeği yollar. Hata ya da 9 sn sessizlikte görünüm geri döner. Aynı işe 500 ms içinde ikinci dokunuş sayılmaz.
+- **Zaman:** bitiş saati, kırmızı durum ve gün değişimi uygulama kapalıyken de doğru kalır (`WidgetClock`: sıradaki ana tek alarm + `TextClock`/`Chronometer`; saat ve saat dilimi değişince yeniden hesaplanır).
+- **Görünüm:** sistemin açık/koyu modu ve köşe yarıçapı; dokunma alanı ≥ 48 dp; duraklatılınca gerçek kalan süre. «Şimdi» 230 dp'den genişse Bitir de görünür.
+- **Durum simgesi:** sarı çember = açık iş var; yalnız tik = bitti; kırmızı = son tarihi geçmiş iş var ya da tahmini bitiş gün sonunu aşıyor.
+- **Kutucuklar ve bildirim** aynı sıradan geçer.
+
 ## 5. Ayarlar kayıt defteri (gruplar ve varsayılanlar)
+
+> DNT-34: arayüzden kalkan ayarların saklı değerleri veritabanında durur, artık okunmaz. Varsayılana eşit seçim saklanmaz.
 
 | Grup | Ayar → varsayılan |
 |---|---|
 | **Görünüm** | Tema → Sade · Açık/koyu → Sistem · Yazı tipi → temanın · Metin boyutu → %100 · Vurgu rengi → temanın · Yoğunluk → rahat · Köşe yuvarlaklığı → temanın · Liste stili (çizgili/kartlı) → temanın · Hafta başlangıcı → Pazartesi (yalnız görünüm, C36) · Saat biçimi → 24 sa · Yüksek kontrast → kapalı · AMOLED siyah → kapalı · Titreşim → açık |
-| **Bugün ekranı** | Varsayılan görünüm → Liste · Sıradakilerin görünümü (D2) → "aktif + 3 soluk + N" · Soluk sayısı → 3 · Serbest projelerden ilk işi göster → açık · Bölüm sırası → F1 · Satıra dokunma → detay · Sağa kaydır → tamamla · Sola kaydır → ertele |
-| **Görevler** | Varsayılan süre → 25 dk · Süre çipleri → 5/10/15/25/45/60/90 · Öncelik sistemi → 3 seviye · Fotoğrafları küçült → açık · Çöp kutusu süresi → 30 gün |
-| **Zaman ve bütçe** | Gün başlangıcı → 04:00 · Haftanın günlerine kullanılabilir süre → hafta içi 6 sa, cumartesi 8 sa, pazar 6 sa · Uyanık aralığı modu → kapalı (08:00–23:00) |
-| **Zamanlayıcı** | Hatırlatma çanı → açık · Çan aralığı → 10 dk · Süre dolunca ses → açık · Titreşim → açık · Pomodoro → kapalı (25/5) · Bitince sıradakini öner → açık · Rahatsız Etme → kapalı · Live Update → açık (Android 16) |
+| **Bugün ekranı** | Sağa kaydır → tamamla · Sola kaydır → ertele (rutinde her zaman «Bugün atla») |
+| **Görevler** | Zamanlayıcının varsayılan süresi (tahmini olmayan iş) → 25 dk · Öncelik sistemi → 3 seviye · Fotoğrafları küçült → açık · Çöp kutusu süresi → 30 gün |
+| **Zaman** | Gün başlangıcı → 04:00 · Gün sonu → 23:00 |
+| **Zamanlayıcı** | Hatırlatma çanı → açık · Çan aralığı → 10 dk · Süre dolunca ses → açık · Titreşim → açık · Pomodoro → kapalı (25/5) · Rahatsız Etme → kapalı · Live Update → açık (Android 16) |
 | **Bildirimler** | Akşam planlama → açık, 21:00 · Sabah planlama (akşam yapılmadıysa) → açık, 08:00 · Kalan süre özeti → açık, 17:00 · Haftalık değerlendirme → açık, Pazar 20:00 · Boşta dürtmesi → kapalı (2 sa) · Sessiz saatler → açık, 23:00–07:00 · Son tarih hatırlatması → 1 gün önce |
-| **Rutinler** | Seri affediciliği → haftada 1 · Varsayılan zincir geçişi → elle · Tempo toleransı → %10 |
-| **Oyunlaştırma** | Seviye → Hafif |
+| **Rutinler** | Seri affediciliği → haftada 1 · Adım geçişi → elle · Tempo toleransı → %10 |
+| **Oyunlaştırma** | Seviye → Kapalı · Konfeti → kapalı |
 | **Cihaz** | Bu cihazın sınıfı → otomatik (telefon/tablet/masaüstü) · Pil optimizasyonu rehberi |
 | **Veri** | Otomatik yedek → açık, günlük, 14 adet · Yedek klasörü → uygulama klasörü (değiştirilebilir) · Dışa aktar (zip/CSV) · İçe aktar · Örnek verileri sil · Hata günlüğü |
 | **Masaüstü** (Faz 5) | Sistem tepsisi → açık · Global kısayol → Ctrl+Alt+Boşluk · Başlangıçta aç → kapalı · Windows bildirimleri → açık |

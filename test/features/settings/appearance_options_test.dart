@@ -111,10 +111,10 @@ void main() {
   testWidgets('Ayarlar → Görünüm lists the five new settings', (tester) async {
     final today = await TodayApp.open(
       tester,
-      location: '/settings',
+      location: '/settings/advanced',
       size: const Size(400, 2000),
     );
-    expect(today.topLocation, '/settings');
+    expect(today.topLocation, '/settings/advanced');
     for (final title in [
       'Yoğunluk',
       'Köşe yuvarlaklığı',

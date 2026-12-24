@@ -19,7 +19,7 @@ void main() {
     await pumpScreens(
       tester,
       theme: theme,
-      specs: [ScreenSpec(dark: dark, location: (_) => '/projects')],
+      specs: [ScreenSpec(dark: dark, location: (_) => '/routines')],
       columns: 1,
       textScale: scale,
       extraSeed: (db, clock) async {

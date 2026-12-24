@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
+import 'package:task_flow/core/notifications/timer_notification_port.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_template.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
@@ -19,6 +20,11 @@ void main() {
     final container = ProviderScope.containerOf(
       $.tester.element(find.byType(Scaffold).first),
     );
+    // The first timer would explain the notification permission first.
+    final granted = const ChannelTimerNotificationPort().requestPermission();
+    await answerPermissionDialog($, grant: true);
+    expect(await granted.timeout(permissionAnswerLimit), isTrue);
+
     final repo = container.read(routineRepositoryProvider);
     final today = container.read(todayProvider);
     final name = 'Patrol ${DateTime.now().millisecondsSinceEpoch}';
@@ -30,8 +36,6 @@ void main() {
     await repo.addStep(routine.id, title: 'Birinci adım', durationSec: 300);
     await repo.addStep(routine.id, title: 'İkinci adım', durationSec: 300);
 
-    await $('Projeler').tap();
-    await $.pumpAndSettle();
     await $('Rutinler').tap();
     await $.pumpAndSettle();
     expect($(name), findsOneWidget);
@@ -81,9 +85,9 @@ void main() {
           },
         );
 
-    await $('Projeler').tap();
-    await $.pumpAndSettle();
     await $('Rutinler').tap();
+    await $.pumpAndSettle();
+    await $(const Key('routines-menu')).tap();
     await $.pumpAndSettle();
     await $('Şablondan ekle').tap();
     await $.pumpAndSettle();

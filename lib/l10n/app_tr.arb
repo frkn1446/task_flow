@@ -749,22 +749,6 @@
   "@gallerySectionForm": {
     "description": "Gallery section title."
   },
-  "settingTodayRowTapTitle": "Satıra dokunma",
-  "@settingTodayRowTapTitle": {
-    "description": "Setting title."
-  },
-  "settingTodayRowTapDescription": "Bir göreve dokununca ne olsun",
-  "@settingTodayRowTapDescription": {
-    "description": "Setting description."
-  },
-  "settingTodayRowTapOptionDetail": "Ayrıntıyı aç",
-  "@settingTodayRowTapOptionDetail": {
-    "description": "Setting option."
-  },
-  "settingTodayRowTapOptionStart": "Doğrudan başlat",
-  "@settingTodayRowTapOptionStart": {
-    "description": "Setting option."
-  },
   "settingTodaySwipeRightTitle": "Sağa kaydır",
   "@settingTodaySwipeRightTitle": {
     "description": "Setting title."
@@ -1012,10 +996,6 @@
       }
     }
   },
-  "taskActionOpen": "Ayrıntıyı aç",
-  "@taskActionOpen": {
-    "description": "Task action."
-  },
   "taskActionSkip": "Atla",
   "@taskActionSkip": {
     "description": "Task action."
@@ -1028,7 +1008,7 @@
   "@taskActionResume": {
     "description": "Task action."
   },
-  "taskActionPostpone": "Ertele…",
+  "taskActionPostpone": "Ertele",
   "@taskActionPostpone": {
     "description": "Task action."
   },
@@ -1242,20 +1222,11 @@
   "@deviceLocalOnlyHint": {
     "description": "Explanation under the switch."
   },
-  "inboxTitle": "Inbox",
+  "inboxTitle": "Gelen kutusu",
   "@inboxTitle": {
     "description": "Name of the Inbox view (tasks without a project)."
   },
-  "inboxChip": "Inbox · {count}",
-  "@inboxChip": {
-    "description": "Inbox switch chip with the number of open tasks.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "inboxEmptyTitle": "Inbox boş",
+  "inboxEmptyTitle": "Gelen kutusu boş",
   "@inboxEmptyTitle": {
     "description": "Empty Inbox title."
   },
@@ -1324,7 +1295,7 @@
   "@importTargetHeadings": {
     "description": "Import target: each heading becomes a project."
   },
-  "importTargetInbox": "Inbox",
+  "importTargetInbox": "Gelen kutusu",
   "@importTargetInbox": {
     "description": "Import target: the Inbox."
   },
@@ -1351,7 +1322,7 @@
       }
     }
   },
-  "importGroupInbox": "Inbox",
+  "importGroupInbox": "Gelen kutusu",
   "@importGroupInbox": {
     "description": "Preview group name for tasks without a heading."
   },
@@ -1847,7 +1818,7 @@
       }
     }
   },
-  "routinesPause": "Duraklat",
+  "routinesPause": "Rutinleri duraklat",
   "@routinesPause": {
     "description": "Button that opens the pause sheet."
   },
@@ -2346,7 +2317,7 @@
   "@todayEmptyTitle": {
     "description": "Today empty state title."
   },
-  "todayEmptyMessage": "Rutin, proje ya da Inbox işi eklediğinde burada görünür.",
+  "todayEmptyMessage": "+ ile bir iş ekle; bugünün işleri burada görünür.",
   "@todayEmptyMessage": {
     "description": "Today empty state text."
   },
@@ -2354,16 +2325,8 @@
   "@taskActionAddToToday": {
     "description": "Task action: plans the task for today."
   },
-  "taskActionRemoveFromToday": "Bugünden çıkar",
-  "@taskActionRemoveFromToday": {
-    "description": "Task action: clears the planned day."
-  },
   "taskAddedToToday": "Bugüne alındı",
   "@taskAddedToToday": {
-    "description": "Undo bar text."
-  },
-  "taskRemovedFromToday": "Bugünden çıkarıldı",
-  "@taskRemovedFromToday": {
     "description": "Undo bar text."
   },
   "carryoverTitle": "Dünden kalanlar",
@@ -2406,23 +2369,6 @@
   "carryoverEmptyMessage": "Her şey yerli yerinde.",
   "@carryoverEmptyMessage": {
     "description": "Carry-over empty state text."
-  },
-  "carryoverCarried": "Bugüne devredildi",
-  "@carryoverCarried": {
-    "description": "Undo bar text."
-  },
-  "carryoverDropped": "Plan kaldırıldı",
-  "@carryoverDropped": {
-    "description": "Undo bar text."
-  },
-  "carryoverCarriedAll": "{count} iş bugüne devredildi",
-  "@carryoverCarriedAll": {
-    "description": "Undo bar text.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "settingTimerChimeTitle": "Hatırlatma çanı",
   "@settingTimerChimeTitle": {
@@ -2794,10 +2740,6 @@
   },
   "settingsLogbookLink": "Geçmiş",
   "@settingsLogbookLink": {
-    "description": "Trash text."
-  },
-  "settingsTrashLink": "Çöp kutusu",
-  "@settingsTrashLink": {
     "description": "Trash text."
   },
   "searchTitle": "Ara",
@@ -3546,10 +3488,6 @@
       }
     }
   },
-  "todayViewList": "Liste",
-  "@todayViewList": {
-    "description": "Bugün view switch."
-  },
   "todayViewTimeline": "Zaman çizelgesi",
   "@todayViewTimeline": {
     "description": "Bugün view switch."
@@ -3809,10 +3747,6 @@
   "planConfirmed": "Plan onaylandı",
   "@planConfirmed": {
     "description": "Planning snackbar."
-  },
-  "planMenu": "Günü planla",
-  "@planMenu": {
-    "description": "Bugün switch row button."
   },
   "weeklyTitle": "Haftalık değerlendirme",
   "@weeklyTitle": {
@@ -4485,63 +4419,11 @@
   "@settingsExported": {
     "description": "Snackbar."
   },
-  "widgetTodayTitle": "Bugün",
-  "@widgetTodayTitle": {
-    "description": "Widget title."
-  },
-  "widgetBudgetTitle": "Süre bütçesi",
-  "@widgetBudgetTitle": {
-    "description": "Widget title."
-  },
-  "widgetPaceTitle": "Tempo",
-  "@widgetPaceTitle": {
-    "description": "Widget title."
-  },
-  "widgetPaceNone": "Tempo hedefi yok",
-  "@widgetPaceNone": {
-    "description": "Widget text."
-  },
-  "widgetRoutinesTitle": "Rutinler",
-  "@widgetRoutinesTitle": {
-    "description": "Widget title."
-  },
-  "widgetRoutinesText": "{done}/{total} tamam",
-  "@widgetRoutinesText": {
-    "description": "Widget text.",
-    "placeholders": {
-      "done": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "widgetSuggestNone": "Şu an önerecek bir şey yok",
-  "@widgetSuggestNone": {
-    "description": "Widget text."
-  },
-  "widgetSuggestLine": "{title} · {time}",
-  "@widgetSuggestLine": {
-    "description": "Widget text.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "widgetEmpty": "Bugün için iş yok",
-  "@widgetEmpty": {
-    "description": "Widget text."
-  },
   "shareImageTitle": "Paylaşılan görsel",
   "@shareImageTitle": {
     "description": "Title of a task made from a shared picture."
   },
-  "shareAdded": "Inbox'a eklendi: {title}",
+  "shareAdded": "Gelen kutusuna eklendi: {title}",
   "@shareAdded": {
     "description": "Snackbar after a share.",
     "placeholders": {
@@ -4929,5 +4811,60 @@
   "jobMenu": "Menü",
   "@jobMenu": {
     "description": "Menu button of the edit page."
+  },
+  "tabMore": "Diğer",
+  "@tabMore": {
+    "description": "Tab: the pages that are not needed every day"
+  },
+  "todayMenu": "Bugün menüsü",
+  "@todayMenu": {
+    "description": "Screen reader label of the menu of Bugün"
+  },
+  "settingsAdvanced": "Gelişmiş",
+  "@settingsAdvanced": {
+    "description": "Settings: the page with everything that is rarely changed"
+  },
+  "carryoverCarried": "Bugüne devredildi",
+  "@carryoverCarried": {
+    "description": "Undo bar text."
+  },
+  "carryoverDropped": "Plan kaldırıldı",
+  "@carryoverDropped": {
+    "description": "Undo bar text."
+  },
+  "carryoverCarriedAll": "{count} iş bugüne devredildi",
+  "@carryoverCarriedAll": {
+    "description": "Undo bar text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetFinish": "bitiş",
+  "@widgetFinish": {
+    "description": "Widget line, before a clock: \"Kalan 1 sa · bitiş 21:30\""
+  },
+  "widgetLeft": "Kalan {time}",
+  "@widgetLeft": {
+    "description": "Widget line: work left; {time} is filled in by the widget itself",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetFinishRunning": "Bitiş {time}",
+  "@widgetFinishRunning": {
+    "description": "Widget line while a timer runs: when everything is done",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetNothing": "Sırada iş yok",
+  "@widgetNothing": {
+    "description": "Şimdi widget: nothing left to do"
   }
 }

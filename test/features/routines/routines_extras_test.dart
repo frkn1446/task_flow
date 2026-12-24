@@ -25,7 +25,9 @@ void main() {
         },
       );
       expect(find.textContaining('· Bugün'), findsNWidgets(2));
-      await tester.tap(find.text('Duraklat').first);
+      await tester.tap(find.byKey(const ValueKey('routines-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rutinleri duraklat'));
       await tester.pumpAndSettle();
       expect(find.text('Rutinleri duraklat'), findsOneWidget);
       await tester.tap(find.text('Duraklat').last);
@@ -51,7 +53,9 @@ void main() {
           await app.routine('Su iç');
         },
       );
-      await tester.tap(find.text('Duraklat').first);
+      await tester.tap(find.byKey(const ValueKey('routines-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rutinleri duraklat'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Duraklat').last);
       await tester.pumpAndSettle();
@@ -76,7 +80,9 @@ void main() {
           await app.routine('Vitamin');
         },
       );
-      await tester.tap(find.text('Duraklat').first);
+      await tester.tap(find.byKey(const ValueKey('routines-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rutinleri duraklat'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Tek rutin'));
       await tester.pumpAndSettle();
@@ -125,7 +131,9 @@ void main() {
       tester,
     ) async {
       final app = await launchRoutines(tester);
-      await tester.tap(find.text('Şablondan ekle').first);
+      await tester.tap(find.byKey(const ValueKey('routines-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Şablondan ekle'));
       await tester.pumpAndSettle();
       for (final name in [
         'Sabah rutini',
@@ -154,7 +162,9 @@ void main() {
 
     testWidgets('the workout template has sets, reps and rest', (tester) async {
       final app = await launchRoutines(tester);
-      await tester.tap(find.text('Şablondan ekle').first);
+      await tester.tap(find.byKey(const ValueKey('routines-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Şablondan ekle'));
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Spor — tam vücut'));
       await tester.pumpAndSettle();
@@ -205,7 +215,9 @@ void main() {
           );
         },
       );
-      await tester.tap(find.text('Şablondan ekle').first);
+      await tester.tap(find.byKey(const ValueKey('routines-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Şablondan ekle'));
       await tester.pumpAndSettle();
       expect(sectionHeader('Kendi şablonların'), findsOneWidget);
       expect(find.textContaining('Benim şablonum'), findsOneWidget);

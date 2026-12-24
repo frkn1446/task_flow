@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widgets follow the light or dark mode of the system (DNT-34 F7). -->
+<resources>
+    <color name="widget_background">#FFFCFBF9</color>
+    <color name="widget_text">#FF1D1B20</color>
+    <color name="widget_quiet">#FF5E5A66</color>
+    <color name="widget_alert">#FFB23A2E</color>
+    <color name="widget_accent">#FF4A4458</color>
+</resources>

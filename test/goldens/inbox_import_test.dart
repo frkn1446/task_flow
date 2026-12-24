@@ -67,11 +67,7 @@ void main() {
           theme: theme,
           dark: dark,
           scale: scale,
-          location: '/projects',
-          then: () async {
-            await tester.tap(find.textContaining('Inbox'));
-            await tester.pumpAndSettle();
-          },
+          location: '/inbox',
         );
       });
     }

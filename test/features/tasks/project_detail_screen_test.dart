@@ -232,7 +232,7 @@ void main() {
     ) async {
       final app = await TasksApp.open(tester, titles: five);
       await app.openActions('Üç');
-      expect(find.text('Ayrıntıyı aç'), findsOneWidget);
+      expect(find.text('Baştan'), findsOneWidget);
       expect(find.text('Atla'), findsNothing);
     });
 
@@ -303,7 +303,7 @@ void main() {
     ) async {
       final app = await TasksApp.open(tester, titles: five);
       await app.openActions('Bir');
-      await tester.tap(find.text('Ertele…'));
+      await tester.tap(find.text('Ertele'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Yarın'));
       await tester.pump();
@@ -520,19 +520,6 @@ void main() {
       await tester.tap(find.text('Bir'));
       await tester.pumpAndSettle();
       expect(find.text('Düzenle'), findsOneWidget);
-    });
-
-    testWidgets('the setting makes a tap start the timer', (tester) async {
-      await TasksApp.open(
-        tester,
-        titles: five,
-        configure: (store) => store.write(AppSettings.rowTap, 'start'),
-      );
-      await tester.tap(find.text('Bir'));
-      await tester.pumpAndSettle();
-      expect(find.text('Düzenle'), findsNothing);
-      // The row now offers to pause the timer that runs on it.
-      expect(bySpokenLabel('Duraklat'), findsOneWidget);
     });
 
     testWidgets('the play button is there on the active task only', (

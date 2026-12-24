@@ -8,322 +8,282 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
-import android.widget.RemoteViewsService
-import io.flutter.FlutterInjector
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.dart.DartExecutor
-import org.json.JSONArray
-import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 /**
- * The seven home screen widgets (ROADMAP 4.4; the status widget, C39). Dart sends one snapshot of
- * ready-made texts and colours; this file keeps it in SharedPreferences and
- * draws it. The timer widget reads the stored timer spec instead, so it is
- * right with the app closed. Every tap opens a `taskflow://` link; the
- * "✓" of the Bugün list and the timer buttons go through a headless engine.
+ * The three home screen widgets (DNT-34 F6): "Bugün", "Şimdi" and "Durum
+ * simgesi". They are drawn from [SurfaceActions.view] only. Colours, corners
+ * and the dark look come from the system through resources, which the
+ * launcher resolves, so they follow it without a new drawing.
  */
 object AppWidgets {
-    private const val PREFS = "widgets"
-    private const val KEY = "snapshot"
-
-    private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-
-    fun save(c: Context, json: String) {
-        prefs(c).edit().putString(KEY, json).apply()
-    }
-
-    fun load(c: Context): JSONObject? =
-        prefs(c).getString(KEY, null)?.let { JSONObject(it) }
-
-    fun link(c: Context, link: String, code: Int): PendingIntent =
-        PendingIntent.getActivity(
-            c,
-            code,
-            Intent(Intent.ACTION_VIEW, Uri.parse(link))
-                .setClass(c, MainActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
-
     private val providers = listOf(
-        SuggestWidget::class.java,
-        TimerWidget::class.java,
-        BudgetWidget::class.java,
         TodayWidget::class.java,
-        PaceWidget::class.java,
-        RoutinesWidget::class.java,
+        TimerWidget::class.java,
         StatusWidget::class.java,
     )
 
+    private fun ids(c: Context, cls: Class<*>): IntArray =
+        AppWidgetManager.getInstance(c).getAppWidgetIds(ComponentName(c, cls))
+
     /** Whether any of the app's widgets is on a home screen. */
-    fun anyPlaced(c: Context): Boolean {
+    fun anyPlaced(c: Context): Boolean = providers.any { ids(c, it).isNotEmpty() }
+
+    /** Draws every placed widget and sets the alarm for its next change. */
+    fun draw(c: Context) {
         val m = AppWidgetManager.getInstance(c)
-        return providers.any { m.getAppWidgetIds(ComponentName(c, it)).isNotEmpty() }
+        val view = SurfaceActions.view(c)
+        for (cls in providers) {
+            val ids = ids(c, cls)
+            if (ids.isEmpty()) continue
+            m.updateAppWidget(
+                ids,
+                when (cls) {
+                    TodayWidget::class.java -> TodayWidget.views(c, view)
+                    TimerWidget::class.java -> TimerWidget.views(c, view)
+                    else -> StatusWidget.views(
+                        c,
+                        view.today?.statusAt(System.currentTimeMillis()) ?: "open",
+                    )
+                },
+            )
+        }
+        WidgetClock.arm(c)
+    }
+
+    /** A widget was placed or the launcher asks: draw, and fill it once. */
+    fun onUpdate(provider: AppWidgetProvider, context: Context) {
+        val c = context.applicationContext
+        draw(c)
+        if (WidgetSnapshot.load(c) == null) WidgetClock.catchUp(c, provider.goAsync())
+    }
+
+    fun linkIntent(c: Context, link: String): Intent =
+        Intent(Intent.ACTION_VIEW, Uri.parse(link))
+            .setClass(c, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    /** The address makes every link a PendingIntent of its own. */
+    fun link(c: Context, link: String): PendingIntent = PendingIntent.getActivity(
+        c,
+        0,
+        linkIntent(c, link),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    /** The edit page of a job. */
+    fun jobLink(job: WidgetJob) =
+        if (job.kind == "task") "taskflow://task/${job.id}" else "taskflow://routines/${job.id}"
+
+    /** The time of the timer: counting while it runs, standing while not. */
+    fun clock(v: RemoteViews, spec: TimerSpec, named: Boolean = true) {
+        val left = spec.leftAt(System.currentTimeMillis())
+        v.setViewVisibility(R.id.clock, if (spec.running) View.VISIBLE else View.GONE)
+        v.setViewVisibility(R.id.clock_still, if (spec.running) View.GONE else View.VISIBLE)
+        if (spec.running) {
+            // Down to the end, then up with a plus (like the notification).
+            v.setChronometerCountDown(R.id.clock, left > 0)
+            v.setChronometer(
+                R.id.clock,
+                SystemClock.elapsedRealtime() + left,
+                if (left > 0) null else "+%s",
+                true,
+            )
+        } else {
+            v.setChronometer(R.id.clock, SystemClock.elapsedRealtime(), null, false)
+            v.setTextViewText(R.id.clock_still, clockText(left) + if (named) " · ${spec.pausedText}" else "")
+        }
+    }
+
+    /** "18:05", "1:18:05", "+02:10" once the plan is used up. */
+    private fun clockText(leftMs: Long): String {
+        val s = Math.abs(leftMs) / 1000
+        val text = if (s >= 3600) {
+            String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60)
+        } else {
+            String.format(Locale.ROOT, "%02d:%02d", s / 60, s % 60)
+        }
+        return if (leftMs < 0) "+$text" else text
+    }
+
+    /** The button that starts, pauses or resumes. */
+    fun toggle(c: Context, v: RemoteViews, spec: TimerSpec) {
+        v.setImageViewResource(
+            R.id.toggle,
+            if (spec.running) R.drawable.ic_widget_pause else R.drawable.ic_widget_play,
+        )
+        v.setContentDescription(R.id.toggle, if (spec.running) spec.actionPause else spec.actionResume)
+        v.setOnClickPendingIntent(
+            R.id.toggle,
+            SurfaceActions.pending(
+                c,
+                "widget",
+                if (spec.running) "pause" else "resume",
+                spec.sessionId,
+            ),
+        )
+    }
+
+    fun finish(c: Context, v: RemoteViews, spec: TimerSpec) {
+        v.setContentDescription(R.id.finish, spec.actionFinish)
+        v.setOnClickPendingIntent(
+            R.id.finish,
+            SurfaceActions.pending(c, "widget", "finish", spec.sessionId),
+        )
     }
 
     /**
-     * Runs `widgetActionMain(args)` of background_entry.dart in a headless
-     * engine (the app may be closed) with the timer and widget channels, and
-     * finishes [pending] when Dart says it is done (at the latest after 9 s).
+     * "Kalan 1 sa 40 dk · bitiş 21:30". While nobody works the end moves on
+     * with every minute: a clock set ahead by what is left shows it, also
+     * with the app closed. While the timer runs the end stands still.
      */
-    fun runHeadless(app: Context, args: List<String>, pending: BroadcastReceiver.PendingResult) {
-        val handler = Handler(Looper.getMainLooper())
-        val loader = FlutterInjector.instance().flutterLoader()
-        loader.startInitialization(app)
-        loader.ensureInitializationComplete(app, null)
-        val engine = FlutterEngine(app)
-        var finished = false
-        val finish = {
-            if (!finished) {
-                finished = true
-                engine.destroy()
-                pending.finish()
-            }
-        }
-        TimerChannel.register(engine, app, onDone = { handler.post(finish) })
-        WidgetChannel.register(engine, app)
-        engine.dartExecutor.executeDartEntrypoint(
-            DartExecutor.DartEntrypoint(
-                loader.findAppBundlePath(),
-                "package:task_flow/core/notifications/background_entry.dart",
-                "widgetActionMain",
-            ),
-            args,
-        )
-        handler.postDelayed(finish, 9000)
-    }
-
-    /** Redraws every placed widget. */
-    fun refreshAll(c: Context) {
-        val m = AppWidgetManager.getInstance(c)
-        for (cls in providers) {
-            val ids = m.getAppWidgetIds(ComponentName(c, cls))
-            if (ids.isEmpty()) continue
-            val intent = Intent(c, cls).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
-                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
-            c.sendBroadcast(intent)
-            if (cls == TodayWidget::class.java) {
-                m.notifyAppWidgetViewDataChanged(ids, R.id.list)
-            }
-        }
-        DayRefresh.arm(c)
-    }
-
-    /** Takes a task off the stored Bugün list at once (the Dart side catches up). */
-    fun dropTask(c: Context, id: String) {
-        val snap = load(c) ?: return
-        val items = snap.optJSONArray("todayItems") ?: return
-        val keep = JSONArray()
-        for (i in 0 until items.length()) {
-            val o = items.getJSONObject(i)
-            if (o.getString("id") != id) keep.put(o)
-        }
-        snap.put("todayItems", keep)
-        save(c, snap.toString())
-        refreshAll(c)
-    }
-
-    fun paint(c: Context, v: RemoteViews, snap: JSONObject?, vararg texts: Int) {
-        val bg = snap?.optInt("background", 0xFFFFFFFF.toInt()) ?: 0xFFFFFFFF.toInt()
-        val fg = snap?.optInt("foreground", 0xFF111111.toInt()) ?: 0xFF111111.toInt()
-        v.setInt(R.id.root, "setBackgroundColor", bg)
-        for (id in texts) v.setTextColor(id, fg)
-    }
-}
-
-/** A widget that shows a title and a text from the snapshot. */
-abstract class TextWidget(
-    private val titleKey: String,
-    private val textKey: String,
-    private val link: String,
-    private val code: Int,
-    private val withBar: Boolean = false,
-) : AppWidgetProvider() {
-    override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) {
-        val snap = AppWidgets.load(c)
-        for (id in ids) {
-            val v = RemoteViews(c.packageName, R.layout.widget_text)
-            AppWidgets.paint(c, v, snap, R.id.title, R.id.text)
-            v.setTextViewText(R.id.title, snap?.optString(titleKey) ?: "")
-            v.setTextViewText(R.id.text, snap?.optString(textKey) ?: "")
-            if (withBar) {
-                v.setViewVisibility(R.id.bar, View.VISIBLE)
-                v.setProgressBar(
-                    R.id.bar,
-                    100,
-                    ((snap?.optDouble("budgetFraction", 0.0) ?: 0.0) * 100).toInt(),
-                    false,
+    fun summary(v: RemoteViews, today: WidgetSnapshot?) {
+        val now = System.currentTimeMillis()
+        val left = today?.remainingAt(now) ?: 0
+        val running = today != null && today.runEndAt > now
+        val pattern = if (today?.clock12 == true) "a h:mm" else "HH:mm"
+        v.setTextViewText(
+            R.id.summary,
+            when {
+                today == null -> ""
+                running -> today.text("finishRunning").replace(
+                    "{time}",
+                    SimpleDateFormat(pattern, Locale.getDefault()).format(Date(today.runningFinish())),
                 )
-            }
-            v.setOnClickPendingIntent(R.id.root, AppWidgets.link(c, link, code))
-            m.updateAppWidget(id, v)
+                left > 0 -> today.text("left").replace("{time}", minutes(left)) +
+                    " · ${today.text("finish")} "
+                today.jobs.isEmpty() -> today.text("done")
+                else -> today.text("still")
+            },
+        )
+        val moving = !running && left > 0
+        v.setViewVisibility(R.id.finish_clock, if (moving) View.VISIBLE else View.GONE)
+        if (moving) {
+            v.setCharSequence(R.id.finish_clock, "setFormat24Hour", pattern)
+            v.setCharSequence(R.id.finish_clock, "setFormat12Hour", pattern)
+            v.setString(R.id.finish_clock, "setTimeZone", zoneAhead(now, left))
         }
+        val color = if (today?.statusAt(now) == "tight") R.color.widget_alert else R.color.widget_quiet
+        v.setColor(R.id.summary, "setTextColor", color)
+        v.setColor(R.id.finish_clock, "setTextColor", color)
+    }
+
+    /** formatMinutes in duration_format.dart. */
+    private fun minutes(total: Int): String = when {
+        total < 60 -> "$total dk"
+        total % 60 == 0 -> "${total / 60} sa"
+        else -> "${total / 60} sa ${total % 60} dk"
+    }
+
+    /** The time zone in which it is already [ahead] minutes later. */
+    private fun zoneAhead(now: Long, ahead: Int): String {
+        val offset = TimeZone.getDefault().getOffset(now) / 60_000 + ahead
+        // Only the hour of the day counts; ±12 h is a valid offset for all.
+        val o = Math.floorMod(offset + 720, 1440) - 720
+        return String.format(
+            Locale.ROOT,
+            "GMT%s%02d:%02d",
+            if (o < 0) "-" else "+",
+            Math.abs(o) / 60,
+            Math.abs(o) % 60,
+        )
     }
 }
 
-/** "Şimdi ne yapsam?" (4.4.2). */
-class SuggestWidget : TextWidget("suggestTitle", "suggestText", "taskflow://suggest", 41)
-
-/** The day's time budget (4.4.4). */
-class BudgetWidget : TextWidget("budgetTitle", "budgetText", "taskflow://plan", 42, withBar = true)
-
-/** The pace card (4.4.6). */
-class PaceWidget : TextWidget("paceTitle", "paceText", "taskflow://today", 43)
-
-/** Routine progress (4.4.7). */
-class RoutinesWidget : TextWidget("routinesTitle", "routinesText", "taskflow://today", 44)
-
-/** The running timer with live time and pause / finish (4.4.3). */
-class TimerWidget : AppWidgetProvider() {
-    override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) {
-        val snap = AppWidgets.load(c)
-        val spec = TimerSpec.load(c)
-        for (id in ids) {
-            val v = RemoteViews(c.packageName, R.layout.widget_timer)
-            AppWidgets.paint(c, v, snap, R.id.title, R.id.clock, R.id.text, R.id.pause, R.id.finish)
-            if (spec == null) {
-                v.setTextViewText(R.id.title, c.getString(R.string.widget_timer_label))
-                v.setViewVisibility(R.id.clock, View.GONE)
-                v.setViewVisibility(R.id.buttons, View.GONE)
-                v.setTextViewText(R.id.text, snap?.optString("suggestText") ?: "")
-                v.setOnClickPendingIntent(R.id.root, AppWidgets.link(c, "taskflow://suggest", 45))
-            } else {
-                v.setTextViewText(R.id.title, spec.title)
-                v.setViewVisibility(R.id.clock, View.VISIBLE)
-                v.setViewVisibility(R.id.buttons, View.VISIBLE)
-                val now = System.currentTimeMillis()
-                if (spec.running) {
-                    // Counts down to the end, then up in overtime (like the notification).
-                    val left = spec.endAtMs - now
-                    v.setChronometerCountDown(R.id.clock, left > 0)
-                    v.setChronometer(R.id.clock, SystemClock.elapsedRealtime() + left, null, true)
-                    v.setTextViewText(R.id.text, spec.text)
-                } else {
-                    v.setChronometer(R.id.clock, SystemClock.elapsedRealtime(), null, false)
-                    v.setTextViewText(R.id.text, spec.pausedText)
-                }
-                v.setTextViewText(R.id.pause, if (spec.running) spec.actionPause else spec.actionResume)
-                v.setTextViewText(R.id.finish, spec.actionFinish)
-                v.setOnClickPendingIntent(R.id.pause, action(c, if (spec.running) "pause" else "resume", spec.sessionId, 46))
-                v.setOnClickPendingIntent(R.id.finish, action(c, "finish", spec.sessionId, 47))
-                v.setOnClickPendingIntent(R.id.root, AppWidgets.link(c, "taskflow://timer", 48))
-            }
-            m.updateAppWidget(id, v)
-        }
-    }
-
-    private fun action(c: Context, action: String, sessionId: String, code: Int): PendingIntent =
-        PendingIntent.getBroadcast(
-            c,
-            code,
-            Intent(c, TimerActionReceiver::class.java)
-                .setAction("com.furkan.task_flow.WIDGET_$action")
-                .putExtra("action", action)
-                .putExtra("sessionId", sessionId),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
+/**
+ * "Bugün": the running timer on top, under it the routines and tasks of
+ * today with ✓ and ▶. It scrolls and can be resized.
+ */
+class TodayWidget : AppWidgetProvider() {
+    override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) =
+        AppWidgets.onUpdate(this, c)
 
     companion object {
-        fun refresh(c: Context) {
-            val m = AppWidgetManager.getInstance(c)
-            val ids = m.getAppWidgetIds(ComponentName(c, TimerWidget::class.java))
-            if (ids.isEmpty()) return
-            c.sendBroadcast(
-                Intent(c, TimerWidget::class.java)
-                    .setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
-                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids),
-            )
-        }
-    }
-}
-
-/** The scrollable Bugün list with "✓" (4.4.5). */
-class TodayWidget : AppWidgetProvider() {
-    override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) {
-        val snap = AppWidgets.load(c)
-        val empty = (snap?.optJSONArray("todayItems")?.length() ?: 0) == 0
-        for (id in ids) {
+        fun views(c: Context, view: SurfaceView): RemoteViews {
             val v = RemoteViews(c.packageName, R.layout.widget_today)
-            AppWidgets.paint(c, v, snap, R.id.title, R.id.empty)
-            v.setTextViewText(R.id.title, snap?.optString("todayTitle") ?: "")
-            v.setTextViewText(R.id.empty, snap?.optString("emptyText") ?: "")
-            v.setViewVisibility(R.id.list, if (empty) View.GONE else View.VISIBLE)
-            v.setViewVisibility(R.id.empty, if (empty) View.VISIBLE else View.GONE)
-            v.setRemoteAdapter(R.id.list, Intent(c, TodayWidgetService::class.java))
+            val today = view.today
+            v.setTextViewText(R.id.title, today?.text("title") ?: c.getString(R.string.widget_today_label))
+            v.setOnClickPendingIntent(R.id.header, AppWidgets.link(c, "taskflow://today"))
+            AppWidgets.summary(v, today)
+
+            val spec = view.timer
+            v.setViewVisibility(R.id.timer, if (spec == null) View.GONE else View.VISIBLE)
+            if (spec != null) {
+                v.setTextViewText(R.id.timer_title, spec.title)
+                v.setOnClickPendingIntent(R.id.timer_text, AppWidgets.link(c, "taskflow://timer"))
+                AppWidgets.clock(v, spec)
+                AppWidgets.toggle(c, v, spec)
+                AppWidgets.finish(c, v, spec)
+            }
+
+            val items = RemoteViews.RemoteCollectionItems.Builder()
+                .setHasStableIds(true)
+                .setViewTypeCount(1)
+            view.rows.forEach { items.addItem(it.key.hashCode().toLong(), row(c, it, today!!)) }
+            v.setRemoteAdapter(R.id.list, items.build())
             v.setPendingIntentTemplate(
                 R.id.list,
                 PendingIntent.getBroadcast(
                     c,
-                    49,
-                    Intent(c, WidgetActionReceiver::class.java),
+                    0,
+                    Intent(c, WidgetRowReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
                     PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
                 ),
             )
-            v.setOnClickPendingIntent(R.id.title, AppWidgets.link(c, "taskflow://today", 50))
-            m.updateAppWidget(id, v)
+            return v
         }
-    }
-}
 
-class TodayWidgetService : RemoteViewsService() {
-    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = Factory(applicationContext)
-
-    private class Factory(private val c: Context) : RemoteViewsFactory {
-        private var items = JSONArray()
-        private var fg = 0xFF111111.toInt()
-
-        override fun onCreate() {}
-        override fun onDataSetChanged() {
-            val snap = AppWidgets.load(c)
-            items = snap?.optJSONArray("todayItems") ?: JSONArray()
-            fg = snap?.optInt("foreground", 0xFF111111.toInt()) ?: 0xFF111111.toInt()
-        }
-        override fun onDestroy() {}
-        override fun getCount() = items.length()
-        override fun getViewAt(position: Int): RemoteViews {
-            val o = items.getJSONObject(position)
+        private fun row(c: Context, job: WidgetJob, today: WidgetSnapshot): RemoteViews {
             val v = RemoteViews(c.packageName, R.layout.widget_today_row)
-            v.setTextViewText(R.id.row_title, o.getString("title"))
-            v.setTextColor(R.id.row_title, fg)
-            v.setTextColor(R.id.check, AppWidgets.load(c)?.optInt("accent", fg) ?: fg)
-            v.setOnClickFillInIntent(R.id.check, Intent().putExtra("complete", o.getString("id")))
-            v.setOnClickFillInIntent(
+            v.setTextViewText(R.id.row_title, job.title)
+            v.setTextViewText(R.id.row_detail, job.detail)
+            v.setViewVisibility(R.id.row_detail, if (job.detail.isEmpty()) View.GONE else View.VISIBLE)
+            v.setColor(
                 R.id.row_title,
-                Intent().putExtra("open", o.getString("id")),
+                "setTextColor",
+                if (job.overdue) R.color.widget_alert else R.color.widget_text,
+            )
+            v.setContentDescription(R.id.check, "${today.text("complete")}: ${job.title}")
+            v.setContentDescription(R.id.play, "${today.text("start")}: ${job.title}")
+            fun tap(action: String) = Intent()
+                .putExtra(SurfaceActions.EXTRA_ACTION, action)
+                .putExtra(SurfaceActions.EXTRA_ARGS, arrayOf(job.kind, job.id))
+            v.setOnClickFillInIntent(R.id.check, tap("complete"))
+            v.setOnClickFillInIntent(R.id.play, tap("start"))
+            v.setOnClickFillInIntent(
+                R.id.row_text,
+                Intent().putExtra(WidgetRowReceiver.OPEN, AppWidgets.jobLink(job)),
             )
             return v
         }
-        override fun getLoadingView(): RemoteViews? = null
-        override fun getViewTypeCount() = 1
-        override fun getItemId(position: Int) = position.toLong()
-        override fun hasStableIds() = false
     }
 }
 
-/**
- * A tap inside the Bugün list: "✓" completes the task in the database
- * through a headless engine (the app may be closed); the title opens it.
- */
-class WidgetActionReceiver : BroadcastReceiver() {
+/** A tap inside the Bugün list: ✓ and ▶, or the title, which opens the job. */
+class WidgetRowReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val app = context.applicationContext
-        val open = intent.getStringExtra("open")
+        val open = intent.getStringExtra(OPEN)
         if (open != null) {
-            app.startActivity(
-                Intent(Intent.ACTION_VIEW, Uri.parse("taskflow://task/$open"))
-                    .setClass(app, MainActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
+            app.startActivity(AppWidgets.linkIntent(app, open))
             return
         }
-        val id = intent.getStringExtra("complete") ?: return
-        AppWidgets.dropTask(app, id)
-        // Dart ticks the task and works the snapshot (and the status) out.
-        AppWidgets.runHeadless(app, listOf("complete", id), goAsync())
+        SurfaceActions.submit(
+            app,
+            "widget",
+            intent.getStringExtra(SurfaceActions.EXTRA_ACTION) ?: return,
+            intent.getStringArrayExtra(SurfaceActions.EXTRA_ARGS)?.toList() ?: return,
+            goAsync(),
+        )
+    }
+
+    companion object {
+        const val OPEN = "open"
     }
 }

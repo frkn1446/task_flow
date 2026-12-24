@@ -1,68 +1,50 @@
 import 'dart:ui';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/db/connection.dart';
-import 'package:task_flow/core/db/ui_state_store.dart';
 import 'package:task_flow/core/logging/logging.dart';
-import 'package:task_flow/core/notifications/timer_notification_port.dart';
-import 'package:task_flow/features/timer/data/surface_actions.dart';
-import 'package:task_flow/features/timer/data/timer_factory.dart';
 import 'package:task_flow/features/widgets/presentation/widget_refresh.dart';
 
-/// Dart entry run by the Android code in a headless engine when a timer
-/// notification action or a quick settings tile is tapped (the app may be
-/// closed). [args] are the action (`pause` | `resume` | `finish` | `plus5`)
-/// and the session id (ROADMAP 1.8.4, DECISIONS §8).
-@pragma('vm:entry-point')
-Future<void> timerActionMain(List<String> args) =>
-    _run(Surface.notification, args);
+const _channel = MethodChannel('task_flow/headless');
 
-/// Dart entry run in a headless engine for the home screen widgets, with
-/// the app possibly closed. [args]: an action of [surfaceActions] with its
-/// arguments, or `refresh` when only time has moved on (DECISIONS C39).
+/// Dart entry of the headless engine that does what was tapped outside the
+/// app (`SurfaceActions.kt`), with the app possibly closed. It takes one job
+/// after the other, so two quick taps never work against each other, and
+/// ends when none is left (DNT-34 F7).
 @pragma('vm:entry-point')
-Future<void> widgetActionMain(List<String> args) => _run(Surface.widget, args);
-
-/// Changes the shared database through the one work service, posts the
-/// updated notification, works the widget snapshot out again with the app's
-/// own providers (every surface shows the same numbers, DNT-34 F) and tells
-/// the engine to stop.
-Future<void> _run(Surface surface, List<String> args) async {
+Future<void> surfaceActionMain() async {
   WidgetsFlutterBinding.ensureInitialized();
   DartPluginRegistrant.ensureInitialized();
-  const port = ChannelTimerNotificationPort();
   const logger = ConsoleLogger();
   final db = openAppDatabase();
   try {
-    final work = buildWorkService(
-      db: db,
-      clock: const SystemClock(),
-      logger: logger,
-      port: port,
-    );
-    final action = args.isEmpty ? '' : args.first;
-    if (action != 'refresh') {
-      final changed = await runSurfaceAction(
-        work,
-        UiStateStore(db),
-        surface,
-        action,
-        args.skip(1).toList(),
-      );
-      // Nothing changed: what the surface shows was behind.
-      if (!changed) await work.timer.sync();
+    while (true) {
+      final job = await _channel.invokeMapMethod<String, Object?>('next');
+      if (job == null) break;
+      final args = (job['args']! as List).cast<String>();
+      var ok = false;
+      try {
+        await runSurfaceJob(
+          args,
+          db: db,
+          logger: logger,
+          deviceBit: job['deviceBit']! as int,
+          at: DateTime.fromMillisecondsSinceEpoch(job['at']! as int),
+        );
+        ok = true;
+      } on Object catch (error, stack) {
+        logger.error(
+          'surface',
+          'Action $args failed',
+          error: error,
+          stackTrace: stack,
+        );
+      }
+      await _channel.invokeMethod<void>('finished', {'ok': ok});
     }
-    await refreshWidgets(db: db, logger: logger);
-  } on Object catch (error, stack) {
-    logger.error(
-      surface.name,
-      'Action $args failed',
-      error: error,
-      stackTrace: stack,
-    );
   } finally {
     await db.close();
-    await port.done();
+    await _channel.invokeMethod<void>('closed');
   }
 }

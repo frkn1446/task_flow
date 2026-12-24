@@ -24,6 +24,7 @@ class TimerNotificationSpec {
     required this.chimeText,
     required this.chimes,
     this.liveUpdate = true,
+    this.targetKey = '',
   });
 
   final String sessionId;
@@ -53,6 +54,10 @@ class TimerNotificationSpec {
   /// Whether the Android 16 Live Update may be used.
   final bool liveUpdate;
 
+  /// `task:<id>` or `routine:<id>`: the row of the widgets it belongs to;
+  /// empty for a free timer.
+  final String targetKey;
+
   Map<String, Object?> toMap() => {
     'sessionId': sessionId,
     'title': title,
@@ -75,6 +80,7 @@ class TimerNotificationSpec {
     'chimes': chimes,
     'dndFilter': 0,
     'liveUpdate': liveUpdate,
+    'targetKey': targetKey,
   };
 }
 
@@ -120,9 +126,6 @@ abstract interface class TimerNotificationPort {
   Future<void> dndOff();
 
   Future<void> openSettings(SystemSettingsPage page);
-
-  /// Tells the headless engine it may stop (notification action finished).
-  Future<void> done();
 }
 
 /// Talks to `TimerChannel.kt`.
@@ -171,9 +174,6 @@ class ChannelTimerNotificationPort implements TimerNotificationPort {
   Future<void> openSettings(SystemSettingsPage page) =>
       _channel.invokeMethod<void>('openSettings', {'kind': page.name});
 
-  @override
-  Future<void> done() => _channel.invokeMethod<void>('done');
-
   /// Test hook: what the boot receiver does.
   Future<void> testRestore() => _channel.invokeMethod<void>('testRestore');
 
@@ -214,7 +214,4 @@ class NoopTimerNotificationPort implements TimerNotificationPort {
 
   @override
   Future<void> openSettings(SystemSettingsPage page) async {}
-
-  @override
-  Future<void> done() async {}
 }

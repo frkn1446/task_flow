@@ -4,10 +4,9 @@ import 'package:patrol/patrol.dart';
 import 'app_support.dart';
 
 // ROADMAP 0.3 smoke test on a real Android system: the app boots through the
-// same bootstrap as `main` (log file, database, settings), the five tabs can
-// be visited, the theme mode can be changed and survives going to the
-// background and back. The permission dialog half of the 0.2.1 sample lives
-// in spikes/timer_notification (the app has no notification code yet).
+// same bootstrap as `main` (log file, database, settings), the four tabs and
+// the pages of Diğer can be visited, the theme mode can be changed and
+// survives going to the background and back.
 void main() {
   patrolTest('app boots, tabs work, theme change survives backgrounding', (
     $,
@@ -15,14 +14,22 @@ void main() {
     await $.pumpWidgetAndSettle(await bootstrapForTest());
     expect($('Bugün'), findsWidgets);
 
-    for (final tab in ['Takvim', 'Projeler', 'İstatistik', 'Ayarlar']) {
+    for (final tab in ['Rutinler', 'Projeler', 'Diğer']) {
       await $(tab).tap();
       await $.pumpAndSettle();
       expect($(tab), findsWidgets);
     }
+    for (final page in ['Takvim', 'İstatistik', 'Çöp kutusu']) {
+      await $(page).tap();
+      await $.pumpAndSettle();
+      await $.platform.android.pressBack();
+      await $.pumpAndSettle();
+      expect($(page), findsOneWidget);
+    }
+    await $('Ayarlar').tap();
+    await $.pumpAndSettle();
 
     // Settings: pick the dark mode.
-    expect($('GÖRÜNÜM'), findsOneWidget);
     await $('Açık / koyu').tap();
     await $.pumpAndSettle();
     await $('Koyu').tap();

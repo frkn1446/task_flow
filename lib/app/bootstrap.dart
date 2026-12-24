@@ -13,7 +13,7 @@ import 'package:task_flow/core/db/db.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/core/logging/logging.dart';
-// The Android code starts `timerActionMain` of this library in a headless
+// The Android code starts `surfaceActionMain` of this library in a headless
 // engine; importing it here keeps it in the program (ROADMAP 1.8.4).
 // ignore: unused_import
 import 'package:task_flow/core/notifications/background_entry.dart';

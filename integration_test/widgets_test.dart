@@ -9,11 +9,10 @@ import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 
 import 'app_support.dart';
 
-// ROADMAP 4.4.8 on a real Android system: the app hands the home screen
-// widgets their snapshot (texts, colours, today's open tasks, the day's
-// state) and the Android side stores it. DNT-33 (C39): the status widget,
-// drawn by Android itself for each state, shows the right circle colour
-// around the yellow tick on black.
+// DNT-34 F on a real Android system: the app hands the home screen widgets
+// its facts, a tap shows at once and then lands in the database, a second
+// tap does nothing, and a failed one is taken back. DNT-33 (C39): the status
+// widget shows the right circle colour around the yellow tick on black.
 void main() {
   const port = ChannelWidgetPort();
   const channel = MethodChannel('task_flow/widgets');
@@ -39,17 +38,32 @@ void main() {
     return [16, 8, 0].every((s) => (c(argb, s) - c(expected, s)).abs() <= 12);
   }
 
+  Future<Map<String, Object?>> waitForShown(
+    PatrolIntegrationTester $,
+    bool Function(Map<String, Object?> shown) ok,
+    String what,
+  ) async {
+    final end = DateTime.now().add(const Duration(seconds: 30));
+    var shown = <String, Object?>{};
+    while (DateTime.now().isBefore(end)) {
+      shown = await port.shown();
+      if (ok(shown)) return shown;
+      await pumpOrFail($);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    }
+    fail('The widgets never showed $what (last: $shown)');
+  }
+
+  /// The debounce of the widgets: two taps closer than half a second.
+  Future<void> apart() =>
+      Future<void>.delayed(const Duration(milliseconds: 700));
+
   patrolTest('the app keeps the widget snapshot up to date', ($) async {
     await $.pumpWidgetAndSettle(await bootstrapForTest());
-    final first = await waitForStored(
-      $,
-      (j) => j.contains('todayTitle'),
-      'texts',
-    );
-    expect(first, contains('budgetText'));
+    final first = await waitForStored($, (j) => j.contains('texts'), 'texts');
     expect(first, contains('dayEndsAt'));
     // A fresh install has nothing to do today.
-    await waitForStored($, (j) => j.contains('"status":"done"'), 'done');
+    await waitForShown($, (s) => s['status'] == 'done', 'done');
 
     // A task past its deadline makes the day tight.
     final container = ProviderScope.containerOf(
@@ -63,9 +77,74 @@ void main() {
           plannedDate: today,
           deadline: today.addDays(-1),
         );
-    await waitForStored($, (j) => j.contains('"status":"tight"'), 'tight');
+    await waitForShown($, (s) => s['status'] == 'tight', 'tight');
     await container.read(taskRepositoryProvider).softDelete(task.id);
-    await waitForStored($, (j) => j.contains('"status":"done"'), 'done');
+    await waitForShown($, (s) => s['status'] == 'done', 'done');
+  });
+
+  patrolTest('a tap shows at once, counts once, and can fail', ($) async {
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
+    final container = ProviderScope.containerOf(
+      $.tester.element(find.byType(Scaffold).first),
+    );
+    final tasks = container.read(taskRepositoryProvider);
+    final a = await tasks.create(
+      title: 'Birinci',
+      plannedDate: container.read(todayProvider),
+      estimateMin: 25,
+    );
+    final b = await tasks.create(
+      title: 'İkinci',
+      plannedDate: container.read(todayProvider),
+    );
+    List<Object?> jobs(Map<String, Object?> s) => s['jobs']! as List;
+    await waitForShown($, (s) => jobs(s).length == 2, 'two jobs');
+
+    // A job the database cannot do: gone at once, back when it failed.
+    final key = 'task:${b.id}';
+    expect(await port.tap('complete', arg: key, surface: 'nowhere'), isTrue);
+    expect(jobs(await port.shown()), isNot(contains(key)));
+    await waitForShown($, (s) => jobs(s).contains(key), 'the job again');
+    expect((await tasks.get(b.id))!.isDone, isFalse);
+
+    // Start, pause: the time left is real and stands still.
+    await apart();
+    expect(await port.tap('start', arg: 'task:${a.id}'), isTrue);
+    final started = await port.shown();
+    expect(started['timer'], 'Birinci');
+    expect(started['running'], isTrue);
+    expect(started['leftMs'], greaterThan(24 * 60000));
+    await waitForStored($, (j) => !j.contains('"runEndAt":0,'), 'the timer');
+    await Future<void>.delayed(const Duration(seconds: 2));
+    // A blank id: the widget may not know the session yet.
+    expect(await port.tap('pause'), isTrue);
+    expect(await port.tap('pause'), isFalse);
+    final paused = await port.shown();
+    expect(paused['running'], isFalse);
+    await waitForStored($, (j) => j.contains('"runEndAt":0,'), 'the pause');
+    final later = await port.shown();
+    expect(later['running'], isFalse);
+    expect(later['leftMs'], paused['leftMs']);
+    expect(later['leftMs'], lessThan(25 * 60000));
+    expect(later['leftMs'], greaterThan(24 * 60000));
+
+    // ✓ closes the job and its timer, once; the app sees it too.
+    await apart();
+    expect(await port.tap('complete', arg: 'task:${a.id}'), isTrue);
+    expect(await port.tap('complete', arg: 'task:${a.id}'), isFalse);
+    expect((await port.shown())['timer'], isNull);
+    await $.waitUntilVisible($('İkinci'));
+    final end = DateTime.now().add(const Duration(seconds: 20));
+    while (!(await tasks.get(a.id))!.isDone && DateTime.now().isBefore(end)) {
+      await pumpOrFail($);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    }
+    expect((await tasks.get(a.id))!.isDone, isTrue);
+    await waitForShown(
+      $,
+      (s) => jobs(s).length == 1 && s['timer'] == null,
+      'only the second job',
+    );
   });
 
   patrolTest('the status widget draws each state (C39)', ($) async {

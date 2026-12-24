@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
 
@@ -29,7 +30,7 @@ Future<TasksApp> openInbox(
   app.app.router.go('/projects');
   await tester.pumpAndSettle();
   if (showInbox) {
-    await tester.tap(find.textContaining('Inbox'));
+    await tester.tap(find.byKey(const ValueKey('inbox-row')));
     await tester.pumpAndSettle();
   }
   return app;

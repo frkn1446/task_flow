@@ -94,6 +94,10 @@ class SettingRow extends ConsumerWidget {
 
     final isSimple =
         def.type != SettingType.toggle && def.type != SettingType.swatch;
+    // With large text the value takes a line of its own.
+    final stacked =
+        def.type != SettingType.toggle &&
+        MediaQuery.textScalerOf(context).scale(10) > 14;
     return Container(
       decoration: BoxDecoration(
         border: divider
@@ -116,13 +120,22 @@ class SettingRow extends ConsumerWidget {
                     padding: EdgeInsets.symmetric(
                       vertical: tokens.space.rowPaddingV,
                     ),
-                    child: Row(
-                      children: [
-                        Expanded(child: info),
-                        SizedBox(width: tokens.space.sm),
-                        valueView,
-                      ],
-                    ),
+                    child: stacked
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              info,
+                              SizedBox(height: tokens.space.xs),
+                              valueView,
+                            ],
+                          )
+                        : Row(
+                            children: [
+                              Expanded(child: info),
+                              SizedBox(width: tokens.space.sm),
+                              valueView,
+                            ],
+                          ),
                   ),
                 ),
               ),

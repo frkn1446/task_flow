@@ -90,10 +90,6 @@ final class BudgetResult {
       remainingWork > remainingTime ? remainingWork - remainingTime : 0;
 
   bool get mayNotFinish => excess > 0;
-
-  /// The last minute of the day at which the open work, left alone, still
-  /// fits before the end of the day; the status widget turns red after it.
-  int get tightAfterMinute => dayEndMinute - remainingWork;
 }
 
 /// The end-of-day setting as a minute of the logical day: an hour at or
@@ -149,4 +145,26 @@ BudgetResult computeBudget({
     nowMinute: nowMinute,
     dayEndMinute: dayEndMinute,
   );
+}
+
+/// The first minute of the day at which the work of [day] no longer fits
+/// when nothing changes but the clock, or `null` when that never happens:
+/// the status widget turns red then, also with the app closed.
+///
+/// While a timer runs ([running]), the item it runs on gets shorter as fast
+/// as the clock moves, so nothing slides until its [runningLeft] minutes are
+/// used up; a limit of the day ([limitMinutes]) keeps melting all the while.
+int? tightFromMinute(
+  BudgetResult day, {
+  int? limitMinutes,
+  bool running = false,
+  int runningLeft = 0,
+}) {
+  if (day.mayNotFinish) return day.nowMinute;
+  final rest = day.remainingWork - (running ? runningLeft : 0);
+  if (rest <= 0) return null;
+  final byDay = day.dayEndMinute - rest + 1;
+  if (!running || limitMinutes == null) return byDay;
+  final byLimit = day.nowMinute + limitMinutes - day.used - rest + 1;
+  return byLimit < byDay ? byLimit : byDay;
 }

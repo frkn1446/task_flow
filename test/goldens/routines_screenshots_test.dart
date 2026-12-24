@@ -18,10 +18,10 @@ void main() {
           tester,
           theme: theme.name,
           specs: [
-            ScreenSpec(dark: false, location: (_) => '/projects'),
-            ScreenSpec(dark: true, location: (_) => '/projects'),
-            ScreenSpec(dark: false, location: (_) => '/projects'),
-            ScreenSpec(dark: true, location: (_) => '/projects'),
+            ScreenSpec(dark: false, location: (_) => '/routines'),
+            ScreenSpec(dark: true, location: (_) => '/routines'),
+            ScreenSpec(dark: false, location: (_) => '/routines'),
+            ScreenSpec(dark: true, location: (_) => '/routines'),
           ],
           columns: 2,
           extraSeed: (db, clock) async {

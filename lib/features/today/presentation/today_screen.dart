@@ -6,19 +6,15 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
-import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/platform/device_class.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/planning/presentation/notification_permission.dart';
-import 'package:task_flow/features/planning/presentation/plan_screen.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/timer/presentation/active_timer_card.dart';
 import 'package:task_flow/features/today/domain/today_data.dart';
 import 'package:task_flow/features/today/presentation/budget_strip.dart';
-import 'package:task_flow/features/today/presentation/timeline_providers.dart';
-import 'package:task_flow/features/today/presentation/timeline_view.dart';
 import 'package:task_flow/features/today/presentation/today_header.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 import 'package:task_flow/features/today/presentation/today_sections.dart';
@@ -76,7 +72,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final pending = carry.isNotEmpty && !resolved;
     _maybeOpenCarryover(today, pending);
 
-    final timeline = ref.watch(todayTimelineSelectedProvider).value ?? false;
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -87,7 +82,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final controls = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ViewSwitch(timeline: timeline),
         const TodayPermissionBanner(),
         if (pending)
           Padding(
@@ -110,48 +104,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ],
     );
 
-    // On a tablet the list stays beside the timeline, under a shared top.
-    final sideBySide =
-        timeline &&
-        !data.isEmpty &&
-        MediaQuery.sizeOf(context).width >= tabletShortestSideDp;
-    if (sideBySide) {
-      return SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            // Big text can make the top taller than the screen allows
-            // (ROADMAP 4.7.2): it then scrolls by itself.
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.sizeOf(context).height * 0.55,
-              ),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [header, const ActiveTimerCard(), controls],
-                ),
-              ),
-            ),
-            Expanded(
-              child: Row(
-                children: [
-                  Expanded(
-                    child: CustomScrollView(
-                      slivers: [_sections(context, l10n, data, entries)],
-                    ),
-                  ),
-                  Container(width: 1, color: tokens.colors.divider),
-                  Expanded(
-                    child: TimelineView(deviceBit: deviceVisibleBit(context)),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
     // The page scrolls as one; only a running timer stays on top.
     final top = [
       SliverToBoxAdapter(child: header),
@@ -165,23 +117,21 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     ];
     return SafeArea(
       bottom: false,
-      child: timeline && !data.isEmpty
-          ? TimelineView(deviceBit: deviceVisibleBit(context), leading: top)
-          : CustomScrollView(
-              key: const ValueKey('today-list'),
-              slivers: [
-                ...top,
-                if (data.isEmpty)
-                  SliverToBoxAdapter(
-                    child: EmptyState(
-                      title: l10n.todayEmptyTitle,
-                      message: l10n.todayEmptyMessage,
-                    ),
-                  )
-                else
-                  _sections(context, l10n, data, entries),
-              ],
-            ),
+      child: CustomScrollView(
+        key: const ValueKey('today-list'),
+        slivers: [
+          ...top,
+          if (data.isEmpty)
+            SliverToBoxAdapter(
+              child: EmptyState(
+                title: l10n.todayEmptyTitle,
+                message: l10n.todayEmptyMessage,
+              ),
+            )
+          else
+            _sections(context, l10n, data, entries),
+        ],
+      ),
     );
   }
 
@@ -206,51 +156,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ...todayTaskWidgets(l10n, data),
           TodayNextTasks(data: data),
           TodayClosed(data: data, entries: entries),
-        ],
-      ),
-    );
-  }
-}
-
-/// The Liste | Zaman çizelgesi switch, remembered (ROADMAP 2.5.2).
-class _ViewSwitch extends ConsumerWidget {
-  const new({required this.timeline});
-
-  final bool timeline;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final tokens = context.tokens;
-    final l10n = AppLocalizations.of(context);
-    void choose({required bool value}) => unawaited(
-      ref
-          .read(uiStateStoreProvider)
-          .set(todayViewKey, value ? 'timeline' : 'list'),
-    );
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        tokens.space.pageGutter,
-        0,
-        tokens.space.pageGutter,
-        tokens.space.xs,
-      ),
-      child: Wrap(
-        spacing: tokens.space.xs,
-        children: [
-          AppChip(
-            l10n.todayViewList,
-            accent: !timeline,
-            onTap: () => choose(value: false),
-          ),
-          AppChip(
-            l10n.todayViewTimeline,
-            accent: timeline,
-            onTap: () => choose(value: true),
-          ),
-          AppChip(
-            l10n.planMenu,
-            onTap: () => unawaited(context.push(planLocation)),
-          ),
         ],
       ),
     );

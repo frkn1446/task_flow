@@ -74,7 +74,8 @@ Tek soru: **ne kadar iş kaldı ve ne zaman biter?**
 - **Gün sonu** tek ayardır (varsayılan 23:00). Gün başlangıcından önceki ya da ona eşit bir saat ertesi gecedir (01:00 = dakika 1500).
 - **Kalan zaman** = gün sonu − şimdi (en az 0). Sınır varsa ayrıca `sınır − bugün çalışılan` ile kısıtlanır; küçük olan geçer. Sınır: tam kilitli gün 0 > güne özel sınır > kısmi kilit.
 - **Fazla** = `max(0, toplam kalan − kalan zaman)`; 0'dan büyükse tek uyarı: "Bugüne 40 dk fazla".
-- `tightAfterMinute` = hiçbir şey yapılmazsa planın sığmamaya başladığı dakika (widget'ın kırmızıya döneceği an).
+- `tightFromMinute` = planın sığmamaya başladığı dakika (widget'ın kırmızıya döneceği an). Çalışan sayaç işledikçe kalan iş de azalır; bu yüzden sayaç bitene kadar bitiş saati kaymaz, sonrasında kayar.
+- **Durum simgesi:** son tarihi geçmiş iş var ya da `tightFromMinute` geçildiyse kırmızı; yoksa açık iş varsa sarı; yoksa yalnız tik.
 - Bugün, Günü planla, bildirim özeti, takvim, istatistik ve widget aynı sonucu kullanır (`dayBudgetProvider`). Ekran açıkken dakikada bir ve öne gelince yenilenir.
 
 **Elle hesaplanmış örnekler** (gün sonu 23:00; `budget_test.dart` içinde aynen):

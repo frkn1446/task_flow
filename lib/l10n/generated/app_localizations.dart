@@ -1145,30 +1145,6 @@ abstract class AppLocalizations {
   /// Setting title.
   ///
   /// In tr, this message translates to:
-  /// **'Satıra dokunma'**
-  String get settingTodayRowTapTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir göreve dokununca ne olsun'**
-  String get settingTodayRowTapDescription;
-
-  /// Setting option.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ayrıntıyı aç'**
-  String get settingTodayRowTapOptionDetail;
-
-  /// Setting option.
-  ///
-  /// In tr, this message translates to:
-  /// **'Doğrudan başlat'**
-  String get settingTodayRowTapOptionStart;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
   /// **'Sağa kaydır'**
   String get settingTodaySwipeRightTitle;
 
@@ -1481,12 +1457,6 @@ abstract class AppLocalizations {
   /// Task action.
   ///
   /// In tr, this message translates to:
-  /// **'Ayrıntıyı aç'**
-  String get taskActionOpen;
-
-  /// Task action.
-  ///
-  /// In tr, this message translates to:
   /// **'Atla'**
   String get taskActionSkip;
 
@@ -1505,7 +1475,7 @@ abstract class AppLocalizations {
   /// Task action.
   ///
   /// In tr, this message translates to:
-  /// **'Ertele…'**
+  /// **'Ertele'**
   String get taskActionPostpone;
 
   /// Task action.
@@ -1811,19 +1781,13 @@ abstract class AppLocalizations {
   /// Name of the Inbox view (tasks without a project).
   ///
   /// In tr, this message translates to:
-  /// **'Inbox'**
+  /// **'Gelen kutusu'**
   String get inboxTitle;
-
-  /// Inbox switch chip with the number of open tasks.
-  ///
-  /// In tr, this message translates to:
-  /// **'Inbox · {count}'**
-  String inboxChip(int count);
 
   /// Empty Inbox title.
   ///
   /// In tr, this message translates to:
-  /// **'Inbox boş'**
+  /// **'Gelen kutusu boş'**
   String get inboxEmptyTitle;
 
   /// Empty Inbox hint.
@@ -1919,7 +1883,7 @@ abstract class AppLocalizations {
   /// Import target: the Inbox.
   ///
   /// In tr, this message translates to:
-  /// **'Inbox'**
+  /// **'Gelen kutusu'**
   String get importTargetInbox;
 
   /// Heading of the import preview.
@@ -1943,7 +1907,7 @@ abstract class AppLocalizations {
   /// Preview group name for tasks without a heading.
   ///
   /// In tr, this message translates to:
-  /// **'Inbox'**
+  /// **'Gelen kutusu'**
   String get importGroupInbox;
 
   /// Preview badge of a pool project.
@@ -2525,7 +2489,7 @@ abstract class AppLocalizations {
   /// Button that opens the pause sheet.
   ///
   /// In tr, this message translates to:
-  /// **'Duraklat'**
+  /// **'Rutinleri duraklat'**
   String get routinesPause;
 
   /// Button that opens the routine template list.
@@ -3089,7 +3053,7 @@ abstract class AppLocalizations {
   /// Today empty state text.
   ///
   /// In tr, this message translates to:
-  /// **'Rutin, proje ya da Inbox işi eklediğinde burada görünür.'**
+  /// **'+ ile bir iş ekle; bugünün işleri burada görünür.'**
   String get todayEmptyMessage;
 
   /// Task action: plans the task for today.
@@ -3098,23 +3062,11 @@ abstract class AppLocalizations {
   /// **'Bugüne al'**
   String get taskActionAddToToday;
 
-  /// Task action: clears the planned day.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünden çıkar'**
-  String get taskActionRemoveFromToday;
-
   /// Undo bar text.
   ///
   /// In tr, this message translates to:
   /// **'Bugüne alındı'**
   String get taskAddedToToday;
-
-  /// Undo bar text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünden çıkarıldı'**
-  String get taskRemovedFromToday;
 
   /// Carry-over screen title.
   ///
@@ -3169,24 +3121,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Her şey yerli yerinde.'**
   String get carryoverEmptyMessage;
-
-  /// Undo bar text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugüne devredildi'**
-  String get carryoverCarried;
-
-  /// Undo bar text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Plan kaldırıldı'**
-  String get carryoverDropped;
-
-  /// Undo bar text.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} iş bugüne devredildi'**
-  String carryoverCarriedAll(int count);
 
   /// Setting title.
   ///
@@ -3643,12 +3577,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçmiş'**
   String get settingsLogbookLink;
-
-  /// Trash text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çöp kutusu'**
-  String get settingsTrashLink;
 
   /// Search text.
   ///
@@ -4517,12 +4445,6 @@ abstract class AppLocalizations {
   /// Bugün view switch.
   ///
   /// In tr, this message translates to:
-  /// **'Liste'**
-  String get todayViewList;
-
-  /// Bugün view switch.
-  ///
-  /// In tr, this message translates to:
   /// **'Zaman çizelgesi'**
   String get todayViewTimeline;
 
@@ -4873,12 +4795,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Plan onaylandı'**
   String get planConfirmed;
-
-  /// Bugün switch row button.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günü planla'**
-  String get planMenu;
 
   /// Weekly review screen title.
   ///
@@ -5660,60 +5576,6 @@ abstract class AppLocalizations {
   /// **'Ayarlar kaydedildi'**
   String get settingsExported;
 
-  /// Widget title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün'**
-  String get widgetTodayTitle;
-
-  /// Widget title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre bütçesi'**
-  String get widgetBudgetTitle;
-
-  /// Widget title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tempo'**
-  String get widgetPaceTitle;
-
-  /// Widget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tempo hedefi yok'**
-  String get widgetPaceNone;
-
-  /// Widget title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rutinler'**
-  String get widgetRoutinesTitle;
-
-  /// Widget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'{done}/{total} tamam'**
-  String widgetRoutinesText(String done, String total);
-
-  /// Widget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şu an önerecek bir şey yok'**
-  String get widgetSuggestNone;
-
-  /// Widget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'{title} · {time}'**
-  String widgetSuggestLine(String title, String time);
-
-  /// Widget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün için iş yok'**
-  String get widgetEmpty;
-
   /// Title of a task made from a shared picture.
   ///
   /// In tr, this message translates to:
@@ -5723,7 +5585,7 @@ abstract class AppLocalizations {
   /// Snackbar after a share.
   ///
   /// In tr, this message translates to:
-  /// **'Inbox\'a eklendi: {title}'**
+  /// **'Gelen kutusuna eklendi: {title}'**
   String shareAdded(String title);
 
   /// Why the introduction asks for notifications.
@@ -6181,6 +6043,66 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Menü'**
   String get jobMenu;
+
+  /// Tab: the pages that are not needed every day
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get tabMore;
+
+  /// Screen reader label of the menu of Bugün
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün menüsü'**
+  String get todayMenu;
+
+  /// Settings: the page with everything that is rarely changed
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelişmiş'**
+  String get settingsAdvanced;
+
+  /// Undo bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugüne devredildi'**
+  String get carryoverCarried;
+
+  /// Undo bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan kaldırıldı'**
+  String get carryoverDropped;
+
+  /// Undo bar text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} iş bugüne devredildi'**
+  String carryoverCarriedAll(int count);
+
+  /// Widget line, before a clock: "Kalan 1 sa · bitiş 21:30"
+  ///
+  /// In tr, this message translates to:
+  /// **'bitiş'**
+  String get widgetFinish;
+
+  /// Widget line: work left; {time} is filled in by the widget itself
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan {time}'**
+  String widgetLeft(String time);
+
+  /// Widget line while a timer runs: when everything is done
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş {time}'**
+  String widgetFinishRunning(String time);
+
+  /// Şimdi widget: nothing left to do
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırada iş yok'**
+  String get widgetNothing;
 }
 
 class _AppLocalizationsDelegate

@@ -1,12 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_flow/core/db/ui_state_store.dart';
 import 'package:task_flow/core/theme/theme.dart';
 
 import '../support/golden.dart';
 import '../support/routine_seed.dart';
 import '../support/screens_harness.dart';
 
-/// Golden images of the Bugün timeline (ROADMAP 2.5.3).
+/// Golden images of the timeline page (ROADMAP 2.5.3).
 void main() {
   Future<void> check(
     WidgetTester tester,
@@ -18,12 +17,11 @@ void main() {
     await pumpScreens(
       tester,
       theme: theme,
-      specs: [ScreenSpec(dark: dark, location: (_) => '/today')],
+      specs: [ScreenSpec(dark: dark, location: (_) => '/timeline')],
       columns: 1,
       extraSeed: (db, clock) async {
         await seedRoutines(db, clock);
         await seedTodayExtras(db, clock);
-        await UiStateStore(db).set('today_view', 'timeline');
       },
     );
     expect(tester.takeException(), isNull);

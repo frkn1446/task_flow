@@ -34,11 +34,11 @@ void main() {
   ) async {
     final app = await TodayApp.open(
       tester,
-      location: '/settings',
+      location: '/settings/advanced',
       size: const Size(400, 1400),
     );
     String? family() =>
-        tester.widget<Text>(find.text('Ayarlar').first).style!.fontFamily;
+        tester.widget<Text>(find.text('Gelişmiş').first).style!.fontFamily;
     expect(family(), 'Inter');
     await tester.tap(find.text('Yazı tipi'));
     await tester.pumpAndSettle();

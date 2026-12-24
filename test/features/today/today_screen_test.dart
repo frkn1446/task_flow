@@ -144,7 +144,7 @@ void main() {
           }
         },
       );
-      expect(find.textContaining('iş '), findsNothing);
+      expect(find.textContaining(RegExp('^iş ')), findsNothing);
       expect(find.text('Bugün için plan boş'), findsOneWidget);
     });
 
@@ -256,30 +256,6 @@ void main() {
       await tester.tap(find.text('Inbox işi'));
       await tester.pumpAndSettle();
       expect(today.topLocation, startsWith('/task/'));
-    });
-
-    testWidgets('the long-press menu takes a task off today', (tester) async {
-      late String id;
-      final today = await TodayApp.open(
-        tester,
-        seed: (a) async {
-          id = (await a.tasks.create(
-            title: 'Inbox işi',
-            plannedDate: testDay,
-          )).id;
-        },
-      );
-      await tester.longPress(find.text('Inbox işi'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Bugünden çıkar'));
-      await tester.pumpAndSettle();
-      expect(find.text('Inbox işi'), findsNothing);
-      expect(find.text('Bugünden çıkarıldı'), findsOneWidget);
-      final task = await today.app.run(() => today.tasks.get(id));
-      expect(task!.plannedDate, isNull);
-      await tester.tap(find.text('Geri al'));
-      await tester.pumpAndSettle();
-      expect(find.text('Inbox işi'), findsOneWidget);
     });
 
     testWidgets('"Bugüne al" from a project brings a later task in', (

@@ -185,10 +185,10 @@ void main() {
       final sub = c.listen(widgetSnapshotProvider, (_, _) {});
       await settle();
       expect(
-        c.read(widgetSnapshotProvider).todayItems.map((i) => i.title),
+        c.read(widgetSnapshotProvider)!.jobs.map((j) => j.title),
         contains('Diş fırçala'),
       );
       sub.close();
     });
-  }, skip: 'fixed in 4.8.F');
+  });
 }

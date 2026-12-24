@@ -49,13 +49,6 @@ class TodayActions {
         _offerUndo(l10n.taskAddedToToday, change);
       });
 
-  /// "Bugünden çıkar": clears the planned day of [task].
-  Future<void> removeFromToday(Task task, AppLocalizations l10n) =>
-      _guard('Removing task ${task.id} from today failed', () async {
-        final change = await _work.planTasks({task.id}, null);
-        _offerUndo(l10n.taskRemovedFromToday, change);
-      });
-
   /// Applies [choice] to one left-over task (ENGINES §11).
   Future<void> resolve(
     Task task,

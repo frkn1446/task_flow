@@ -8,54 +8,6 @@ part of 'timeline_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The remembered Bugün view: `true` = timeline (ROADMAP 2.5.2).
-///
-/// Until a choice is made the Akış theme opens on the timeline and the others
-/// on the list (ROADMAP 4.1.2).
-
-@ProviderFor(todayTimelineSelected)
-final todayTimelineSelectedProvider = TodayTimelineSelectedProvider._();
-
-/// The remembered Bugün view: `true` = timeline (ROADMAP 2.5.2).
-///
-/// Until a choice is made the Akış theme opens on the timeline and the others
-/// on the list (ROADMAP 4.1.2).
-
-final class TodayTimelineSelectedProvider
-    extends $FunctionalProvider<AsyncValue<bool>, bool, Stream<bool>>
-    with $FutureModifier<bool>, $StreamProvider<bool> {
-  /// The remembered Bugün view: `true` = timeline (ROADMAP 2.5.2).
-  ///
-  /// Until a choice is made the Akış theme opens on the timeline and the others
-  /// on the list (ROADMAP 4.1.2).
-  TodayTimelineSelectedProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'todayTimelineSelectedProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$todayTimelineSelectedHash();
-
-  @$internal
-  @override
-  $StreamProviderElement<bool> $createElement($ProviderPointer pointer) =>
-      $StreamProviderElement(pointer);
-
-  @override
-  Stream<bool> create(Ref ref) {
-    return todayTimelineSelected(ref);
-  }
-}
-
-String _$todayTimelineSelectedHash() =>
-    r'13dd0dfa446d59a4fb33e90979af9b6ead592ec6';
-
 /// The Bugün timeline: items with an exact time keep their hour, every
 /// other open item flows from now in the order of the list (ROADMAP 2.5.1).
 

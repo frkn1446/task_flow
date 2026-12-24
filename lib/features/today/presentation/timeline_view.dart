@@ -18,12 +18,9 @@ String _clock(BuildContext context, int minutes) => timeOfDayText(
 /// The Bugün timeline (DESIGN §3.1, ROADMAP 2.5.2): blocks in time order,
 /// fixed-time routines outlined, and the "now" line.
 class TimelineView extends ConsumerWidget {
-  const new({required this.deviceBit, this.leading = const [], super.key});
+  const new({required this.deviceBit, super.key});
 
   final int deviceBit;
-
-  /// Slivers that scroll with the timeline, above it (the page's title).
-  final List<Widget> leading;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,20 +39,15 @@ class TimelineView extends ConsumerWidget {
       if (entries.isEmpty)
         Text(l10n.timelineEmpty, style: tokens.typography.caption),
     ];
-    return CustomScrollView(
+    return ListView(
       key: const ValueKey('today-timeline'),
-      slivers: [
-        ...leading,
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(
-            tokens.space.pageGutter,
-            tokens.space.xs,
-            tokens.space.pageGutter,
-            fabClearance(tokens),
-          ),
-          sliver: SliverList.list(children: blocks),
-        ),
-      ],
+      padding: EdgeInsets.fromLTRB(
+        tokens.space.pageGutter,
+        tokens.space.xs,
+        tokens.space.pageGutter,
+        tokens.space.xxl,
+      ),
+      children: blocks,
     );
   }
 }

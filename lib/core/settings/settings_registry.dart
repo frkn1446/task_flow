@@ -26,9 +26,6 @@ const weekStarts = ['monday', 'sunday'];
 /// 24-hour or 12-hour clock.
 const clockFormats = ['h24', 'h12'];
 
-/// What tapping a task row does (DECISIONS D9).
-const rowTapActions = ['detail', 'start'];
-
 /// What quiet hours do with a notification inside them.
 const quietModes = ['shift', 'skip'];
 
@@ -179,16 +176,6 @@ abstract final class AppSettings {
     scope: SettingScope.device,
     defaultValue: true,
     arbKey: 'settingAppearanceHaptics',
-  );
-
-  /// What tapping a task row does (DECISIONS D9).
-  static final SettingDef<String> rowTap = SettingDef.choice(
-    key: 'today.rowTap',
-    group: SettingGroup.today,
-    scope: SettingScope.device,
-    defaultValue: 'detail',
-    arbKey: 'settingTodayRowTap',
-    choices: rowTapActions,
   );
 
   /// What swiping a task right does (DECISIONS D8).
@@ -502,7 +489,7 @@ abstract final class AppSettings {
     key: 'gamification.level',
     group: SettingGroup.gamification,
     scope: SettingScope.synced,
-    defaultValue: 'light',
+    defaultValue: 'off',
     arbKey: 'settingGamificationLevel',
     choices: gamificationLevels,
   );
@@ -511,7 +498,7 @@ abstract final class AppSettings {
     key: 'gamification.confetti',
     group: SettingGroup.gamification,
     scope: SettingScope.synced,
-    defaultValue: true,
+    defaultValue: false,
     arbKey: 'settingGamificationConfetti',
   );
 
@@ -531,7 +518,6 @@ abstract final class AppSettings {
     amoled,
     haptics,
     dayStart,
-    rowTap,
     swipeRight,
     swipeLeft,
     defaultDuration,

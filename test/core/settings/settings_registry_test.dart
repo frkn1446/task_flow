@@ -115,7 +115,6 @@ void main() {
         AppSettings.haptics,
       ]);
       expect(AppSettings.inGroup(SettingGroup.today), [
-        AppSettings.rowTap,
         AppSettings.swipeRight,
         AppSettings.swipeLeft,
       ]);
@@ -123,7 +122,6 @@ void main() {
     });
 
     test('task list settings match DESIGN §5 defaults', () {
-      expect(AppSettings.rowTap.defaultValue, 'detail');
       expect(AppSettings.swipeRight.defaultValue, 'complete');
       expect(AppSettings.swipeLeft.defaultValue, 'postpone');
       expect(AppSettings.prioritySystem.defaultValue, 'three');

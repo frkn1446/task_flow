@@ -33,7 +33,12 @@ data class TimerSpec(
     val chimes: List<Long>,
     val dndFilter: Int,
     val liveUpdate: Boolean = true,
+    /** `task:<id>` or `routine:<id>`: the widget row it runs on; empty when free. */
+    val targetKey: String = "",
 ) {
+    /** Time left at [now]; below zero in overtime. */
+    fun leftAt(now: Long): Long = if (running) endAtMs - now else plannedMs - elapsedMs
+
     fun toJson(): String = JSONObject().apply {
         put("sessionId", sessionId)
         put("title", title)
@@ -56,6 +61,7 @@ data class TimerSpec(
         put("chimes", JSONArray(chimes))
         put("dndFilter", dndFilter)
         put("liveUpdate", liveUpdate)
+        put("targetKey", targetKey)
     }.toString()
 
     companion object {
@@ -87,6 +93,7 @@ data class TimerSpec(
                 chimes = List(chimes.length()) { chimes.getLong(it) },
                 dndFilter = o.optInt("dndFilter", 0),
                 liveUpdate = o.optBoolean("liveUpdate", true),
+                targetKey = o.optString("targetKey"),
             )
         }
 
@@ -112,6 +119,35 @@ data class TimerSpec(
             chimes = (m["chimes"] as List<*>).map { (it as Number).toLong() },
             dndFilter = (m["dndFilter"] as? Number)?.toInt() ?: 0,
             liveUpdate = m["liveUpdate"] as? Boolean ?: true,
+            targetKey = m["targetKey"] as? String ?: "",
+        )
+
+        /**
+         * What the widgets show from the tap on ▶ until Dart has made the
+         * session: it has no id yet and is never stored or posted.
+         */
+        fun starting(job: WidgetJob, today: WidgetSnapshot, at: Long) = TimerSpec(
+            sessionId = "",
+            title = job.title,
+            text = job.detail,
+            running = true,
+            endAtMs = at + job.plannedMs - job.elapsedMs,
+            plannedMs = job.plannedMs,
+            elapsedMs = job.elapsedMs,
+            pausedText = today.text("paused"),
+            overtimeText = "",
+            actionPause = today.text("pause"),
+            actionResume = today.text("resume"),
+            actionFinish = today.text("finishAction"),
+            actionPlus5 = "",
+            timeUpTitle = "",
+            timeUpText = "",
+            alertSound = false,
+            alertVibrate = false,
+            chimeText = "",
+            chimes = emptyList(),
+            dndFilter = 0,
+            targetKey = job.key,
         )
 
         fun save(context: Context, spec: TimerSpec) {

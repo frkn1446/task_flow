@@ -96,15 +96,8 @@ void main() {
       expect(find.text('Planı onayla'), findsNothing);
     });
 
-    testWidgets('Bugün has a button that opens the planning screen', (
-      tester,
-    ) async {
-      final app = await TodayApp.open(
-        tester,
-        seed: (a) async {
-          await a.tasks.create(title: 'x', plannedDate: testDay);
-        },
-      );
+    testWidgets('Diğer opens the planning screen', (tester) async {
+      final app = await TodayApp.open(tester, location: '/more');
       await tester.tap(find.text('Günü planla'));
       await tester.pumpAndSettle();
       expect(app.topLocation, '/plan');

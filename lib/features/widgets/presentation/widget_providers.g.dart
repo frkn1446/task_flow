@@ -95,17 +95,73 @@ final class WidgetPortProvider
 
 String _$widgetPortHash() => r'dcfbfa8723e37897c688a9866752a89cc54d4d5f';
 
-/// What the home screen widgets show now (ROADMAP 4.4.1–4.4.7).
+/// Whether everything the widgets are made of has answered. Until then the
+/// lists are empty because nothing is loaded, not because nothing is there,
+/// and a snapshot would lie (DNT-34 F7).
+
+@ProviderFor(widgetInputsReady)
+final widgetInputsReadyProvider = WidgetInputsReadyProvider._();
+
+/// Whether everything the widgets are made of has answered. Until then the
+/// lists are empty because nothing is loaded, not because nothing is there,
+/// and a snapshot would lie (DNT-34 F7).
+
+final class WidgetInputsReadyProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  /// Whether everything the widgets are made of has answered. Until then the
+  /// lists are empty because nothing is loaded, not because nothing is there,
+  /// and a snapshot would lie (DNT-34 F7).
+  WidgetInputsReadyProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'widgetInputsReadyProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$widgetInputsReadyHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return widgetInputsReady(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$widgetInputsReadyHash() => r'76b268b7fb113f5d89e70a61465ded0dbf6d8403';
+
+/// What the home screen widgets show, or `null` while the data loads. The
+/// numbers are those of Bugün: same day, same time budget.
 
 @ProviderFor(widgetSnapshot)
 final widgetSnapshotProvider = WidgetSnapshotProvider._();
 
-/// What the home screen widgets show now (ROADMAP 4.4.1–4.4.7).
+/// What the home screen widgets show, or `null` while the data loads. The
+/// numbers are those of Bugün: same day, same time budget.
 
 final class WidgetSnapshotProvider
-    extends $FunctionalProvider<WidgetSnapshot, WidgetSnapshot, WidgetSnapshot>
-    with $Provider<WidgetSnapshot> {
-  /// What the home screen widgets show now (ROADMAP 4.4.1–4.4.7).
+    extends
+        $FunctionalProvider<WidgetSnapshot?, WidgetSnapshot?, WidgetSnapshot?>
+    with $Provider<WidgetSnapshot?> {
+  /// What the home screen widgets show, or `null` while the data loads. The
+  /// numbers are those of Bugün: same day, same time budget.
   WidgetSnapshotProvider._()
     : super(
         from: null,
@@ -122,21 +178,21 @@ final class WidgetSnapshotProvider
 
   @$internal
   @override
-  $ProviderElement<WidgetSnapshot> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<WidgetSnapshot?> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  WidgetSnapshot create(Ref ref) {
+  WidgetSnapshot? create(Ref ref) {
     return widgetSnapshot(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(WidgetSnapshot value) {
+  Override overrideWithValue(WidgetSnapshot? value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<WidgetSnapshot>(value),
+      providerOverride: $SyncValueProvider<WidgetSnapshot?>(value),
     );
   }
 }
 
-String _$widgetSnapshotHash() => r'9ec56a7270fadf8d09bcfc609d61a8d9b38f86c9';
+String _$widgetSnapshotHash() => r'471c7c89aa5f55dc03aaf451f1c7f4509b00212f';

@@ -288,14 +288,17 @@ class TaskRepository {
   /// Sets the planned day of the task to [date] (`null` clears it) without
   /// counting a postponement ("Bugün'e ekle", "Devret", "Bırak"). Returns the
   /// task as it was, for [restoreState].
-  Future<Task> plan(String id, LogicalDate? date) => _db.transaction(() async {
-    final before = await _require(id);
-    // Taken out of the plan: it is not being worked on either.
-    if (date == null) await _sessions.closeTasks([id], _nowMs);
-    await _moveTime(id, before.plannedDate, date);
-    await _write(id, TasksCompanion(plannedDate: Value(date?.toIso())));
-    return before;
-  });
+  Future<Task> plan(String id, LogicalDate? date, {LogicalDate? today}) =>
+      _db.transaction(() async {
+        final before = await _require(id);
+        // Out of the plan, or on a day after [today]: nobody works on it now.
+        if (date == null || (today != null && date.isAfter(today))) {
+          await _sessions.closeTasks([id], _nowMs);
+        }
+        await _moveTime(id, before.plannedDate, date);
+        await _write(id, TasksCompanion(plannedDate: Value(date?.toIso())));
+        return before;
+      });
 
   /// Writes back what [complete], [skip] or [postpone] changed: status,
   /// done time, order, planned date and postpone count of [before].

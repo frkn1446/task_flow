@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/engines/stats/stats.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
@@ -16,7 +17,10 @@ import 'package:task_flow/features/stats/presentation/stats_providers.dart';
 import 'package:task_flow/features/stats/presentation/stats_tabs.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
-/// The İstatistik tab (DESIGN §3.11, ROADMAP 3.3): period and project
+/// Location of the statistics.
+const statsLocation = '/stats';
+
+/// The statistics (DESIGN §3.11, ROADMAP 3.3): period and project
 /// filters over the tabs Genel, Projeler, Zaman, Rutinler and Spor.
 class StatsScreen extends ConsumerStatefulWidget {
   const new({super.key});
@@ -59,84 +63,90 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       l10n.statsTabWeek,
     ];
     final gutter = tokens.space.pageGutter;
-    return SafeArea(
-      bottom: false,
-      child: ListView(
-        padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 96),
-        children: [
-          PageHeader(
-            l10n.tabStats,
-            gutter: 0,
-            actions: [
-              AppButton(
-                label: l10n.achievementsEntry,
-                small: true,
-                kind: ButtonKind.soft,
-                onPressed: () => unawaited(context.push(achievementsLocation)),
-              ),
-            ],
-          ),
-          AppTabStrip(
-            labels: labels,
-            selected: _tab,
-            onSelected: (i) => setState(() => _tab = i),
-          ),
-          SizedBox(height: tokens.space.xs),
-          Wrap(
-            spacing: tokens.space.xs,
-            children: [
-              for (final (p, label) in [
-                (StatsPeriod.day, l10n.statsPeriodDay),
-                (StatsPeriod.week, l10n.statsPeriodWeek),
-                (StatsPeriod.month, l10n.statsPeriodMonth),
-                (StatsPeriod.all, l10n.statsPeriodAll),
-              ])
-                AppChip(
-                  label,
-                  accent: period == p,
-                  onTap: () =>
-                      ref.read(statsPeriodChoiceProvider.notifier).set(p),
+    return Scaffold(
+      backgroundColor: tokens.colors.background,
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 96),
+          children: [
+            PageHeader(
+              l10n.tabStats,
+              gutter: 0,
+              onBack: context.closeScreen,
+              actions: [
+                AppButton(
+                  label: l10n.achievementsEntry,
+                  small: true,
+                  kind: ButtonKind.soft,
+                  onPressed: () =>
+                      unawaited(context.push(achievementsLocation)),
                 ),
-            ],
-          ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                AppChip(
-                  l10n.statsAllProjects,
-                  accent: project == null,
-                  onTap: () =>
-                      ref.read(statsProjectChoiceProvider.notifier).set(null),
-                ),
-                for (final p in projects) ...[
-                  SizedBox(width: tokens.space.xs),
-                  AppChip(
-                    p.name,
-                    accent: project == p.id,
-                    onTap: () =>
-                        ref.read(statsProjectChoiceProvider.notifier).set(p.id),
-                  ),
-                ],
               ],
             ),
-          ),
-          SizedBox(height: tokens.space.sm),
-          switch (_tab) {
-            0 => const OverviewTab(),
-            1 => const ProjectsTab(),
-            2 => const TimeTab(),
-            3 => const RoutinesTab(),
-            4 => const WorkoutTab(),
-            _ => const WeekTab(),
-          },
-          SizedBox(height: tokens.space.md),
-          AppButton(
-            label: l10n.statsExportCsv,
-            kind: ButtonKind.soft,
-            onPressed: () => unawaited(_export()),
-          ),
-        ],
+            AppTabStrip(
+              labels: labels,
+              selected: _tab,
+              onSelected: (i) => setState(() => _tab = i),
+            ),
+            SizedBox(height: tokens.space.xs),
+            Wrap(
+              spacing: tokens.space.xs,
+              children: [
+                for (final (p, label) in [
+                  (StatsPeriod.day, l10n.statsPeriodDay),
+                  (StatsPeriod.week, l10n.statsPeriodWeek),
+                  (StatsPeriod.month, l10n.statsPeriodMonth),
+                  (StatsPeriod.all, l10n.statsPeriodAll),
+                ])
+                  AppChip(
+                    label,
+                    accent: period == p,
+                    onTap: () =>
+                        ref.read(statsPeriodChoiceProvider.notifier).set(p),
+                  ),
+              ],
+            ),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  AppChip(
+                    l10n.statsAllProjects,
+                    accent: project == null,
+                    onTap: () =>
+                        ref.read(statsProjectChoiceProvider.notifier).set(null),
+                  ),
+                  for (final p in projects) ...[
+                    SizedBox(width: tokens.space.xs),
+                    AppChip(
+                      p.name,
+                      accent: project == p.id,
+                      onTap: () => ref
+                          .read(statsProjectChoiceProvider.notifier)
+                          .set(p.id),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            SizedBox(height: tokens.space.sm),
+            switch (_tab) {
+              0 => const OverviewTab(),
+              1 => const ProjectsTab(),
+              2 => const TimeTab(),
+              3 => const RoutinesTab(),
+              4 => const WorkoutTab(),
+              _ => const WeekTab(),
+            },
+            SizedBox(height: tokens.space.md),
+            AppButton(
+              label: l10n.statsExportCsv,
+              kind: ButtonKind.soft,
+              onPressed: () => unawaited(_export()),
+            ),
+          ],
+        ),
       ),
     );
   }

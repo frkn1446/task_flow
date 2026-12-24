@@ -16,6 +16,7 @@ import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/notifications/plan_notification_port.dart';
 import 'package:task_flow/core/notifications/plan_sync.dart';
+import 'package:task_flow/core/platform/device_bit_provider.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_providers.dart';
 import 'package:task_flow/features/calendar/presentation/day_info_provider.dart';
@@ -163,7 +164,7 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
     final at = DateTime.fromMillisecondsSinceEpoch(end);
     if (last == null || at.isAfter(last)) last = at;
   }
-  final view = ref.watch(todayDataProvider(1)).view;
+  final view = ref.watch(todayDataProvider(ref.watch(deviceBitProvider))).view;
   final hasOpenWork =
       view.routines.isNotEmpty || view.tasks.isNotEmpty || view.next.isNotEmpty;
 

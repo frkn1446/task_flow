@@ -28,21 +28,36 @@ final class BudgetLine {
 
 /// The day's time with the items behind it (ENGINES §5).
 final class DayBudget {
-  const new({required this.result, required this.lines, this.override});
+  const new({
+    required this.result,
+    required this.lines,
+    this.override,
+    this.limit,
+    this.runningId,
+    this.atMs = 0,
+  });
 
   final BudgetResult result;
   final List<BudgetLine> lines;
 
   /// The one-time "today only N minutes", if set.
   final int? override;
+
+  /// The limit of the day that counted (own limit or a lock), if any.
+  final int? limit;
+
+  /// The line the running timer works on, if any.
+  final String? runningId;
+
+  /// The instant the worked times were read (UTC epoch ms).
+  final int atMs;
 }
 
 /// The time already worked, by task over all days and by routine today; the
 /// running timer counts up to now.
 @riverpod
-({Map<String, int> tasks, Map<String, int> routines, int todayMs}) workedTime(
-  Ref ref,
-) {
+({Map<String, int> tasks, Map<String, int> routines, int todayMs, int atMs})
+workedTime(Ref ref) {
   ref.watch(minuteTickProvider);
   final now = ref.watch(clockProvider).now().toUtc().millisecondsSinceEpoch;
   final tasks = {...?ref.watch(finishedTaskWorkProvider).value};
@@ -79,7 +94,7 @@ final class DayBudget {
       routines.update(routine, (v) => v + ms, ifAbsent: () => ms);
     }
   }
-  return (tasks: tasks, routines: routines, todayMs: total);
+  return (tasks: tasks, routines: routines, todayMs: total, atMs: now);
 }
 
 /// The time of today for a device class. Bugün, the plan, the notifications
@@ -146,17 +161,28 @@ DayBudget dayBudget(Ref ref, int deviceBit) {
       ?.availableMinOverride;
   final ranges = ref.watch(lockedRangesProvider);
   final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
+  final limit = dayLimit(
+    override: override,
+    partialLock: partialMinutes(ranges, today),
+    fullyLocked: isFullyLocked(ranges, today),
+  );
+  final running = (ref.watch(openTimersProvider).value ?? const <TimerRecord>[])
+      .where((r) => r.isRunning)
+      .firstOrNull;
   return DayBudget(
     lines: lines,
     override: override,
+    limit: limit,
+    runningId: switch (running?.targetType) {
+      TimerTargetType.task => 't:${running!.targetId}',
+      TimerTargetType.routine => 'r:${running!.targetId}',
+      _ => null,
+    },
+    atMs: worked.atMs,
     result: computeBudget(
       items: [for (final l in lines) l.item],
       usedMs: worked.todayMs,
-      limitMinutes: dayLimit(
-        override: override,
-        partialLock: partialMinutes(ranges, today),
-        fullyLocked: isFullyLocked(ranges, today),
-      ),
+      limitMinutes: limit,
       nowMinute: minuteOfLogicalDay(
         ref.watch(clockProvider).now(),
         dayStartMinutes: dayStart,
