@@ -75,7 +75,7 @@ class TaskTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
+    final l10n = AppLocalizations.of(context);
     final minutes = task.estimateMin;
     Widget row = TaskRow(
       title: task.title,
@@ -93,82 +93,27 @@ class TaskTile extends StatelessWidget {
     if (highlight) row = _Highlight(child: row);
 
     final canSwipe = state == TaskRowState.open && !completing;
-    final direction = switch ((
-      canSwipe && swipeRight != SwipeAction.none,
-      canSwipe && swipeLeft != SwipeAction.none,
-    )) {
-      (true, true) => DismissDirection.horizontal,
-      (true, false) => DismissDirection.startToEnd,
-      (false, true) => DismissDirection.endToStart,
-      _ => DismissDirection.none,
-    };
-
-    final pressable = GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onLongPress: onLongPress,
-      child: row,
-    );
-    if (direction == DismissDirection.none) return pressable;
-
-    return Dismissible(
-      key: ValueKey('swipe:${task.id}'),
-      direction: direction,
-      background: _SwipeBackground(
-        action: swipeRight,
-        alignment: Alignment.centerLeft,
-        color: tokens.colors.accent,
+    SwipeSide? side(SwipeAction action) => switch (action) {
+      _ when !canSwipe => null,
+      SwipeAction.none => null,
+      SwipeAction.complete => SwipeSide(
+        label: l10n.actionComplete,
+        icon: AppIcons.check,
+        onSwipe: () => onSwipe(action),
       ),
-      secondaryBackground: _SwipeBackground(
-        action: swipeLeft,
-        alignment: Alignment.centerRight,
-        color: tokens.colors.textSecondary,
+      SwipeAction.postpone => SwipeSide(
+        label: l10n.actionPostpone,
+        onSwipe: () => onSwipe(action),
       ),
-      confirmDismiss: (direction) async {
-        onSwipe(
-          direction == DismissDirection.startToEnd ? swipeRight : swipeLeft,
-        );
-        return false;
-      },
-      child: pressable,
-    );
-  }
-}
-
-class _SwipeBackground extends StatelessWidget {
-  const new({
-    required this.action,
-    required this.alignment,
-    required this.color,
-  });
-
-  final SwipeAction action;
-  final Alignment alignment;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    final l10n = AppLocalizations.of(context);
-    final label = switch (action) {
-      SwipeAction.complete => l10n.actionComplete,
-      SwipeAction.postpone => l10n.actionPostpone,
-      SwipeAction.none => '',
     };
-    return Container(
-      alignment: alignment,
-      padding: EdgeInsets.symmetric(horizontal: tokens.space.md),
-      color: color.withValues(alpha: 0.14),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (action == SwipeAction.complete)
-            AppIcon(AppIcons.check, size: 18, color: color),
-          if (action == SwipeAction.complete) SizedBox(width: tokens.space.xs),
-          Text(
-            label,
-            style: tokens.typography.bodyStrong.copyWith(color: color),
-          ),
-        ],
+    return SwipeActions(
+      id: task.id,
+      right: side(swipeRight),
+      left: side(swipeLeft),
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onLongPress: onLongPress,
+        child: row,
       ),
     );
   }

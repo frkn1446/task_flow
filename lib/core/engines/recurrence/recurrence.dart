@@ -161,6 +161,8 @@ DueResult isDue(
     final day = date.addDays(-i);
     if (day.isBefore(routine.startDate)) break;
     if (!isScheduled(routine.rule, routine.startDate, routine.endDate, day)) {
+      // Closed on a day in between, while it was carried over: dealt with.
+      if (logs.containsKey(day)) return DueResult.notDue;
       continue;
     }
     // The previous due day: carried only when it was a real, still open day.

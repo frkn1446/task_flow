@@ -177,7 +177,7 @@ void main() {
       );
       sub.close();
     });
-  }, skip: 'fixed in 4.8.D');
+  });
 
   group('F', () {
     test('the Bugün widget lists the routines too', () async {

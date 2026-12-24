@@ -2873,7 +2873,7 @@ abstract class AppLocalizations {
   /// Status: not needed.
   ///
   /// In tr, this message translates to:
-  /// **'Gerek yok'**
+  /// **'Atlandı'**
   String get routineStatusNotNeeded;
 
   /// Status: skipped.
@@ -2912,18 +2912,6 @@ abstract class AppLocalizations {
   /// **'Sıradaki gün yok'**
   String get routineStatusNone;
 
-  /// Check item button: did it.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yaptım'**
-  String get routineCheckDone;
-
-  /// Check item button: not needed.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gerek yok'**
-  String get routineCheckNotNeeded;
-
   /// Starts the routine executor.
   ///
   /// In tr, this message translates to:
@@ -2935,12 +2923,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'«{name}» yapıldı'**
   String routineMarkedDone(String name);
-
-  /// Undo bar after marking a check item not needed.
-  ///
-  /// In tr, this message translates to:
-  /// **'«{name}»: gerek yok'**
-  String routineMarkedNotNeeded(String name);
 
   /// Undo bar after skipping a routine.
   ///
@@ -6493,6 +6475,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bugüne al'**
   String get todayTakeIn;
+
+  /// Swipe and menu action: closes a routine for today without doing it.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün atla'**
+  String get routineSkipToday;
+
+  /// Menu of the routines section: skips every routine still open today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalanları atla'**
+  String get routinesSkipRest;
+
+  /// Spoken label of the menu button of the routines section.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin seçenekleri'**
+  String get routinesMenu;
 }
 
 class _AppLocalizationsDelegate

@@ -202,7 +202,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ),
       sliver: SliverList.list(
         children: [
-          ...todayRoutineWidgets(l10n, data, entries),
+          TodayRoutines(data: data, entries: entries),
           ...todayTaskWidgets(l10n, data),
           TodayNextTasks(data: data),
           TodayClosed(data: data, entries: entries),

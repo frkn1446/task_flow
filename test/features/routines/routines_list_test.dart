@@ -104,7 +104,7 @@ void main() {
       expect(await app.outcomeOf(routine.id, testToday), isNull);
     });
 
-    testWidgets('both buttons of a check item close it (DECISIONS X5)', (
+    testWidgets('a check item is a row like any other: tick or skip', (
       tester,
     ) async {
       final app = await launchRoutines(
@@ -114,15 +114,15 @@ void main() {
           await app.routine('Diş ipi', kind: RoutineKind.check);
         },
       );
-      expect(find.text('Yaptım'), findsNWidgets(2));
-      expect(find.text('Gerek yok'), findsNWidgets(2));
+      expect(find.text('Yaptım'), findsNothing);
+      expect(find.text('Gerek yok'), findsNothing);
       final all = await app.run(() => app.routines.getAll());
       final vitamin = all.firstWhere((r) => r.title == 'Vitamin');
       final floss = all.firstWhere((r) => r.title == 'Diş ipi');
 
-      await tester.tap(find.text('Yaptım').first);
+      await tester.tap(bySpokenLabel('Vitamin'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Gerek yok').last);
+      await tester.drag(find.text('Diş ipi'), const Offset(-300, 0));
       await tester.pumpAndSettle();
 
       // Different stored results, the same effect on the list.
@@ -131,30 +131,17 @@ void main() {
         await app.outcomeOf(floss.id, testToday),
         RoutineOutcome.notNeeded,
       );
-      expect(find.text('Yaptım'), findsNothing);
-      expect(find.textContaining('Gerek yok'), findsOneWidget); // status line
+      expect(find.textContaining('Atlandı'), findsWidgets);
       expect(find.textContaining('Yapıldı'), findsOneWidget);
-      expect(find.text('Geri al'), findsWidgets);
       expect(find.textContaining('Bugün 2/2'), findsOneWidget);
-    });
 
-    testWidgets('a check item can be reopened', (tester) async {
-      final app = await launchRoutines(
-        tester,
-        seed: (app) async {
-          await app.routine('Vitamin', kind: RoutineKind.check);
-        },
-      );
-      final r = (await app.run(() => app.routines.getAll())).single;
-      await tester.tap(find.text('Yaptım'));
-      await tester.pumpAndSettle();
-      // Wait out the undo bar, then reopen from the row's own button.
-      await tester.pump(const Duration(seconds: 10));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Geri al').last);
-      await tester.pumpAndSettle();
-      expect(await app.outcomeOf(r.id, testToday), isNull);
-      expect(find.text('Yaptım'), findsOneWidget);
+      // Both open again from their circle.
+      for (final title in ['Vitamin', 'Diş ipi']) {
+        await tester.tap(bySpokenLabel(title));
+        await tester.pumpAndSettle();
+      }
+      expect(await app.outcomeOf(vitamin.id, testToday), isNull);
+      expect(await app.outcomeOf(floss.id, testToday), isNull);
     });
 
     testWidgets('the kind filter narrows the list', (tester) async {

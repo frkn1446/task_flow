@@ -2074,7 +2074,7 @@
   "@routineStatusDone": {
     "description": "Status: done."
   },
-  "routineStatusNotNeeded": "Gerek yok",
+  "routineStatusNotNeeded": "Atlandı",
   "@routineStatusNotNeeded": {
     "description": "Status: not needed."
   },
@@ -2107,14 +2107,6 @@
   "@routineStatusNone": {
     "description": "Status: no next day."
   },
-  "routineCheckDone": "Yaptım",
-  "@routineCheckDone": {
-    "description": "Check item button: did it."
-  },
-  "routineCheckNotNeeded": "Gerek yok",
-  "@routineCheckNotNeeded": {
-    "description": "Check item button: not needed."
-  },
   "routineStartRun": "Başlat",
   "@routineStartRun": {
     "description": "Starts the routine executor."
@@ -2122,15 +2114,6 @@
   "routineMarkedDone": "«{name}» yapıldı",
   "@routineMarkedDone": {
     "description": "Undo bar after marking a routine done.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "routineMarkedNotNeeded": "«{name}»: gerek yok",
-  "@routineMarkedNotNeeded": {
-    "description": "Undo bar after marking a check item not needed.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -5152,5 +5135,17 @@
   "todayTakeIn": "Bugüne al",
   "@todayTakeIn": {
     "description": "Button on a next project task: plan it for today"
+  },
+  "routineSkipToday": "Bugün atla",
+  "@routineSkipToday": {
+    "description": "Swipe and menu action: closes a routine for today without doing it."
+  },
+  "routinesSkipRest": "Kalanları atla",
+  "@routinesSkipRest": {
+    "description": "Menu of the routines section: skips every routine still open today."
+  },
+  "routinesMenu": "Rutin seçenekleri",
+  "@routinesMenu": {
+    "description": "Spoken label of the menu button of the routines section."
   }
 }

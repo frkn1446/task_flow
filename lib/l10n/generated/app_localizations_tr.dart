@@ -1520,7 +1520,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get routineStatusDone => 'Yapıldı';
 
   @override
-  String get routineStatusNotNeeded => 'Gerek yok';
+  String get routineStatusNotNeeded => 'Atlandı';
 
   @override
   String get routineStatusSkipped => 'Atlandı';
@@ -1543,22 +1543,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get routineStatusNone => 'Sıradaki gün yok';
 
   @override
-  String get routineCheckDone => 'Yaptım';
-
-  @override
-  String get routineCheckNotNeeded => 'Gerek yok';
-
-  @override
   String get routineStartRun => 'Başlat';
 
   @override
   String routineMarkedDone(String name) {
     return '«$name» yapıldı';
-  }
-
-  @override
-  String routineMarkedNotNeeded(String name) {
-    return '«$name»: gerek yok';
   }
 
   @override
@@ -3625,4 +3614,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todayTakeIn => 'Bugüne al';
+
+  @override
+  String get routineSkipToday => 'Bugün atla';
+
+  @override
+  String get routinesSkipRest => 'Kalanları atla';
+
+  @override
+  String get routinesMenu => 'Rutin seçenekleri';
 }

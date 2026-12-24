@@ -46,9 +46,8 @@ void main() {
     expect($(routineName), findsOneWidget);
     expect($(checkName), findsOneWidget);
     expect($(taskName), findsOneWidget);
-    expect($('Yaptım'), findsOneWidget);
 
-    // Ticking the routine moves it to "Bugün tamamlananlar".
+    // Ticking the routine moves it to "Kapananlar".
     await $.tester.tap(find.bySemanticsLabel(routineName));
     await $.pumpAndSettle();
     final routineLog = await container
@@ -56,10 +55,9 @@ void main() {
         .get(routine.id, today);
     expect(routineLog?.outcome, RoutineOutcome.done);
 
-    // "Gerek yok" closes the check item as well, with its own result.
-    await $('Gerek yok').tap();
+    // Swiped away the check item closes as well, with its own result.
+    await $.tester.drag(find.text(checkName), const Offset(-300, 0));
     await $.pumpAndSettle();
-    expect($('Yaptım'), findsNothing);
     final checkLog = await container
         .read(routineLogRepositoryProvider)
         .get(check.id, today);

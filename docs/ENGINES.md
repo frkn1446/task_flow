@@ -40,7 +40,7 @@
   3. Kilitli günde ve `continue_on_locked = false` → hayır
   4. `times_per_week`: o ISO haftasında (pazartesi başlangıç) `done` sayısı `< count` ise ve bugün henüz yapılmadıysa → evet
   5. Diğerleri: `isScheduled`
-  6. `carry_over = true` ise: önceki vadeli gün yapılmadıysa (missed değil, açık kaldıysa) bugün de görünür, "dünden" etiketiyle
+  6. `carry_over = true` ise: önceki vadeli gün yapılmadıysa (missed değil, açık kaldıysa) bugün de görünür, "dünden" etiketiyle. Devreden rutin aradaki bir günde kapandıysa (yapıldı ya da atlandı) bir daha gelmez
 - `nextOccurrences(rule, from, count)` → takvim ve bildirim planlaması için.
 - **Testler:** her kural tipi × ay sonu (31/30/28/29 Şubat) × hafta sınırı; `every_n_days` başlangıçtan önceki günler; `times_per_week` haftanın son günlerinde kalan hak; duraklatma ve kilit kesişimleri; geriye dönük duraklatmanın `missed` kayıtlarını nötrlemesi.
 

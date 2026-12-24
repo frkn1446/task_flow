@@ -298,3 +298,5 @@ Hepsi bu koşuda düzeltilir.
 | `ek-istek-kodu` | Durum ve zamanlayıcı widget'ları aynı `PendingIntent` kodunu (45) kullanıyor |
 | `ek-devir-oturum` | Devir ekranında taşınan ya da bırakılan işin oturumu açık kalıyor |
 | `ek-proje-sil` | Proje silinince görevlerinin açık oturumu kalıyor |
+| `ek-devreden-kapanan` | Devreden (dünden kalan) rutin bugün yapılsa ya da atlansa da yarın yine geliyor |
+| `ek-haftalik-kapanan` | «Haftada N kez» rutin bugün kapanınca Bugün'den tamamen kayboluyor, geri açılamıyor |

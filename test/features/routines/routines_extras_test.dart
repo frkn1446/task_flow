@@ -32,7 +32,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Duraklatıldı'), findsWidgets);
-      expect(find.text('Yaptım'), findsNothing); // the check item is hidden
       final pauses = await app.run(
         () => app.container.read(routinePauseRepositoryProvider).getAll(),
       );
@@ -42,7 +41,7 @@ void main() {
       await tester.tap(find.text('Bitir'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Duraklatıldı'), findsNothing);
-      expect(find.text('Yaptım'), findsOneWidget);
+      expect(find.textContaining('· Bugün'), findsNWidgets(2));
     });
 
     testWidgets('a pause can be undone from the bar', (tester) async {

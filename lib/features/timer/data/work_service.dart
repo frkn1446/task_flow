@@ -7,6 +7,7 @@ import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/projects/data/project_repository.dart';
 import 'package:task_flow/features/routines/data/routine_log_repository.dart';
 import 'package:task_flow/features/routines/data/routine_repository.dart';
+import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_log.dart';
 import 'package:task_flow/features/routines/domain/routine_run.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
@@ -147,6 +148,23 @@ class WorkService {
       await _closeRoutine(id, day, outcome);
     }
   });
+
+  /// "Bugün atla" / "Kalanları atla": closes routines without doing them. A
+  /// check item was simply not needed, which a streak does not mind.
+  Future<WorkChange> skipRoutines(Set<String> ids, LogicalDate day) =>
+      _track(WorkScope(routineIds: ids, day: day), () async {
+        for (final id in ids) {
+          final routine = await _routines.get(id);
+          if (routine == null) continue;
+          await _closeRoutine(
+            id,
+            day,
+            routine.kind == RoutineKind.check
+                ? RoutineOutcome.notNeeded
+                : RoutineOutcome.skipped,
+          );
+        }
+      });
 
   Future<void> _closeRoutine(
     String id,

@@ -68,6 +68,34 @@ class SheetRow extends StatelessWidget {
   }
 }
 
+/// One line of [showRowMenu].
+typedef RowMenuItem = ({String label, VoidCallback onTap, bool destructive});
+
+/// The long-press menu of a row: closes, then does what was chosen.
+Future<void> showRowMenu(
+  BuildContext context, {
+  required String title,
+  required List<RowMenuItem> items,
+}) => showAppBottomSheet<void>(
+  context,
+  title: title,
+  builder: (sheet) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (final item in items)
+        SheetRow(
+          label: item.label,
+          destructive: item.destructive,
+          onTap: () {
+            Navigator.of(sheet).pop();
+            item.onTap();
+          },
+        ),
+      SizedBox(height: sheet.tokens.space.md),
+    ],
+  ),
+);
+
 /// Durations offered as quick choices (DESIGN §5, "Süre çipleri").
 const durationChips = [5, 10, 15, 25, 45, 60, 90];
 

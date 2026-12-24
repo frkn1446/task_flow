@@ -25,6 +25,7 @@ export 'kit/choice_row.dart';
 export 'kit/color_swatch_row.dart';
 export 'kit/headers.dart';
 export 'kit/page_header.dart';
+export 'kit/swipe_actions.dart';
 export 'kit/tab_strip.dart';
 export 'kit/tappable.dart';
 export 'kit/task_row.dart';

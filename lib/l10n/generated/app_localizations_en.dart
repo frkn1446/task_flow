@@ -1524,7 +1524,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineStatusDone => 'Done';
 
   @override
-  String get routineStatusNotNeeded => 'Not needed';
+  String get routineStatusNotNeeded => 'Skipped';
 
   @override
   String get routineStatusSkipped => 'Skipped';
@@ -1547,22 +1547,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineStatusNone => 'No next day';
 
   @override
-  String get routineCheckDone => 'Done';
-
-  @override
-  String get routineCheckNotNeeded => 'Not needed';
-
-  @override
   String get routineStartRun => 'Start';
 
   @override
   String routineMarkedDone(String name) {
     return '\"$name\" done';
-  }
-
-  @override
-  String routineMarkedNotNeeded(String name) {
-    return '\"$name\": not needed';
   }
 
   @override
@@ -3638,4 +3627,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayTakeIn => 'Add to today';
+
+  @override
+  String get routineSkipToday => 'Skip today';
+
+  @override
+  String get routinesSkipRest => 'Skip the rest';
+
+  @override
+  String get routinesMenu => 'Routine options';
 }

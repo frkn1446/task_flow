@@ -232,6 +232,13 @@ TodayView buildToday({
   final completed = <TodayCompleted>[];
   for (final r in routines) {
     if (!r.active || !onDevice(r.visibleOn)) continue;
+    final closed = r.logs[date];
+    if (closed != null) {
+      if (closed != RoutineOutcome.missed) {
+        completed.add(TodayCompleted(routineId: r.id, outcome: closed));
+      }
+      continue;
+    }
     final result = isDue(
       r.schedule,
       date,
@@ -240,13 +247,6 @@ TodayView buildToday({
       lockedDays: lockedDays,
     );
     if (!result.isShown) continue;
-    final closed = r.logs[date];
-    if (closed != null) {
-      if (closed == RoutineOutcome.done || closed == RoutineOutcome.notNeeded) {
-        completed.add(TodayCompleted(routineId: r.id, outcome: closed));
-      }
-      continue;
-    }
     openRoutines[r] = TodayRoutineItem(
       routineId: r.id,
       kind: r.kind,

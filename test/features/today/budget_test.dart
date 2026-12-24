@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 
+import '../projects/projects_support.dart';
 import 'today_support.dart';
 
 void main() {
@@ -55,10 +56,14 @@ void main() {
       expect(find.text('Bugüne 25 dk fazla'), findsOneWidget);
     });
 
-    testWidgets('both check buttons take the item off', (tester) async {
-      for (final button in ['Yaptım', 'Gerek yok']) {
+    testWidgets('ticking and skipping take the item off', (tester) async {
+      for (final skip in [false, true]) {
         await open(tester);
-        await tester.tap(find.text(button));
+        if (skip) {
+          await tester.drag(find.text('Vitamin'), const Offset(-300, 0));
+        } else {
+          await tester.tap(bySpokenLabel('Vitamin'));
+        }
         await tester.pumpAndSettle();
         expect(find.textContaining('Kalan 1 sa 30 dk'), findsOneWidget);
         await tester.pumpWidget(const SizedBox());

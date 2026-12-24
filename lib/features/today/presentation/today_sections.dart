@@ -2,37 +2,84 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
 import 'package:task_flow/features/routines/presentation/list/routine_row.dart';
+import 'package:task_flow/features/routines/presentation/routine_actions.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
+import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
 import 'package:task_flow/features/today/domain/today_data.dart';
 import 'package:task_flow/features/today/presentation/today_actions.dart';
 import 'package:task_flow/features/today/presentation/today_task_item.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// "Rutinler": every routine and check item still open today, by the time
-/// of the day.
-List<Widget> todayRoutineWidgets(
-  AppLocalizations l10n,
-  TodayData data,
-  Map<String, RoutineEntry> entries,
-) {
-  final open = data.view.routines;
-  if (open.isEmpty) return const [];
-  return [
-    SectionHeader(l10n.todaySectionRoutines, count: '${open.length}'),
-    for (final item in open)
-      if (entries[item.routineId] case final entry?)
-        RoutineRow(
-          key: ValueKey('routine:${item.routineId}'),
-          entry: entry,
-          onToday: true,
+/// of the day. The menu of the header skips what is left.
+class TodayRoutines extends ConsumerWidget {
+  const new({required this.data, required this.entries, super.key});
+
+  final TodayData data;
+  final Map<String, RoutineEntry> entries;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final open = [
+      for (final item in data.view.routines) ?entries[item.routineId],
+    ];
+    if (open.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(
+          l10n.todaySectionRoutines,
+          count: '${open.length}',
+          trailing: Tappable(
+            key: const ValueKey('today-routines-menu'),
+            semanticLabel: l10n.routinesMenu,
+            onTap: () => unawaited(
+              showRowMenu(
+                context,
+                title: l10n.todaySectionRoutines,
+                items: [
+                  (
+                    label: l10n.routinesSkipRest,
+                    onTap: () => unawaited(
+                      skipRoutines(context, ref, [
+                        for (final e in open) e.routine,
+                      ], ref.read(todayProvider)),
+                    ),
+                    destructive: false,
+                  ),
+                ],
+              ),
+            ),
+            child: SizedBox(
+              width: 44,
+              height: 32,
+              child: Center(
+                child: AppIcon(
+                  AppIcons.more,
+                  size: 20,
+                  color: context.tokens.colors.textSecondary,
+                ),
+              ),
+            ),
+          ),
         ),
-  ];
+        for (final entry in open)
+          RoutineRow(
+            key: ValueKey('routine:${entry.routine.id}'),
+            entry: entry,
+            onToday: true,
+          ),
+      ],
+    );
+  }
 }
 
 String _projectName(Project project) =>

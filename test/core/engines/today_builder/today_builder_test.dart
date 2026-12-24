@@ -201,10 +201,27 @@ void main() {
         ],
       );
       expect(ids(view.routines), ['open']);
-      expect(view.completed, hasLength(1));
-      expect(view.completed.single.routineId, 'done');
-      expect(view.completed.single.outcome, RoutineOutcome.done);
-      expect(view.completed.single.taskId, isNull);
+      // Skipped ones stay to be seen and opened again (DNT-34 D3).
+      expect(view.completed.map((c) => (c.routineId, c.outcome)), [
+        ('done', RoutineOutcome.done),
+        ('skipped', RoutineOutcome.skipped),
+      ]);
+      expect(view.completed.first.taskId, isNull);
+    });
+
+    test('ek-haftalik-kapanan: done as often as asked, still among closed', () {
+      final view = build(
+        routines: [
+          routine(
+            'twice',
+            rule: RecurrenceRule.timesPerWeek(1),
+            logs: {today: RoutineOutcome.done},
+          ),
+          routine('missed', logs: {today: RoutineOutcome.missed}),
+        ],
+      );
+      expect(view.routines, isEmpty);
+      expect(view.completed.single.routineId, 'twice');
     });
 
     test('a carried-over routine shows with the day it was left on', () {

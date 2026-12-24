@@ -286,6 +286,18 @@ void main() {
         }
       });
 
+      test('ek-devreden-kapanan: closed while carried, it is dealt with', () {
+        for (final outcome in RoutineOutcome.values) {
+          final logs = {d('2026-12-01'): outcome};
+          expect(
+            isDue(weekly, d('2026-12-02'), logs: logs),
+            DueResult.notDue,
+            reason: '$outcome',
+          );
+          expect(isDue(weekly, d('2026-12-07'), logs: logs), DueResult.due);
+        }
+      });
+
       test('without carry_over an open day is gone', () {
         final plain = sched(RecurrenceRule.weekly([1]));
         expect(isDue(plain, d('2026-12-01')), DueResult.notDue);

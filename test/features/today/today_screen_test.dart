@@ -216,7 +216,7 @@ void main() {
       );
     });
 
-    testWidgets('both buttons of a check item close it', (tester) async {
+    testWidgets('a check item is ticked or skipped', (tester) async {
       final today = await TodayApp.open(
         tester,
         seed: (a) async {
@@ -229,11 +229,10 @@ void main() {
           }
         },
       );
-      await tester.tap(find.text('Yaptım').first);
+      await tester.tap(bySpokenLabel('Vitamin'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Gerek yok').first);
+      await tester.drag(find.text('Kira'), const Offset(-300, 0));
       await tester.pumpAndSettle();
-      expect(find.text('Yaptım'), findsNothing);
       expect(sectionHeader('Rutinler'), findsNothing);
       expect(sectionHeader('Kapananlar'), findsOneWidget);
       final outcomes = {
