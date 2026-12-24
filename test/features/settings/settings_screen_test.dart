@@ -115,7 +115,7 @@ void main() {
         ),
       );
       expect(labels.title(AppSettings.theme), 'Tema');
-      expect(labels.group(SettingGroup.timeAndBudget), 'Zaman ve bütçe');
+      expect(labels.group(SettingGroup.timeAndBudget), 'Zaman');
       expect(labels.option(AppSettings.theme, 'akis'), 'Akış');
       expect(labels.value(AppSettings.theme, 'gece'), 'Gece');
       expect(labels.value(AppSettings.dayStart, 240), '04:00');
@@ -149,7 +149,7 @@ void main() {
       expect(find.text('Ayarlar'), findsWidgets);
       expect(find.text('GÖRÜNÜM'), findsOneWidget);
       expect(find.text('GÖREVLER'), findsOneWidget);
-      expect(find.text('ZAMAN VE BÜTÇE'), findsOneWidget);
+      expect(find.text('ZAMAN'), findsOneWidget);
       // Groups without settings are not shown.
       expect(find.text('MASAÜSTÜ'), findsNothing);
       expect(find.text('Tema'), findsOneWidget);
@@ -213,7 +213,7 @@ void main() {
     ) async {
       final screen = await _open(tester);
 
-      await tester.tap(find.text('Varsayılan süre'));
+      await tester.tap(find.text('Zamanlayıcı süresi'));
       await tester.pumpAndSettle();
       await tester.tap(find.bySemanticsLabel('Artır'));
       await tester.pumpAndSettle();
@@ -248,7 +248,7 @@ void main() {
         () => screen.store.write(AppSettings.defaultDuration, 720),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Varsayılan süre'));
+      await tester.tap(find.text('Zamanlayıcı süresi'));
       await tester.pumpAndSettle();
       await tester.tap(find.bySemanticsLabel('Artır'));
       await tester.pumpAndSettle();
@@ -318,7 +318,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.widget<AppSwitch>(find.byType(AppSwitch)).value, isFalse);
-    await tester.tap(find.text('Varsayılan süre'));
+    await tester.tap(find.text('Zamanlayıcı süresi'));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );

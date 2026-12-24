@@ -236,64 +236,7 @@ final class DayCloseProvider
   }
 }
 
-String _$dayCloseHash() => r'f4e9206f3858cf7ff4993bbeaff43a3194c32cd4';
-
-/// How far "Başka göster" has moved the pool choice of the current day.
-
-@ProviderFor(PoolOffset)
-final poolOffsetProvider = PoolOffsetProvider._();
-
-/// How far "Başka göster" has moved the pool choice of the current day.
-final class PoolOffsetProvider extends $NotifierProvider<PoolOffset, int> {
-  /// How far "Başka göster" has moved the pool choice of the current day.
-  PoolOffsetProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'poolOffsetProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$poolOffsetHash();
-
-  @$internal
-  @override
-  PoolOffset create() => PoolOffset();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(int value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<int>(value),
-    );
-  }
-}
-
-String _$poolOffsetHash() => r'7725f50ecfc35b4afea31d8fc82413d3057db082';
-
-/// How far "Başka göster" has moved the pool choice of the current day.
-
-abstract class _$PoolOffset extends $Notifier<int> {
-  int build();
-  @$mustCallSuper
-  @override
-  WhenComplete runBuild() {
-    final ref = this.ref as $Ref<int, int>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<int, int>,
-              int,
-              Object?,
-              Object?
-            >;
-    return element.handleCreate(ref, build);
-  }
-}
+String _$dayCloseHash() => r'97ac8cad4787574195c02ef1d5f545fe9f30f560';
 
 /// The days the carry-over screen has already opened by itself on, so it
 /// opens once per day and not on every visit of Bugün.
@@ -425,7 +368,7 @@ final class TodayDataProvider
   }
 }
 
-String _$todayDataHash() => r'e6b80afd67dc164fb67187758c1c71af718debd0';
+String _$todayDataHash() => r'ab9bc437bbd52635ec1119c9a3d6a8db0d486f55';
 
 /// Everything the Today screen shows, worked out by the builder (ENGINES
 /// §4, ROADMAP 1.7.1–1.7.4) for the device whose `visible_on` bit is

@@ -50,7 +50,6 @@ void main() {
         'Süre dolunca ses',
         'Süre dolunca titreşim',
         'Pomodoro',
-        'Bitince sıradakini öner',
         'Rahatsız Etme',
         'Canlı bildirim',
       ]) {

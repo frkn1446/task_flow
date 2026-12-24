@@ -96,7 +96,6 @@ void main() {
           expect(find.byType(KitSheet), findsOneWidget);
           expect(find.byType(TaskRow), findsWidgets);
           expect(find.byType(TimerCard), findsOneWidget);
-          expect(find.byType(BudgetMeter), findsOneWidget);
         });
       }
     }
@@ -585,7 +584,7 @@ void main() {
     });
   });
 
-  group('timer card and budget', () {
+  group('timer card', () {
     testWidgets('TimerCard toggles in every layout', (tester) async {
       for (final (name, tokens) in allVariants) {
         var toggled = 0;
@@ -674,91 +673,6 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('BudgetMeter texts per layout', (tester) async {
-      const meter = BudgetMeter(
-        routineMinutes: 100,
-        taskMinutes: 180,
-        availableMinutes: 360,
-      );
-      await pumpKit(tester, sadeLight, meter);
-      expect(find.text('4 sa 40 dk planlandı'), findsOneWidget);
-      expect(find.text('6 sa kullanılabilir'), findsOneWidget);
-      expect(find.text('Rutinler 1 sa 40 dk'), findsOneWidget);
-      expect(find.text('Boşta 1 sa 20 dk'), findsOneWidget);
-
-      await pumpKit(tester, belgeLight, meter);
-      expect(find.text('Planlanan'), findsOneWidget);
-      expect(find.text('4 sa 40 dk / 6 sa'), findsOneWidget);
-      expect(find.byType(AppChip), findsOneWidget);
-
-      await pumpKit(tester, geceDark, meter);
-      expect(find.text('4:40'), findsOneWidget);
-      expect(find.text('6:00'), findsOneWidget);
-      expect(find.text('1:20'), findsOneWidget);
-
-      await pumpKit(tester, akisLight, meter);
-      expect(find.text('4:40 / 6:00 · 1:20 boşta'), findsOneWidget);
-
-      await pumpKit(tester, pastelLight, meter);
-      expect(find.text('4 sa 40 dk planlı'), findsOneWidget);
-      expect(
-        find.text('6 sa kullanılabilir · 1 sa 20 dk boşta'),
-        findsOneWidget,
-      );
-      expect(find.byType(TimerRing), findsOneWidget);
-    });
-
-    testWidgets('BudgetMeter draws its bars at full height', (tester) async {
-      const meter = BudgetMeter(
-        routineMinutes: 100,
-        taskMinutes: 180,
-        availableMinutes: 360,
-      );
-      await pumpKit(tester, sadeLight, meter);
-      for (final part in ['routines', 'tasks', 'free']) {
-        final size = tester.getSize(find.byKey(ValueKey('budget-bar-$part')));
-        expect(size.height, 6, reason: part);
-        expect(size.width, greaterThan(0), reason: part);
-      }
-      await pumpKit(tester, akisLight, meter);
-      final planned = find.byKey(const ValueKey('budget-bar-planned'));
-      expect(tester.getSize(planned).height, 6);
-      expect(tester.getSize(planned).width, greaterThan(0));
-    });
-
-    testWidgets('BudgetMeter edge cases: over budget and nothing planned', (
-      tester,
-    ) async {
-      for (final tokens in [sadeLight, akisLight, pastelLight, geceDark]) {
-        await pumpKit(
-          tester,
-          tokens,
-          const Column(
-            children: [
-              BudgetMeter(
-                routineMinutes: 300,
-                taskMinutes: 300,
-                availableMinutes: 360,
-              ),
-              BudgetMeter(
-                routineMinutes: 0,
-                taskMinutes: 0,
-                availableMinutes: 0,
-              ),
-              BudgetMeter(
-                routineMinutes: 0,
-                taskMinutes: 60,
-                availableMinutes: 120,
-              ),
-            ],
-          ),
-        );
-        expect(tester.takeException(), isNull);
-      }
-      expect(formatClockDuration(0), '0:00');
-      expect(formatClockDuration(65), '1:05');
     });
   });
 

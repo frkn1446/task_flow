@@ -57,13 +57,8 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
       ? FlowMode.sequential
       : FlowMode.free;
 
-  FlowView _flow(Iterable<Task> tasks, TaskListSettings settings) => buildFlow(
-    tasks.map((t) => t.flowTask),
-    mode: _mode,
-    upcoming: settings.upcoming,
-    dimmedCount: settings.dimmedCount,
-    defaultMinutes: settings.defaultMinutes,
-  );
+  FlowView _flow(Iterable<Task> tasks) =>
+      buildFlow(tasks.map((t) => t.flowTask), mode: _mode);
 
   /// Remembers which tasks have just become active, for the tint.
   void _noteActiveChange(
@@ -75,9 +70,8 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     if (before == null || after == null || _mode != FlowMode.sequential) {
       return;
     }
-    final settings = ref.read(taskListSettingsProvider);
-    final was = _flow(before, settings).active.toSet();
-    final now = _flow(after, settings).active.toSet();
+    final was = _flow(before).active.toSet();
+    final now = _flow(after).active.toSet();
     final fresh = now.difference(was);
     setState(
       () => _highlight = was.isEmpty && before.isEmpty ? <String>{} : fresh,
@@ -146,7 +140,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     final canSkip =
         _mode == FlowMode.sequential &&
         flow.active.firstOrNull == task.id &&
-        (flow.dimmed.isNotEmpty || flow.hiddenCount > 0);
+        flow.later.isNotEmpty;
     await showAppBottomSheet<void>(
       context,
       title: task.title,
@@ -263,7 +257,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     final timers = ref.watch(openTaskTimersProvider);
     if (tasks == null) return const SizedBox.shrink();
 
-    final flow = _flow(tasks, settings);
+    final flow = _flow(tasks);
     final byId = {for (final task in tasks) task.id: task};
     AnimatedEntry task(
       String id,
@@ -289,22 +283,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
           ),
         ),
       for (final id in flow.active) task(id, TaskRowState.open),
-      for (final id in flow.dimmed) task(id, TaskRowState.queued),
-      if (flow.hiddenCount > 0)
-        AnimatedEntry(
-          'more',
-          Padding(
-            padding: EdgeInsets.only(
-              left: tokens.structure.rowIndent + tokens.space.xxl,
-              top: tokens.space.xs,
-              bottom: tokens.space.xs,
-            ),
-            child: Text(
-              l10n.flowMoreCount(flow.hiddenCount),
-              style: tokens.typography.caption,
-            ),
-          ),
-        ),
+      for (final id in flow.later) task(id, TaskRowState.queued),
       if (flow.waiting.isNotEmpty) ...[
         AnimatedEntry(
           'waiting-header',

@@ -65,14 +65,16 @@ void main() {
       expect(find.text('10:00–11:00 · 1 sa'), findsOneWidget);
       expect(find.text('11:00–12:00 · 1 sa'), findsOneWidget);
       expect(find.text('12:00–12:20 · 20 dk'), findsOneWidget);
-      expect(find.textContaining('~12:20'), findsOneWidget);
+      expect(find.textContaining('Tüm işler'), findsNothing);
     });
 
-    testWidgets('without a fixed routine everything flows', (tester) async {
-      await _open(tester, withRoutine: false);
+    testWidgets('an untimed task gets no made-up length', (tester) async {
+      final app = await _open(tester, withRoutine: false);
+      await app.tasks.create(title: 'Delta', plannedDate: testDay);
       await tester.tap(find.text('Zaman çizelgesi'));
       await _settle(tester);
-      expect(find.textContaining('~11:20'), findsOneWidget);
+      expect(find.text('11:00–11:20 · 20 dk'), findsOneWidget);
+      expect(find.text('süresi yok'), findsOneWidget);
     });
 
     testWidgets('the choice is remembered', (tester) async {

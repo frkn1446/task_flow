@@ -202,7 +202,7 @@ void main() {
   });
 
   group('structure differs by theme, not only by colour', () {
-    test('row, header, tab, timer and budget layouts', () {
+    test('row, header, tab and timer layouts', () {
       final layouts = {
         for (final spec in appThemes.values)
           spec.id: (
@@ -210,7 +210,6 @@ void main() {
             spec.light!.structure.headerLayout,
             spec.light!.structure.tabLayout,
             spec.light!.structure.timerLayout,
-            spec.light!.structure.budgetLayout,
           ),
       };
       expect(layouts[AppThemeId.sade], (
@@ -218,35 +217,30 @@ void main() {
         HeaderLayout.dot,
         TabLayout.flat,
         TimerLayout.darkCard,
-        BudgetLayout.segmentedBar,
       ));
       expect(layouts[AppThemeId.belge], (
         RowLayout.plain,
         HeaderLayout.collapsible,
         TabLayout.flat,
         TimerLayout.note,
-        BudgetLayout.properties,
       ));
       expect(layouts[AppThemeId.gece], (
         RowLayout.hairlineTop,
         HeaderLayout.compact,
         TabLayout.flat,
         TimerLayout.bordered,
-        BudgetLayout.strip,
       ));
       expect(layouts[AppThemeId.akis], (
         RowLayout.capsule,
         HeaderLayout.dot,
         TabLayout.floating,
         TimerLayout.card,
-        BudgetLayout.barLine,
       ));
       expect(layouts[AppThemeId.pastel], (
         RowLayout.card,
         HeaderLayout.card,
         TabLayout.roundedTop,
         TimerLayout.tonal,
-        BudgetLayout.ring,
       ));
     });
 

@@ -16,7 +16,7 @@ String _clock(BuildContext context, int minutes) => timeOfDayText(
 );
 
 /// The Bugün timeline (DESIGN §3.1, ROADMAP 2.5.2): blocks in time order,
-/// fixed-time routines outlined, the "now" line and the end time of the day.
+/// fixed-time routines outlined, and the "now" line.
 class TimelineView extends ConsumerWidget {
   const new({required this.deviceBit, this.leading = const [], super.key});
 
@@ -33,23 +33,14 @@ class TimelineView extends ConsumerWidget {
     final entries = data.entries;
     var nowAt = entries.indexWhere((e) => e.startMin > data.nowMin);
     if (nowAt < 0) nowAt = entries.length;
-    final end = data.endMin;
     final blocks = [
       for (var i = 0; i <= entries.length; i++) ...[
         if (i == nowAt)
           _NowLine(label: l10n.timelineNow(_clock(context, data.nowMin))),
         if (i < entries.length) _Block(entry: entries[i]),
       ],
-      SizedBox(height: tokens.space.md),
-      Text(
-        end == null
-            ? l10n.timelineEmpty
-            : end > 24 * 60
-            ? l10n.timelineEndNextDay(_clock(context, end))
-            : l10n.timelineEnd(_clock(context, end)),
-        key: const ValueKey('timeline-end'),
-        style: tokens.typography.bodyStrong,
-      ),
+      if (entries.isEmpty)
+        Text(l10n.timelineEmpty, style: tokens.typography.caption),
     ];
     return CustomScrollView(
       key: const ValueKey('today-timeline'),
@@ -174,7 +165,9 @@ class _Block extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '$range · $span',
+                                  entry.durationMin == 0
+                                      ? l10n.budgetNoDuration
+                                      : '$range · $span',
                                   style: tokens.typography.caption,
                                 ),
                               ],

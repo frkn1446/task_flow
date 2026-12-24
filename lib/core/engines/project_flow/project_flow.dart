@@ -7,24 +7,6 @@ enum FlowStatus { open, waiting, done }
 /// or all at once. Pools and parallel projects are both [free].
 enum FlowMode { sequential, free }
 
-/// How the tasks after the active one are shown (DECISIONS D2).
-enum UpcomingMode {
-  /// The next few faded, the rest as "+N" (default).
-  faded,
-
-  /// Only the active task; everything else is "+N".
-  activeOnly,
-
-  /// All later tasks faded, no "+N".
-  all,
-}
-
-/// How many later tasks are faded by default (DECISIONS D2).
-const defaultDimmedCount = 3;
-
-/// The default duration of a task without an estimate (minutes).
-const defaultFlowMinutes = 25;
-
 /// The facts about one task the engine needs.
 final class FlowTask {
   const new({
@@ -38,7 +20,7 @@ final class FlowTask {
   final String sortKey;
   final FlowStatus status;
 
-  /// Minutes; `null` uses the default duration.
+  /// Minutes, if somebody said how long it takes.
   final int? estimateMin;
 }
 
@@ -47,8 +29,7 @@ final class FlowTask {
 final class FlowView {
   const new({
     required this.active,
-    required this.dimmed,
-    required this.hiddenCount,
+    required this.later,
     required this.waiting,
     required this.completedCount,
     required this.progress,
@@ -59,11 +40,8 @@ final class FlowView {
   /// project, every open task of a free one.
   final List<String> active;
 
-  /// Ids of the faded tasks after the active one (sequential only).
-  final List<String> dimmed;
-
-  /// The "+N" of tasks that are not shown (sequential only).
-  final int hiddenCount;
+  /// Ids of the open tasks after the active one (sequential only).
+  final List<String> later;
 
   /// Ids of the tasks put on hold ("Beklemede").
   final List<String> waiting;
@@ -78,23 +56,14 @@ final class FlowView {
   final int remainingMinutes;
 }
 
-/// [tasks] in the one ordering lists use (DNT-4).
+/// Tasks in their order (`sort_key`, then `id`).
 List<FlowTask> sortedTasks(Iterable<FlowTask> tasks) =>
     [...tasks]..sort((a, b) => compareOrder(a.sortKey, a.id, b.sortKey, b.id));
 
-/// Works out what a project shows. [tasks] may come in any order.
-///
-/// A sequential project has one active task (the first open one; waiting
-/// tasks are passed over and sit in their own group); a free project has
-/// every open task active. Later tasks are shown according to [upcoming]
-/// ([dimmedCount] faded ones in [UpcomingMode.faded]).
-FlowView buildFlow(
-  Iterable<FlowTask> tasks, {
-  required FlowMode mode,
-  UpcomingMode upcoming = UpcomingMode.faded,
-  int dimmedCount = defaultDimmedCount,
-  int defaultMinutes = defaultFlowMinutes,
-}) {
+/// Splits the tasks of one project (ENGINES §3): the ones to do now, the
+/// open ones behind them, the waiting ones, and how far the project is.
+/// Only real estimates add up to the time left.
+FlowView buildFlow(Iterable<FlowTask> tasks, {required FlowMode mode}) {
   final sorted = sortedTasks(tasks);
   final open = [
     for (final task in sorted)
@@ -106,37 +75,19 @@ FlowView buildFlow(
   ];
   final done = sorted.where((t) => t.status == FlowStatus.done).length;
 
-  final List<String> active;
-  var dimmed = <String>[];
-  var hidden = 0;
-  if (mode == FlowMode.free) {
-    active = [for (final task in open) task.id];
-  } else {
-    active = [if (open.isNotEmpty) open.first.id];
-    final later = [for (final task in open.skip(1)) task.id];
-    switch (upcoming) {
-      case UpcomingMode.faded:
-        final shown = dimmedCount < 0 ? 0 : dimmedCount;
-        dimmed = later.take(shown).toList();
-        hidden = later.length - dimmed.length;
-      case UpcomingMode.activeOnly:
-        hidden = later.length;
-      case UpcomingMode.all:
-        dimmed = later;
-    }
-  }
+  final free = mode == FlowMode.free;
+  final ids = [for (final task in open) task.id];
 
   final total = done + open.length + waiting.length;
   return FlowView(
-    active: active,
-    dimmed: dimmed,
-    hiddenCount: hidden,
+    active: free ? ids : ids.take(1).toList(),
+    later: free ? const [] : ids.skip(1).toList(),
     waiting: waiting,
     completedCount: done,
     progress: total == 0 ? 0 : done / total,
     remainingMinutes: open.fold(
       0,
-      (sum, task) => sum + (task.estimateMin ?? defaultMinutes),
+      (sum, task) => sum + (task.estimateMin ?? 0),
     ),
   );
 }

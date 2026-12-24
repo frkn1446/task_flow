@@ -31,77 +31,93 @@ void main() {
         title: 'Taslak',
         projectId: p.id,
         estimateMin: taskMin,
+        plannedDate: testDay,
       );
     },
   );
 
-  group('day budget strip (ROADMAP 2.1.4)', () {
-    testWidgets('shows time and work left; nothing used yet', (tester) async {
+  group('the time line of Bugün (DNT-34 C5)', () {
+    testWidgets('says what is left and when it ends', (tester) async {
       await open(tester);
-      // 8 h available on a Tuesday, 95 min of work.
-      expect(
-        find.text('Kalan zaman 8 sa · Kalan iş 1 sa 35 dk'),
-        findsOneWidget,
-      );
+      // 09:30, 95 minutes of work.
+      expect(find.text("Kalan 1 sa 35 dk · 11:05'te biter"), findsOneWidget);
+      expect(find.text('Rutin 35 dk · İş 1 sa'), findsOneWidget);
       expect(find.byKey(const ValueKey('budget-warning')), findsNothing);
+      for (final gone in ['kullanılabilir', 'Boşta', 'planlandı']) {
+        expect(find.textContaining(gone), findsNothing);
+      }
     });
 
-    testWidgets('over-planning shows the red warning', (tester) async {
-      await open(tester, taskMin: 600);
-      expect(find.byKey(const ValueKey('budget-warning')), findsOneWidget);
-      expect(find.textContaining('Aşırı planlama'), findsOneWidget);
-    });
-
-    testWidgets('both check buttons take the item off the work left', (
+    testWidgets('one warning when it goes past the end of the day', (
       tester,
     ) async {
+      await open(tester, taskMin: 800);
+      expect(find.text('Bugüne 25 dk fazla'), findsOneWidget);
+    });
+
+    testWidgets('both check buttons take the item off', (tester) async {
       for (final button in ['Yaptım', 'Gerek yok']) {
-        final app = await open(tester);
-        expect(find.textContaining('Kalan iş 1 sa 35 dk'), findsOneWidget);
+        await open(tester);
         await tester.tap(find.text(button));
         await tester.pumpAndSettle();
-        expect(find.textContaining('Kalan iş 1 sa 30 dk'), findsOneWidget);
-        expect(app, isNotNull);
+        expect(find.textContaining('Kalan 1 sa 30 dk'), findsOneWidget);
         await tester.pumpWidget(const SizedBox());
       }
     });
 
-    testWidgets('the detail page lists every number and item', (tester) async {
+    testWidgets('moves on with the clock while the screen stays open', (
+      tester,
+    ) async {
       final app = await open(tester);
-      await tester.tap(find.textContaining('Kalan zaman'));
+      app.app.harness.clock.jumpTo(DateTime(2026, 12, 1, 9, 45));
+      await tester.pump(const Duration(minutes: 1));
+      await tester.pumpAndSettle();
+      expect(find.text("Kalan 1 sa 35 dk · 11:20'de biter"), findsOneWidget);
+    });
+
+    testWidgets('and when the app comes back to the front', (tester) async {
+      final app = await open(tester);
+      app.app.harness.clock.jumpTo(DateTime(2026, 12, 1, 22));
+      tester.binding
+        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+        ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.text('Bugüne 35 dk fazla'), findsOneWidget);
+    });
+
+    testWidgets('opens the page with every item', (tester) async {
+      final app = await open(tester);
+      await tester.tap(find.byKey(const ValueKey('budget-line')));
       await tester.pumpAndSettle();
       expect(app.topLocation, '/budget');
-      expect(find.text('Günlük süre bütçesi'), findsOneWidget);
+      expect(find.text('Bugünün süresi'), findsOneWidget);
       expect(find.text('Su iç'), findsOneWidget);
       expect(find.text('Taslak'), findsOneWidget);
       expect(find.text('Vitamin'), findsOneWidget);
-      expect(find.text('Kullanılabilir'), findsOneWidget);
+      expect(find.text('Tahmini bitiş'), findsOneWidget);
+      expect(find.text('11:05'), findsOneWidget);
     });
 
-    testWidgets('"bugün sadece X vaktim var" changes only today', (
-      tester,
-    ) async {
+    testWidgets('a limit for today holds for today only', (tester) async {
       await open(tester, location: '/budget');
-      await tester.tap(find.text('Bugün sadece … vaktim var'));
+      await tester.tap(find.text('Bugün en çok ne kadar?'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('1 sa').last);
       await tester.pumpAndSettle();
-      expect(find.text('Bugün için 1 sa'), findsOneWidget);
-      expect(find.text('Haftalık ayara dön'), findsOneWidget);
-      await tester.tap(find.text('Haftalık ayara dön'));
+      expect(find.text('Bugün en çok 1 sa'), findsOneWidget);
+      expect(find.text('Bugüne 35 dk fazla'), findsOneWidget);
+      await tester.tap(find.text('Sınırı kaldır'));
       await tester.pumpAndSettle();
-      expect(find.text('Bugün sadece … vaktim var'), findsOneWidget);
+      expect(find.text('Bugün en çok ne kadar?'), findsOneWidget);
+      expect(find.text('Bugüne 35 dk fazla'), findsNothing);
     });
   });
 
-  group('settings (ROADMAP 2.1.2)', () {
-    test('weekday defaults and the lookup', () {
-      expect(AppSettings.availableFor(1).defaultValue, 480);
-      expect(AppSettings.availableFor(6).defaultValue, 240);
-      expect(AppSettings.availableFor(7).key, 'budget.availableSun');
-      expect(AppSettings.wakeMode.defaultValue, isFalse);
-      expect(AppSettings.wakeStart.defaultValue, 420);
-      expect(AppSettings.wakeEnd.defaultValue, 1380);
-    });
+  test('the end of the day is one setting: 23:00', () {
+    expect(AppSettings.wakeEnd.defaultValue, 23 * 60);
+    expect(AppSettings.inGroup(SettingGroup.timeAndBudget).map((s) => s.key), [
+      'time.dayStart',
+      'budget.wakeEnd',
+    ]);
   });
 }

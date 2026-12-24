@@ -39,13 +39,9 @@ void main() {
     await _settle(tester);
     final s = c.read(widgetSnapshotProvider);
     expect(s.todayTitle, 'Bugün');
-    expect(
-      s.todayItems.map((i) => i.title),
-      containsAll(['Raporu yaz', 'Postaya git', 'Oku']),
-    );
+    expect(s.todayItems.map((i) => i.title), ['Raporu yaz', 'Postaya git']);
     expect(s.todayItems.length, lessThanOrEqualTo(widgetTodayLimit));
-    expect(s.budgetText, startsWith('Planlanan'));
-    expect(s.budgetFraction, inInclusiveRange(0, 1));
+    expect(s.budgetText, "Kalan 30 dk · 10:00'da biter");
     expect(s.paceText, 'Kitap: Bugün: 3 sayfa (0/3)');
     expect(s.routinesText, '0/0 tamam');
     expect(s.suggestText, isNot('Şu an önerecek bir şey yok'));

@@ -22,7 +22,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsGroupTasks => 'Tasks';
 
   @override
-  String get settingsGroupTimeAndBudget => 'Time and budget';
+  String get settingsGroupTimeAndBudget => 'Time';
 
   @override
   String get settingsGroupTimer => 'Timer';
@@ -169,11 +169,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The new day starts at this time; earlier hours still belong to the previous day';
 
   @override
-  String get settingTasksDefaultDurationTitle => 'Default duration';
+  String get settingTasksDefaultDurationTitle => 'Timer length';
 
   @override
   String get settingTasksDefaultDurationDescription =>
-      'Used for tasks without a duration';
+      'How long the timer runs for a task without a duration';
 
   @override
   String get tabToday => 'Today';
@@ -295,55 +295,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String budgetPlanned(String duration) {
-    return '$duration planned';
-  }
-
-  @override
-  String budgetAvailable(String duration) {
-    return '$duration available';
-  }
-
-  @override
-  String budgetRoutines(String duration) {
-    return 'Routines $duration';
-  }
-
-  @override
-  String budgetTasks(String duration) {
-    return 'Tasks $duration';
-  }
-
-  @override
-  String budgetFree(String duration) {
-    return 'Free $duration';
-  }
-
-  @override
-  String get budgetPlannedLabel => 'Planned';
-
-  @override
-  String get budgetAvailableLabel => 'Available';
-
-  @override
-  String get budgetFreeLabel => 'Free';
-
-  @override
-  String budgetPlannedShort(String duration) {
-    return '$duration planned';
-  }
-
-  @override
-  String budgetAvailableFree(String available, String free) {
-    return '$available available · $free free';
-  }
-
-  @override
-  String budgetBarLine(String planned, String available, String free) {
-    return '$planned / $available · $free free';
-  }
-
-  @override
   String get projectCollapse => 'Collapse';
 
   @override
@@ -422,9 +373,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallerySectionTimer => 'Timer';
-
-  @override
-  String get gallerySectionBudget => 'Day budget';
 
   @override
   String get gallerySectionButtons => 'Buttons and chips';
@@ -655,29 +603,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gallerySectionForm => 'Form fields';
 
   @override
-  String get settingTodayUpcomingModeTitle => 'How later steps look';
-
-  @override
-  String get settingTodayUpcomingModeDescription =>
-      'The steps after the active one in a sequential project';
-
-  @override
-  String get settingTodayUpcomingModeOptionFaded => 'Active + faded + N';
-
-  @override
-  String get settingTodayUpcomingModeOptionCompact => 'Active only + N';
-
-  @override
-  String get settingTodayUpcomingModeOptionAll => 'All faded';
-
-  @override
-  String get settingTodayDimmedCountTitle => 'Number of faded steps';
-
-  @override
-  String get settingTodayDimmedCountDescription =>
-      'How many steps after the active one are shown faded';
-
-  @override
   String get settingTodayRowTapTitle => 'Tapping a row';
 
   @override
@@ -822,11 +747,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String projectFlowFactsLeft(int done, int total, String remaining) {
     return '$done/$total tasks · $remaining left';
-  }
-
-  @override
-  String flowMoreCount(int count) {
-    return '+$count more';
   }
 
   @override
@@ -1993,20 +1913,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todaySectionRoutines => 'Routines';
 
   @override
-  String get todaySectionChecks => 'Checks';
-
-  @override
-  String get todaySectionInbox => 'Inbox';
-
-  @override
-  String get todaySectionDone => 'Done today';
-
-  @override
-  String get todaySectionIfTime => 'If time allows';
-
-  @override
-  String get todaySectionIfTimePlanDone =>
-      'Plan done for today — if you have time:';
+  String get todaySectionDone => 'Closed';
 
   @override
   String get todayEmptyTitle => 'Nothing planned today';
@@ -2014,14 +1921,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get todayEmptyMessage =>
       'Routines, projects and Inbox tasks show up here.';
-
-  @override
-  String get todayAnotherPick => 'Show another';
-
-  @override
-  String todayRemaining(String duration) {
-    return '$duration left';
-  }
 
   @override
   String get taskActionAddToToday => 'Add to today';
@@ -2077,36 +1976,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingTodayIfTimeCountTitle => 'If-time-allows items';
-
-  @override
-  String get settingTodayIfTimeCountDescription =>
-      'How many pool items show at the bottom of Today (0 = hidden)';
-
-  @override
-  String get settingTodayIfTimeShowTitle => 'When if-time-allows shows';
-
-  @override
-  String get settingTodayIfTimeShowDescription => 'Visibility of pool items';
-
-  @override
-  String get settingTodayIfTimeShowOptionAlways => 'Always at the bottom';
-
-  @override
-  String get settingTodayIfTimeShowOptionAfterPlan =>
-      'Only when the plan is done';
-
-  @override
-  String get settingTodayFreeFirstTitle => 'First task of free projects';
-
-  @override
-  String get settingTodayFreeFirstDescription =>
-      'Show the first open task of free projects on Today too';
-
-  @override
-  String get todaySectionProjects => 'Projects';
-
-  @override
   String get settingTimerChimeTitle => 'Reminder chime';
 
   @override
@@ -2160,13 +2029,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingTimerPomodoroRoundsDescription =>
       'Work rounds in one session';
-
-  @override
-  String get settingTimerSuggestNextTitle => 'Suggest the next one';
-
-  @override
-  String get settingTimerSuggestNextDescription =>
-      'Offers to start the next job when the timer ends';
 
   @override
   String get settingTimerDndTitle => 'Do Not Disturb';
@@ -2668,111 +2530,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logsExported => 'Log saved';
 
   @override
-  String get settingBudgetAvailMonTitle => 'Monday: available time';
+  String get settingBudgetWakeEndTitle => 'End of day';
 
   @override
-  String get settingBudgetAvailMonDescription =>
-      'Time you can give to jobs and routines on Monday';
+  String get settingBudgetWakeEndDescription =>
+      'Work is expected to be done by then';
 
   @override
-  String get settingBudgetAvailTueTitle => 'Tuesday: available time';
+  String get budgetTitle => 'Today\'s time';
 
   @override
-  String get settingBudgetAvailTueDescription =>
-      'Time you can give to jobs and routines on Tuesday';
+  String get budgetJobs => 'Tasks';
 
   @override
-  String get settingBudgetAvailWedTitle => 'Wednesday: available time';
+  String get budgetUsed => 'Worked today';
 
   @override
-  String get settingBudgetAvailWedDescription =>
-      'Time you can give to jobs and routines on Wednesday';
-
-  @override
-  String get settingBudgetAvailThuTitle => 'Thursday: available time';
-
-  @override
-  String get settingBudgetAvailThuDescription =>
-      'Time you can give to jobs and routines on Thursday';
-
-  @override
-  String get settingBudgetAvailFriTitle => 'Friday: available time';
-
-  @override
-  String get settingBudgetAvailFriDescription =>
-      'Time you can give to jobs and routines on Friday';
-
-  @override
-  String get settingBudgetAvailSatTitle => 'Saturday: available time';
-
-  @override
-  String get settingBudgetAvailSatDescription =>
-      'Time you can give to jobs and routines on Saturday';
-
-  @override
-  String get settingBudgetAvailSunTitle => 'Sunday: available time';
-
-  @override
-  String get settingBudgetAvailSunDescription =>
-      'Time you can give to jobs and routines on Sunday';
-
-  @override
-  String get settingBudgetWakeModeTitle => 'Wake window mode';
-
-  @override
-  String get settingBudgetWakeModeDescription =>
-      'When on, the available time is the length of your waking hours';
-
-  @override
-  String get settingBudgetWakeStartTitle => 'Wake-up time';
-
-  @override
-  String get settingBudgetWakeStartDescription => 'Start of the wake window';
-
-  @override
-  String get settingBudgetWakeEndTitle => 'Bedtime';
-
-  @override
-  String get settingBudgetWakeEndDescription => 'End of the wake window';
-
-  @override
-  String get budgetTitle => 'Daily time budget';
-
-  @override
-  String budgetRemaining(String time, String work) {
-    return 'Time left $time · Work left $work';
-  }
-
-  @override
-  String budgetOverPlanned(String over) {
-    return 'Over-planned by $over';
-  }
-
-  @override
-  String get budgetMayNotFinish => 'You may not finish today';
-
-  @override
-  String get budgetJobs => 'Jobs';
-
-  @override
-  String get budgetUsed => 'Used';
-
-  @override
-  String get budgetWorkLeft => 'Work left';
-
-  @override
-  String get budgetTimeLeft => 'Time left';
-
-  @override
-  String get budgetOnlyToday => 'Today I only have … time';
+  String get budgetOnlyToday => 'At most how long today?';
 
   @override
   String budgetOverrideSet(String time) {
-    return '$time for today';
+    return 'At most $time today';
   }
 
   @override
-  String get budgetOverrideClear => 'Back to the weekly setting';
+  String get budgetOverrideClear => 'Remove the limit';
 
   @override
   String get budgetItems => 'Today\'s items';
@@ -2781,16 +2563,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetItemDone => 'Done';
 
   @override
-  String get budgetItemsEmpty => 'No items for today';
-
-  @override
-  String get budgetAvailableName => 'Available';
+  String get budgetItemsEmpty => 'Nothing for today';
 
   @override
   String get budgetRoutinesName => 'Routines';
-
-  @override
-  String get budgetFreeName => 'Free';
 
   @override
   String get lockedTitle => 'Locked days';
@@ -2828,7 +2604,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lockedPartialMinutes(String time) {
-    return '$time available';
+    return 'At most $time';
   }
 
   @override
@@ -2844,7 +2620,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockedDeadlineWarning => 'The deadline falls on a locked day';
 
   @override
-  String get lockedMinutesPrompt => 'Available time on a reduced day';
+  String get lockedMinutesPrompt => 'At most how long that day?';
 
   @override
   String paceToday(String quota, String unit, String done) {
@@ -2967,11 +2743,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String calendarLoad(String planned, String available) {
-    return 'Planned $planned / $available';
-  }
-
-  @override
   String get calendarLockDay => 'Lock the day';
 
   @override
@@ -3037,16 +2808,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String timelineNow(String time) {
     return 'Now $time';
-  }
-
-  @override
-  String timelineEnd(String time) {
-    return 'All done by ~$time';
-  }
-
-  @override
-  String timelineEndNextDay(String time) {
-    return 'All done by ~$time (next day)';
   }
 
   @override
@@ -3178,12 +2939,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifPlanMorningText => 'You have not planned today yet.';
 
   @override
-  String get notifSummaryTitle => 'Time left';
-
-  @override
-  String notifSummaryText(String free, String work) {
-    return '$free free today, $work of work left';
-  }
+  String get notifSummaryTitle => 'Left today';
 
   @override
   String get notifWeeklyTitle => 'Weekly review';
@@ -3210,10 +2966,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planDayTomorrow => 'Tomorrow';
 
   @override
-  String get planAvailableTitle => 'Available time';
+  String get planAvailableTitle => 'Time limit';
 
   @override
-  String get planAvailableReset => 'Default';
+  String get planAvailableReset => 'No limit';
 
   @override
   String get planAutoTitle => 'Coming by themselves';
@@ -3233,17 +2989,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planAddTask => 'Add to the day';
 
   @override
-  String get planBudgetTitle => 'Budget';
-
-  @override
-  String planBudgetLine(String planned, String available) {
-    return 'Planned $planned / $available';
-  }
-
-  @override
-  String planOver(String over) {
-    return 'Over-planned by $over';
-  }
+  String get planBudgetTitle => 'Time';
 
   @override
   String get planConfirm => 'Confirm the plan';
@@ -3298,9 +3044,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suggestHowLong => 'How much time do you have?';
-
-  @override
-  String get suggestFree => 'Free time left';
 
   @override
   String get suggestCustom => 'Custom';
@@ -3826,4 +3569,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String routinesSkippedAll(int count) {
     return '$count routines skipped';
   }
+
+  @override
+  String budgetLine(String work, String time) {
+    return '$work left · done $time';
+  }
+
+  @override
+  String budgetAtTime(String time, String suffix) {
+    String _temp0 = intl.Intl.selectLogic(suffix, {'other': ''});
+    return 'at $time$_temp0';
+  }
+
+  @override
+  String budgetUntimed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items have no duration',
+      one: '1 item has no duration',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetOnlyRest => 'Only overrun items are left';
+
+  @override
+  String get budgetAllDone => 'Done for today';
+
+  @override
+  String budgetRoutinePart(String duration) {
+    return 'Routines $duration';
+  }
+
+  @override
+  String budgetJobPart(String duration) {
+    return 'Tasks $duration';
+  }
+
+  @override
+  String budgetExcess(String duration) {
+    return '$duration too much for the day';
+  }
+
+  @override
+  String get budgetFinishName => 'Ends at';
+
+  @override
+  String get budgetLeftName => 'Left';
+
+  @override
+  String get budgetNoDuration => 'no duration';
+
+  @override
+  String calendarTotal(String duration) {
+    return '$duration in total';
+  }
+
+  @override
+  String get notifSummaryDone => 'Done for today.';
+
+  @override
+  String get todaySectionTasks => 'Today\'s tasks';
+
+  @override
+  String get todaySectionNext => 'Next from projects';
+
+  @override
+  String get todayTakeIn => 'Add to today';
 }

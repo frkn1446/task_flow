@@ -4,7 +4,7 @@
   "settingsGroupAppearance": "Appearance",
   "settingsGroupToday": "Today screen",
   "settingsGroupTasks": "Tasks",
-  "settingsGroupTimeAndBudget": "Time and budget",
+  "settingsGroupTimeAndBudget": "Time",
   "settingsGroupTimer": "Timer",
   "settingsGroupNotifications": "Notifications",
   "settingsGroupRoutines": "Routines",
@@ -50,8 +50,8 @@
   "timePm": "{time} PM",
   "settingTimeDayStartTitle": "Day start",
   "settingTimeDayStartDescription": "The new day starts at this time; earlier hours still belong to the previous day",
-  "settingTasksDefaultDurationTitle": "Default duration",
-  "settingTasksDefaultDurationDescription": "Used for tasks without a duration",
+  "settingTasksDefaultDurationTitle": "Timer length",
+  "settingTasksDefaultDurationDescription": "How long the timer runs for a task without a duration",
   "tabToday": "Today",
   "tabCalendar": "Calendar",
   "tabProjects": "Projects",
@@ -91,17 +91,6 @@
   "checklistNotNeeded": "Not needed",
   "nowWhatLabel": "What now?",
   "timerRemaining": "{time} left",
-  "budgetPlanned": "{duration} planned",
-  "budgetAvailable": "{duration} available",
-  "budgetRoutines": "Routines {duration}",
-  "budgetTasks": "Tasks {duration}",
-  "budgetFree": "Free {duration}",
-  "budgetPlannedLabel": "Planned",
-  "budgetAvailableLabel": "Available",
-  "budgetFreeLabel": "Free",
-  "budgetPlannedShort": "{duration} planned",
-  "budgetAvailableFree": "{available} available · {free} free",
-  "budgetBarLine": "{planned} / {available} · {free} free",
   "projectCollapse": "Collapse",
   "projectExpand": "Expand",
   "settingAppearanceTextScaleTitle": "Text size",
@@ -127,7 +116,6 @@
   "gallerySectionProjects": "Project headers",
   "gallerySectionChecks": "Check items",
   "gallerySectionTimer": "Timer",
-  "gallerySectionBudget": "Day budget",
   "gallerySectionButtons": "Buttons and chips",
   "gallerySectionNavigation": "Navigation",
   "gallerySectionIcons": "Icons",
@@ -191,13 +179,6 @@
   "weekdayShort": "{day, select, 1{Mon} 2{Tue} 3{Wed} 4{Thu} 5{Fri} 6{Sat} 7{Sun} other{}}",
   "actionBack": "Back",
   "gallerySectionForm": "Form fields",
-  "settingTodayUpcomingModeTitle": "How later steps look",
-  "settingTodayUpcomingModeDescription": "The steps after the active one in a sequential project",
-  "settingTodayUpcomingModeOptionFaded": "Active + faded + N",
-  "settingTodayUpcomingModeOptionCompact": "Active only + N",
-  "settingTodayUpcomingModeOptionAll": "All faded",
-  "settingTodayDimmedCountTitle": "Number of faded steps",
-  "settingTodayDimmedCountDescription": "How many steps after the active one are shown faded",
   "settingTodayRowTapTitle": "Tapping a row",
   "settingTodayRowTapDescription": "What happens when a task is tapped",
   "settingTodayRowTapOptionDetail": "Open details",
@@ -243,7 +224,6 @@
   "projectMenuEditTasks": "Edit tasks",
   "projectFlowFacts": "{done}/{total} tasks",
   "projectFlowFactsLeft": "{done}/{total} tasks · {remaining} left",
-  "flowMoreCount": "+{count} more",
   "flowWaitingTitle": "On hold",
   "flowCompletedCount": "{count} done",
   "taskListEmpty": "No tasks yet",
@@ -588,15 +568,9 @@
   "todayWhatNowSoon": "Suggestions are coming soon",
   "todayCarryoverBanner": "Left over ({count})",
   "todaySectionRoutines": "Routines",
-  "todaySectionChecks": "Checks",
-  "todaySectionInbox": "Inbox",
-  "todaySectionDone": "Done today",
-  "todaySectionIfTime": "If time allows",
-  "todaySectionIfTimePlanDone": "Plan done for today — if you have time:",
+  "todaySectionDone": "Closed",
   "todayEmptyTitle": "Nothing planned today",
   "todayEmptyMessage": "Routines, projects and Inbox tasks show up here.",
-  "todayAnotherPick": "Show another",
-  "todayRemaining": "{duration} left",
   "taskActionAddToToday": "Add to today",
   "taskActionRemoveFromToday": "Remove from today",
   "taskAddedToToday": "Added to today",
@@ -613,15 +587,6 @@
   "carryoverCarried": "Carried over to today",
   "carryoverDropped": "Plan dropped",
   "carryoverCarriedAll": "{count} tasks carried over to today",
-  "settingTodayIfTimeCountTitle": "If-time-allows items",
-  "settingTodayIfTimeCountDescription": "How many pool items show at the bottom of Today (0 = hidden)",
-  "settingTodayIfTimeShowTitle": "When if-time-allows shows",
-  "settingTodayIfTimeShowDescription": "Visibility of pool items",
-  "settingTodayIfTimeShowOptionAlways": "Always at the bottom",
-  "settingTodayIfTimeShowOptionAfterPlan": "Only when the plan is done",
-  "settingTodayFreeFirstTitle": "First task of free projects",
-  "settingTodayFreeFirstDescription": "Show the first open task of free projects on Today too",
-  "todaySectionProjects": "Projects",
   "settingTimerChimeTitle": "Reminder chime",
   "settingTimerChimeDescription": "A soft sound at intervals while you work",
   "settingTimerChimeIntervalTitle": "Chime interval",
@@ -638,8 +603,6 @@
   "settingTimerPomodoroBreakDescription": "Minutes of break between rounds",
   "settingTimerPomodoroRoundsTitle": "Pomodoro rounds",
   "settingTimerPomodoroRoundsDescription": "Work rounds in one session",
-  "settingTimerSuggestNextTitle": "Suggest the next one",
-  "settingTimerSuggestNextDescription": "Offers to start the next job when the timer ends",
   "settingTimerDndTitle": "Do Not Disturb",
   "settingTimerDndDescription": "Turns Do Not Disturb on while the timer runs (needs access)",
   "settingTimerLiveUpdateTitle": "Live notification",
@@ -970,55 +933,13 @@
   "logsEmpty": "The log is empty",
   "logsExport": "Export",
   "logsExported": "Log saved",
-  "settingBudgetAvailMonTitle": "Monday: available time",
-  "settingBudgetAvailMonDescription": "Time you can give to jobs and routines on Monday",
-  "settingBudgetAvailTueTitle": "Tuesday: available time",
-  "settingBudgetAvailTueDescription": "Time you can give to jobs and routines on Tuesday",
-  "settingBudgetAvailWedTitle": "Wednesday: available time",
-  "settingBudgetAvailWedDescription": "Time you can give to jobs and routines on Wednesday",
-  "settingBudgetAvailThuTitle": "Thursday: available time",
-  "settingBudgetAvailThuDescription": "Time you can give to jobs and routines on Thursday",
-  "settingBudgetAvailFriTitle": "Friday: available time",
-  "settingBudgetAvailFriDescription": "Time you can give to jobs and routines on Friday",
-  "settingBudgetAvailSatTitle": "Saturday: available time",
-  "settingBudgetAvailSatDescription": "Time you can give to jobs and routines on Saturday",
-  "settingBudgetAvailSunTitle": "Sunday: available time",
-  "settingBudgetAvailSunDescription": "Time you can give to jobs and routines on Sunday",
-  "settingBudgetWakeModeTitle": "Wake window mode",
-  "settingBudgetWakeModeDescription": "When on, the available time is the length of your waking hours",
-  "settingBudgetWakeStartTitle": "Wake-up time",
-  "settingBudgetWakeStartDescription": "Start of the wake window",
-  "settingBudgetWakeEndTitle": "Bedtime",
-  "settingBudgetWakeEndDescription": "End of the wake window",
-  "budgetTitle": "Daily time budget",
-  "budgetRemaining": "Time left {time} · Work left {work}",
-  "@budgetRemaining": {
-    "description": "Budget text.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      },
-      "work": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetOverPlanned": "Over-planned by {over}",
-  "@budgetOverPlanned": {
-    "description": "Budget text.",
-    "placeholders": {
-      "over": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetMayNotFinish": "You may not finish today",
-  "budgetJobs": "Jobs",
-  "budgetUsed": "Used",
-  "budgetWorkLeft": "Work left",
-  "budgetTimeLeft": "Time left",
-  "budgetOnlyToday": "Today I only have … time",
-  "budgetOverrideSet": "{time} for today",
+  "settingBudgetWakeEndTitle": "End of day",
+  "settingBudgetWakeEndDescription": "Work is expected to be done by then",
+  "budgetTitle": "Today's time",
+  "budgetJobs": "Tasks",
+  "budgetUsed": "Worked today",
+  "budgetOnlyToday": "At most how long today?",
+  "budgetOverrideSet": "At most {time} today",
   "@budgetOverrideSet": {
     "description": "Budget text.",
     "placeholders": {
@@ -1027,13 +948,11 @@
       }
     }
   },
-  "budgetOverrideClear": "Back to the weekly setting",
+  "budgetOverrideClear": "Remove the limit",
   "budgetItems": "Today's items",
   "budgetItemDone": "Done",
-  "budgetItemsEmpty": "No items for today",
-  "budgetAvailableName": "Available",
+  "budgetItemsEmpty": "Nothing for today",
   "budgetRoutinesName": "Routines",
-  "budgetFreeName": "Free",
   "lockedTitle": "Locked days",
   "lockedEmpty": "No locked days",
   "lockedEmptyMessage": "Lock days like a holiday or exam week: routines stop and streaks stay safe.",
@@ -1070,7 +989,7 @@
       }
     }
   },
-  "lockedPartialMinutes": "{time} available",
+  "lockedPartialMinutes": "At most {time}",
   "@lockedPartialMinutes": {
     "description": "Locked days text.",
     "placeholders": {
@@ -1083,7 +1002,7 @@
   "lockedSave": "Lock",
   "lockedTooOld": "A lock can reach back 7 days at most",
   "lockedDeadlineWarning": "The deadline falls on a locked day",
-  "lockedMinutesPrompt": "Available time on a reduced day",
+  "lockedMinutesPrompt": "At most how long that day?",
   "paceToday": "Today: {quota} {unit} ({done}/{quota})",
   "@paceToday": {
     "description": "Pace text.",
@@ -1281,18 +1200,6 @@
       }
     }
   },
-  "calendarLoad": "Planned {planned} / {available}",
-  "@calendarLoad": {
-    "description": "Load summary of a day.",
-    "placeholders": {
-      "planned": {
-        "type": "String"
-      },
-      "available": {
-        "type": "String"
-      }
-    }
-  },
   "calendarLockDay": "Lock the day",
   "@calendarLockDay": {
     "description": "Day action."
@@ -1387,24 +1294,6 @@
   "timelineNow": "Now {time}",
   "@timelineNow": {
     "description": "The now line of the timeline.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timelineEnd": "All done by ~{time}",
-  "@timelineEnd": {
-    "description": "End time of the timeline.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timelineEndNextDay": "All done by ~{time} (next day)",
-  "@timelineEndNextDay": {
-    "description": "End time past midnight.",
     "placeholders": {
       "time": {
         "type": "String"
@@ -1571,21 +1460,9 @@
   "@notifPlanMorningText": {
     "description": "Planning notification."
   },
-  "notifSummaryTitle": "Time left",
+  "notifSummaryTitle": "Left today",
   "@notifSummaryTitle": {
     "description": "Summary notification."
-  },
-  "notifSummaryText": "{free} free today, {work} of work left",
-  "@notifSummaryText": {
-    "description": "Summary notification.",
-    "placeholders": {
-      "free": {
-        "type": "String"
-      },
-      "work": {
-        "type": "String"
-      }
-    }
   },
   "notifWeeklyTitle": "Weekly review",
   "@notifWeeklyTitle": {
@@ -1619,11 +1496,11 @@
   "@planDayTomorrow": {
     "description": "Planning day switch."
   },
-  "planAvailableTitle": "Available time",
+  "planAvailableTitle": "Time limit",
   "@planAvailableTitle": {
     "description": "Planning section."
   },
-  "planAvailableReset": "Default",
+  "planAvailableReset": "No limit",
   "@planAvailableReset": {
     "description": "Planning: back to the weekday setting."
   },
@@ -1658,30 +1535,9 @@
   "@planAddTask": {
     "description": "Planning button."
   },
-  "planBudgetTitle": "Budget",
+  "planBudgetTitle": "Time",
   "@planBudgetTitle": {
     "description": "Planning section."
-  },
-  "planBudgetLine": "Planned {planned} / {available}",
-  "@planBudgetLine": {
-    "description": "Planning budget line.",
-    "placeholders": {
-      "planned": {
-        "type": "String"
-      },
-      "available": {
-        "type": "String"
-      }
-    }
-  },
-  "planOver": "Over-planned by {over}",
-  "@planOver": {
-    "description": "Planning warning.",
-    "placeholders": {
-      "over": {
-        "type": "String"
-      }
-    }
   },
   "planConfirm": "Confirm the plan",
   "@planConfirm": {
@@ -1767,10 +1623,6 @@
   "suggestHowLong": "How much time do you have?",
   "@suggestHowLong": {
     "description": "Suggestion screen."
-  },
-  "suggestFree": "Free time left",
-  "@suggestFree": {
-    "description": "Suggestion duration choice."
   },
   "suggestCustom": "Custom",
   "@suggestCustom": {
@@ -2500,5 +2352,21 @@
   "timerRestarted": "Started over",
   "runSkippedTitle": "Skipped today",
   "runAllStepsDone": "All steps are done.",
-  "routinesSkippedAll": "{count} routines skipped"
+  "routinesSkippedAll": "{count} routines skipped",
+  "budgetLine": "{work} left · done {time}",
+  "budgetAtTime": "at {time}{suffix, select, other{}}",
+  "budgetUntimed": "{count, plural, one{1 item has no duration} other{{count} items have no duration}}",
+  "budgetOnlyRest": "Only overrun items are left",
+  "budgetAllDone": "Done for today",
+  "budgetRoutinePart": "Routines {duration}",
+  "budgetJobPart": "Tasks {duration}",
+  "budgetExcess": "{duration} too much for the day",
+  "budgetFinishName": "Ends at",
+  "budgetLeftName": "Left",
+  "budgetNoDuration": "no duration",
+  "calendarTotal": "{duration} in total",
+  "notifSummaryDone": "Done for today.",
+  "todaySectionTasks": "Today's tasks",
+  "todaySectionNext": "Next from projects",
+  "todayTakeIn": "Add to today"
 }

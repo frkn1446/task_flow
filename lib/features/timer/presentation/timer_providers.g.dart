@@ -843,3 +843,47 @@ final class DaySessionsFamily extends $Family
   @override
   String toString() => r'daySessionsProvider';
 }
+
+/// The finished time of every task over all days, by task id, live.
+
+@ProviderFor(finishedTaskWork)
+final finishedTaskWorkProvider = FinishedTaskWorkProvider._();
+
+/// The finished time of every task over all days, by task id, live.
+
+final class FinishedTaskWorkProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, int>>,
+          Map<String, int>,
+          Stream<Map<String, int>>
+        >
+    with $FutureModifier<Map<String, int>>, $StreamProvider<Map<String, int>> {
+  /// The finished time of every task over all days, by task id, live.
+  FinishedTaskWorkProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'finishedTaskWorkProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$finishedTaskWorkHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<Map<String, int>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<Map<String, int>> create(Ref ref) {
+    return finishedTaskWork(ref);
+  }
+}
+
+String _$finishedTaskWorkHash() => r'9f76ca316a5abd1146ca893936c89f9934c98f4f';

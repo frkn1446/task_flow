@@ -16,7 +16,7 @@
   "@settingsGroupTasks": {
     "description": "Settings group title."
   },
-  "settingsGroupTimeAndBudget": "Zaman ve bütçe",
+  "settingsGroupTimeAndBudget": "Zaman",
   "@settingsGroupTimeAndBudget": {
     "description": "Settings group title."
   },
@@ -210,11 +210,11 @@
   "@settingTimeDayStartDescription": {
     "description": "Setting description."
   },
-  "settingTasksDefaultDurationTitle": "Varsayılan süre",
+  "settingTasksDefaultDurationTitle": "Zamanlayıcı süresi",
   "@settingTasksDefaultDurationTitle": {
     "description": "Setting title."
   },
-  "settingTasksDefaultDurationDescription": "Süresi girilmeyen görevlerde kullanılır",
+  "settingTasksDefaultDurationDescription": "Süresi olmayan işte zamanlayıcı bu kadar kurulur",
   "@settingTasksDefaultDurationDescription": {
     "description": "Setting description."
   },
@@ -379,99 +379,6 @@
       }
     }
   },
-  "budgetPlanned": "{duration} planlandı",
-  "@budgetPlanned": {
-    "description": "Planned time of the day.",
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetAvailable": "{duration} kullanılabilir",
-  "@budgetAvailable": {
-    "description": "Available time of the day.",
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetRoutines": "Rutinler {duration}",
-  "@budgetRoutines": {
-    "description": "Routine part of the day budget.",
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetTasks": "İşler {duration}",
-  "@budgetTasks": {
-    "description": "Task part of the day budget.",
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetFree": "Boşta {duration}",
-  "@budgetFree": {
-    "description": "Free part of the day budget.",
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetPlannedLabel": "Planlanan",
-  "@budgetPlannedLabel": {
-    "description": "Label of the planned time."
-  },
-  "budgetAvailableLabel": "Kullanılabilir",
-  "@budgetAvailableLabel": {
-    "description": "Label of the available time."
-  },
-  "budgetFreeLabel": "Boşta",
-  "@budgetFreeLabel": {
-    "description": "Label of the free time."
-  },
-  "budgetPlannedShort": "{duration} planlı",
-  "@budgetPlannedShort": {
-    "description": "Short planned time (ring card).",
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetAvailableFree": "{available} kullanılabilir · {free} boşta",
-  "@budgetAvailableFree": {
-    "description": "Available and free time.",
-    "placeholders": {
-      "available": {
-        "type": "String"
-      },
-      "free": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetBarLine": "{planned} / {available} · {free} boşta",
-  "@budgetBarLine": {
-    "description": "Compact budget line.",
-    "placeholders": {
-      "planned": {
-        "type": "String"
-      },
-      "available": {
-        "type": "String"
-      },
-      "free": {
-        "type": "String"
-      }
-    }
-  },
   "projectCollapse": "Daralt",
   "@projectCollapse": {
     "description": "Accessibility label of a project header that is open."
@@ -575,10 +482,6 @@
   },
   "gallerySectionTimer": "Zamanlayıcı",
   "@gallerySectionTimer": {
-    "description": "Gallery section title."
-  },
-  "gallerySectionBudget": "Günlük bütçe",
-  "@gallerySectionBudget": {
     "description": "Gallery section title."
   },
   "gallerySectionButtons": "Düğmeler ve çipler",
@@ -866,34 +769,6 @@
   "@gallerySectionForm": {
     "description": "Gallery section title."
   },
-  "settingTodayUpcomingModeTitle": "Sıradakilerin görünümü",
-  "@settingTodayUpcomingModeTitle": {
-    "description": "Setting title."
-  },
-  "settingTodayUpcomingModeDescription": "Sıralı projede aktif işten sonrakiler",
-  "@settingTodayUpcomingModeDescription": {
-    "description": "Setting description."
-  },
-  "settingTodayUpcomingModeOptionFaded": "Aktif + soluk + N",
-  "@settingTodayUpcomingModeOptionFaded": {
-    "description": "Setting option."
-  },
-  "settingTodayUpcomingModeOptionCompact": "Yalnız aktif + N",
-  "@settingTodayUpcomingModeOptionCompact": {
-    "description": "Setting option."
-  },
-  "settingTodayUpcomingModeOptionAll": "Hepsi soluk",
-  "@settingTodayUpcomingModeOptionAll": {
-    "description": "Setting option."
-  },
-  "settingTodayDimmedCountTitle": "Soluk iş sayısı",
-  "@settingTodayDimmedCountTitle": {
-    "description": "Setting title."
-  },
-  "settingTodayDimmedCountDescription": "Aktif işten sonra kaç iş soluk görünür",
-  "@settingTodayDimmedCountDescription": {
-    "description": "Setting description."
-  },
   "settingTodayRowTapTitle": "Satıra dokunma",
   "@settingTodayRowTapTitle": {
     "description": "Setting title."
@@ -1095,15 +970,6 @@
       },
       "remaining": {
         "type": "String"
-      }
-    }
-  },
-  "flowMoreCount": "+{count} daha",
-  "@flowMoreCount": {
-    "description": "Number of later steps that are not shown.",
-    "placeholders": {
-      "count": {
-        "type": "int"
       }
     }
   },
@@ -2775,25 +2641,9 @@
   "@todaySectionRoutines": {
     "description": "Today section."
   },
-  "todaySectionChecks": "Kontroller",
-  "@todaySectionChecks": {
-    "description": "Today section."
-  },
-  "todaySectionInbox": "Inbox",
-  "@todaySectionInbox": {
-    "description": "Today section."
-  },
-  "todaySectionDone": "Bugün tamamlananlar",
+  "todaySectionDone": "Kapananlar",
   "@todaySectionDone": {
     "description": "Today section."
-  },
-  "todaySectionIfTime": "Vakit kalırsa",
-  "@todaySectionIfTime": {
-    "description": "Today section."
-  },
-  "todaySectionIfTimePlanDone": "Bugünlük plan tamam — vaktin varsa:",
-  "@todaySectionIfTimePlanDone": {
-    "description": "Today section when the plan is complete."
   },
   "todayEmptyTitle": "Bugün için plan boş",
   "@todayEmptyTitle": {
@@ -2803,20 +2653,7 @@
   "@todayEmptyMessage": {
     "description": "Today empty state text."
   },
-  "todayAnotherPick": "Başka göster",
-  "@todayAnotherPick": {
-    "description": "Moves the if-time-allows choice on."
-  },
-  "todayRemaining": "{duration} kalan",
-  "@todayRemaining": {
-    "description": "Remaining time of a project on Today.",
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "taskActionAddToToday": "Bugün'e ekle",
+  "taskActionAddToToday": "Bugüne al",
   "@taskActionAddToToday": {
     "description": "Task action: plans the task for today."
   },
@@ -2824,7 +2661,7 @@
   "@taskActionRemoveFromToday": {
     "description": "Task action: clears the planned day."
   },
-  "taskAddedToToday": "Bugün'e eklendi",
+  "taskAddedToToday": "Bugüne alındı",
   "@taskAddedToToday": {
     "description": "Undo bar text."
   },
@@ -2890,42 +2727,6 @@
       }
     }
   },
-  "settingTodayIfTimeCountTitle": "Vakit kalırsa sayısı",
-  "@settingTodayIfTimeCountTitle": {
-    "description": "Setting title."
-  },
-  "settingTodayIfTimeCountDescription": "Bugün'ün en altında kaç havuz işi görünsün (0 = gizli)",
-  "@settingTodayIfTimeCountDescription": {
-    "description": "Setting description."
-  },
-  "settingTodayIfTimeShowTitle": "Vakit kalırsa ne zaman görünsün",
-  "@settingTodayIfTimeShowTitle": {
-    "description": "Setting title."
-  },
-  "settingTodayIfTimeShowDescription": "Havuz işlerinin görünürlüğü",
-  "@settingTodayIfTimeShowDescription": {
-    "description": "Setting description."
-  },
-  "settingTodayIfTimeShowOptionAlways": "Her zaman en altta",
-  "@settingTodayIfTimeShowOptionAlways": {
-    "description": "Setting option."
-  },
-  "settingTodayIfTimeShowOptionAfterPlan": "Yalnız plan bitince",
-  "@settingTodayIfTimeShowOptionAfterPlan": {
-    "description": "Setting option."
-  },
-  "settingTodayFreeFirstTitle": "Serbest projelerin ilk işi",
-  "@settingTodayFreeFirstTitle": {
-    "description": "Setting title."
-  },
-  "settingTodayFreeFirstDescription": "Serbest projelerin ilk açık işi de Bugün'de görünsün",
-  "@settingTodayFreeFirstDescription": {
-    "description": "Setting description."
-  },
-  "todaySectionProjects": "Projeler",
-  "@todaySectionProjects": {
-    "description": "Today section."
-  },
   "settingTimerChimeTitle": "Hatırlatma çanı",
   "@settingTimerChimeTitle": {
     "description": "Setting title."
@@ -2988,14 +2789,6 @@
   },
   "settingTimerPomodoroRoundsDescription": "Bir oturumdaki çalışma turu",
   "@settingTimerPomodoroRoundsDescription": {
-    "description": "Setting description."
-  },
-  "settingTimerSuggestNextTitle": "Bitince sıradakini öner",
-  "@settingTimerSuggestNextTitle": {
-    "description": "Setting title."
-  },
-  "settingTimerSuggestNextDescription": "Zamanlayıcı bitince sıradaki işi başlatmayı önerir",
-  "@settingTimerSuggestNextDescription": {
     "description": "Setting description."
   },
   "settingTimerDndTitle": "Rahatsız Etme",
@@ -3697,136 +3490,31 @@
   "@logsExported": {
     "description": "Backup text."
   },
-  "settingBudgetAvailMonTitle": "Pazartesi: kullanılabilir süre",
-  "@settingBudgetAvailMonTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetAvailMonDescription": "Pazartesi günü işe ve rutine ayırabileceğin süre",
-  "@settingBudgetAvailMonDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetAvailTueTitle": "Salı: kullanılabilir süre",
-  "@settingBudgetAvailTueTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetAvailTueDescription": "Salı günü işe ve rutine ayırabileceğin süre",
-  "@settingBudgetAvailTueDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetAvailWedTitle": "Çarşamba: kullanılabilir süre",
-  "@settingBudgetAvailWedTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetAvailWedDescription": "Çarşamba günü işe ve rutine ayırabileceğin süre",
-  "@settingBudgetAvailWedDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetAvailThuTitle": "Perşembe: kullanılabilir süre",
-  "@settingBudgetAvailThuTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetAvailThuDescription": "Perşembe günü işe ve rutine ayırabileceğin süre",
-  "@settingBudgetAvailThuDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetAvailFriTitle": "Cuma: kullanılabilir süre",
-  "@settingBudgetAvailFriTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetAvailFriDescription": "Cuma günü işe ve rutine ayırabileceğin süre",
-  "@settingBudgetAvailFriDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetAvailSatTitle": "Cumartesi: kullanılabilir süre",
-  "@settingBudgetAvailSatTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetAvailSatDescription": "Cumartesi günü işe ve rutine ayırabileceğin süre",
-  "@settingBudgetAvailSatDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetAvailSunTitle": "Pazar: kullanılabilir süre",
-  "@settingBudgetAvailSunTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetAvailSunDescription": "Pazar günü işe ve rutine ayırabileceğin süre",
-  "@settingBudgetAvailSunDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetWakeModeTitle": "Uyanık aralığı modu",
-  "@settingBudgetWakeModeTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetWakeModeDescription": "Açıkken kullanılabilir süre, uyanık olduğun saat aralığının uzunluğudur",
-  "@settingBudgetWakeModeDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetWakeStartTitle": "Uyanma saati",
-  "@settingBudgetWakeStartTitle": {
-    "description": "Setting title."
-  },
-  "settingBudgetWakeStartDescription": "Uyanık aralığının başı",
-  "@settingBudgetWakeStartDescription": {
-    "description": "Setting description."
-  },
-  "settingBudgetWakeEndTitle": "Uyku saati",
+  "settingBudgetWakeEndTitle": "Gün sonu",
   "@settingBudgetWakeEndTitle": {
     "description": "Setting title."
   },
-  "settingBudgetWakeEndDescription": "Uyanık aralığının sonu",
+  "settingBudgetWakeEndDescription": "İşlerin bu saate kadar bitmesi beklenir",
   "@settingBudgetWakeEndDescription": {
     "description": "Setting description."
   },
-  "budgetTitle": "Günlük süre bütçesi",
+  "budgetTitle": "Bugünün süresi",
   "@budgetTitle": {
     "description": "Budget text."
   },
-  "budgetRemaining": "Kalan zaman {time} · Kalan iş {work}",
-  "@budgetRemaining": {
-    "description": "Budget text.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      },
-      "work": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetOverPlanned": "Aşırı planlama: planlanan {over} fazla",
-  "@budgetOverPlanned": {
-    "description": "Budget text.",
-    "placeholders": {
-      "over": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetMayNotFinish": "Bugün yetişmeyebilir",
-  "@budgetMayNotFinish": {
-    "description": "Budget text."
-  },
-  "budgetJobs": "İşler",
+  "budgetJobs": "İş",
   "@budgetJobs": {
     "description": "Budget text."
   },
-  "budgetUsed": "Kullanılan",
+  "budgetUsed": "Bugün çalışılan",
   "@budgetUsed": {
     "description": "Budget text."
   },
-  "budgetWorkLeft": "Kalan iş",
-  "@budgetWorkLeft": {
-    "description": "Budget text."
-  },
-  "budgetTimeLeft": "Kalan zaman",
-  "@budgetTimeLeft": {
-    "description": "Budget text."
-  },
-  "budgetOnlyToday": "Bugün sadece … vaktim var",
+  "budgetOnlyToday": "Bugün en çok ne kadar?",
   "@budgetOnlyToday": {
     "description": "Budget text."
   },
-  "budgetOverrideSet": "Bugün için {time}",
+  "budgetOverrideSet": "Bugün en çok {time}",
   "@budgetOverrideSet": {
     "description": "Budget text.",
     "placeholders": {
@@ -3835,11 +3523,11 @@
       }
     }
   },
-  "budgetOverrideClear": "Haftalık ayara dön",
+  "budgetOverrideClear": "Sınırı kaldır",
   "@budgetOverrideClear": {
     "description": "Budget text."
   },
-  "budgetItems": "Bugünün kalemleri",
+  "budgetItems": "Bugünkü işler",
   "@budgetItems": {
     "description": "Budget text."
   },
@@ -3847,20 +3535,12 @@
   "@budgetItemDone": {
     "description": "Spoken label of the check mark of a finished budget item."
   },
-  "budgetItemsEmpty": "Bugün için kalem yok",
+  "budgetItemsEmpty": "Bugün için iş yok",
   "@budgetItemsEmpty": {
     "description": "Budget text."
   },
-  "budgetAvailableName": "Kullanılabilir",
-  "@budgetAvailableName": {
-    "description": "Budget text."
-  },
-  "budgetRoutinesName": "Rutinler",
+  "budgetRoutinesName": "Rutin",
   "@budgetRoutinesName": {
-    "description": "Budget text."
-  },
-  "budgetFreeName": "Boşta",
-  "@budgetFreeName": {
     "description": "Budget text."
   },
   "lockedTitle": "Kilitli günler",
@@ -3917,7 +3597,7 @@
       }
     }
   },
-  "lockedPartialMinutes": "{time} kullanılabilir",
+  "lockedPartialMinutes": "En çok {time}",
   "@lockedPartialMinutes": {
     "description": "Locked days text.",
     "placeholders": {
@@ -3942,7 +3622,7 @@
   "@lockedDeadlineWarning": {
     "description": "Locked days text."
   },
-  "lockedMinutesPrompt": "Kısmi günde kullanılabilir süre",
+  "lockedMinutesPrompt": "O gün en çok ne kadar?",
   "@lockedMinutesPrompt": {
     "description": "Locked days text."
   },
@@ -4170,18 +3850,6 @@
       }
     }
   },
-  "calendarLoad": "Planlanan {planned} / {available}",
-  "@calendarLoad": {
-    "description": "Load summary of a day.",
-    "placeholders": {
-      "planned": {
-        "type": "String"
-      },
-      "available": {
-        "type": "String"
-      }
-    }
-  },
   "calendarLockDay": "Günü kilitle",
   "@calendarLockDay": {
     "description": "Day action."
@@ -4276,24 +3944,6 @@
   "timelineNow": "Şimdi {time}",
   "@timelineNow": {
     "description": "The now line of the timeline.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timelineEnd": "Tüm işler ~{time}'de biter",
-  "@timelineEnd": {
-    "description": "End time of the timeline.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timelineEndNextDay": "Tüm işler ~{time}'de (ertesi gün) biter",
-  "@timelineEndNextDay": {
-    "description": "End time past midnight.",
     "placeholders": {
       "time": {
         "type": "String"
@@ -4460,21 +4110,9 @@
   "@notifPlanMorningText": {
     "description": "Planning notification."
   },
-  "notifSummaryTitle": "Kalan süre",
+  "notifSummaryTitle": "Bugün kalan",
   "@notifSummaryTitle": {
     "description": "Summary notification."
-  },
-  "notifSummaryText": "Bugün {free} boş zamanın, {work} işin kaldı",
-  "@notifSummaryText": {
-    "description": "Summary notification.",
-    "placeholders": {
-      "free": {
-        "type": "String"
-      },
-      "work": {
-        "type": "String"
-      }
-    }
   },
   "notifWeeklyTitle": "Haftalık değerlendirme",
   "@notifWeeklyTitle": {
@@ -4508,11 +4146,11 @@
   "@planDayTomorrow": {
     "description": "Planning day switch."
   },
-  "planAvailableTitle": "Kullanılabilir süre",
+  "planAvailableTitle": "Süre sınırı",
   "@planAvailableTitle": {
     "description": "Planning section."
   },
-  "planAvailableReset": "Varsayılan",
+  "planAvailableReset": "Sınır yok",
   "@planAvailableReset": {
     "description": "Planning: back to the weekday setting."
   },
@@ -4547,30 +4185,9 @@
   "@planAddTask": {
     "description": "Planning button."
   },
-  "planBudgetTitle": "Bütçe",
+  "planBudgetTitle": "Süre",
   "@planBudgetTitle": {
     "description": "Planning section."
-  },
-  "planBudgetLine": "Planlanan {planned} / {available}",
-  "@planBudgetLine": {
-    "description": "Planning budget line.",
-    "placeholders": {
-      "planned": {
-        "type": "String"
-      },
-      "available": {
-        "type": "String"
-      }
-    }
-  },
-  "planOver": "Fazla planladın: {over} fazla",
-  "@planOver": {
-    "description": "Planning warning.",
-    "placeholders": {
-      "over": {
-        "type": "String"
-      }
-    }
   },
   "planConfirm": "Planı onayla",
   "@planConfirm": {
@@ -4656,10 +4273,6 @@
   "suggestHowLong": "Ne kadar vaktin var?",
   "@suggestHowLong": {
     "description": "Suggestion screen."
-  },
-  "suggestFree": "Kalan boşta süre",
-  "@suggestFree": {
-    "description": "Suggestion duration choice."
   },
   "suggestCustom": "Özel",
   "@suggestCustom": {
@@ -5434,5 +5047,110 @@
         "type": "int"
       }
     }
+  },
+  "budgetLine": "Kalan {work} · {time} biter",
+  "@budgetLine": {
+    "description": "Bugün: what is left to do and when it ends; {time} has its ending, \"21:30'da\"",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAtTime": "{time}'{suffix}",
+  "@budgetAtTime": {
+    "description": "A time of day with its Turkish ending",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetUntimed": "{count} işin süresi yok",
+  "@budgetUntimed": {
+    "description": "How many open items of the day have no duration",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetOnlyRest": "Kalan işlerin süresi doldu",
+  "@budgetOnlyRest": {
+    "description": "Every open item of the day was already worked as long as planned"
+  },
+  "budgetAllDone": "Bugünün işleri bitti",
+  "@budgetAllDone": {
+    "description": "Everything planned for today is closed"
+  },
+  "budgetRoutinePart": "Rutin {duration}",
+  "@budgetRoutinePart": {
+    "description": "What is left of the routines",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetJobPart": "İş {duration}",
+  "@budgetJobPart": {
+    "description": "What is left of the planned tasks",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetExcess": "Bugüne {duration} fazla",
+  "@budgetExcess": {
+    "description": "Warning: the open work no longer fits in the day",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetFinishName": "Tahmini bitiş",
+  "@budgetFinishName": {
+    "description": "Label of the estimated end on the time page"
+  },
+  "budgetLeftName": "Kalan",
+  "@budgetLeftName": {
+    "description": "Label of the remaining time on the time page"
+  },
+  "budgetNoDuration": "süresi yok",
+  "@budgetNoDuration": {
+    "description": "Shown beside an item without a duration"
+  },
+  "calendarTotal": "Toplam {duration}",
+  "@calendarTotal": {
+    "description": "How long the planned items of a calendar day take",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSummaryDone": "Bugünün işleri bitti.",
+  "@notifSummaryDone": {
+    "description": "Daily summary notification when nothing is left"
+  },
+  "todaySectionTasks": "Bugünkü işler",
+  "@todaySectionTasks": {
+    "description": "Section of the tasks planned for today"
+  },
+  "todaySectionNext": "Projelerden sıradaki",
+  "@todaySectionNext": {
+    "description": "Section with the next task of each project; not part of the day"
+  },
+  "todayTakeIn": "Bugüne al",
+  "@todayTakeIn": {
+    "description": "Button on a next project task: plan it for today"
   }
 }

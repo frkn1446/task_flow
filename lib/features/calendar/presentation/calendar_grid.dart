@@ -86,7 +86,7 @@ class MonthGrid extends StatelessWidget {
 }
 
 /// One day of the month grid: number, deadline and reminder marks, the lock
-/// hatch and the budget fill bar (DESIGN §3.7).
+/// hatch (DESIGN §3.7).
 class DayCell extends ConsumerWidget {
   const new({
     required this.day,
@@ -167,7 +167,6 @@ class DayCell extends ConsumerWidget {
                     ),
                   ),
                   DayMarks(info: info),
-                  FillBar(ratio: info.fill),
                 ],
               ),
             ),
@@ -218,44 +217,6 @@ class DayMarks extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 2,
         children: children,
-      ),
-    );
-  }
-}
-
-/// The mini bar of the day's load: planned over available time.
-class FillBar extends StatelessWidget {
-  const new({required this.ratio, super.key});
-
-  final double ratio;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.tokens.colors;
-    final level = fillLevel(ratio);
-    final color = switch (level) {
-      FillLevel.empty || FillLevel.ok => colors.accent,
-      FillLevel.tight => colors.accentStrong,
-      FillLevel.over => colors.danger,
-    };
-    return Container(
-      key: ValueKey('cal-fill-${level.name}'),
-      height: 3,
-      decoration: BoxDecoration(
-        color: ratio > 0 ? colors.divider : null,
-        borderRadius: BorderRadius.circular(2),
-      ),
-      alignment: Alignment.centerLeft,
-      child: FractionallySizedBox(
-        // A light day still shows a bar, not a speck.
-        widthFactor: ratio <= 0 ? 0 : ratio.clamp(0.15, 1).toDouble(),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(2),
-          ),
-          child: const SizedBox(height: 3),
-        ),
       ),
     );
   }

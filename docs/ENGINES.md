@@ -45,37 +45,55 @@
 - **Testler:** her kural tipi × ay sonu (31/30/28/29 Şubat) × hafta sınırı; `every_n_days` başlangıçtan önceki günler; `times_per_week` haftanın son günlerinde kalan hak; duraklatma ve kilit kesişimleri; geriye dönük duraklatmanın `missed` kayıtlarını nötrlemesi.
 
 ## 3. Sıralı proje motoru (`project_flow`)
-Girdi: projenin görevleri (sort_key sırasıyla), proje tipi, görünüm modu (D2).
+Girdi: projenin görevleri (sort_key sırasıyla), proje tipi.
 - **Sıralı proje:** `active` = sırada ilk `open` görev (`waiting` olanlar atlanır). `waiting` görevler ayrı "Beklemede" grubunda gösterilir; beklemeden çıkınca sıradaki yerine döner.
-- **Atla:** aktif görevin `sort_key`'i, kendinden sonraki ilk `open` görevin hemen arkasına taşınır (fractional index ile).
-- **Serbest proje:** tüm `open` görevler aktiftir.
-- **Görünüm çıktısı** (D2): `visibleActive`, `dimmedNext` (varsayılan 3), `hiddenCount` (+N), `completedCount`.
-- **İlerleme:** `done / (done + open + waiting)`; kalan süre = açık görevlerin tahmin toplamı (boşlara varsayılan süre).
-- **Bugün'e katkı:** sıralı projede yalnızca `active`; serbest projede `planned_date = bugün` olanlar + (ayar: "serbest projelerden de ilk işi göster", varsayılan açık) ilk açık görev.
+- **Atla:** aktif görevin `sort_key`'i, kendinden sonraki ilk `open` görevin hemen arkasına taşınır (fractional index ile). Araya giren beklemede/biten görevler yerinde kalır; anahtarlar eşitse (`lower >= upper`) anahtar sona konur.
+- **Serbest proje ve havuz:** tüm `open` görevler aktiftir.
+- **Çıktı:** `active`, `later` (sırada bekleyen açık işler; yalnız proje sayfasında), `waiting`, `completed` (DNT-34: soluk/gizli sayısı ayarı kalktı).
+- **İlerleme:** `done / (done + open + waiting)`; kalan süre = açık görevlerin **girilmiş** tahminlerinin toplamı (süre uydurulmaz).
 - **Testler:** boş proje; hepsi bitti; hepsi beklemede; ardışık atla; tamamla → geri al sırasını koruma; sıralı ↔ serbest tip değişimi.
-- **Uygulama notu (1.2.2):** `lib/core/engines/project_flow/`. D2'nin 3 modu `UpcomingMode.faded | activeOnly | all` (ayar değerleri `faded | compact | all`). Havuz ve serbest proje aynı (`FlowMode.free`). Atla: araya giren beklemede/biten görevler yerinde kalır; sonraki açık görevle onu izleyen görev arasında anahtar eşitse (`lower >= upper`) anahtar sona konur. **Bugün'e katkı** burada değil, Bugün derleyicisinde (§4, Faz 2) uygulanır.
 
 ## 4. Bugün derleyici (`today_builder`)
-Girdi: logical date, projeler, görevler, rutinler, loglar, kilitler, cihaz sınıfı, ayarlar. Çıktı: bölümlenmiş `TodayView`:
-1. `routines` (gün dilimine göre gruplu: sabah/öğle/akşam/gece/saatsiz; kesin saatliler saate göre sıralı) — `single`, `chain`, `workout`
-2. `checks` — kontrol maddeleri
-3. `projects` — her aktif proje (durum `active`) için §3 katkısı; proje başlığı + girintili işler
-4. `inbox` — `project_id = NULL` ve `planned_date ≤ bugün` olan açık görevler
-5. `overdue` bilgisi — `deadline < bugün` olan açık görevler işaretlenir
-6. `completedToday` — bugün `done` olan görevler + `done/not_needed` rutin logları
-7. `ifTimeAllows` (DNT-14) — `pool` projelerinden toplam N öğe (ayar, varsayılan 1). `next` = havuzun en üstteki açık öğesi; `random` = hash(tarih, havuz id) tohumlu seçim. "Başka göster" o güne yazılan ofsetle sıradaki adayı seçer. `planComplete` bayrağı: 1–5'teki tüm öğeler kapalıysa true. Görünürlük "sadece plan bitince" ise `planComplete=false` iken bölüm boş. Havuz öğeleri bütçede planlanan sayılmaz; `repeatable` öğe yapılınca havuzun sonuna gider.
-- **Filtreler:** `deleted_at` dolu olanlar, `visible_on` cihaz sınıfını içermeyenler, `on_hold/someday/archived` projeler çıkarılır.
-- **Testler:** her bölüm için dahil/hariç kuralları; cihaz görünürlüğü (masaüstünde spor gizli); kilitli gün; gün sınırında (03:59) doğru gün.
+Girdi: mantıksal gün, projeler, görevler, rutinler, loglar, kilitler, cihaz sınıfı. Çıktı (`TodayView`):
+1. `routines` — bugünün açık rutinleri ve kontrolleri tek liste: gün dilimi (sabah, öğle, akşam, gece, saatsiz), sonra kesin saat, sonra sıra anahtarı. Kesin saat gün dilimini belirler.
+2. `tasks` — `planned_date ≤ bugün` olan açık işler; proje sırasıyla, Inbox en sonda. Havuz işi de bugüne alındıysa buradadır.
+3. `next` — "Projelerden sıradaki": her aktif sıralı/serbest projenin ilk açık işi ve son tarihi geçmiş işler; `tasks` içinde olanlar hariç. **Bugünün planı değildir, süreye katılmaz.** Proje içinden biri bugüne alınmışsa o projenin sıradaki işi gösterilmez.
+4. `pools` — havuzların açık işleri (yalnız öneri motoru kullanır). `random` havuzda başlangıç = hash(tarih, havuz id) tohumlu.
+5. `overdue` — `deadline < bugün` olan açık işlerin kimlikleri.
+6. `completed` — bugün kapananlar: biten görevler + `done/not_needed/skipped` rutinler.
+- `planComplete` = `routines` ve `tasks` boş.
+- **Filtreler:** silinenler, `visible_on` cihaz sınıfını içermeyenler, `on_hold/someday/archived` projeler çıkarılır.
+- **Testler:** her bölüm için dahil/hariç kuralları; cihaz görünürlüğü; kilitli gün; gün sınırında (03:59) doğru gün.
 
-## 5. Süre bütçesi (`budget`)
-Tanımlar (bir mantıksal gün için):
-- `A` (kullanılabilir) = `day_plans.available_min_override` ?? kısmi kilit `available_min` ?? haftanın günü ayarı. Tam kilitli gün → 0. "Uyanık aralığı" modu açıksa: aralık uzunluğu − (o ana kadar geçmiş kısım; yalnızca "kalan" hesabında).
-- `P` (planlanan) = Bugün'deki tüm öğelerin tahmin toplamı (rutin + kontrol + proje işleri + Inbox; açık + kapanmış). Tahmini olmayana varsayılan süre; tempo hedefli öğeye tempo motorunun süre tahmini (§6).
-- `W` (kalan iş) = açık öğelerin tahmin toplamı. Kontrol maddesi "Yaptım" veya "Gerek yok" ile kapanınca W'dan düşer (X5).
-- `U` (kullanılan) = bugünün `timer_sessions` gerçek süreleri + oturumsuz kapanan öğelerin tahminleri + çalışan zamanlayıcının o anki süresi.
-- Gösterge: **Kullanılabilir A · Rutinler R · İşler J · Boşta (A − P)**; altında **Kalan zaman (A − U) · Kalan iş W**.
-- Uyarılar: `P > A` → "aşırı planlama" (kırmızı); `W > A − U` → "bugün yetişmeyebilir".
-- **Testler:** override öncelik sırası; kısmi kilit; kontrol maddesinin iki butonunun eşit etkisi; çalışan zamanlayıcı; negatif boşta; tahminsiz öğeler.
+## 5. Süre hesabı (`budget`) — DNT-34 C
+Tek soru: **ne kadar iş kaldı ve ne zaman biter?**
+- **Bugünün planı** = §4 `routines` + `tasks` (ve bugün kapananlar). `next` ve `pools` sayılmaz.
+- **Öğenin kalanı** = kapalıysa 0; açıksa `max(0, tahmin − çalışılan)`, dakikaya yukarı yuvarlanır. Çalışılan: görevde bütün günlerin toplamı, rutinde yalnız bugün. Çalışan sayaç canlı sayılır.
+- **Süresi olmayan öğeye süre uydurulmaz:** toplama girmez, sayısı ayrıca yazılır ("2 işin süresi yok").
+- **Tahmini bitiş** = şimdi + toplam kalan.
+- **Gün sonu** tek ayardır (varsayılan 23:00). Gün başlangıcından önceki ya da ona eşit bir saat ertesi gecedir (01:00 = dakika 1500).
+- **Kalan zaman** = gün sonu − şimdi (en az 0). Sınır varsa ayrıca `sınır − bugün çalışılan` ile kısıtlanır; küçük olan geçer. Sınır: tam kilitli gün 0 > güne özel sınır > kısmi kilit.
+- **Fazla** = `max(0, toplam kalan − kalan zaman)`; 0'dan büyükse tek uyarı: "Bugüne 40 dk fazla".
+- `tightAfterMinute` = hiçbir şey yapılmazsa planın sığmamaya başladığı dakika (widget'ın kırmızıya döneceği an).
+- Bugün, Günü planla, bildirim özeti, takvim, istatistik ve widget aynı sonucu kullanır (`dayBudgetProvider`). Ekran açıkken dakikada bir ve öne gelince yenilenir.
+
+**Elle hesaplanmış örnekler** (gün sonu 23:00; `budget_test.dart` içinde aynen):
+
+| # | Şimdi | Öğeler | Sonuç |
+|---|---|---|---|
+| 1 | 19:50 | rutin 40, iş 60 | Kalan 100 dk (rutin 40 · iş 60), 21:30'da biter, kalan zaman 190, fazla yok |
+| 2 | 20:10 | rutin 40, iş 60 (20 dk çalışıldı) | Kalan 80 dk (40 · 40), yine 21:30'da biter |
+| 3 | 20:00 | rutin 40 (5 dk çalışıldı, **kapandı**), iş 60 | Kalan 60 dk, 21:00'de biter |
+| 4 | 18:00 | iş 30 (45 dk çalışıldı, açık), iş 20 | Kalan 20 dk (ilk iş 0, eksi değil) |
+| 5 | 10:00 | süresiz iş, süresiz rutin, iş 25 | Kalan 25 dk, 10:25'te biter, 2 işin süresi yok |
+| 6 | 21:40 | iş 90, rutin 30 | Bitiş 23:40, kalan zaman 80 → **40 dk fazla** |
+| 7 | 09:00 | iş 90; bugünün sınırı 120, 50 dk çalışıldı | Kalan zaman 70 → **20 dk fazla** |
+| 8 | 00:30 | iş 45; gün sonu 01:00, gün başlangıcı 04:00 | Kalan zaman 30, bitiş 01:15 → **15 dk fazla** |
+| 9 | — | iş 10, 1 dk 30 sn çalışıldı | Kalan 9 dk (başlanan dakika sayılır) |
+| 10 | 23:30 | iş 10 | Kalan zaman 0 → **10 dk fazla** |
+
+- **Değişmezler** (sabit tohumlu rastgele günler ve olay dizileri: `budget_test.dart`, `test/dnt34/day_time_test.dart`): kalan ≥ 0; iş kapanınca kalan artmaz; çalışılan dakika iki kez sayılmaz; geri al her değeri eski hâline getirir; Bugün, plan ve widget aynı sayıyı gösterir.
+- **Zaman çizelgesi** (`timeline`) aynı kalanları kullanır; süresiz öğe sırada görünür ama yer kaplamaz.
 
 ## 6. Tempo (`pace`)
 Girdi: hedef (`unit`, `total`), `progress_logs`, son tarih `T`, bugün `t`, kilitli günler.
@@ -128,8 +146,8 @@ Kanonik değer 1–4 saklanır. Gösterim:
 
 ## 10. Öneri motoru (`suggest`)
 Girdi: `availableMin`, `energy?`, cihaz bağlamı (telefon → 📱, masaüstü → 💻), bugünkü aday öğeler, snooze listesi, geçmiş.
-**Adaylar:** Bugün derleyicinin açık öğeleri + aktif projelerin `active` görevleri + tempo `behind` olan projelerin bugünkü kotası + Inbox açık görevleri + plan içi aday yoksa veya plan bittiyse havuz öğeleri (neden: Vakit kalırsa listenden).
-**Kesin filtreler:** tahmin (yoksa varsayılan) `≤ availableMin`; görünürlük; `waiting` değil; bugün snooze edilmemiş; kontrol maddeleri hariç (onlar zaten hızlı kapanır).
+**Varsayılan süre 30 dk** (DNT-34 C6). **Adaylar:** Bugün derleyicinin açık öğeleri + aktif projelerin `active` görevleri + tempo `behind` olan projelerin bugünkü kotası + Inbox açık görevleri + plan içi aday yoksa veya plan bittiyse havuz öğeleri (neden: Vakit kalırsa listenden).
+**Kesin filtreler:** **kalan** süre `≤ availableMin` (süresi olmayan iş her süreye sığar); görünürlük; `waiting` değil; bugün snooze edilmemiş; kontrol maddeleri hariç (onlar zaten hızlı kapanır).
 **Puan** (0–100, ağırlıklar sabit ve testli; ileride ayara açılabilir):
 - son tarih yakınlığı 30 · öncelik 20 · rutin vadesi 15 · tempo gerisi 15 · proje dengesi (en son dokunulan > 3 gün) 10 · enerji uyumu 5 · bağlam uyumu 5
 - + deterministik tohumlu küçük rastgelelik (±3) — testte tohum sabit
@@ -173,7 +191,7 @@ Girdi: `availableMin`, `energy?`, cihaz bağlamı (telefon → 📱, masaüstü 
 
 ## 15. Bildirim planlayıcı (`notification_plan`)
 Saf fonksiyon: (ayarlar, bugün/yarın verisi, açık zamanlayıcı, sessiz saatler) → **kurulması gereken bildirimlerin listesi** (id, zaman, kanal, içerik). Bildirim katmanı bu listeyi mevcut zamanlanmış bildirimlerle karşılaştırıp fark kadar ekler/siler.
-- Kanallar: `timer` (sürekli), `timer_alert` (süre doldu, ses+titreşim), `chime` (hafif ses), `reminders` (görev saati, son tarihten X önce, rutin başlangıcı), `planning` (akşam planla / sabah planla), `daily_summary` (kalan süre), `nudge` (boşta dürtmesi, varsayılan kapalı).
+- Kanallar: `timer` (sürekli), `timer_alert` (süre doldu, ses+titreşim), `chime` (hafif ses), `reminders` (görev saati, son tarihten X önce, rutin başlangıcı), `planning` (akşam planla / sabah planla), `daily_summary` (Bugün'deki süre satırının aynısı; sığmıyorsa fazlası), `nudge` (boşta dürtmesi, varsayılan kapalı).
 - Varsayılan saatler: akşam planlama 21:00 · sabah planlama 08:00 (sadece akşam planlanmadıysa) · kalan süre özeti 17:00 · pazar haftalık değerlendirme 20:00.
 - Sessiz saatler (varsayılan 23:00–07:00): `timer` ve `timer_alert` hariç tüm kanallar sessiz saat bitimine kaydırılır veya atlanır (ayar).
 - Hiçbir bildirim tam ekran/alarm türünde değildir (I1).

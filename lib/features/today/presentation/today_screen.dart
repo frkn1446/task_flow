@@ -9,7 +9,6 @@ import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/platform/device_class.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
-import 'package:task_flow/core/theme/tokens/token_shape.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/planning/presentation/notification_permission.dart';
 import 'package:task_flow/features/planning/presentation/plan_screen.dart';
@@ -38,10 +37,9 @@ int deviceVisibleBit(BuildContext context) => detectDeviceClass(
   }.contains(defaultTargetPlatform),
 ).visibleOnBit;
 
-/// The Bugün tab (DESIGN §3.1, ROADMAP 1.7): the top strip, a banner for
-/// tasks left over from earlier days, then the sections of the day in
-/// ENGINES §4 order — routines by part of the day, checks, projects, Inbox,
-/// done today and "Vakit kalırsa". Empty sections are not drawn.
+/// The Bugün tab (DESIGN §3.1, DNT-34): the top strip, a banner for tasks
+/// left over from earlier days, then routines, the tasks of today, the next
+/// task of each project and what was closed. Empty sections are not drawn.
 class TodayScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -205,20 +203,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       sliver: SliverList.list(
         children: [
           ...todayRoutineWidgets(l10n, data, entries),
-          ...todayCheckWidgets(l10n, data, entries),
-          // Belge and Gece let each project head its own section, as in
-          // their references.
-          if (data.view.projects.isNotEmpty &&
-              (tokens.structure.headerLayout == HeaderLayout.dot ||
-                  tokens.structure.headerLayout == HeaderLayout.card))
-            SectionHeader(
-              l10n.todaySectionProjects,
-              count: '${data.view.projects.length}',
-            ),
-          TodayProjects(data: data),
-          ...todayInboxWidgets(l10n, data),
-          ...todayDoneWidgets(l10n, data, entries),
-          TodayIfTimeAllows(data: data),
+          ...todayTaskWidgets(l10n, data),
+          TodayNextTasks(data: data),
+          TodayClosed(data: data, entries: entries),
         ],
       ),
     );

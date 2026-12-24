@@ -11,12 +11,8 @@ final class ProjectStats {
   });
 
   /// Stats of the tasks of one project; waiting tasks count as not done.
-  factory fromTasks(Iterable<Task> tasks, {required int defaultMinutes}) {
-    final view = buildFlow(
-      tasks.map((t) => t.flowTask),
-      mode: FlowMode.free,
-      defaultMinutes: defaultMinutes,
-    );
+  factory fromTasks(Iterable<Task> tasks) {
+    final view = buildFlow(tasks.map((t) => t.flowTask), mode: FlowMode.free);
     return ProjectStats(
       done: view.completedCount,
       total: view.active.length + view.waiting.length + view.completedCount,

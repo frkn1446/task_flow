@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
+import 'package:task_flow/core/clock/minute_provider.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
@@ -40,6 +41,9 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
   /// Fires when the logical day ends while the app stays open.
   Timer? _dayChange;
 
+  /// Fires at every full minute while the app is open (DNT-34 C6).
+  Timer? _minute;
+
   /// Waits for the game's inputs to stop changing (see [_syncGame]).
   Timer? _gameQuiet;
 
@@ -54,6 +58,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _armDayChange();
+    _armMinute();
     _resyncTimer();
     _housekeeping();
     unawaited(_firstStart());
@@ -68,6 +73,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
   @override
   void dispose() {
     _dayChange?.cancel();
+    _minute?.cancel();
     _gameQuiet?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -78,6 +84,7 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     if (state == AppLifecycleState.resumed) {
       // A night may have passed while the app sat in the background.
       _refreshDay();
+      _tickMinute();
       _resyncTimer();
       _housekeeping();
       // The clock moved on: the look-ahead window is worked out again.
@@ -93,6 +100,22 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     if (!mounted) return;
     ref.invalidate(todayProvider);
     _armDayChange();
+  }
+
+  /// Lets what depends on the time of day look at the clock again.
+  void _tickMinute() {
+    if (!mounted) return;
+    ref.read(minuteTickProvider.notifier).tick();
+    _armMinute();
+  }
+
+  void _armMinute() {
+    _minute?.cancel();
+    final now = ref.read(clockProvider).now();
+    _minute = Timer(
+      Duration(milliseconds: 60000 - (now.second * 1000 + now.millisecond)),
+      _tickMinute,
+    );
   }
 
   void _armDayChange() {

@@ -26,10 +26,6 @@ const weekStarts = ['monday', 'sunday'];
 /// 24-hour or 12-hour clock.
 const clockFormats = ['h24', 'h12'];
 
-/// How later steps of a sequential project look (DECISIONS D2): faded with
-/// "+N", only the active one with "+N", or all faded.
-const upcomingModes = ['faded', 'compact', 'all'];
-
 /// What tapping a task row does (DECISIONS D9).
 const rowTapActions = ['detail', 'start'];
 
@@ -44,10 +40,6 @@ const swipeActions = ['complete', 'postpone', 'none'];
 
 /// How priority is shown (ENGINES §9): 3 levels, 4 levels, Eisenhower.
 const prioritySystems = ['three', 'four', 'eisenhower'];
-
-/// When the "if time allows" section shows (DNT-14): always at the bottom,
-/// or only once the plan is done.
-const ifTimeShows = ['always', 'afterPlan'];
 
 /// How a chain routine moves to its next step by default (DECISIONS E6).
 const advanceModes = ['manual', 'auto'];
@@ -189,26 +181,6 @@ abstract final class AppSettings {
     arbKey: 'settingAppearanceHaptics',
   );
 
-  /// How the steps after the active one look (DECISIONS D2).
-  static final SettingDef<String> upcomingMode = SettingDef.choice(
-    key: 'today.upcomingMode',
-    group: SettingGroup.today,
-    scope: SettingScope.synced,
-    defaultValue: 'faded',
-    arbKey: 'settingTodayUpcomingMode',
-    choices: upcomingModes,
-  );
-
-  static final SettingDef<int> dimmedCount = SettingDef.integer(
-    key: 'today.dimmedCount',
-    group: SettingGroup.today,
-    scope: SettingScope.synced,
-    defaultValue: 3,
-    arbKey: 'settingTodayDimmedCount',
-    min: 1,
-    max: 6,
-  );
-
   /// What tapping a task row does (DECISIONS D9).
   static final SettingDef<String> rowTap = SettingDef.choice(
     key: 'today.rowTap',
@@ -237,37 +209,6 @@ abstract final class AppSettings {
     defaultValue: 'postpone',
     arbKey: 'settingTodaySwipeLeft',
     choices: swipeActions,
-  );
-
-  /// How many pool items "Vakit kalırsa" shows (DNT-14); 0 hides it.
-  static final SettingDef<int> ifTimeCount = SettingDef.integer(
-    key: 'today.ifTimeAllowsCount',
-    group: SettingGroup.today,
-    scope: SettingScope.synced,
-    defaultValue: 1,
-    arbKey: 'settingTodayIfTimeCount',
-    min: 0,
-    max: 5,
-  );
-
-  /// When "Vakit kalırsa" shows (DNT-14).
-  static final SettingDef<String> ifTimeShow = SettingDef.choice(
-    key: 'today.ifTimeAllowsShow',
-    group: SettingGroup.today,
-    scope: SettingScope.synced,
-    defaultValue: 'always',
-    arbKey: 'settingTodayIfTimeShow',
-    choices: ifTimeShows,
-  );
-
-  /// Whether a free project also shows its first open task on Today
-  /// (ENGINES §3).
-  static final SettingDef<bool> freeFirst = SettingDef.toggle(
-    key: 'today.showFirstOfFree',
-    group: SettingGroup.today,
-    scope: SettingScope.synced,
-    defaultValue: true,
-    arbKey: 'settingTodayFreeFirst',
   );
 
   static final SettingDef<String> prioritySystem = SettingDef.choice(
@@ -381,14 +322,6 @@ abstract final class AppSettings {
     max: 8,
   );
 
-  static final SettingDef<bool> timerSuggestNext = SettingDef.toggle(
-    key: 'timer.suggestNext',
-    group: SettingGroup.timer,
-    scope: SettingScope.synced,
-    defaultValue: true,
-    arbKey: 'settingTimerSuggestNext',
-  );
-
   static final SettingDef<bool> timerDnd = SettingDef.toggle(
     key: 'timer.dnd',
     group: SettingGroup.timer,
@@ -414,92 +347,6 @@ abstract final class AppSettings {
     arbKey: 'settingTasksTrashDays',
     min: 1,
     max: 365,
-  );
-
-  static final SettingDef<int> availableMon = SettingDef.duration(
-    key: 'budget.availableMon',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: 480,
-    arbKey: 'settingBudgetAvailMon',
-    min: 0,
-    max: 1440,
-  );
-
-  static final SettingDef<int> availableTue = SettingDef.duration(
-    key: 'budget.availableTue',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: 480,
-    arbKey: 'settingBudgetAvailTue',
-    min: 0,
-    max: 1440,
-  );
-
-  static final SettingDef<int> availableWed = SettingDef.duration(
-    key: 'budget.availableWed',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: 480,
-    arbKey: 'settingBudgetAvailWed',
-    min: 0,
-    max: 1440,
-  );
-
-  static final SettingDef<int> availableThu = SettingDef.duration(
-    key: 'budget.availableThu',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: 480,
-    arbKey: 'settingBudgetAvailThu',
-    min: 0,
-    max: 1440,
-  );
-
-  static final SettingDef<int> availableFri = SettingDef.duration(
-    key: 'budget.availableFri',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: 480,
-    arbKey: 'settingBudgetAvailFri',
-    min: 0,
-    max: 1440,
-  );
-
-  static final SettingDef<int> availableSat = SettingDef.duration(
-    key: 'budget.availableSat',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: 240,
-    arbKey: 'settingBudgetAvailSat',
-    min: 0,
-    max: 1440,
-  );
-
-  static final SettingDef<int> availableSun = SettingDef.duration(
-    key: 'budget.availableSun',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: 240,
-    arbKey: 'settingBudgetAvailSun',
-    min: 0,
-    max: 1440,
-  );
-
-  static final SettingDef<bool> wakeMode = SettingDef.toggle(
-    key: 'budget.wakeMode',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: false,
-    arbKey: 'settingBudgetWakeMode',
-  );
-
-  static final SettingDef<int> wakeStart = SettingDef.timeOfDay(
-    key: 'budget.wakeStart',
-    group: SettingGroup.timeAndBudget,
-    scope: SettingScope.synced,
-    defaultValue: 420,
-    arbKey: 'settingBudgetWakeStart',
   );
 
   static final SettingDef<int> wakeEnd = SettingDef.timeOfDay(
@@ -668,17 +515,6 @@ abstract final class AppSettings {
     arbKey: 'settingGamificationConfetti',
   );
 
-  /// The weekday setting of the available time, Monday = 1.
-  static SettingDef<int> availableFor(int weekday) => [
-    availableMon,
-    availableTue,
-    availableWed,
-    availableThu,
-    availableFri,
-    availableSat,
-    availableSun,
-  ][weekday - 1];
-
   /// Every setting, in display order within its group.
   static final List<SettingDef<Object>> all = List.unmodifiable([
     theme,
@@ -695,27 +531,13 @@ abstract final class AppSettings {
     amoled,
     haptics,
     dayStart,
-    upcomingMode,
-    dimmedCount,
     rowTap,
     swipeRight,
     swipeLeft,
-    ifTimeCount,
-    ifTimeShow,
-    freeFirst,
     defaultDuration,
     prioritySystem,
     shrinkPhotos,
     trashDays,
-    availableMon,
-    availableTue,
-    availableWed,
-    availableThu,
-    availableFri,
-    availableSat,
-    availableSun,
-    wakeMode,
-    wakeStart,
     wakeEnd,
     allowedMisses,
     defaultAdvance,
@@ -727,7 +549,6 @@ abstract final class AppSettings {
     pomodoroWork,
     pomodoroBreak,
     pomodoroRounds,
-    timerSuggestNext,
     timerDnd,
     timerLiveUpdate,
     notifyEvening,

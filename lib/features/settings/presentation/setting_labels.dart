@@ -99,31 +99,6 @@ class SettingLabels {
         l.settingTasksDefaultDurationTitle,
     'settingTasksDefaultDurationDescription': (l) =>
         l.settingTasksDefaultDurationDescription,
-    'settingTodayUpcomingModeTitle': (l) => l.settingTodayUpcomingModeTitle,
-    'settingTodayUpcomingModeDescription': (l) =>
-        l.settingTodayUpcomingModeDescription,
-    'settingTodayUpcomingModeOptionFaded': (l) =>
-        l.settingTodayUpcomingModeOptionFaded,
-    'settingTodayUpcomingModeOptionCompact': (l) =>
-        l.settingTodayUpcomingModeOptionCompact,
-    'settingTodayUpcomingModeOptionAll': (l) =>
-        l.settingTodayUpcomingModeOptionAll,
-    'settingTodayDimmedCountTitle': (l) => l.settingTodayDimmedCountTitle,
-    'settingTodayDimmedCountDescription': (l) =>
-        l.settingTodayDimmedCountDescription,
-    'settingTodayIfTimeCountTitle': (l) => l.settingTodayIfTimeCountTitle,
-    'settingTodayIfTimeCountDescription': (l) =>
-        l.settingTodayIfTimeCountDescription,
-    'settingTodayIfTimeShowTitle': (l) => l.settingTodayIfTimeShowTitle,
-    'settingTodayIfTimeShowDescription': (l) =>
-        l.settingTodayIfTimeShowDescription,
-    'settingTodayIfTimeShowOptionAlways': (l) =>
-        l.settingTodayIfTimeShowOptionAlways,
-    'settingTodayIfTimeShowOptionAfterPlan': (l) =>
-        l.settingTodayIfTimeShowOptionAfterPlan,
-    'settingTodayFreeFirstTitle': (l) => l.settingTodayFreeFirstTitle,
-    'settingTodayFreeFirstDescription': (l) =>
-        l.settingTodayFreeFirstDescription,
     'settingTodayRowTapTitle': (l) => l.settingTodayRowTapTitle,
     'settingTodayRowTapDescription': (l) => l.settingTodayRowTapDescription,
     'settingTodayRowTapOptionDetail': (l) => l.settingTodayRowTapOptionDetail,
@@ -196,9 +171,6 @@ class SettingLabels {
     'settingTimerPomodoroRoundsTitle': (l) => l.settingTimerPomodoroRoundsTitle,
     'settingTimerPomodoroRoundsDescription': (l) =>
         l.settingTimerPomodoroRoundsDescription,
-    'settingTimerSuggestNextTitle': (l) => l.settingTimerSuggestNextTitle,
-    'settingTimerSuggestNextDescription': (l) =>
-        l.settingTimerSuggestNextDescription,
     'settingTimerDndTitle': (l) => l.settingTimerDndTitle,
     'settingTimerDndDescription': (l) => l.settingTimerDndDescription,
     'settingTimerLiveUpdateTitle': (l) => l.settingTimerLiveUpdateTitle,
@@ -271,33 +243,6 @@ class SettingLabels {
     'settingAppearanceAmoledTitle': (l) => l.settingAppearanceAmoledTitle,
     'settingAppearanceAmoledDescription': (l) =>
         l.settingAppearanceAmoledDescription,
-    'settingBudgetAvailMonTitle': (l) => l.settingBudgetAvailMonTitle,
-    'settingBudgetAvailMonDescription': (l) =>
-        l.settingBudgetAvailMonDescription,
-    'settingBudgetAvailTueTitle': (l) => l.settingBudgetAvailTueTitle,
-    'settingBudgetAvailTueDescription': (l) =>
-        l.settingBudgetAvailTueDescription,
-    'settingBudgetAvailWedTitle': (l) => l.settingBudgetAvailWedTitle,
-    'settingBudgetAvailWedDescription': (l) =>
-        l.settingBudgetAvailWedDescription,
-    'settingBudgetAvailThuTitle': (l) => l.settingBudgetAvailThuTitle,
-    'settingBudgetAvailThuDescription': (l) =>
-        l.settingBudgetAvailThuDescription,
-    'settingBudgetAvailFriTitle': (l) => l.settingBudgetAvailFriTitle,
-    'settingBudgetAvailFriDescription': (l) =>
-        l.settingBudgetAvailFriDescription,
-    'settingBudgetAvailSatTitle': (l) => l.settingBudgetAvailSatTitle,
-    'settingBudgetAvailSatDescription': (l) =>
-        l.settingBudgetAvailSatDescription,
-    'settingBudgetAvailSunTitle': (l) => l.settingBudgetAvailSunTitle,
-    'settingBudgetAvailSunDescription': (l) =>
-        l.settingBudgetAvailSunDescription,
-    'settingBudgetWakeModeTitle': (l) => l.settingBudgetWakeModeTitle,
-    'settingBudgetWakeModeDescription': (l) =>
-        l.settingBudgetWakeModeDescription,
-    'settingBudgetWakeStartTitle': (l) => l.settingBudgetWakeStartTitle,
-    'settingBudgetWakeStartDescription': (l) =>
-        l.settingBudgetWakeStartDescription,
     'settingAppearanceFontTitle': (l) => l.settingAppearanceFontTitle,
     'settingAppearanceFontDescription': (l) =>
         l.settingAppearanceFontDescription,

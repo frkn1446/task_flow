@@ -116,25 +116,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Aralık 2026'), findsOneWidget);
     });
-
-    testWidgets('the planned task fills the bar of its day', (tester) async {
-      await _open(tester);
-      // 120 min planned on the 2nd of 8 h default: ok; the 3rd is empty.
-      expect(
-        find.descendant(
-          of: _cell(2),
-          matching: find.byKey(const ValueKey('cal-fill-ok')),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(
-          of: _cell(3),
-          matching: find.byKey(const ValueKey('cal-fill-empty')),
-        ),
-        findsOneWidget,
-      );
-    });
   });
 
   group('selected day (ROADMAP 2.4.3)', () {
@@ -251,7 +232,7 @@ void main() {
       );
     });
 
-    testWidgets('a reduced day lowers the available time', (tester) async {
+    testWidgets('a reduced day limits the time of the day', (tester) async {
       final app = await _open(tester);
       await tester.tap(_cell(9));
       await tester.pumpAndSettle();
@@ -265,7 +246,6 @@ void main() {
             .availableMin,
         120,
       );
-      expect(find.text('Planlanan 0 dk / 2 sa'), findsOneWidget);
     });
   });
 

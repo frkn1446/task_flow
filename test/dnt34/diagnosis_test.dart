@@ -161,7 +161,7 @@ void main() {
       expect(c.read(dayBudgetProvider(1)).result.used, 10);
       sub.close();
     });
-  }, skip: 'fixed in 4.8.C');
+  });
 
   group('D', () {
     test('a skipped routine stays visible among the closed ones', () async {

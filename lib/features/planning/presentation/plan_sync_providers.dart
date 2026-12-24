@@ -7,6 +7,7 @@ import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/engines/budget/budget.dart';
 import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/locked_days/locked_days.dart';
 import 'package:task_flow/core/engines/notification_plan/notification_plan.dart';
@@ -25,6 +26,7 @@ import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
+import 'package:task_flow/features/today/presentation/budget_text.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -102,8 +104,8 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
         date: date,
         locked: isFullyLocked(ranges, date),
         planned: plan?.plannedAt != null,
-        minutesFree: (info.availableMin - info.plannedMin).clamp(0, 1 << 20),
-        minutesWork: info.plannedMin,
+        minutesOver: _overAt(info.budget, settings.summaryMin),
+        minutesWork: info.budget.remainingWork,
       ),
     );
   }
@@ -162,9 +164,7 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
   }
   final view = ref.watch(todayDataProvider(1)).view;
   final hasOpenWork =
-      view.projects.any((b) => b.taskIds.isNotEmpty) ||
-      view.inbox.isNotEmpty ||
-      view.routines.isNotEmpty;
+      view.routines.isNotEmpty || view.tasks.isNotEmpty || view.next.isNotEmpty;
 
   return planNotifications(
     dayStartMinutes: dayStart,
@@ -208,6 +208,30 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
   );
 }
 
+/// What will no longer fit at minute [at] of the day of [r], if nothing is
+/// done until then; the notification is written ahead of its time.
+int _overAt(BudgetResult r, int at) {
+  final wait = at > r.nowMinute ? at - r.nowMinute : 0;
+  final left = r.dayEndMinute - r.nowMinute - wait;
+  final time = left < r.remainingTime ? left : r.remainingTime;
+  final over = r.remainingWork - (time < 0 ? 0 : time);
+  return over < 0 ? 0 : over;
+}
+
+/// "Kalan 1 sa 40 dk · 18:40'ta biter. Bugüne 20 dk fazla."
+String _summaryText(AppLocalizations l10n, PlannedNotification n) {
+  final work = n.minutesWork ?? 0;
+  if (work == 0) return l10n.notifSummaryDone;
+  final line = l10n.budgetLine(
+    formatMinutes(Minutes(work)),
+    l10n.atTime(n.at.hour * 60 + n.at.minute + work, clock12: false),
+  );
+  final over = n.minutesOver ?? 0;
+  return over == 0
+      ? line
+      : '$line. ${l10n.budgetExcess(formatMinutes(Minutes(over)))}';
+}
+
 /// The text of a planned notification (Turkish, like the app).
 ScheduledNotification notificationText(
   AppLocalizations l10n,
@@ -222,13 +246,7 @@ ScheduledNotification notificationText(
       l10n.notifPlanMorningTitle,
       l10n.notifPlanMorningText,
     ),
-    NotifKind.summary => (
-      l10n.notifSummaryTitle,
-      l10n.notifSummaryText(
-        formatMinutes(Minutes(n.minutesFree ?? 0)),
-        formatMinutes(Minutes(n.minutesWork ?? 0)),
-      ),
-    ),
+    NotifKind.summary => (l10n.notifSummaryTitle, _summaryText(l10n, n)),
     NotifKind.weekly => (l10n.notifWeeklyTitle, l10n.notifWeeklyText),
     NotifKind.reminder => (n.title ?? '', l10n.notifReminderText),
     NotifKind.deadline => (n.title ?? '', l10n.notifDeadlineText),

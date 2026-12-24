@@ -1,37 +1,32 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
+import 'package:task_flow/core/clock/minute_provider.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/budget/budget.dart';
 import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/locked_days/locked_days.dart';
-import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
-import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
+import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 
 part 'budget_providers.g.dart';
 
-/// One line of the budget detail page.
+/// One line of the day's time page.
 final class BudgetLine {
-  const new({
-    required this.title,
-    required this.minutes,
-    required this.isRoutine,
-    required this.isOpen,
-  });
+  const new({required this.id, required this.title, required this.item});
 
+  /// `r:` or `t:` and the id of the routine or task.
+  final String id;
   final String title;
-  final int minutes;
-  final bool isRoutine;
-  final bool isOpen;
+  final BudgetItem item;
 }
 
-/// The day's budget with the items behind it (ENGINES §5, ROADMAP 2.1.4).
+/// The day's time with the items behind it (ENGINES §5).
 final class DayBudget {
   const new({required this.result, required this.lines, this.override});
 
@@ -42,141 +37,134 @@ final class DayBudget {
   final int? override;
 }
 
-/// The budget of today for a device class.
+/// The time already worked, by task over all days and by routine today; the
+/// running timer counts up to now.
+@riverpod
+({Map<String, int> tasks, Map<String, int> routines, int todayMs}) workedTime(
+  Ref ref,
+) {
+  ref.watch(minuteTickProvider);
+  final now = ref.watch(clockProvider).now().toUtc().millisecondsSinceEpoch;
+  final tasks = {...?ref.watch(finishedTaskWorkProvider).value};
+  for (final r
+      in ref.watch(openTimersProvider).value ?? const <TimerRecord>[]) {
+    if (r.targetType == TimerTargetType.task && r.targetId != null) {
+      tasks.update(
+        r.targetId!,
+        (v) => v + elapsedMs(r.session, now),
+        ifAbsent: () => elapsedMs(r.session, now),
+      );
+    }
+  }
+  // Sessions of older versions ran on a single step (DNT-34 B5).
+  final routineOfStep = {
+    for (final steps
+        in (ref.watch(allRoutineStepsProvider).value ?? const {}).values)
+      for (final s in steps) s.id: s.routineId,
+  };
+  final routines = <String, int>{};
+  var total = 0;
+  final records =
+      ref.watch(daySessionsProvider(ref.watch(todayProvider))).value ??
+      const <TimerRecord>[];
+  for (final r in records) {
+    final ms = elapsedMs(r.session, now);
+    total += ms;
+    final routine = switch (r.targetType) {
+      TimerTargetType.routine => r.targetId,
+      TimerTargetType.routineStep => routineOfStep[r.targetId],
+      _ => null,
+    };
+    if (routine != null) {
+      routines.update(routine, (v) => v + ms, ifAbsent: () => ms);
+    }
+  }
+  return (tasks: tasks, routines: routines, todayMs: total);
+}
+
+/// The time of today for a device class. Bugün, the plan, the notifications
+/// and the widgets all take their numbers from here (DNT-34 C6).
 @riverpod
 DayBudget dayBudget(Ref ref, int deviceBit) {
+  ref.watch(minuteTickProvider);
   final today = ref.watch(todayProvider);
-  final data = ref.watch(todayDataProvider(deviceBit));
+  final view = ref.watch(todayDataProvider(deviceBit));
   final entries = {
     for (final e in ref.watch(routineEntriesProvider)) e.routine.id: e,
   };
-  final defaultMin = ref.watch(settingProvider(AppSettings.defaultDuration));
-  final plan = ref.watch(dayPlanProvider(today)).value;
-  final records =
-      ref.watch(daySessionsProvider(today)).value ?? const <TimerRecord>[];
-  final now = ref.watch(clockProvider).now();
-  final nowMs = now.toUtc().millisecondsSinceEpoch;
+  final worked = ref.watch(workedTimeProvider);
 
   final lines = <BudgetLine>[];
-  void routine(String id, {required bool open}) {
+  void routine(String? id, {required bool open}) {
     final e = entries[id];
     if (e == null) return;
     lines.add(
       BudgetLine(
+        id: 'r:$id',
         title: e.routine.title,
-        minutes: e.minutes ?? defaultMin,
-        isRoutine: true,
-        isOpen: open,
+        item: BudgetItem(
+          isRoutine: true,
+          isOpen: open,
+          estimateMin: e.minutes,
+          workedMs: worked.routines[id] ?? 0,
+        ),
       ),
     );
   }
 
-  void task(String id, {required bool open, int? paceMin}) {
-    final t = data.tasks[id];
+  void task(String? id, {required bool open}) {
+    final t = view.tasks[id];
     if (t == null) return;
     lines.add(
       BudgetLine(
+        id: 't:$id',
         title: t.title,
-        minutes: t.estimateMin ?? paceMin ?? defaultMin,
-        isRoutine: false,
-        isOpen: open,
+        item: BudgetItem(
+          isRoutine: false,
+          isOpen: open,
+          estimateMin: t.estimateMin,
+          workedMs: worked.tasks[id] ?? 0,
+        ),
       ),
     );
   }
 
-  for (final g in data.view.routines) {
-    for (final i in g.items) {
-      routine(i.routineId, open: true);
-    }
-  }
-  for (final i in data.view.checks) {
+  for (final i in view.view.routines) {
     routine(i.routineId, open: true);
   }
-  for (final b in data.view.projects) {
-    // A project with a learned pace: today's quota time stands in for the
-    // estimate of its first task without one (ENGINES §5/§6, ROADMAP 2.3.5).
-    final project = data.projects[b.projectId];
-    final pace = project == null
-        ? null
-        : ref.watch(projectPaceProvider(project));
-    var paceMin = pace != null && !pace.quotaMet ? pace.todayEstimateMin : null;
-    for (final id in b.taskIds) {
-      final hasOwn = data.tasks[id]?.estimateMin != null;
-      task(id, open: true, paceMin: hasOwn ? null : paceMin);
-      if (!hasOwn) paceMin = null;
-    }
-  }
-  for (final id in data.view.inbox) {
+  for (final id in view.view.tasks) {
     task(id, open: true);
   }
-  final closedIds = <String>{};
-  for (final c in data.view.completed) {
-    if (c.taskId != null) {
-      task(c.taskId!, open: false);
-      closedIds.add(c.taskId!);
-    } else if (c.routineId != null &&
-        (c.outcome == RoutineOutcome.done ||
-            c.outcome == RoutineOutcome.notNeeded)) {
-      routine(c.routineId!, open: false);
-      closedIds.add(c.routineId!);
-    }
+  for (final c in view.view.completed) {
+    routine(c.routineId, open: false);
+    task(c.taskId, open: false);
   }
 
-  // U: real session time, plus the estimate of what was closed without one.
-  var used = 0;
-  final timed = <String>{};
-  for (final r in records) {
-    used += (elapsedMs(r.session, nowMs) / minuteMs).round();
-    if (r.targetId != null) timed.add(r.targetId!);
-  }
-  for (final c in data.view.completed) {
-    final id = c.taskId ?? c.routineId;
-    if (id == null || timed.contains(id) || !closedIds.contains(id)) continue;
-    final minutes = c.taskId != null
-        ? (data.tasks[id]?.estimateMin ?? defaultMin)
-        : (entries[id]?.minutes ?? defaultMin);
-    used += minutes;
-  }
-
+  final override = ref
+      .watch(dayPlanProvider(today))
+      .value
+      ?.availableMinOverride;
   final ranges = ref.watch(lockedRangesProvider);
-  final wakeOn = ref.watch(settingProvider(AppSettings.wakeMode));
-  final wake = wakeOn
-      ? WakeWindow(
-          startMinute: ref.watch(settingProvider(AppSettings.wakeStart)),
-          endMinute: ref.watch(settingProvider(AppSettings.wakeEnd)),
-        )
-      : null;
-  final available = availableMinutes(
-    weekdaySetting: ref.watch(
-      settingProvider(AppSettings.availableFor(today.weekday)),
-    ),
-    override: plan?.availableMinOverride,
-    partialLock: partialMinutes(ranges, today),
-    fullyLocked: isFullyLocked(ranges, today),
-    wake: wake,
-  );
-  final result = computeBudget(
-    available: available,
-    items: [
-      for (final l in lines)
-        BudgetItem(
-          minutes: l.minutes,
-          isRoutine: l.isRoutine,
-          isOpen: l.isOpen,
-        ),
-    ],
-    defaultMinutes: defaultMin,
-    usedMinutes: used,
-    wake: wake,
-    // After midnight the waking window of the day is behind, not ahead.
-    nowMinute: minuteOfLogicalDay(
-      now,
-      dayStartMinutes: ref.watch(settingProvider(AppSettings.dayStart)),
-    ),
-  );
+  final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
   return DayBudget(
-    result: result,
     lines: lines,
-    override: plan?.availableMinOverride,
+    override: override,
+    result: computeBudget(
+      items: [for (final l in lines) l.item],
+      usedMs: worked.todayMs,
+      limitMinutes: dayLimit(
+        override: override,
+        partialLock: partialMinutes(ranges, today),
+        fullyLocked: isFullyLocked(ranges, today),
+      ),
+      nowMinute: minuteOfLogicalDay(
+        ref.watch(clockProvider).now(),
+        dayStartMinutes: dayStart,
+      ),
+      dayEndMinute: dayEndMinuteOf(
+        ref.watch(settingProvider(AppSettings.wakeEnd)),
+        dayStartMinutes: dayStart,
+      ),
+    ),
   );
 }

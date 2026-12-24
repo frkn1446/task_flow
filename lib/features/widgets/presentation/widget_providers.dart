@@ -15,6 +15,7 @@ import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/suggest/presentation/suggest_providers.dart';
 import 'package:task_flow/features/today/presentation/budget_providers.dart';
+import 'package:task_flow/features/today/presentation/budget_text.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -38,10 +39,10 @@ WidgetSnapshot widgetSnapshot(Ref ref) {
   final colors = ref.watch(lightTokensProvider).colors;
   const bit = 1;
   final data = ref.watch(todayDataProvider(bit));
-  final budget = ref.watch(dayBudgetProvider(bit)).result;
-  final free = ref.watch(suggestDefaultMinutesProvider(bit));
+  final day = ref.watch(dayBudgetProvider(bit));
+  final budget = day.result;
   final top = ref
-      .watch(suggestionsProvider(bit, free, null))
+      .watch(suggestionsProvider(bit, suggestDefaultMinutes, null))
       .ranked
       .firstOrNull
       ?.candidate;
@@ -54,13 +55,10 @@ WidgetSnapshot widgetSnapshot(Ref ref) {
     }
   }
 
-  for (final b in data.view.projects) {
-    b.taskIds.forEach(add);
-  }
-  data.view.inbox.forEach(add);
+  data.view.tasks.forEach(add);
 
   var paceText = l10n.widgetPaceNone;
-  for (final b in data.view.projects) {
+  for (final b in data.view.next) {
     final p = data.projects[b.projectId];
     final pace = p == null ? null : ref.watch(projectPaceProvider(p));
     if (p != null && pace != null && pace.status != PaceStatus.done) {
@@ -87,18 +85,21 @@ WidgetSnapshot widgetSnapshot(Ref ref) {
     suggestTitle: l10n.screenSuggestTitle,
     suggestText: top == null
         ? l10n.widgetSuggestNone
+        : top.durationMin == null
+        ? top.title
         : l10n.widgetSuggestLine(
             top.title,
-            formatMinutes(Minutes(top.durationMin)),
+            formatMinutes(Minutes(top.durationMin!)),
           ),
     budgetTitle: l10n.widgetBudgetTitle,
-    budgetText: l10n.planBudgetLine(
-      formatMinutes(Minutes(budget.planned)),
-      formatMinutes(Minutes(budget.available)),
-    ),
-    budgetFraction: budget.available <= 0
-        ? 0
-        : (budget.planned / budget.available).clamp(0, 1).toDouble(),
+    budgetText:
+        l10n.budgetHeadline(
+          budget,
+          hasItems: day.lines.isNotEmpty,
+          clock12: false,
+        ) ??
+        l10n.budgetItemsEmpty,
+    budgetFraction: 0,
     todayTitle: l10n.widgetTodayTitle,
     todayItems: items,
     paceTitle: l10n.widgetPaceTitle,

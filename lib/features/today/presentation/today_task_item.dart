@@ -27,16 +27,20 @@ String todayTaskLocation(String id) => '/task/$id';
 class TodayTaskItem extends ConsumerStatefulWidget {
   const new({
     required this.task,
-    this.state = TaskRowState.open,
     this.overdue = false,
+    this.subtitle,
+    this.badge,
     super.key,
   });
 
   final Task task;
-  final TaskRowState state;
 
   /// The deadline has passed.
   final bool overdue;
+
+  /// The project of the task.
+  final String? subtitle;
+  final Widget? badge;
 
   @override
   ConsumerState<TodayTaskItem> createState() => _TodayTaskItemState();
@@ -117,6 +121,15 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
               label: l10n.taskActionOpen,
               onTap: () => close(() => _open(settings)),
             ),
+            if (!planned && task.isOpen)
+              SheetRow(
+                label: l10n.taskActionAddToToday,
+                onTap: () => close(
+                  () => unawaited(
+                    ref.read(todayActionsProvider).addToToday(task, l10n),
+                  ),
+                ),
+              ),
             if (planned)
               SheetRow(
                 label: l10n.taskActionRemoveFromToday,
@@ -160,10 +173,10 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
           ? TaskRowState.done
           : (timers[task.id]?.isRunning ?? false)
           ? TaskRowState.running
-          : widget.state,
-      onStart: widget.state == TaskRowState.open && !task.isDone
-          ? () => unawaited(_start())
-          : null,
+          : TaskRowState.open,
+      subtitle: widget.subtitle,
+      badge: widget.badge,
+      onStart: task.isDone ? null : () => unawaited(_start()),
       swipeRight: settings.swipeRight,
       swipeLeft: settings.swipeLeft,
       completing: _completing,

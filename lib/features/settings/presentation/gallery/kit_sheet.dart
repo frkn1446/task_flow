@@ -34,12 +34,6 @@ class KitSheet extends StatelessWidget {
             SizedBox(height: tokens.space.md),
             Text(l10n.galleryTitle, style: tokens.typography.display),
             gap,
-            const BudgetMeter(
-              routineMinutes: 100,
-              taskMinutes: 180,
-              availableMinutes: 360,
-            ),
-            gap,
             TimerCard(
               title: l10n.gallerySampleTask1,
               caption: l10n.gallerySampleRunning(l10n.gallerySampleProject1),

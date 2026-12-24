@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/core/engines/budget/budget.dart';
 import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/pace/pace.dart';
 import 'package:task_flow/core/engines/suggest/suggest.dart';
@@ -35,12 +38,8 @@ SnoozeRepository snoozeRepository(Ref ref) {
 Stream<Set<String>> todaySnoozes(Ref ref) =>
     ref.watch(snoozeRepositoryProvider).watch(ref.watch(todayProvider));
 
-/// The default time of the suggestion: what is left free today, at least 15.
-@riverpod
-int suggestDefaultMinutes(Ref ref, int deviceBit) {
-  final free = ref.watch(dayBudgetProvider(deviceBit)).result.free;
-  return free < 15 ? 15 : free;
-}
+/// The time the suggestion starts with (DNT-34 C6).
+const suggestDefaultMinutes = 30;
 
 int _energyIndex(TaskEnergy? e) => switch (e) {
   TaskEnergy.low => 0,
@@ -58,7 +57,20 @@ SuggestResult suggestions(Ref ref, int deviceBit, int available, int? energy) {
   final entries = {
     for (final e in ref.watch(routineEntriesProvider)) e.routine.id: e,
   };
-  final defaultMin = ref.watch(settingProvider(AppSettings.defaultDuration));
+  final worked = ref.watch(workedTimeProvider);
+  // What is left of an item; at least a minute, or an overrun job would
+  // always fit first.
+  int? left(int? estimate, int? workedMs) => estimate == null
+      ? null
+      : max(
+          1,
+          BudgetItem(
+            isRoutine: false,
+            isOpen: true,
+            estimateMin: estimate,
+            workedMs: workedMs ?? 0,
+          ).remainingMin!,
+        );
   final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
   final snoozed = ref.watch(todaySnoozesProvider).value ?? const <String>{};
   final tasks = data.tasks.values.toList();
@@ -86,7 +98,7 @@ SuggestResult suggestions(Ref ref, int deviceBit, int available, int? energy) {
       SuggestCandidate(
         id: 't:$id',
         title: t.title,
-        durationMin: t.estimateMin ?? defaultMin,
+        durationMin: left(t.estimateMin, worked.tasks[id]),
         projectName: p?.name,
         deadline: t.deadline,
         priority: t.priority,
@@ -103,27 +115,26 @@ SuggestResult suggestions(Ref ref, int deviceBit, int available, int? energy) {
     );
   }
 
-  for (final g in data.view.routines) {
-    for (final i in g.items) {
-      final e = entries[i.routineId];
-      if (e == null) continue;
-      out.add(
-        SuggestCandidate(
-          id: 'r:${i.routineId}',
-          title: e.routine.title,
-          durationMin: e.minutes ?? defaultMin,
-          priority: e.routine.priority,
-          routineDue: true,
-        ),
-      );
-    }
+  for (final i in data.view.routines) {
+    final e = entries[i.routineId];
+    if (e == null) continue;
+    out.add(
+      SuggestCandidate(
+        id: 'r:${i.routineId}',
+        title: e.routine.title,
+        durationMin: left(e.minutes, worked.routines[i.routineId]),
+        priority: e.routine.priority,
+        routineDue: true,
+      ),
+    );
   }
-  for (final b in data.view.projects) {
-    b.taskIds.forEach(task);
+  data.view.tasks.forEach(task);
+  for (final n in data.view.next) {
+    task(n.taskId);
   }
-  data.view.inbox.forEach(task);
-  for (final id in data.view.ifTimeAllows.taskIds) {
-    task(id, pool: true);
+  for (final pool in data.view.pools) {
+    final id = pool.where((id) => !snoozed.contains('t:$id')).firstOrNull;
+    if (id != null) task(id, pool: true);
   }
 
   return suggest(
@@ -134,6 +145,6 @@ SuggestResult suggestions(Ref ref, int deviceBit, int available, int? energy) {
     energy: energy,
     contextBit: deviceBit == 4 ? 2 : 1,
     seed: today.year * 10000 + today.month * 100 + today.day,
-    planComplete: data.view.planComplete,
+    planComplete: data.view.planComplete && data.view.next.isEmpty,
   );
 }

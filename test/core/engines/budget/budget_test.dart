@@ -1,139 +1,194 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/engines/budget/budget.dart';
 
+const _min = 60000;
+
+BudgetItem _task(int? estimate, {int worked = 0, bool open = true}) =>
+    BudgetItem(
+      isRoutine: false,
+      isOpen: open,
+      estimateMin: estimate,
+      workedMs: worked * _min,
+    );
+
+BudgetItem _routine(int? estimate, {int worked = 0, bool open = true}) =>
+    BudgetItem(
+      isRoutine: true,
+      isOpen: open,
+      estimateMin: estimate,
+      workedMs: worked * _min,
+    );
+
+BudgetResult _at(
+  int hour,
+  int minute,
+  List<BudgetItem> items, {
+  int usedMin = 0,
+  int? limit,
+  int end = 23 * 60,
+}) => computeBudget(
+  items: items,
+  nowMinute: hour * 60 + minute,
+  dayEndMinute: end,
+  usedMs: usedMin * _min,
+  limitMinutes: limit,
+);
+
+String _clock(int minute) =>
+    '${(minute ~/ 60 % 24).toString().padLeft(2, '0')}:'
+    '${(minute % 60).toString().padLeft(2, '0')}';
+
 void main() {
-  group('available minutes (ENGINES §5)', () {
-    test('override, then partial lock, then the weekday setting', () {
-      expect(
-        availableMinutes(weekdaySetting: 480, override: 180, partialLock: 240),
-        180,
-      );
-      expect(availableMinutes(weekdaySetting: 480, partialLock: 240), 240);
-      expect(availableMinutes(weekdaySetting: 480), 480);
+  /// The worked examples of ENGINES §5, as they stand there.
+  group('ENGINES §5 examples', () {
+    test('1. a plain day', () {
+      final r = _at(19, 50, [_routine(40), _task(60)]);
+      expect((r.routines, r.jobs, r.remainingWork), (40, 60, 100));
+      expect(_clock(r.finishMinute), '21:30');
+      expect(r.remainingTime, 190);
+      expect(r.excess, 0);
     });
 
-    test('a full lock leaves nothing, whatever else is set', () {
-      expect(
-        availableMinutes(weekdaySetting: 480, override: 60, fullyLocked: true),
-        0,
-      );
+    test('2. worked time comes off, the end stays', () {
+      final r = _at(20, 10, [_routine(40), _task(60, worked: 20)], usedMin: 20);
+      expect((r.routines, r.jobs, r.remainingWork), (40, 40, 80));
+      expect(_clock(r.finishMinute), '21:30');
+      expect(r.used, 20);
     });
 
-    test('wake mode uses the window length instead of the weekday', () {
-      const wake = WakeWindow(startMinute: 7 * 60, endMinute: 23 * 60);
-      expect(wake.length, 960);
-      expect(availableMinutes(weekdaySetting: 480, wake: wake), 960);
-      expect(
-        availableMinutes(weekdaySetting: 480, wake: wake, override: 90),
-        90,
-      );
-      final start = int.parse('600');
-      expect(WakeWindow(startMinute: start, endMinute: 500).length, 0);
+    test('3. a closed item leaves nothing, however short it was', () {
+      final r = _at(20, 0, [
+        _routine(40, worked: 5, open: false),
+        _task(60),
+      ], usedMin: 5);
+      expect(r.remainingWork, 60);
+      expect(_clock(r.finishMinute), '21:00');
     });
 
-    test('never negative', () {
-      expect(availableMinutes(weekdaySetting: -5), 0);
+    test('4. an item worked too long counts as 0, not less', () {
+      final r = _at(18, 0, [_task(30, worked: 45), _task(20)], usedMin: 45);
+      expect(r.remainingWork, 20);
+      expect(r.open, 2);
+    });
+
+    test('5. no length is made up', () {
+      final r = _at(10, 0, [_task(null), _routine(null), _task(25)]);
+      expect(r.remainingWork, 25);
+      expect(r.untimed, 2);
+      expect(_clock(r.finishMinute), '10:25');
+    });
+
+    test('6. past the end of the day', () {
+      final r = _at(21, 40, [_task(90), _routine(30)]);
+      expect(_clock(r.finishMinute), '23:40');
+      expect(r.remainingTime, 80);
+      expect(r.excess, 40);
+      expect(r.mayNotFinish, isTrue);
+    });
+
+    test('7. a limit for today', () {
+      final r = _at(9, 0, [_task(90)], limit: 120, usedMin: 50);
+      expect(r.remainingTime, 70);
+      expect(r.excess, 20);
+    });
+
+    test('8. a day that ends after midnight, seen at 00:30', () {
+      final end = dayEndMinuteOf(60, dayStartMinutes: 240);
+      expect(end, 25 * 60);
+      final r = _at(24, 30, [_task(45)], end: end);
+      expect(r.remainingTime, 30);
+      expect(r.excess, 15);
+      expect(_clock(r.finishMinute), '01:15');
+    });
+
+    test('9. a started minute still counts', () {
+      const item = BudgetItem(
+        isRoutine: false,
+        isOpen: true,
+        estimateMin: 10,
+        workedMs: 90 * 1000,
+      );
+      expect(item.remainingMin, 9);
+    });
+
+    test('10. after the end of the day nothing is left', () {
+      final r = _at(23, 30, [_task(10)]);
+      expect(r.remainingTime, 0);
+      expect(r.excess, 10);
     });
   });
 
-  group('budget numbers', () {
-    const routine = BudgetItem(minutes: 20, isRoutine: true, isOpen: true);
+  test('exactly full still fits, one minute later it does not', () {
+    final full = _at(22, 0, [_task(60)]);
+    expect(full.mayNotFinish, isFalse);
+    expect(full.tightAfterMinute, 22 * 60);
+    expect(_at(22, 1, [_task(60)]).excess, 1);
+  });
 
-    BudgetResult run(
-      List<BudgetItem> items, {
-      int available = 480,
-      int used = 0,
-      WakeWindow? wake,
-      int? now,
-    }) => computeBudget(
-      available: available,
-      items: items,
-      defaultMinutes: 25,
-      usedMinutes: used,
-      wake: wake,
-      nowMinute: now,
+  test('the limit of a day', () {
+    expect(dayLimit(), isNull);
+    expect(dayLimit(partialLock: 240), 240);
+    expect(dayLimit(override: 90, partialLock: 240), 90);
+    expect(dayLimit(override: 90, fullyLocked: true), 0);
+    expect(dayLimit(override: -5), 0);
+  });
+
+  test('the end of the day belongs to the day or to its night', () {
+    expect(dayEndMinuteOf(23 * 60, dayStartMinutes: 240), 23 * 60);
+    expect(dayEndMinuteOf(0, dayStartMinutes: 240), 24 * 60);
+    expect(dayEndMinuteOf(240, dayStartMinutes: 240), 28 * 60);
+  });
+
+  test('broken numbers never make time', () {
+    const back = BudgetItem(
+      isRoutine: false,
+      isOpen: true,
+      estimateMin: 10,
+      workedMs: -5 * _min,
     );
+    expect(back.remainingMin, 10);
+    final r = _at(9, 0, [back], usedMin: -30, limit: 60);
+    expect(r.used, 0);
+    expect(r.remainingTime, 60);
+  });
 
-    test('routines and jobs add up, free is what is left of A', () {
-      final r = run([
-        routine,
-        const BudgetItem(minutes: 60, isRoutine: false, isOpen: true),
-        const BudgetItem(minutes: 30, isRoutine: false, isOpen: false),
-      ]);
-      expect(r.routines, 20);
-      expect(r.jobs, 90);
-      expect(r.planned, 110);
-      expect(r.free, 370);
-      expect(r.remainingWork, 80); // closed work is not left
-      expect(r.remainingTime, 480);
-      expect(r.overPlanned, isFalse);
-      expect(r.mayNotFinish, isFalse);
-    });
-
-    test('an item without an estimate takes the default', () {
-      final r = run([
-        const BudgetItem(minutes: null, isRoutine: false, isOpen: true),
-        const BudgetItem(minutes: null, isRoutine: true, isOpen: true),
-      ]);
-      expect(r.jobs, 25);
-      expect(r.routines, 25);
-    });
-
-    test('closing a check item either way takes it out of the work left', () {
-      // Both buttons end in the same state: closed (DECISIONS X5).
-      const open = BudgetItem(minutes: 5, isRoutine: true, isOpen: true);
-      const closed = BudgetItem(minutes: 5, isRoutine: true, isOpen: false);
-      expect(run([open]).remainingWork, 5);
-      expect(run([closed]).remainingWork, 0);
-      expect(run([closed]).routines, 5); // still planned
-    });
-
-    test('over-planning gives a negative free time and the warning', () {
-      final r = run([
-        const BudgetItem(minutes: 100, isRoutine: false, isOpen: true),
-      ], available: 60);
-      expect(r.free, -40);
-      expect(r.overPlanned, isTrue);
-    });
-
-    test('used time lowers the remaining time; too much work may not fit', () {
-      final r = run(
-        [const BudgetItem(minutes: 200, isRoutine: false, isOpen: true)],
-        available: 300,
-        used: 150,
+  test('invariants over random days (fixed seed)', () {
+    final random = Random(34);
+    for (var round = 0; round < 500; round++) {
+      final items = [
+        for (var i = 0; i < random.nextInt(8); i++)
+          BudgetItem(
+            isRoutine: random.nextBool(),
+            isOpen: random.nextInt(4) > 0,
+            estimateMin: random.nextInt(5) == 0 ? null : random.nextInt(120),
+            workedMs: random.nextInt(130) * _min + random.nextInt(_min),
+          ),
+      ];
+      BudgetResult day(List<BudgetItem> items) => computeBudget(
+        items: items,
+        nowMinute: 240 + random.nextInt(24 * 60),
+        dayEndMinute: 23 * 60,
+        usedMs: random.nextInt(600) * _min,
+        limitMinutes: random.nextBool() ? null : random.nextInt(600),
       );
-      expect(r.remainingTime, 150);
-      expect(r.mayNotFinish, isTrue);
-      expect(r.overPlanned, isFalse);
-    });
-
-    test('no time at all (locked day)', () {
-      final r = run(const [], available: 0);
-      expect(r.free, 0);
-      expect(r.remainingTime, 0);
-      expect(r.mayNotFinish, isFalse);
-    });
-
-    test('wake mode: the remaining time is the rest of the window', () {
-      const wake = WakeWindow(startMinute: 7 * 60, endMinute: 23 * 60);
-      // 20:00 with 2 hours used out of 16: the window has 3 h left.
-      var r = run(
-        const [],
-        available: 960,
-        used: 120,
-        wake: wake,
-        now: 20 * 60,
-      );
-      expect(r.remainingTime, 180);
-      // Early in the day the used time is the tighter limit.
-      r = run(const [], available: 960, used: 600, wake: wake, now: 8 * 60);
-      expect(r.remainingTime, 360);
-      // Before the window starts it counts from the start.
-      r = run(const [], available: 960, wake: wake, now: 5 * 60);
-      expect(r.remainingTime, 960);
-      // After the window nothing is left.
-      r = run(const [], available: 960, wake: wake, now: 23 * 60 + 30);
-      expect(r.remainingTime, 0);
-    });
+      final r = day(items);
+      expect(r.remainingWork, greaterThanOrEqualTo(0));
+      expect(r.remainingTime, greaterThanOrEqualTo(0));
+      expect(r.excess, greaterThanOrEqualTo(0));
+      expect(r.remainingWork, r.routines + r.jobs);
+      // Closing any item never makes more work.
+      for (var i = 0; i < items.length; i++) {
+        final closed = [...items]
+          ..[i] = BudgetItem(
+            isRoutine: items[i].isRoutine,
+            isOpen: false,
+            estimateMin: items[i].estimateMin,
+            workedMs: items[i].workedMs,
+          );
+        expect(day(closed).remainingWork, lessThanOrEqualTo(r.remainingWork));
+      }
+    }
   });
 }

@@ -49,8 +49,7 @@ void main() {
     expect(v('notify.deadlineDays'), 1);
     expect(v('gamification.level'), 'light');
     expect(v('gamification.confetti'), true);
-    expect(v('budget.wakeMode'), false);
-    expect(v('today.dimmedCount'), 3);
+    expect(v('budget.wakeEnd'), 23 * 60);
     expect(v('tasks.trashDays'), 30);
   });
 }

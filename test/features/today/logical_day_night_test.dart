@@ -168,15 +168,15 @@ void main() {
     });
   });
 
-  group('day budget in wake mode', () {
-    test('after midnight the waking window is over', () async {
+  group('the time of the day', () {
+    test('after midnight the day is over, whatever is open', () async {
       final (_, c) = open(DateTime(2026, 12, 2, 1));
-      await turn(c, AppSettings.wakeMode, on: true);
       await c
           .read(taskRepositoryProvider)
           .create(title: 'İş', plannedDate: day(1), estimateMin: 30);
       final budget = await settled(c, dayBudgetProvider(1));
       expect(budget.result.remainingTime, 0);
+      expect(budget.result.excess, 30);
     });
   });
 

@@ -83,7 +83,7 @@ void main() {
   });
 
   group('screens and engines (ROADMAP 2.2.2–2.2.5)', () {
-    testWidgets('a three-day lock: routines stop, budget is 0, list shows it', (
+    testWidgets('a three-day lock: routines stop, list shows it', (
       tester,
     ) async {
       final app = await TodayApp.open(
@@ -105,7 +105,7 @@ void main() {
         },
       );
       expect(find.text('Su iç'), findsNothing);
-      expect(find.textContaining('Kalan zaman 0 dk'), findsOneWidget);
+      expect(find.byKey(const ValueKey('budget-line')), findsNothing);
       app.app.router.go('/locked-days');
       await tester.pumpAndSettle();
       expect(find.text('Tam gün'), findsOneWidget);
@@ -117,20 +117,27 @@ void main() {
       expect(find.text('Su iç'), findsOneWidget);
     });
 
-    testWidgets('a reduced day lowers the available time', (tester) async {
+    testWidgets('a reduced day limits what fits', (tester) async {
       await TodayApp.open(
         tester,
-        seed: (a) => a.app.container
-            .read(lockedDayRepositoryProvider)
-            .add(
-              start: testDay,
-              end: testDay,
-              full: false,
-              availableMin: 120,
-              today: testDay,
-            ),
+        seed: (a) async {
+          await a.app.container
+              .read(lockedDayRepositoryProvider)
+              .add(
+                start: testDay,
+                end: testDay,
+                full: false,
+                availableMin: 120,
+                today: testDay,
+              );
+          await a.tasks.create(
+            title: 'Uzun iş',
+            estimateMin: 150,
+            plannedDate: testDay,
+          );
+        },
       );
-      expect(find.textContaining('Kalan zaman 2 sa'), findsOneWidget);
+      expect(find.text('Bugüne 30 dk fazla'), findsOneWidget);
     });
 
     testWidgets('a project deadline on a locked day warns', (tester) async {

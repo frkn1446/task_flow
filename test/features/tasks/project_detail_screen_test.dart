@@ -13,16 +13,16 @@ const five = ['Bir', 'İki', 'Üç', 'Dört', 'Beş'];
 
 void main() {
   group('sequential view (ROADMAP 1.2.3)', () {
-    testWidgets('the active task, three faded ones and +N', (tester) async {
+    testWidgets('the active task, the later ones quiet behind it', (
+      tester,
+    ) async {
       await TasksApp.open(tester, titles: five);
-      // Bir is active (it has a check), İki–Dört are faded, Beş is "+1".
+      // Bir is active (it has a check), the rest wait.
       expect(bySpokenLabel('Bir'), findsOneWidget);
-      for (final faded in ['İki', 'Üç', 'Dört']) {
+      for (final faded in ['İki', 'Üç', 'Dört', 'Beş']) {
         expect(find.text(faded), findsOneWidget);
         expect(bySpokenLabel(faded), findsNothing);
       }
-      expect(find.text('Beş'), findsNothing);
-      expect(find.text('+1 daha'), findsOneWidget);
       expect(find.textContaining('tamamlandı'), findsNothing);
       expect(find.text('Yeni görev'), findsOneWidget);
     });
@@ -32,11 +32,14 @@ void main() {
       expect(find.text('Henüz görev yok'), findsOneWidget);
     });
 
-    testWidgets('the header shows progress and time left', (tester) async {
+    testWidgets('the header shows progress, and no made-up time', (
+      tester,
+    ) async {
       final app = await TasksApp.open(tester);
-      expect(find.textContaining('0/3 görev · 1 sa 15 dk kalan'), findsWidgets);
+      expect(find.textContaining('0/3 görev'), findsWidgets);
+      expect(find.textContaining('kalan'), findsNothing);
       await app.tapCheck('Kaynak tara');
-      expect(find.textContaining('1/3 görev · 50 dk kalan'), findsWidgets);
+      expect(find.textContaining('1/3 görev'), findsWidgets);
       await app.letUndoExpire();
     });
 
@@ -46,40 +49,6 @@ void main() {
         expect(bySpokenLabel(title), findsOneWidget);
       }
       expect(find.textContaining('daha'), findsNothing);
-    });
-
-    testWidgets('"compact" shows only the active task and +N', (tester) async {
-      await TasksApp.open(
-        tester,
-        titles: five,
-        configure: (store) => store.write(AppSettings.upcomingMode, 'compact'),
-      );
-      expect(bySpokenLabel('Bir'), findsOneWidget);
-      expect(find.text('İki'), findsNothing);
-      expect(find.text('+4 daha'), findsOneWidget);
-    });
-
-    testWidgets('"all" fades every later task and has no +N', (tester) async {
-      await TasksApp.open(
-        tester,
-        titles: five,
-        configure: (store) => store.write(AppSettings.upcomingMode, 'all'),
-      );
-      expect(find.text('Beş'), findsOneWidget);
-      expect(find.textContaining('daha'), findsNothing);
-    });
-
-    testWidgets('the number of faded tasks follows the setting', (
-      tester,
-    ) async {
-      await TasksApp.open(
-        tester,
-        titles: five,
-        configure: (store) => store.write(AppSettings.dimmedCount, 1),
-      );
-      expect(find.text('İki'), findsOneWidget);
-      expect(find.text('Üç'), findsNothing);
-      expect(find.text('+3 daha'), findsOneWidget);
     });
 
     testWidgets('a task can be added from the page', (tester) async {
@@ -159,7 +128,6 @@ void main() {
       expect(after.first.status, TaskStatus.open);
       expect(after.first.doneAt, isNull);
       expect(bySpokenLabel('Bir'), findsOneWidget);
-      expect(find.text('+1 daha'), findsOneWidget);
       expect(find.textContaining('tamamlandı'), findsNothing);
     });
 
@@ -580,11 +548,11 @@ void main() {
   });
 
   group('the Projeler tab shows the numbers (ROADMAP 1.2.3)', () {
-    testWidgets('progress and time left appear on the card', (tester) async {
+    testWidgets('the progress appears on the card', (tester) async {
       final app = await TasksApp.open(tester);
       app.app.router.go('/projects');
       await tester.pumpAndSettle();
-      expect(find.textContaining('0/3 görev · 1 sa 15 dk kalan'), findsWidgets);
+      expect(find.textContaining('0/3 görev'), findsWidgets);
     });
   });
 }

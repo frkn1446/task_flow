@@ -24,7 +24,6 @@ import 'package:task_flow/features/projects/presentation/projects_screen.dart';
 import 'package:task_flow/features/routines/presentation/project/project_routines_strip.dart';
 import 'package:task_flow/features/routines/presentation/routine_create_sheet.dart';
 import 'package:task_flow/features/routines/presentation/templates/project_template_actions.dart';
-import 'package:task_flow/features/tasks/presentation/task_list_settings.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -124,12 +123,8 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
   }
 
   ProjectStats _stats(Project project) {
-    final settings = ref.watch(taskListSettingsProvider);
     final tasks = ref.watch(projectTasksProvider(project.id)).value ?? [];
-    return ProjectStats.fromTasks(
-      tasks,
-      defaultMinutes: settings.defaultMinutes,
-    );
+    return ProjectStats.fromTasks(tasks);
   }
 
   @override

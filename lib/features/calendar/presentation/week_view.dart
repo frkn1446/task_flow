@@ -136,8 +136,11 @@ class WeekRow extends ConsumerWidget {
                       ),
                       SizedBox(height: tokens.space.xxs),
                       DayMarks(info: info),
-                      SizedBox(height: tokens.space.xxs),
-                      FillBar(ratio: info.fill),
+                      if (info.budget.remainingWork > 0)
+                        Text(
+                          formatMinutes(Minutes(info.budget.remainingWork)),
+                          style: tokens.typography.caption,
+                        ),
                     ],
                   ),
                 ),

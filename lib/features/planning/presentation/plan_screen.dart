@@ -11,12 +11,12 @@ import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
-import 'package:task_flow/features/calendar/presentation/calendar_grid.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_sheets.dart';
 import 'package:task_flow/features/calendar/presentation/day_info_provider.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/features/today/presentation/budget_text.dart';
 import 'package:task_flow/features/today/presentation/today_header.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -65,7 +65,19 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final info = ref.watch(dayInfoProvider(day));
     final plan = ref.watch(dayPlanProvider(day)).value;
     final projects = ref.watch(projectsProvider).value ?? const <Project>[];
-    final over = info.plannedMin - info.availableMin;
+    final headline = tomorrow
+        ? (info.budget.remainingWork == 0
+              ? null
+              : l10n.calendarTotal(
+                  formatMinutes(Minutes(info.budget.remainingWork)),
+                ))
+        : l10n.budgetHeadline(
+            info.budget,
+            hasItems: false,
+            clock12: context.clock12,
+          );
+    final detail = l10n.budgetDetail(info.budget);
+    final warning = l10n.budgetWarning(info.budget);
     final gutter = tokens.space.pageGutter;
     return Scaffold(
       backgroundColor: tokens.colors.background,
@@ -112,7 +124,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                 for (final m in planAvailableChoices)
                   AppChip(
                     formatMinutes(Minutes(m)),
-                    accent: info.availableMin == m,
+                    accent: plan?.availableMinOverride == m,
                     onTap: () => unawaited(
                       ref
                           .read(dayPlanRepositoryProvider)
@@ -134,13 +146,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             SectionHeader(l10n.planAutoTitle),
             if (info.routines.isEmpty && !_hasPace(projects))
               Text(l10n.planAutoEmpty, style: tokens.typography.meta),
-            for (final r in info.routines)
-              _Line(
-                text: r.minutes == null
-                    ? r.routine.title
-                    : '${r.routine.title} · '
-                          '${formatMinutes(Minutes(r.minutes!))}',
-              ),
+            for (final r in info.routines) _Line(text: info.routineLine(r)),
             for (final p in projects) _PaceLine(project: p),
             // 3. Added by hand.
             SectionHeader(l10n.planAddedTitle),
@@ -163,26 +169,20 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             // 4. Budget preview.
             SectionHeader(l10n.planBudgetTitle),
             Text(
-              l10n.planBudgetLine(
-                formatMinutes(Minutes(info.plannedMin)),
-                formatMinutes(Minutes(info.availableMin)),
-              ),
+              headline ?? l10n.budgetItemsEmpty,
               key: const ValueKey('plan-budget'),
               style: tokens.typography.bodyStrong,
             ),
-            SizedBox(height: tokens.space.xs),
-            FillBar(ratio: info.fill),
-            if (over > 0) ...[
-              SizedBox(height: tokens.space.xs),
+            if (detail != null) Text(detail, style: tokens.typography.meta),
+            if (warning != null)
               Text(
-                l10n.planOver(formatMinutes(Minutes(over))),
+                warning,
                 key: const ValueKey('plan-over'),
                 style: tokens.typography.meta.copyWith(
                   color: tokens.colors.danger,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-            ],
             SizedBox(height: tokens.space.lg),
             // 5. Confirm.
             AppButton(

@@ -38,27 +38,24 @@ void main() {
     test('an empty project has nothing to show', () {
       final view = buildFlow(const [], mode: FlowMode.sequential);
       expect(view.active, isEmpty);
-      expect(view.dimmed, isEmpty);
-      expect(view.hiddenCount, 0);
+      expect(view.later, isEmpty);
       expect(view.waiting, isEmpty);
       expect(view.completedCount, 0);
       expect(view.progress, 0);
       expect(view.remainingMinutes, 0);
     });
 
-    test('active, three faded and +N by default', () {
+    test('one active task, the rest wait behind it', () {
       final seven = [for (final id in 'abcdefg'.split('')) t(id)];
       final view = buildFlow(seven, mode: FlowMode.sequential);
       expect(view.active, ['a']);
-      expect(view.dimmed, ['b', 'c', 'd']);
-      expect(view.hiddenCount, 3);
+      expect(view.later, ['b', 'c', 'd', 'e', 'f', 'g']);
     });
 
     test('input order does not matter', () {
       final view = buildFlow(five.reversed, mode: FlowMode.sequential);
       expect(view.active, ['a']);
-      expect(view.dimmed, ['b', 'c', 'd']);
-      expect(view.hiddenCount, 1);
+      expect(view.later, ['b', 'c', 'd', 'e']);
     });
 
     test('equal keys fall back to the id', () {
@@ -67,40 +64,7 @@ void main() {
         FlowTask(id: 'x', sortKey: 'a0'),
       ], mode: FlowMode.sequential);
       expect(view.active, ['x']);
-      expect(view.dimmed, ['y']);
-    });
-
-    test('a smaller faded count shows fewer', () {
-      final view = buildFlow(five, mode: FlowMode.sequential, dimmedCount: 1);
-      expect(view.dimmed, ['b']);
-      expect(view.hiddenCount, 3);
-    });
-
-    test('a negative faded count behaves like zero', () {
-      final view = buildFlow(five, mode: FlowMode.sequential, dimmedCount: -2);
-      expect(view.dimmed, isEmpty);
-      expect(view.hiddenCount, 4);
-    });
-
-    test('activeOnly hides everything after the active task', () {
-      final view = buildFlow(
-        five,
-        mode: FlowMode.sequential,
-        upcoming: UpcomingMode.activeOnly,
-      );
-      expect(view.active, ['a']);
-      expect(view.dimmed, isEmpty);
-      expect(view.hiddenCount, 4);
-    });
-
-    test('all fades every later task and has no +N', () {
-      final view = buildFlow(
-        five,
-        mode: FlowMode.sequential,
-        upcoming: UpcomingMode.all,
-      );
-      expect(view.dimmed, ['b', 'c', 'd', 'e']);
-      expect(view.hiddenCount, 0);
+      expect(view.later, ['y']);
     });
 
     test('waiting tasks are passed over and listed apart', () {
@@ -111,7 +75,7 @@ void main() {
         t('d', status: FlowStatus.waiting),
       ], mode: FlowMode.sequential);
       expect(view.active, ['b']);
-      expect(view.dimmed, ['c']);
+      expect(view.later, ['c']);
       expect(view.waiting, ['a', 'd']);
     });
 
@@ -141,12 +105,12 @@ void main() {
       final completed = [t('a', status: FlowStatus.done), ...five.skip(1)];
       final after = buildFlow(completed, mode: FlowMode.sequential);
       expect(after.active, ['b']);
-      expect(after.dimmed, ['c', 'd', 'e']);
+      expect(after.later, ['c', 'd', 'e']);
       expect(after.completedCount, 1);
       // Done tasks keep their key, so re-opening puts them back first.
       final restored = buildFlow(five, mode: FlowMode.sequential);
       expect(restored.active, before.active);
-      expect(restored.dimmed, before.dimmed);
+      expect(restored.later, before.later);
     });
 
     test('progress and remaining time', () {
@@ -157,17 +121,8 @@ void main() {
         t('d', status: FlowStatus.waiting, minutes: 99),
       ], mode: FlowMode.sequential);
       expect(view.progress, 0.25);
-      // 10 + the 25 minute default; waiting and done do not count.
-      expect(view.remainingMinutes, 35);
-    });
-
-    test('the default duration can be changed', () {
-      final view = buildFlow(
-        [t('a'), t('b', minutes: 5)],
-        mode: FlowMode.sequential,
-        defaultMinutes: 15,
-      );
-      expect(view.remainingMinutes, 20);
+      // Only what somebody timed; waiting and done do not count.
+      expect(view.remainingMinutes, 10);
     });
   });
 
@@ -180,8 +135,7 @@ void main() {
         t('d', status: FlowStatus.done),
       ], mode: FlowMode.free);
       expect(view.active, ['a', 'c']);
-      expect(view.dimmed, isEmpty);
-      expect(view.hiddenCount, 0);
+      expect(view.later, isEmpty);
       expect(view.waiting, ['b']);
       expect(view.completedCount, 1);
     });
@@ -221,7 +175,7 @@ void main() {
       expect(order(moved), ['w', 'b', 'a', 'c']);
       final view = buildFlow(moved, mode: FlowMode.sequential);
       expect(view.active, ['b']);
-      expect(view.dimmed, ['a', 'c']);
+      expect(view.later, ['a', 'c']);
     });
 
     test('skipping again and again alternates the first two', () {

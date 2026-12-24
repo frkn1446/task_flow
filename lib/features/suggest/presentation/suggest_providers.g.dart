@@ -99,93 +99,6 @@ final class TodaySnoozesProvider
 
 String _$todaySnoozesHash() => r'59719a4a69db330d12601b76be2da6ee03ab190a';
 
-/// The default time of the suggestion: what is left free today, at least 15.
-
-@ProviderFor(suggestDefaultMinutes)
-final suggestDefaultMinutesProvider = SuggestDefaultMinutesFamily._();
-
-/// The default time of the suggestion: what is left free today, at least 15.
-
-final class SuggestDefaultMinutesProvider
-    extends $FunctionalProvider<int, int, int>
-    with $Provider<int> {
-  /// The default time of the suggestion: what is left free today, at least 15.
-  SuggestDefaultMinutesProvider._({
-    required SuggestDefaultMinutesFamily super.from,
-    required int super.argument,
-  }) : super(
-         retry: null,
-         name: r'suggestDefaultMinutesProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
-
-  @override
-  String debugGetCreateSourceHash() => _$suggestDefaultMinutesHash();
-
-  @override
-  String toString() {
-    return r'suggestDefaultMinutesProvider'
-        ''
-        '($argument)';
-  }
-
-  @$internal
-  @override
-  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  int create(Ref ref) {
-    final argument = this.argument as int;
-    return suggestDefaultMinutes(ref, argument);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(int value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<int>(value),
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is SuggestDefaultMinutesProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
-}
-
-String _$suggestDefaultMinutesHash() =>
-    r'184d55d69d70995d2d4ef87ad9ba92acb78955e3';
-
-/// The default time of the suggestion: what is left free today, at least 15.
-
-final class SuggestDefaultMinutesFamily extends $Family
-    with $FunctionalFamilyOverride<int, int> {
-  SuggestDefaultMinutesFamily._()
-    : super(
-        retry: null,
-        name: r'suggestDefaultMinutesProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  /// The default time of the suggestion: what is left free today, at least 15.
-
-  SuggestDefaultMinutesProvider call(int deviceBit) =>
-      SuggestDefaultMinutesProvider._(argument: deviceBit, from: this);
-
-  @override
-  String toString() => r'suggestDefaultMinutesProvider';
-}
-
 /// The ranked suggestions for [available] minutes and an optional [energy]
 /// (0 low, 1 medium, 2 high), over today's open items (ENGINES §10).
 
@@ -251,7 +164,7 @@ final class SuggestionsProvider
   }
 }
 
-String _$suggestionsHash() => r'710b3a98920104438b4ea1e2d006f02c4d312def';
+String _$suggestionsHash() => r'afb2f9feb7bd0b630a6de575ce5cbe340dba4c13';
 
 /// The ranked suggestions for [available] minutes and an optional [energy]
 /// (0 low, 1 medium, 2 high), over today's open items (ENGINES §10).

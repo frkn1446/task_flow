@@ -31,6 +31,8 @@ class TaskTile extends StatelessWidget {
     required this.onSwipe,
     this.onStart,
     this.overdueText,
+    this.subtitle,
+    this.badge,
     this.completing = false,
     this.highlight = false,
     super.key,
@@ -52,6 +54,10 @@ class TaskTile extends StatelessWidget {
   /// "3 gün gecikti": shown in front of the duration when the deadline has
   /// passed.
   final String? overdueText;
+
+  /// A quiet line under the title.
+  final String? subtitle;
+  final Widget? badge;
 
   /// The check was just pressed: show the task as done for a moment.
   final bool completing;
@@ -75,6 +81,8 @@ class TaskTile extends StatelessWidget {
       title: task.title,
       state: completing ? TaskRowState.done : state,
       duration: _duration(minutes),
+      subtitle: subtitle,
+      badge: badge,
       priority: rowPriority(task.priority),
       onToggle: onToggle,
       onTap: onTap,

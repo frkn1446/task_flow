@@ -71,8 +71,7 @@ class RoutineRow extends ConsumerWidget {
     };
     final meta = [
       l10n.ruleSummary(routine.rule),
-      if (!onToday || routine.timeMode == TimeMode.exact)
-        ?l10n.routineTimeText(routine, clock12: context.clock12),
+      ?l10n.routineTimeText(routine, clock12: context.clock12),
       if (routine.kind != RoutineKind.single &&
           routine.kind != RoutineKind.chain &&
           !(onToday && routine.kind == RoutineKind.check))

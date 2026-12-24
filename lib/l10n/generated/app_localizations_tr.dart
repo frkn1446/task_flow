@@ -22,7 +22,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsGroupTasks => 'Görevler';
 
   @override
-  String get settingsGroupTimeAndBudget => 'Zaman ve bütçe';
+  String get settingsGroupTimeAndBudget => 'Zaman';
 
   @override
   String get settingsGroupTimer => 'Zamanlayıcı';
@@ -169,11 +169,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yeni gün bu saatte başlar; öncesi önceki günün sayılır';
 
   @override
-  String get settingTasksDefaultDurationTitle => 'Varsayılan süre';
+  String get settingTasksDefaultDurationTitle => 'Zamanlayıcı süresi';
 
   @override
   String get settingTasksDefaultDurationDescription =>
-      'Süresi girilmeyen görevlerde kullanılır';
+      'Süresi olmayan işte zamanlayıcı bu kadar kurulur';
 
   @override
   String get tabToday => 'Bugün';
@@ -295,55 +295,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String budgetPlanned(String duration) {
-    return '$duration planlandı';
-  }
-
-  @override
-  String budgetAvailable(String duration) {
-    return '$duration kullanılabilir';
-  }
-
-  @override
-  String budgetRoutines(String duration) {
-    return 'Rutinler $duration';
-  }
-
-  @override
-  String budgetTasks(String duration) {
-    return 'İşler $duration';
-  }
-
-  @override
-  String budgetFree(String duration) {
-    return 'Boşta $duration';
-  }
-
-  @override
-  String get budgetPlannedLabel => 'Planlanan';
-
-  @override
-  String get budgetAvailableLabel => 'Kullanılabilir';
-
-  @override
-  String get budgetFreeLabel => 'Boşta';
-
-  @override
-  String budgetPlannedShort(String duration) {
-    return '$duration planlı';
-  }
-
-  @override
-  String budgetAvailableFree(String available, String free) {
-    return '$available kullanılabilir · $free boşta';
-  }
-
-  @override
-  String budgetBarLine(String planned, String available, String free) {
-    return '$planned / $available · $free boşta';
-  }
-
-  @override
   String get projectCollapse => 'Daralt';
 
   @override
@@ -422,9 +373,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gallerySectionTimer => 'Zamanlayıcı';
-
-  @override
-  String get gallerySectionBudget => 'Günlük bütçe';
 
   @override
   String get gallerySectionButtons => 'Düğmeler ve çipler';
@@ -655,29 +603,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gallerySectionForm => 'Form alanları';
 
   @override
-  String get settingTodayUpcomingModeTitle => 'Sıradakilerin görünümü';
-
-  @override
-  String get settingTodayUpcomingModeDescription =>
-      'Sıralı projede aktif işten sonrakiler';
-
-  @override
-  String get settingTodayUpcomingModeOptionFaded => 'Aktif + soluk + N';
-
-  @override
-  String get settingTodayUpcomingModeOptionCompact => 'Yalnız aktif + N';
-
-  @override
-  String get settingTodayUpcomingModeOptionAll => 'Hepsi soluk';
-
-  @override
-  String get settingTodayDimmedCountTitle => 'Soluk iş sayısı';
-
-  @override
-  String get settingTodayDimmedCountDescription =>
-      'Aktif işten sonra kaç iş soluk görünür';
-
-  @override
   String get settingTodayRowTapTitle => 'Satıra dokunma';
 
   @override
@@ -820,11 +745,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String projectFlowFactsLeft(int done, int total, String remaining) {
     return '$done/$total görev · $remaining kalan';
-  }
-
-  @override
-  String flowMoreCount(int count) {
-    return '+$count daha';
   }
 
   @override
@@ -1988,20 +1908,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todaySectionRoutines => 'Rutinler';
 
   @override
-  String get todaySectionChecks => 'Kontroller';
-
-  @override
-  String get todaySectionInbox => 'Inbox';
-
-  @override
-  String get todaySectionDone => 'Bugün tamamlananlar';
-
-  @override
-  String get todaySectionIfTime => 'Vakit kalırsa';
-
-  @override
-  String get todaySectionIfTimePlanDone =>
-      'Bugünlük plan tamam — vaktin varsa:';
+  String get todaySectionDone => 'Kapananlar';
 
   @override
   String get todayEmptyTitle => 'Bugün için plan boş';
@@ -2011,21 +1918,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Rutin, proje ya da Inbox işi eklediğinde burada görünür.';
 
   @override
-  String get todayAnotherPick => 'Başka göster';
-
-  @override
-  String todayRemaining(String duration) {
-    return '$duration kalan';
-  }
-
-  @override
-  String get taskActionAddToToday => 'Bugün\'e ekle';
+  String get taskActionAddToToday => 'Bugüne al';
 
   @override
   String get taskActionRemoveFromToday => 'Bugünden çıkar';
 
   @override
-  String get taskAddedToToday => 'Bugün\'e eklendi';
+  String get taskAddedToToday => 'Bugüne alındı';
 
   @override
   String get taskRemovedFromToday => 'Bugünden çıkarıldı';
@@ -2070,35 +1969,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String carryoverCarriedAll(int count) {
     return '$count iş bugüne devredildi';
   }
-
-  @override
-  String get settingTodayIfTimeCountTitle => 'Vakit kalırsa sayısı';
-
-  @override
-  String get settingTodayIfTimeCountDescription =>
-      'Bugün\'ün en altında kaç havuz işi görünsün (0 = gizli)';
-
-  @override
-  String get settingTodayIfTimeShowTitle => 'Vakit kalırsa ne zaman görünsün';
-
-  @override
-  String get settingTodayIfTimeShowDescription => 'Havuz işlerinin görünürlüğü';
-
-  @override
-  String get settingTodayIfTimeShowOptionAlways => 'Her zaman en altta';
-
-  @override
-  String get settingTodayIfTimeShowOptionAfterPlan => 'Yalnız plan bitince';
-
-  @override
-  String get settingTodayFreeFirstTitle => 'Serbest projelerin ilk işi';
-
-  @override
-  String get settingTodayFreeFirstDescription =>
-      'Serbest projelerin ilk açık işi de Bugün\'de görünsün';
-
-  @override
-  String get todaySectionProjects => 'Projeler';
 
   @override
   String get settingTimerChimeTitle => 'Hatırlatma çanı';
@@ -2153,13 +2023,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingTimerPomodoroRoundsDescription =>
       'Bir oturumdaki çalışma turu';
-
-  @override
-  String get settingTimerSuggestNextTitle => 'Bitince sıradakini öner';
-
-  @override
-  String get settingTimerSuggestNextDescription =>
-      'Zamanlayıcı bitince sıradaki işi başlatmayı önerir';
 
   @override
   String get settingTimerDndTitle => 'Rahatsız Etme';
@@ -2661,129 +2524,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String get logsExported => 'Günlük kaydedildi';
 
   @override
-  String get settingBudgetAvailMonTitle => 'Pazartesi: kullanılabilir süre';
+  String get settingBudgetWakeEndTitle => 'Gün sonu';
 
   @override
-  String get settingBudgetAvailMonDescription =>
-      'Pazartesi günü işe ve rutine ayırabileceğin süre';
+  String get settingBudgetWakeEndDescription =>
+      'İşlerin bu saate kadar bitmesi beklenir';
 
   @override
-  String get settingBudgetAvailTueTitle => 'Salı: kullanılabilir süre';
+  String get budgetTitle => 'Bugünün süresi';
 
   @override
-  String get settingBudgetAvailTueDescription =>
-      'Salı günü işe ve rutine ayırabileceğin süre';
+  String get budgetJobs => 'İş';
 
   @override
-  String get settingBudgetAvailWedTitle => 'Çarşamba: kullanılabilir süre';
+  String get budgetUsed => 'Bugün çalışılan';
 
   @override
-  String get settingBudgetAvailWedDescription =>
-      'Çarşamba günü işe ve rutine ayırabileceğin süre';
-
-  @override
-  String get settingBudgetAvailThuTitle => 'Perşembe: kullanılabilir süre';
-
-  @override
-  String get settingBudgetAvailThuDescription =>
-      'Perşembe günü işe ve rutine ayırabileceğin süre';
-
-  @override
-  String get settingBudgetAvailFriTitle => 'Cuma: kullanılabilir süre';
-
-  @override
-  String get settingBudgetAvailFriDescription =>
-      'Cuma günü işe ve rutine ayırabileceğin süre';
-
-  @override
-  String get settingBudgetAvailSatTitle => 'Cumartesi: kullanılabilir süre';
-
-  @override
-  String get settingBudgetAvailSatDescription =>
-      'Cumartesi günü işe ve rutine ayırabileceğin süre';
-
-  @override
-  String get settingBudgetAvailSunTitle => 'Pazar: kullanılabilir süre';
-
-  @override
-  String get settingBudgetAvailSunDescription =>
-      'Pazar günü işe ve rutine ayırabileceğin süre';
-
-  @override
-  String get settingBudgetWakeModeTitle => 'Uyanık aralığı modu';
-
-  @override
-  String get settingBudgetWakeModeDescription =>
-      'Açıkken kullanılabilir süre, uyanık olduğun saat aralığının uzunluğudur';
-
-  @override
-  String get settingBudgetWakeStartTitle => 'Uyanma saati';
-
-  @override
-  String get settingBudgetWakeStartDescription => 'Uyanık aralığının başı';
-
-  @override
-  String get settingBudgetWakeEndTitle => 'Uyku saati';
-
-  @override
-  String get settingBudgetWakeEndDescription => 'Uyanık aralığının sonu';
-
-  @override
-  String get budgetTitle => 'Günlük süre bütçesi';
-
-  @override
-  String budgetRemaining(String time, String work) {
-    return 'Kalan zaman $time · Kalan iş $work';
-  }
-
-  @override
-  String budgetOverPlanned(String over) {
-    return 'Aşırı planlama: planlanan $over fazla';
-  }
-
-  @override
-  String get budgetMayNotFinish => 'Bugün yetişmeyebilir';
-
-  @override
-  String get budgetJobs => 'İşler';
-
-  @override
-  String get budgetUsed => 'Kullanılan';
-
-  @override
-  String get budgetWorkLeft => 'Kalan iş';
-
-  @override
-  String get budgetTimeLeft => 'Kalan zaman';
-
-  @override
-  String get budgetOnlyToday => 'Bugün sadece … vaktim var';
+  String get budgetOnlyToday => 'Bugün en çok ne kadar?';
 
   @override
   String budgetOverrideSet(String time) {
-    return 'Bugün için $time';
+    return 'Bugün en çok $time';
   }
 
   @override
-  String get budgetOverrideClear => 'Haftalık ayara dön';
+  String get budgetOverrideClear => 'Sınırı kaldır';
 
   @override
-  String get budgetItems => 'Bugünün kalemleri';
+  String get budgetItems => 'Bugünkü işler';
 
   @override
   String get budgetItemDone => 'Bitti';
 
   @override
-  String get budgetItemsEmpty => 'Bugün için kalem yok';
+  String get budgetItemsEmpty => 'Bugün için iş yok';
 
   @override
-  String get budgetAvailableName => 'Kullanılabilir';
-
-  @override
-  String get budgetRoutinesName => 'Rutinler';
-
-  @override
-  String get budgetFreeName => 'Boşta';
+  String get budgetRoutinesName => 'Rutin';
 
   @override
   String get lockedTitle => 'Kilitli günler';
@@ -2821,7 +2598,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String lockedPartialMinutes(String time) {
-    return '$time kullanılabilir';
+    return 'En çok $time';
   }
 
   @override
@@ -2838,7 +2615,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bitiş tarihi kilitli bir güne denk geliyor';
 
   @override
-  String get lockedMinutesPrompt => 'Kısmi günde kullanılabilir süre';
+  String get lockedMinutesPrompt => 'O gün en çok ne kadar?';
 
   @override
   String paceToday(String quota, String unit, String done) {
@@ -2961,11 +2738,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String calendarLoad(String planned, String available) {
-    return 'Planlanan $planned / $available';
-  }
-
-  @override
   String get calendarLockDay => 'Günü kilitle';
 
   @override
@@ -3031,16 +2803,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String timelineNow(String time) {
     return 'Şimdi $time';
-  }
-
-  @override
-  String timelineEnd(String time) {
-    return 'Tüm işler ~$time\'de biter';
-  }
-
-  @override
-  String timelineEndNextDay(String time) {
-    return 'Tüm işler ~$time\'de (ertesi gün) biter';
   }
 
   @override
@@ -3171,12 +2933,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifPlanMorningText => 'Bugünü henüz planlamadın.';
 
   @override
-  String get notifSummaryTitle => 'Kalan süre';
-
-  @override
-  String notifSummaryText(String free, String work) {
-    return 'Bugün $free boş zamanın, $work işin kaldı';
-  }
+  String get notifSummaryTitle => 'Bugün kalan';
 
   @override
   String get notifWeeklyTitle => 'Haftalık değerlendirme';
@@ -3203,10 +2960,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get planDayTomorrow => 'Yarın';
 
   @override
-  String get planAvailableTitle => 'Kullanılabilir süre';
+  String get planAvailableTitle => 'Süre sınırı';
 
   @override
-  String get planAvailableReset => 'Varsayılan';
+  String get planAvailableReset => 'Sınır yok';
 
   @override
   String get planAutoTitle => 'Otomatik gelenler';
@@ -3226,17 +2983,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get planAddTask => 'Bugün\'e ekle';
 
   @override
-  String get planBudgetTitle => 'Bütçe';
-
-  @override
-  String planBudgetLine(String planned, String available) {
-    return 'Planlanan $planned / $available';
-  }
-
-  @override
-  String planOver(String over) {
-    return 'Fazla planladın: $over fazla';
-  }
+  String get planBudgetTitle => 'Süre';
 
   @override
   String get planConfirm => 'Planı onayla';
@@ -3291,9 +3038,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get suggestHowLong => 'Ne kadar vaktin var?';
-
-  @override
-  String get suggestFree => 'Kalan boşta süre';
 
   @override
   String get suggestCustom => 'Özel';
@@ -3819,4 +3563,66 @@ class AppLocalizationsTr extends AppLocalizations {
   String routinesSkippedAll(int count) {
     return '$count rutin atlandı';
   }
+
+  @override
+  String budgetLine(String work, String time) {
+    return 'Kalan $work · $time biter';
+  }
+
+  @override
+  String budgetAtTime(String time, String suffix) {
+    return '$time\'$suffix';
+  }
+
+  @override
+  String budgetUntimed(int count) {
+    return '$count işin süresi yok';
+  }
+
+  @override
+  String get budgetOnlyRest => 'Kalan işlerin süresi doldu';
+
+  @override
+  String get budgetAllDone => 'Bugünün işleri bitti';
+
+  @override
+  String budgetRoutinePart(String duration) {
+    return 'Rutin $duration';
+  }
+
+  @override
+  String budgetJobPart(String duration) {
+    return 'İş $duration';
+  }
+
+  @override
+  String budgetExcess(String duration) {
+    return 'Bugüne $duration fazla';
+  }
+
+  @override
+  String get budgetFinishName => 'Tahmini bitiş';
+
+  @override
+  String get budgetLeftName => 'Kalan';
+
+  @override
+  String get budgetNoDuration => 'süresi yok';
+
+  @override
+  String calendarTotal(String duration) {
+    return 'Toplam $duration';
+  }
+
+  @override
+  String get notifSummaryDone => 'Bugünün işleri bitti.';
+
+  @override
+  String get todaySectionTasks => 'Bugünkü işler';
+
+  @override
+  String get todaySectionNext => 'Projelerden sıradaki';
+
+  @override
+  String get todayTakeIn => 'Bugüne al';
 }

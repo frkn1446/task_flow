@@ -1,5 +1,6 @@
 import 'package:task_flow/core/clock/logical_date.dart';
-import 'package:task_flow/core/engines/calendar/calendar.dart';
+import 'package:task_flow/core/engines/budget/budget.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/features/calendar/domain/reminder.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
@@ -18,8 +19,8 @@ class DayInfo {
     required this.routines,
     required this.reminders,
     required this.lock,
-    required this.plannedMin,
-    required this.availableMin,
+    required this.budget,
+    required this.minutes,
   });
 
   final LogicalDate date;
@@ -38,12 +39,20 @@ class DayInfo {
   final List<Reminder> reminders;
   final DayLock lock;
 
-  /// Estimated minutes of the planned tasks and the routines.
-  final int plannedMin;
-  final int availableMin;
+  /// The time of the day (ENGINES §5): for today what is left now, for
+  /// another day all of it.
+  final BudgetResult budget;
 
-  double get fill =>
-      fillRatio(plannedMin: plannedMin, availableMin: availableMin);
+  /// How long each of [routines] takes on this day; `null` = not known.
+  final Map<String, int?> minutes;
+
+  /// "Kitap oku · 20 dk".
+  String routineLine(RoutineEntry entry) {
+    final min = minutes[entry.routine.id];
+    return min == null
+        ? entry.routine.title
+        : '${entry.routine.title} · ${formatMinutes(Minutes(min))}';
+  }
 
   bool get hasDeadline =>
       projectDeadlines.isNotEmpty || taskDeadlines.isNotEmpty;

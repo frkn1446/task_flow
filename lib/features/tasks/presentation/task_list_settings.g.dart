@@ -53,4 +53,4 @@ final class TaskListSettingsProvider
   }
 }
 
-String _$taskListSettingsHash() => r'278c534e142cc6dc71f1ccbdf2589ee3bcbef2fc';
+String _$taskListSettingsHash() => r'f070c01f2226fb4ab40edf59a7e1e8a0ca33dc8d';

@@ -16,9 +16,6 @@ enum DaySection { morning, noon, evening, night, anytime }
 /// How a pool picks its item.
 enum PoolPickMode { next, random }
 
-/// When the "if time allows" section shows.
-enum IfTimeAllowsShow { always, afterPlan }
-
 /// The section a time of day (minutes after midnight) belongs to: from
 /// 05:00 morning, from 12:00 noon, from 17:00 evening, from 21:00 night.
 DaySection sectionOfClockMinutes(int minutes) {
@@ -40,8 +37,6 @@ final class TodayTask {
     this.deadline,
     this.doneOn,
     this.doneAtMs,
-    this.estimateMin,
-    this.repeatable = false,
     this.visibleOn = 15,
   });
 
@@ -59,18 +54,9 @@ final class TodayTask {
   /// The logical day a done task was finished on, and when (epoch ms).
   final LogicalDate? doneOn;
   final int? doneAtMs;
-  final int? estimateMin;
-  final bool repeatable;
   final int visibleOn;
 
   bool get isOpen => status == FlowStatus.open;
-
-  FlowTask get flowTask => FlowTask(
-    id: id,
-    sortKey: sortKey,
-    status: status,
-    estimateMin: estimateMin,
-  );
 }
 
 /// A project as the builder needs it. Only projects that are `active` are
@@ -134,32 +120,6 @@ final class TodayRoutine {
       : (dayPart ?? DaySection.anytime);
 }
 
-/// What the Today screen is built with: the settings of the builder.
-final class TodaySettings {
-  const new({
-    this.upcoming = UpcomingMode.faded,
-    this.dimmedCount = defaultDimmedCount,
-    this.showFirstOfFree = true,
-    this.ifTimeAllowsCount = 1,
-    this.ifTimeAllowsShow = IfTimeAllowsShow.always,
-    this.poolOffset = 0,
-  });
-
-  final UpcomingMode upcoming;
-  final int dimmedCount;
-
-  /// A free project also shows its first open task (not only the ones
-  /// planned for today).
-  final bool showFirstOfFree;
-
-  /// How many items the "if time allows" section holds; 0 hides it.
-  final int ifTimeAllowsCount;
-  final IfTimeAllowsShow ifTimeAllowsShow;
-
-  /// "Başka göster": how far the day's choice has moved on.
-  final int poolOffset;
-}
-
 /// An open routine of today.
 final class TodayRoutineItem {
   const new({
@@ -177,39 +137,15 @@ final class TodayRoutineItem {
   final LogicalDate? carriedFrom;
 }
 
-/// The open routines of one part of the day.
-final class TodayRoutineGroup {
-  const new(this.section, this.items);
+/// A task offered under "Sıradaki": the next one of an active project, or
+/// one whose deadline has passed. It is not part of the day's plan until it
+/// is taken into today (DNT-34 C1).
+final class TodayNext {
+  const new({required this.taskId, this.projectId});
 
-  final DaySection section;
-  final List<TodayRoutineItem> items;
-}
-
-/// What an active project brings to today.
-final class TodayProjectBlock {
-  const new({
-    required this.projectId,
-    required this.taskIds,
-    required this.dimmedIds,
-    required this.hiddenCount,
-    required this.progress,
-    required this.remainingMinutes,
-  });
-
-  final String projectId;
-
-  /// The tasks to do: the active one(s), plus the ones planned for today.
-  final List<String> taskIds;
-
-  /// The faded next tasks of a sequential project.
-  final List<String> dimmedIds;
-
-  /// How many later tasks are not shown ("+N").
-  final int hiddenCount;
-
-  /// Done share of the project (0–1).
-  final double progress;
-  final int remainingMinutes;
+  /// `null` = Inbox.
+  final String? projectId;
+  final String taskId;
 }
 
 /// Something finished today: a task or a routine.
@@ -221,45 +157,38 @@ final class TodayCompleted {
   final RoutineOutcome? outcome;
 }
 
-/// The "if time allows" section.
-final class TodayIfTimeAllows {
-  const new({required this.taskIds, required this.planComplete});
-
-  final List<String> taskIds;
-
-  /// Everything in the plan is closed: the section is highlighted.
-  final bool planComplete;
-}
-
 /// The whole Today screen as data (ENGINES §4).
 final class TodayView {
   const new({
     required this.routines,
-    required this.checks,
-    required this.projects,
-    required this.inbox,
+    required this.tasks,
+    required this.next,
+    required this.pools,
     required this.overdue,
     required this.completed,
-    required this.ifTimeAllows,
   });
 
-  /// Open routines by part of the day (empty parts left out).
-  final List<TodayRoutineGroup> routines;
+  /// Open routines and check items: by part of the day, then by time.
+  final List<TodayRoutineItem> routines;
 
-  /// Open check items.
-  final List<TodayRoutineItem> checks;
-  final List<TodayProjectBlock> projects;
+  /// Open tasks planned for today or earlier: the tasks of projects in
+  /// project order, then those of the Inbox.
+  final List<String> tasks;
 
-  /// Open Inbox tasks planned for today (or earlier).
-  final List<String> inbox;
+  /// The next task of each project and every overdue task, as far as they
+  /// are not in [tasks].
+  final List<TodayNext> next;
+
+  /// The open items of every pool, each starting at the day's choice; the
+  /// suggestion draws on them.
+  final List<List<String>> pools;
 
   /// Open tasks whose deadline has passed.
   final Set<String> overdue;
   final List<TodayCompleted> completed;
-  final TodayIfTimeAllows ifTimeAllows;
 
-  /// Nothing is open in the plan (routines, checks, projects, Inbox).
-  bool get planComplete => ifTimeAllows.planComplete;
+  /// Nothing is open in today's plan: routines and planned tasks.
+  bool get planComplete => routines.isEmpty && tasks.isEmpty;
 }
 
 /// Seed of the "random" pool pick: the same for one pool on one day.
@@ -287,7 +216,6 @@ TodayView buildToday({
   required Iterable<TodayRoutine> routines,
   int deviceBit = phoneVisibleBit,
   Set<LogicalDate> lockedDays = const {},
-  TodaySettings settings = const TodaySettings(),
 }) {
   bool onDevice(int visibleOn) => visibleOn & deviceBit != 0;
   final shownTasks = [
@@ -326,84 +254,58 @@ TodayView buildToday({
       carriedFrom: result.carriedFrom,
     );
   }
-  final groups = <TodayRoutineGroup>[];
-  for (final section in DaySection.values) {
-    final members = [
-      for (final entry in openRoutines.entries)
-        if (entry.key.kind != TodayRoutineKind.check &&
-            entry.key.section == section)
-          entry.key,
-    ]..sort(_byTimeThenOrder);
-    if (members.isNotEmpty) {
-      groups.add(
-        TodayRoutineGroup(section, [for (final r in members) openRoutines[r]!]),
-      );
-    }
-  }
-  final checks = [
-    for (final r in (openRoutines.keys.where(
-      (r) => r.kind == TodayRoutineKind.check,
-    )).toList()..sort(_byTimeThenOrder))
-      openRoutines[r]!,
-  ];
+  final open = openRoutines.keys.toList()..sort(_byTimeOfDay);
 
   // --- projects --------------------------------------------------------
-  final blocks = <TodayProjectBlock>[];
   final projectList = [
     for (final p in projects)
       if (p.active) p,
   ]..sort((a, b) => compareOrder(a.sortKey, a.id, b.sortKey, b.id));
-  bool planned(TodayTask t) =>
-      t.isOpen && t.plannedDate != null && !t.plannedDate!.isAfter(date);
-  for (final p in projectList) {
-    if (p.type == TodayProjectType.pool) continue;
-    final own = byProject[p.id] ?? const [];
-    final free = p.type == TodayProjectType.parallel;
-    final flow = buildFlow(
-      [for (final t in own) t.flowTask],
-      mode: free ? FlowMode.free : FlowMode.sequential,
-      upcoming: settings.upcoming,
-      dimmedCount: settings.dimmedCount,
-    );
-    final plannedIds = {
-      for (final t in own)
-        if (planned(t)) t.id,
-    };
-    final base = free
-        ? (settings.showFirstOfFree
-              ? flow.active.take(1).toSet()
-              : const <String>{})
-        : flow.active.toSet();
-    final ids = {...base, ...plannedIds};
-    final ordered = [
-      for (final t in own)
-        if (ids.contains(t.id)) t,
-    ]..sort((a, b) => compareOrder(a.sortKey, a.id, b.sortKey, b.id));
-    if (ordered.isEmpty) continue;
-    blocks.add(
-      TodayProjectBlock(
-        projectId: p.id,
-        taskIds: [for (final t in ordered) t.id],
-        dimmedIds: [
-          for (final id in flow.dimmed)
-            if (!ids.contains(id)) id,
-        ],
-        hiddenCount: flow.hiddenCount,
-        progress: flow.progress,
-        remainingMinutes: flow.remainingMinutes,
-      ),
-    );
-  }
-
-  // --- inbox, overdue, completed ----------------------------------------
-  final inbox = [
-    for (final t in byProject[null] ?? const <TodayTask>[])
-      if (planned(t)) t,
+  final planned = <String>[];
+  final next = <TodayNext>[];
+  final pools = <List<String>>[];
+  List<TodayTask> openOf(String? projectId) => [
+    for (final t in byProject[projectId] ?? const <TodayTask>[])
+      if (t.isOpen) t,
   ]..sort((a, b) => compareOrder(a.sortKey, a.id, b.sortKey, b.id));
-  final overdue = {
+  bool isPlanned(TodayTask t) =>
+      t.plannedDate != null && !t.plannedDate!.isAfter(date);
+  for (final p in projectList) {
+    final own = openOf(p.id);
+    if (own.isEmpty) continue;
+    planned.addAll([
+      for (final t in own)
+        if (isPlanned(t)) t.id,
+    ]);
+    if (p.type == TodayProjectType.pool) {
+      final start = p.pick == PoolPickMode.random
+          ? poolSeed(date, p.id) % own.length
+          : 0;
+      pools.add([
+        for (var i = 0; i < own.length; i++)
+          if (!isPlanned(own[(start + i) % own.length]))
+            own[(start + i) % own.length].id,
+      ]);
+    } else if (!isPlanned(own.first)) {
+      next.add(TodayNext(projectId: p.id, taskId: own.first.id));
+    }
+  }
+  planned.addAll([
+    for (final t in openOf(null))
+      if (isPlanned(t)) t.id,
+  ]);
+
+  // --- overdue, completed ----------------------------------------
+  final late = [
     for (final t in shownTasks)
-      if (t.isOpen && t.deadline != null && t.deadline!.isBefore(date)) t.id,
-  };
+      if (t.isOpen && t.deadline != null && t.deadline!.isBefore(date)) t,
+  ]..sort((a, b) => compareOrder(a.sortKey, a.id, b.sortKey, b.id));
+  final shown = {...planned, for (final n in next) n.taskId};
+  next.addAll([
+    for (final t in late)
+      if (!shown.contains(t.id))
+        TodayNext(projectId: t.projectId, taskId: t.id),
+  ]);
   final doneToday = [
     for (final t in shownTasks)
       if (t.status == FlowStatus.done && t.doneOn == date) t,
@@ -412,24 +314,23 @@ TodayView buildToday({
     for (final t in doneToday) TodayCompleted(taskId: t.id),
   ]);
 
-  final planComplete =
-      groups.isEmpty && checks.isEmpty && blocks.isEmpty && inbox.isEmpty;
-
   return TodayView(
-    routines: groups,
-    checks: checks,
-    projects: blocks,
-    inbox: [for (final t in inbox) t.id],
-    overdue: overdue,
+    routines: [for (final r in open) openRoutines[r]!],
+    tasks: planned,
+    next: next,
+    pools: [
+      for (final p in pools)
+        if (p.isNotEmpty) p,
+    ],
+    overdue: {for (final t in late) t.id},
     completed: completed,
-    ifTimeAllows: _ifTimeAllows(
-      date,
-      projectList,
-      byProject,
-      settings,
-      planComplete: planComplete,
-    ),
   );
+}
+
+/// By part of the day; in one part exact times first, then the own order.
+int _byTimeOfDay(TodayRoutine a, TodayRoutine b) {
+  final byPart = a.section.index.compareTo(b.section.index);
+  return byPart != 0 ? byPart : _byTimeThenOrder(a, b);
 }
 
 int _byTimeThenOrder(TodayRoutine a, TodayRoutine b) {
@@ -439,50 +340,4 @@ int _byTimeThenOrder(TodayRoutine a, TodayRoutine b) {
   if (at != null && bt == null) return -1;
   if (at == null && bt != null) return 1;
   return compareOrder(a.sortKey, a.id, b.sortKey, b.id);
-}
-
-TodayIfTimeAllows _ifTimeAllows(
-  LogicalDate date,
-  List<TodayProject> projects,
-  Map<String?, List<TodayTask>> byProject,
-  TodaySettings settings, {
-  required bool planComplete,
-}) {
-  final hidden =
-      settings.ifTimeAllowsCount <= 0 ||
-      (settings.ifTimeAllowsShow == IfTimeAllowsShow.afterPlan &&
-          !planComplete);
-  if (hidden) {
-    return TodayIfTimeAllows(taskIds: const [], planComplete: planComplete);
-  }
-  // One list of candidates: every pool in order, each one starting at its
-  // own choice (the first item, or a seeded random one).
-  final candidates = <String>[];
-  for (final p in projects.where((p) => p.type == TodayProjectType.pool)) {
-    final open = [
-      for (final t in byProject[p.id] ?? const <TodayTask>[])
-        if (t.isOpen) t,
-    ]..sort((a, b) => compareOrder(a.sortKey, a.id, b.sortKey, b.id));
-    if (open.isEmpty) continue;
-    final start = p.pick == PoolPickMode.random
-        ? poolSeed(date, p.id) % open.length
-        : 0;
-    for (var i = 0; i < open.length; i++) {
-      candidates.add(open[(start + i) % open.length].id);
-    }
-  }
-  if (candidates.isEmpty) {
-    return TodayIfTimeAllows(taskIds: const [], planComplete: planComplete);
-  }
-  final count = settings.ifTimeAllowsCount < candidates.length
-      ? settings.ifTimeAllowsCount
-      : candidates.length;
-  final offset = settings.poolOffset < 0 ? 0 : settings.poolOffset;
-  return TodayIfTimeAllows(
-    taskIds: [
-      for (var i = 0; i < count; i++)
-        candidates[(offset + i) % candidates.length],
-    ],
-    planComplete: planComplete,
-  );
 }

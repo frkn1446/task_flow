@@ -46,16 +46,16 @@ class DayPanel extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(todayDateText(l10n, day), style: tokens.typography.heading),
-        Text(
-          info.lock == DayLock.full
-              ? l10n.lockedFull
-              : l10n.calendarLoad(
-                  formatMinutes(Minutes(info.plannedMin)),
-                  formatMinutes(Minutes(info.availableMin)),
-                ),
-          key: const ValueKey('cal-load'),
-          style: tokens.typography.meta,
-        ),
+        if (info.lock == DayLock.full || info.budget.remainingWork > 0)
+          Text(
+            info.lock == DayLock.full
+                ? l10n.lockedFull
+                : l10n.calendarTotal(
+                    formatMinutes(Minutes(info.budget.remainingWork)),
+                  ),
+            key: const ValueKey('cal-load'),
+            style: tokens.typography.meta,
+          ),
         SizedBox(height: tokens.space.sm),
         Wrap(
           spacing: tokens.space.xs,
@@ -101,13 +101,7 @@ class DayPanel extends ConsumerWidget {
         ],
         if (info.routines.isNotEmpty) ...[
           SectionHeader(l10n.calendarRoutinesTitle),
-          for (final r in info.routines)
-            _Line(
-              text: r.minutes == null
-                  ? r.routine.title
-                  : '${r.routine.title} · '
-                        '${formatMinutes(Minutes(r.minutes!))}',
-            ),
+          for (final r in info.routines) _Line(text: info.routineLine(r)),
         ],
         if (info.reminders.isNotEmpty) ...[
           SectionHeader(l10n.calendarRemindersTitle),

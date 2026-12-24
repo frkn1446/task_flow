@@ -29,7 +29,7 @@ final class SuggestCandidate {
   const new({
     required this.id,
     required this.title,
-    required this.durationMin,
+    this.durationMin,
     this.projectName,
     this.deadline,
     this.priority,
@@ -46,8 +46,9 @@ final class SuggestCandidate {
   final String id;
   final String title;
 
-  /// The estimate, or the default duration when there is none.
-  final int durationMin;
+  /// What is left of the estimate; `null` when nobody said how long it
+  /// takes. Such an item fits any time.
+  final int? durationMin;
   final String? projectName;
   final LogicalDate? deadline;
 
@@ -123,6 +124,9 @@ const splitMinScore = 30.0;
 
 /// Days after which a project counts as neglected.
 const idleAfterDays = 3;
+
+bool _fits(SuggestCandidate c, int availableMin) =>
+    c.durationMin == null || c.durationMin! <= availableMin;
 
 double _deadlineShare(LogicalDate? deadline, LogicalDate today) {
   if (deadline == null) return 0;
@@ -217,7 +221,7 @@ SuggestResult suggest({
   ];
   final fits = [
     for (final c in open)
-      if (c.durationMin <= availableMin) c,
+      if (_fits(c, availableMin)) c,
   ];
   final plan = [
     for (final c in fits)
@@ -250,7 +254,7 @@ SuggestResult suggest({
   if (ranked.isEmpty) {
     Suggestion? best;
     for (final c in open) {
-      if (c.durationMin <= availableMin || c.pool) continue;
+      if (_fits(c, availableMin) || c.pool) continue;
       final s = build(c);
       if (s.score >= splitMinScore && (best == null || s.score > best.score)) {
         best = s;

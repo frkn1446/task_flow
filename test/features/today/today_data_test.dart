@@ -7,17 +7,17 @@ void main() {
   group('TodayData', () {
     test('is empty only without any section', () {
       TodayView viewWith({
-        List<String> inbox = const [],
+        List<String> tasks = const [],
+        List<TodayNext> next = const [],
         List<TodayCompleted> completed = const [],
-        List<String> pool = const [],
+        List<List<String>> pools = const [],
       }) => TodayView(
         routines: const [],
-        checks: const [],
-        projects: const [],
-        inbox: inbox,
+        tasks: tasks,
+        next: next,
+        pools: pools,
         overdue: const {},
         completed: completed,
-        ifTimeAllows: TodayIfTimeAllows(taskIds: pool, planComplete: true),
       );
       TodayData data(TodayView view) => TodayData(
         view: view,
@@ -27,12 +27,26 @@ void main() {
         today: LogicalDate(2026, 12, 1),
       );
       expect(data(viewWith()).isEmpty, isTrue);
-      expect(data(viewWith(inbox: ['a'])).isEmpty, isFalse);
+      expect(data(viewWith(tasks: ['a'])).isEmpty, isFalse);
       expect(
         data(viewWith(completed: [const TodayCompleted(taskId: 'a')])).isEmpty,
         isFalse,
       );
-      expect(data(viewWith(pool: ['a'])).isEmpty, isFalse);
+      expect(
+        data(viewWith(next: [const TodayNext(taskId: 'a')])).isEmpty,
+        isFalse,
+      );
+      // Pool items only show in the suggestion.
+      expect(
+        data(
+          viewWith(
+            pools: [
+              ['a'],
+            ],
+          ),
+        ).isEmpty,
+        isTrue,
+      );
     });
   });
 }

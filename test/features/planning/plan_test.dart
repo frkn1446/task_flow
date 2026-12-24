@@ -44,19 +44,17 @@ void main() {
       await _open(tester);
       expect(find.text('Günü planla'), findsWidgets);
       expect(find.text('Küçük iş · 30 dk'), findsOneWidget);
-      expect(find.byKey(const ValueKey('plan-budget')), findsOneWidget);
+      expect(find.text("Kalan 30 dk · 10:00'da biter"), findsWidgets);
       expect(find.byKey(const ValueKey('plan-over')), findsNothing);
     });
 
     testWidgets('a short day warns about over-planning', (tester) async {
       await _open(tester, day: 'tomorrow');
-      // 10 h planned; the available time of a weekday is shorter than that
-      // or becomes so with the smallest choice.
+      expect(find.text('Toplam 10 sa'), findsOneWidget);
+      expect(find.byKey(const ValueKey('plan-over')), findsNothing);
       await tester.tap(find.text('1 sa'));
       await _settle(tester);
-      expect(find.byKey(const ValueKey('plan-over')), findsOneWidget);
-      expect(find.textContaining('/ 1 sa'), findsOneWidget);
-      expect(find.textContaining('Fazla planladın'), findsOneWidget);
+      expect(find.text('Bugüne 9 sa fazla'), findsOneWidget);
     });
 
     testWidgets('the available time is saved for the day and can be reset', (
@@ -69,7 +67,7 @@ void main() {
           .read(dayPlanRepositoryProvider)
           .get(testDay);
       expect(plan!.availableMinOverride, 120);
-      await tester.tap(find.text('Varsayılan'));
+      await tester.tap(find.text('Sınır yok'));
       await _settle(tester);
       plan = await app.app.container
           .read(dayPlanRepositoryProvider)
@@ -165,7 +163,7 @@ void main() {
         channel: NotifChannel.reminders,
         kind: kind,
         title: 'T',
-        minutesFree: 130,
+        minutesOver: 130,
         minutesWork: 200,
       );
       final s = notificationText(l10n, n);
@@ -180,11 +178,14 @@ void main() {
         at: DateTime(2026, 12, 2, 17),
         channel: NotifChannel.dailySummary,
         kind: NotifKind.summary,
-        minutesFree: 130,
+        minutesOver: 130,
         minutesWork: 200,
         target: '/today',
       ),
     );
-    expect(summary.text, 'Bugün 2 sa 10 dk boş zamanın, 3 sa 20 dk işin kaldı');
+    expect(
+      summary.text,
+      "Kalan 3 sa 20 dk · 20:20'de biter. Bugüne 2 sa 10 dk fazla",
+    );
   });
 }

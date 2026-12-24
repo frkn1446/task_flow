@@ -307,6 +307,27 @@ class TimerRepository {
     return rows.fold<int>(0, (sum, r) => sum + elapsedMs(sessionOfRow(r), now));
   }
 
+  /// The finished time of every task over all days, by task id, live.
+  Stream<Map<String, int>> watchFinishedTaskWork() {
+    final s = _db.timerSessions;
+    final worked = s.endedAt - s.startedAt - s.pausedTotalMs;
+    final sum = worked.sum();
+    final query = _db.selectOnly(s)
+      ..addColumns([s.targetId, sum])
+      ..where(
+        s.deletedAt.isNull() &
+            s.targetType.equals('task') &
+            s.targetId.isNotNull() &
+            s.state.equals('finished') &
+            s.endedAt.isNotNull() &
+            worked.isBiggerThanValue(0),
+      )
+      ..groupBy([s.targetId]);
+    return query.watch().map(
+      (rows) => {for (final r in rows) r.read(s.targetId)!: r.read(sum) ?? 0},
+    );
+  }
+
   /// The open session of a target, or `null`.
   Future<TimerRecord?> openFor(TimerTargetType type, String? targetId) async =>
       (await open())

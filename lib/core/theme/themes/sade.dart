@@ -19,7 +19,6 @@ const _structure = TokenStructure(
   sectionLayout: SectionLayout.uppercase,
   tabLayout: TabLayout.flat,
   timerLayout: TimerLayout.darkCard,
-  budgetLayout: BudgetLayout.segmentedBar,
   buttonHeight: 38,
   buttonSmallHeight: 30,
   tabBarHeight: 80,

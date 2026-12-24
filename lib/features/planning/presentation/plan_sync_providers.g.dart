@@ -214,7 +214,7 @@ final class PlannedNotificationsProvider
 }
 
 String _$plannedNotificationsHash() =>
-    r'3d3d0ac7818c4ce25f8cca7e0b9bad198123abc2';
+    r'de2515bf921ec20108c79380d960520cfc6a712e';
 
 /// The sync that applies [plannedNotificationsProvider] to the system.
 

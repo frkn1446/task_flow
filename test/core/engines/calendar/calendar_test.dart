@@ -34,17 +34,6 @@ void main() {
     expect(monthGrid(d(2026, 8, 1)).length, 6);
   });
 
-  test('fill ratio and level', () {
-    expect(fillRatio(plannedMin: 0, availableMin: 100), 0);
-    expect(fillRatio(plannedMin: 50, availableMin: 100), 0.5);
-    expect(fillRatio(plannedMin: 50, availableMin: 0), 2);
-    expect(fillLevel(0), FillLevel.empty);
-    expect(fillLevel(0.8), FillLevel.ok);
-    expect(fillLevel(0.9), FillLevel.tight);
-    expect(fillLevel(1), FillLevel.tight);
-    expect(fillLevel(1.2), FillLevel.over);
-  });
-
   test('days left counts from today', () {
     expect(daysLeft(d(2026, 12, 4), d(2026, 12, 8)), 4);
     expect(daysLeft(d(2026, 12, 4), d(2026, 12, 4)), 0);

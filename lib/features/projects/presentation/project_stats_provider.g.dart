@@ -58,4 +58,4 @@ final class ProjectStatsMapProvider
   }
 }
 
-String _$projectStatsMapHash() => r'4527631b8a5e945a5e4c61cd8ee7d0ee0e72ca25';
+String _$projectStatsMapHash() => r'e683c8acea8f95846c3ab75722fc65c4971a6df6';

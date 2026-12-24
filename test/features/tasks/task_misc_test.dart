@@ -98,16 +98,16 @@ void main() {
         _task('b', TaskStatus.open, minutes: 10),
         _task('c', TaskStatus.open),
         _task('d', TaskStatus.waiting, minutes: 99),
-      ], defaultMinutes: 25);
+      ]);
       expect(stats.done, 1);
       expect(stats.total, 4);
-      expect(stats.remainingMinutes, 35);
+      expect(stats.remainingMinutes, 10);
       expect(stats.progress, 0.25);
       expect(stats.isEmpty, isFalse);
     });
 
     test('a project without tasks is empty', () {
-      final stats = ProjectStats.fromTasks(const [], defaultMinutes: 25);
+      final stats = ProjectStats.fromTasks(const []);
       expect(stats.isEmpty, isTrue);
       expect(stats.progress, 0);
     });

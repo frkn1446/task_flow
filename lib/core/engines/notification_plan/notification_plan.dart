@@ -28,7 +28,7 @@ final class PlannedNotification {
     required this.channel,
     required this.kind,
     this.title,
-    this.minutesFree,
+    this.minutesOver,
     this.minutesWork,
     this.target,
   });
@@ -40,7 +40,7 @@ final class PlannedNotification {
     channel: NotifChannel.values.byName(json['channel']! as String),
     kind: NotifKind.values.byName(json['kind']! as String),
     title: json['title'] as String?,
-    minutesFree: json['free'] as int?,
+    minutesOver: json['over'] as int?,
     minutesWork: json['work'] as int?,
     target: json['target'] as String?,
   );
@@ -57,7 +57,7 @@ final class PlannedNotification {
   final String? title;
 
   /// Summary: free time and work left, in minutes.
-  final int? minutesFree;
+  final int? minutesOver;
   final int? minutesWork;
 
   /// A deep-link path the tap opens (`/plan`, `/task/<id>`…).
@@ -69,7 +69,7 @@ final class PlannedNotification {
     'channel': channel.name,
     'kind': kind.name,
     'title': title,
-    'free': minutesFree,
+    'over': minutesOver,
     'work': minutesWork,
     'target': target,
   };
@@ -82,7 +82,7 @@ final class PlannedNotification {
       other.channel == channel &&
       other.kind == kind &&
       other.title == title &&
-      other.minutesFree == minutesFree &&
+      other.minutesOver == minutesOver &&
       other.minutesWork == minutesWork &&
       other.target == target;
 
@@ -93,7 +93,7 @@ final class PlannedNotification {
     channel,
     kind,
     title,
-    minutesFree,
+    minutesOver,
     minutesWork,
     target,
   );
@@ -199,7 +199,7 @@ final class PlanDay {
     required this.date,
     this.locked = false,
     this.planned = false,
-    this.minutesFree = 0,
+    this.minutesOver = 0,
     this.minutesWork = 0,
   });
 
@@ -210,7 +210,11 @@ final class PlanDay {
 
   /// The planning screen was confirmed for this day.
   final bool planned;
-  final int minutesFree;
+
+  /// Minutes of work at the time of the summary that no longer fit.
+  final int minutesOver;
+
+  /// Minutes of work left.
   final int minutesWork;
 }
 
@@ -269,7 +273,7 @@ List<PlannedNotification> planNotifications({
               channel: n.channel,
               kind: n.kind,
               title: n.title,
-              minutesFree: n.minutesFree,
+              minutesOver: n.minutesOver,
               minutesWork: n.minutesWork,
               target: n.target,
             ),
@@ -312,7 +316,7 @@ List<PlannedNotification> planNotifications({
           at: at(day.date, settings.summaryMin),
           channel: NotifChannel.dailySummary,
           kind: NotifKind.summary,
-          minutesFree: day.minutesFree,
+          minutesOver: day.minutesOver,
           minutesWork: day.minutesWork,
           target: '/today',
         ),

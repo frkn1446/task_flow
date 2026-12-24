@@ -1,13 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
-import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/core/ids/ids.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/pace/data/progress_log_repository.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
-import 'package:task_flow/features/timer/presentation/timer_providers.dart';
-import 'package:task_flow/features/today/presentation/budget_providers.dart';
 
 import '../../support/harness.dart';
 import '../today/today_support.dart';
@@ -100,35 +97,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Bugünlük tamam: 3 sayfa'), findsOneWidget);
       expect(find.text('27 sayfa kaldı · 10 gün'), findsOneWidget);
-    });
-
-    testWidgets('learned time per unit feeds the day budget', (tester) async {
-      final app = await open(tester);
-      final c = app.app.container;
-      final p = await app.app.byName('Kitap');
-      final timers = c.read(timerRepositoryProvider);
-      final logs = c.read(progressLogRepositoryProvider);
-      for (var i = 1; i <= 3; i++) {
-        final end = DateTime(testDay.year, testDay.month, testDay.day, 8 + i);
-        final r = await timers.addManual(
-          targetType: TimerTargetType.task,
-          startedAt: end.subtract(const Duration(minutes: 30)),
-          endedAt: end,
-          dayStartMinutes: 0,
-        );
-        await logs.add(
-          ownerType: 'project',
-          ownerId: p.id,
-          date: testDay.addDays(-i),
-          amount: 3,
-          sessionId: r.id,
-        );
-      }
-      await tester.pumpAndSettle();
-      // 3 of 30 done before today: 27 left over 10 days -> 3 a day,
-      // 10 min a page -> 30 min for the task without an estimate.
-      final budget = c.read(dayBudgetProvider(1));
-      expect(budget.lines.single.minutes, 30);
     });
 
     group('task level (DNT-29)', () {

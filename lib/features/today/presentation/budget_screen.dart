@@ -8,6 +8,7 @@ import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/today/presentation/budget_providers.dart';
+import 'package:task_flow/features/today/presentation/budget_text.dart';
 import 'package:task_flow/features/today/presentation/today_providers.dart';
 import 'package:task_flow/features/today/presentation/today_screen.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -15,8 +16,8 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 /// Hours offered for "today I only have …".
 const budgetOverrideChoices = [30, 60, 120, 180, 240, 360, 480];
 
-/// The budget detail page (ROADMAP 2.1.4): every number, the one-time
-/// "bugün sadece X vaktim var" and the items behind the totals.
+/// The page behind the time line of Bugün: what is left and when it ends,
+/// the limit for today only, and the items behind the total (DNT-34 C5).
 class BudgetScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -139,27 +140,26 @@ class BudgetScreen extends ConsumerWidget {
                   AppCard(
                     child: Column(
                       children: [
-                        row(l10n.budgetAvailableName, d(r.available)),
                         row(l10n.budgetRoutinesName, d(r.routines)),
                         row(l10n.budgetJobs, d(r.jobs)),
-                        row(
-                          l10n.budgetFreeName,
-                          r.free < 0 ? '-${d(-r.free)}' : d(r.free),
-                          bad: r.free < 0,
-                        ),
+                        row(l10n.budgetLeftName, d(r.remainingWork)),
+                        if (r.remainingWork > 0)
+                          row(
+                            l10n.budgetFinishName,
+                            timeOfDayText(
+                              l10n,
+                              r.finishMinute,
+                              clock12: context.clock12,
+                            ),
+                            bad: r.mayNotFinish,
+                          ),
                         row(l10n.budgetUsed, d(r.used)),
-                        row(l10n.budgetTimeLeft, d(r.remainingTime)),
-                        row(
-                          l10n.budgetWorkLeft,
-                          d(r.remainingWork),
-                          bad: r.mayNotFinish,
-                        ),
                       ],
                     ),
                   ),
-                  if (r.overPlanned)
+                  if (l10n.budgetWarning(r) case final String warning)
                     Text(
-                      l10n.budgetOverPlanned(d(r.planned - r.available)),
+                      warning,
                       style: tokens.typography.meta.copyWith(
                         color: tokens.colors.danger,
                       ),
@@ -200,11 +200,11 @@ class BudgetScreen extends ConsumerWidget {
                       child: Column(
                         children: [
                           for (final line in budget.lines)
-                            row(
-                              line.title,
-                              d(line.minutes),
-                              done: !line.isOpen,
-                            ),
+                            row(line.title, switch (line.item.remainingMin) {
+                              null => l10n.budgetNoDuration,
+                              0 when !line.item.isOpen => '',
+                              final int left => d(left),
+                            }, done: !line.item.isOpen),
                         ],
                       ),
                     ),

@@ -23,7 +23,6 @@ TodayTask task(
   String? doneOn,
   int? doneAt,
   int visibleOn = 15,
-  int? minutes,
 }) => TodayTask(
   id: id,
   sortKey: key ?? id,
@@ -34,7 +33,6 @@ TodayTask task(
   doneOn: doneOn == null ? null : d(doneOn),
   doneAtMs: doneAt,
   visibleOn: visibleOn,
-  estimateMin: minutes,
 );
 
 TodayProject project(
@@ -83,7 +81,6 @@ TodayView build({
   List<TodayRoutine> routines = const [],
   int deviceBit = phoneVisibleBit,
   Set<LogicalDate> locked = const {},
-  TodaySettings settings = const TodaySettings(),
   LogicalDate? date,
 }) => buildToday(
   date: date ?? today,
@@ -92,7 +89,6 @@ TodayView build({
   routines: routines,
   deviceBit: deviceBit,
   lockedDays: locked,
-  settings: settings,
 );
 
 List<String> ids(Iterable<TodayRoutineItem> items) => [
@@ -118,18 +114,17 @@ void main() {
     test('an empty day has empty sections and a complete plan', () {
       final view = build();
       expect(view.routines, isEmpty);
-      expect(view.checks, isEmpty);
-      expect(view.projects, isEmpty);
-      expect(view.inbox, isEmpty);
+      expect(view.tasks, isEmpty);
+      expect(view.next, isEmpty);
       expect(view.overdue, isEmpty);
       expect(view.completed, isEmpty);
-      expect(view.ifTimeAllows.taskIds, isEmpty);
+      expect(view.pools, isEmpty);
       expect(view.planComplete, isTrue);
     });
   });
 
   group('routines (section 1)', () {
-    test('are grouped by part of the day, empty parts left out', () {
+    test('come by part of the day, those of any time last', () {
       final view = build(
         routines: [
           routine('anytime'),
@@ -139,13 +134,13 @@ void main() {
           routine('workout', kind: TodayRoutineKind.workout),
         ],
       );
-      expect(view.routines.map((g) => g.section), [
-        DaySection.morning,
-        DaySection.evening,
-        DaySection.anytime,
+      expect(ids(view.routines), [
+        'morning',
+        'evening',
+        'anytime',
+        'chain',
+        'workout',
       ]);
-      expect(ids(view.routines[2].items), ['anytime', 'chain', 'workout']);
-      expect(view.checks, isEmpty);
     });
 
     test('exact times sort by time, before the ones without', () {
@@ -158,17 +153,18 @@ void main() {
           routine('sameA', exact: 9 * 60),
         ],
       );
-      final morning = view.routines.single;
-      expect(morning.section, DaySection.morning);
-      expect(ids(morning.items), ['early', 'sameA', 'sameB', 'late', 'free']);
-      expect(morning.items.first.exactMinutes, 7 * 60 + 30);
+      expect(ids(view.routines), ['early', 'sameA', 'sameB', 'late', 'free']);
+      expect(view.routines.first.exactMinutes, 7 * 60 + 30);
     });
 
     test('an exact time wins over the part of the day', () {
       final view = build(
-        routines: [routine('r', dayPart: DaySection.morning, exact: 18 * 60)],
+        routines: [
+          routine('noon', dayPart: DaySection.noon),
+          routine('r', dayPart: DaySection.morning, exact: 18 * 60),
+        ],
       );
-      expect(view.routines.single.section, DaySection.evening);
+      expect(ids(view.routines), ['noon', 'r']);
     });
 
     test('a routine due on other days is left out', () {
@@ -180,7 +176,7 @@ void main() {
           routine('ended', end: '2026-12-01'),
         ],
       );
-      expect(ids(view.routines.single.items), ['wednesday']);
+      expect(ids(view.routines), ['wednesday']);
     });
 
     test('switched-off, paused and locked routines are left out', () {
@@ -193,7 +189,7 @@ void main() {
         ],
         locked: {today},
       );
-      expect(ids(view.routines.single.items), ['lockedButContinues']);
+      expect(ids(view.routines), ['lockedButContinues']);
     });
 
     test('a closed routine moves to the completed section', () {
@@ -204,7 +200,7 @@ void main() {
           routine('open'),
         ],
       );
-      expect(ids(view.routines.single.items), ['open']);
+      expect(ids(view.routines), ['open']);
       expect(view.completed, hasLength(1));
       expect(view.completed.single.routineId, 'done');
       expect(view.completed.single.outcome, RoutineOutcome.done);
@@ -217,7 +213,7 @@ void main() {
           routine('carried', rule: RecurrenceRule.weekly([1]), carry: true),
         ],
       );
-      final item = view.routines.single.items.single;
+      final item = view.routines.single;
       expect(item.carriedFrom, d('2026-11-30'));
       expect(item.kind, TodayRoutineKind.single);
     });
@@ -228,29 +224,17 @@ void main() {
         routine('phoneOnly', visibleOn: phoneVisibleBit),
         routine('desktopOnly', visibleOn: desktopBit),
       ];
-      expect(ids(build(routines: routines).routines.single.items), [
+      expect(ids(build(routines: routines).routines), ['all', 'phoneOnly']);
+      expect(ids(build(routines: routines, deviceBit: desktopBit).routines), [
         'all',
-        'phoneOnly',
+        'desktopOnly',
       ]);
-      expect(
-        ids(
-          build(
-            routines: routines,
-            deviceBit: desktopBit,
-          ).routines.single.items,
-        ),
-        ['all', 'desktopOnly'],
-      );
-      expect(
-        ids(
-          build(routines: routines, deviceBit: tabletBit).routines.single.items,
-        ),
-        ['all'],
-      );
-      expect(
-        ids(build(routines: routines, deviceBit: webBit).routines.single.items),
-        ['all'],
-      );
+      expect(ids(build(routines: routines, deviceBit: tabletBit).routines), [
+        'all',
+      ]);
+      expect(ids(build(routines: routines, deviceBit: webBit).routines), [
+        'all',
+      ]);
     });
 
     test('around the 04:00 day boundary the date decides', () {
@@ -261,24 +245,35 @@ void main() {
         routine('wednesday', rule: RecurrenceRule.weekly([3])),
       ];
       final tuesday = build(routines: routines, date: d('2026-12-01'));
-      expect(ids(tuesday.routines.single.items), ['tuesday']);
+      expect(ids(tuesday.routines), ['tuesday']);
       final wednesday = build(routines: routines);
-      expect(ids(wednesday.routines.single.items), ['wednesday']);
+      expect(ids(wednesday.routines), ['wednesday']);
     });
   });
 
-  group('checks (section 2)', () {
-    test('check items have their own section, sorted like routines', () {
+  test('the order does not depend on how the routines come in', () {
+    final all = [
+      routine('a', dayPart: DaySection.noon),
+      routine('b', exact: 13 * 60),
+      routine('c', exact: 12 * 60 + 30),
+      routine('d'),
+    ];
+    for (final input in [all, all.reversed.toList()]) {
+      expect(ids(build(routines: input).routines), ['c', 'b', 'a', 'd']);
+    }
+  });
+
+  group('checks', () {
+    test('stand among the routines, sorted the same way', () {
       final view = build(
         routines: [
           routine('late', kind: TodayRoutineKind.check, exact: 20 * 60),
           routine('early', kind: TodayRoutineKind.check, exact: 8 * 60),
           routine('none', kind: TodayRoutineKind.check),
-          routine('single'),
+          routine('single', exact: 9 * 60),
         ],
       );
-      expect(ids(view.checks), ['early', 'late', 'none']);
-      expect(ids(view.routines.single.items), ['single']);
+      expect(ids(view.routines), ['early', 'single', 'late', 'none']);
     });
 
     test('a closed check goes to completed; not-needed counts too', () {
@@ -296,7 +291,7 @@ void main() {
           ),
         ],
       );
-      expect(view.checks, isEmpty);
+      expect(view.routines, isEmpty);
       expect(view.completed.map((c) => c.outcome), [
         RoutineOutcome.done,
         RoutineOutcome.notNeeded,
@@ -304,158 +299,10 @@ void main() {
     });
   });
 
-  group('projects (section 3)', () {
-    test('a sequential project shows its active task and faded next ones', () {
+  group('tasks of today', () {
+    test('those planned up to today: by project, the Inbox last', () {
       final view = build(
-        projects: [project('p')],
-        tasks: [
-          for (final id in ['a', 'b', 'c', 'd', 'e', 'f'])
-            task(id, project: 'p', minutes: 10),
-        ],
-      );
-      final block = view.projects.single;
-      expect(block.projectId, 'p');
-      expect(block.taskIds, ['a']);
-      expect(block.dimmedIds, ['b', 'c', 'd']);
-      expect(block.hiddenCount, 2);
-      expect(block.remainingMinutes, 60);
-      expect(block.progress, 0);
-    });
-
-    test('the upcoming mode and count follow the settings', () {
-      final tasks = [
-        for (final id in ['a', 'b', 'c']) task(id, project: 'p'),
-      ];
-      final compact = build(
-        projects: [project('p')],
-        tasks: tasks,
-        settings: const TodaySettings(upcoming: UpcomingMode.activeOnly),
-      );
-      expect(compact.projects.single.dimmedIds, isEmpty);
-      expect(compact.projects.single.hiddenCount, 2);
-      final one = build(
-        projects: [project('p')],
-        tasks: tasks,
-        settings: const TodaySettings(dimmedCount: 1),
-      );
-      expect(one.projects.single.dimmedIds, ['b']);
-      expect(one.projects.single.hiddenCount, 1);
-    });
-
-    test('waiting tasks are passed over; done ones count in progress', () {
-      final view = build(
-        projects: [project('p')],
-        tasks: [
-          task('a', project: 'p', status: FlowStatus.done),
-          task('b', project: 'p', status: FlowStatus.waiting),
-          task('c', project: 'p'),
-        ],
-      );
-      expect(view.projects.single.taskIds, ['c']);
-      expect(view.projects.single.progress, closeTo(1 / 3, 1e-9));
-    });
-
-    test('a task planned for today also shows, in list order', () {
-      final view = build(
-        projects: [project('p')],
-        tasks: [
-          task('a', project: 'p'),
-          task('b', project: 'p'),
-          task('c', project: 'p', planned: '2026-12-02'),
-          task('d', project: 'p', planned: '2026-12-03'),
-          task('e', project: 'p', planned: '2026-12-01'),
-        ],
-      );
-      final block = view.projects.single;
-      expect(block.taskIds, ['a', 'c', 'e']);
-      // A planned task is no longer faded.
-      expect(block.dimmedIds, ['b', 'd']);
-    });
-
-    test('a free project shows planned tasks and, by setting, the first', () {
-      final tasks = [
-        task('a', project: 'p'),
-        task('b', project: 'p', planned: '2026-12-02'),
-        task('c', project: 'p'),
-      ];
-      final withFirst = build(
-        projects: [project('p', type: TodayProjectType.parallel)],
-        tasks: tasks,
-      );
-      expect(withFirst.projects.single.taskIds, ['a', 'b']);
-      expect(withFirst.projects.single.dimmedIds, isEmpty);
-      final plannedOnly = build(
-        projects: [project('p', type: TodayProjectType.parallel)],
-        tasks: tasks,
-        settings: const TodaySettings(showFirstOfFree: false),
-      );
-      expect(plannedOnly.projects.single.taskIds, ['b']);
-    });
-
-    test('a free project with nothing planned or open leaves no block', () {
-      final view = build(
-        projects: [project('p', type: TodayProjectType.parallel)],
-        tasks: [task('a', project: 'p', status: FlowStatus.done)],
-        settings: const TodaySettings(showFirstOfFree: false),
-      );
-      expect(view.projects, isEmpty);
-    });
-
-    test('projects are in project order; held ones and pools are left out', () {
-      final view = build(
-        projects: [
-          project('c'),
-          project('a'),
-          project('held', active: false),
-          project('pool', type: TodayProjectType.pool),
-        ],
-        tasks: [
-          task('c1', project: 'c'),
-          task('a1', project: 'a'),
-          task('h1', project: 'held'),
-          task('p1', project: 'pool'),
-        ],
-      );
-      expect(view.projects.map((b) => b.projectId), ['a', 'c']);
-    });
-
-    test('a project without open tasks has no block', () {
-      final view = build(
-        projects: [project('p')],
-        tasks: [task('a', project: 'p', status: FlowStatus.done)],
-      );
-      expect(view.projects, isEmpty);
-    });
-
-    test('tasks of an unknown project are not shown', () {
-      final view = build(tasks: [task('a', project: 'gone')]);
-      expect(view.projects, isEmpty);
-      expect(view.inbox, isEmpty);
-    });
-
-    test('only tasks for this device count', () {
-      final tasks = [
-        task('a', project: 'p', visibleOn: desktopBit),
-        task('b', project: 'p'),
-      ];
-      expect(
-        build(projects: [project('p')], tasks: tasks).projects.single.taskIds,
-        ['b'],
-      );
-      expect(
-        build(
-          projects: [project('p')],
-          tasks: tasks,
-          deviceBit: desktopBit,
-        ).projects.single.taskIds,
-        ['a'],
-      );
-    });
-  });
-
-  group('inbox (section 4)', () {
-    test('open Inbox tasks planned up to today show, by order', () {
-      final view = build(
+        projects: [project('q'), project('p')],
         tasks: [
           task('b', planned: '2026-12-02'),
           task('a', planned: '2026-12-01'),
@@ -463,10 +310,109 @@ void main() {
           task('unplanned'),
           task('waiting', planned: '2026-12-02', status: FlowStatus.waiting),
           task('done', planned: '2026-12-02', status: FlowStatus.done),
-          task('inProject', project: 'p', planned: '2026-12-02'),
+          task('p2', project: 'p', planned: '2026-12-01'),
+          task('p1', project: 'p', planned: '2026-12-02'),
+          task('q1', project: 'q', planned: '2026-12-02'),
         ],
       );
-      expect(view.inbox, ['a', 'b']);
+      expect(view.tasks, ['p1', 'p2', 'q1', 'a', 'b']);
+      expect(view.next, isEmpty);
+    });
+
+    test('a pool item planned for today is a task of today', () {
+      final view = build(
+        projects: [project('p', type: TodayProjectType.pool)],
+        tasks: [
+          task('a', project: 'p', planned: '2026-12-02'),
+          task('b', project: 'p'),
+        ],
+      );
+      expect(view.tasks, ['a']);
+      expect(view.pools, [
+        ['b'],
+      ]);
+    });
+
+    test('tasks of held or unknown projects are not shown', () {
+      final view = build(
+        projects: [project('held', active: false)],
+        tasks: [
+          task('a', project: 'gone', planned: '2026-12-02'),
+          task('b', project: 'held', planned: '2026-12-02'),
+        ],
+      );
+      expect(view.tasks, isEmpty);
+      expect(view.next, isEmpty);
+    });
+  });
+
+  group('next from projects', () {
+    List<String> next(TodayView view) => [for (final n in view.next) n.taskId];
+
+    test('the first open task of every project, in project order', () {
+      final view = build(
+        projects: [
+          project('c', type: TodayProjectType.parallel),
+          project('a'),
+          project('held', active: false),
+          project('pool', type: TodayProjectType.pool),
+          project('empty'),
+        ],
+        tasks: [
+          task('c1', project: 'c'),
+          task('c2', project: 'c'),
+          task('a1', project: 'a', status: FlowStatus.done),
+          task('a2', project: 'a', status: FlowStatus.waiting),
+          task('a3', project: 'a'),
+          task('a4', project: 'a'),
+          task('h1', project: 'held'),
+          task('p1', project: 'pool'),
+          task('e1', project: 'empty', status: FlowStatus.done),
+        ],
+      );
+      expect(next(view), ['a3', 'c1']);
+      expect(view.next.first.projectId, 'a');
+    });
+
+    test('a next task taken into today leaves the section', () {
+      final view = build(
+        projects: [project('p')],
+        tasks: [
+          task('a', project: 'p', planned: '2026-12-02'),
+          task('b', project: 'p'),
+        ],
+      );
+      expect(view.tasks, ['a']);
+      expect(next(view), isEmpty);
+    });
+
+    test('an overdue task nobody planned is offered as well', () {
+      final view = build(
+        projects: [project('p')],
+        tasks: [
+          task('a', project: 'p', deadline: '2026-12-01'),
+          task('b', project: 'p', deadline: '2026-12-01'),
+          task('c', deadline: '2026-11-01'),
+          task('d', deadline: '2026-11-01', planned: '2026-12-02'),
+        ],
+      );
+      expect(next(view), ['a', 'b', 'c']);
+      expect(view.next.last.projectId, isNull);
+      expect(view.overdue, {'a', 'b', 'c', 'd'});
+    });
+
+    test('only tasks for this device count', () {
+      final tasks = [
+        task('a', project: 'p', visibleOn: desktopBit),
+        task('b', project: 'p'),
+      ];
+      expect(next(build(projects: [project('p')], tasks: tasks)), ['b']);
+      expect(
+        next(
+          build(projects: [project('p')], tasks: tasks, deviceBit: desktopBit),
+        ),
+        ['a'],
+      );
     });
   });
 
@@ -533,178 +479,70 @@ void main() {
     });
   });
 
-  group('if time allows (section 7)', () {
-    List<TodayProject> pools([
-      PoolPickMode a = PoolPickMode.next,
-      PoolPickMode b = PoolPickMode.next,
-    ]) => [
-      project('p1', type: TodayProjectType.pool, pick: a),
-      project('p2', type: TodayProjectType.pool, pick: b),
-    ];
-
-    final poolTasks = [
-      task('a1', project: 'p1'),
-      task('a2', project: 'p1'),
-      task('a3', project: 'p1'),
-      task('b1', project: 'p2'),
-      task('b2', project: 'p2'),
-      task('closed', project: 'p2', status: FlowStatus.done),
-    ];
-
-    test('shows the top item of the first pool by default', () {
-      final view = build(projects: pools(), tasks: poolTasks);
-      expect(view.ifTimeAllows.taskIds, ['a1']);
-      expect(view.ifTimeAllows.planComplete, isTrue);
-    });
-
-    test('count N takes the next candidates; 0 hides the section', () {
-      final two = build(
-        projects: pools(),
-        tasks: poolTasks,
-        settings: const TodaySettings(ifTimeAllowsCount: 2),
+  group('pools', () {
+    test('every open item, in its order', () {
+      final view = build(
+        projects: [
+          project('p1', type: TodayProjectType.pool),
+          project('p2', type: TodayProjectType.pool),
+          project('p3', type: TodayProjectType.pool, active: false),
+          project('p4', type: TodayProjectType.pool),
+        ],
+        tasks: [
+          task('a1', project: 'p1'),
+          task('a2', project: 'p1'),
+          task('b1', project: 'p2'),
+          task('closed', project: 'p2', status: FlowStatus.done),
+          task('c1', project: 'p3'),
+          task('d1', project: 'p4', status: FlowStatus.done),
+        ],
       );
-      expect(two.ifTimeAllows.taskIds, ['a1', 'a2']);
-      final all = build(
-        projects: pools(),
-        tasks: poolTasks,
-        settings: const TodaySettings(ifTimeAllowsCount: 50),
-      );
-      expect(all.ifTimeAllows.taskIds, ['a1', 'a2', 'a3', 'b1', 'b2']);
-      final none = build(
-        projects: pools(),
-        tasks: poolTasks,
-        settings: const TodaySettings(ifTimeAllowsCount: 0),
-      );
-      expect(none.ifTimeAllows.taskIds, isEmpty);
-    });
-
-    test('"başka göster" moves the choice on and wraps around', () {
-      List<String> at(int offset) => build(
-        projects: pools(),
-        tasks: poolTasks,
-        settings: TodaySettings(poolOffset: offset),
-      ).ifTimeAllows.taskIds;
-      expect(at(1), ['a2']);
-      expect(at(3), ['b1']);
-      expect(at(5), ['a1']);
-      expect(at(-4), ['a1']);
+      expect(view.pools, [
+        ['a1', 'a2'],
+        ['b1'],
+      ]);
+      expect(view.planComplete, isTrue);
     });
 
     test('a random pool starts at a seeded item that is stable for a day', () {
       final tasks = [for (var i = 0; i < 9; i++) task('t$i', project: 'p1')];
-      List<String> pick(LogicalDate day) => build(
+      List<String> pool(LogicalDate day) => build(
         projects: [
           project('p1', type: TodayProjectType.pool, pick: PoolPickMode.random),
         ],
         tasks: tasks,
         date: day,
-      ).ifTimeAllows.taskIds;
-      expect(pick(today), pick(today));
-      expect(poolSeed(today, 'p1'), poolSeed(today, 'p1'));
+      ).pools.single;
+      expect(pool(today), pool(today));
+      expect(pool(today), unorderedEquals([for (final t in tasks) t.id]));
       expect(poolSeed(today, 'p1'), isNot(poolSeed(today, 'p2')));
       expect(poolSeed(today, 'p1'), isNot(poolSeed(d('2026-12-03'), 'p1')));
       // Over many days the choice is not always the first item.
-      final picks = {
-        for (var i = 0; i < 20; i++) pick(today.addDays(i)).single,
-      };
+      final picks = {for (var i = 0; i < 20; i++) pool(today.addDays(i)).first};
       expect(picks.length, greaterThan(1));
-    });
-
-    test('pools without open items give nothing', () {
-      final view = build(
-        projects: pools(),
-        tasks: [task('x', project: 'p1', status: FlowStatus.done)],
-      );
-      expect(view.ifTimeAllows.taskIds, isEmpty);
-      expect(build(projects: pools()).ifTimeAllows.taskIds, isEmpty);
-    });
-
-    test('a pool of a held project gives nothing', () {
-      final view = build(
-        projects: [project('p1', type: TodayProjectType.pool, active: false)],
-        tasks: [task('a', project: 'p1')],
-      );
-      expect(view.ifTimeAllows.taskIds, isEmpty);
-    });
-
-    test('"only after the plan": hidden while something is open', () {
-      const after = TodaySettings(ifTimeAllowsShow: IfTimeAllowsShow.afterPlan);
-      final open = build(
-        projects: pools(),
-        tasks: [
-          ...poolTasks,
-          task('inbox', planned: '2026-12-02'),
-        ],
-        settings: after,
-      );
-      expect(open.ifTimeAllows.taskIds, isEmpty);
-      expect(open.planComplete, isFalse);
-      final finished = build(
-        projects: pools(),
-        tasks: [
-          ...poolTasks,
-          task('inbox', planned: '2026-12-02', status: FlowStatus.done),
-        ],
-        settings: after,
-      );
-      expect(finished.ifTimeAllows.taskIds, ['a1']);
-      expect(finished.planComplete, isTrue);
-    });
-
-    test('"always" shows pool items while the plan is open', () {
-      final view = build(
-        projects: pools(),
-        tasks: [
-          ...poolTasks,
-          task('inbox', planned: '2026-12-02'),
-        ],
-      );
-      expect(view.ifTimeAllows.taskIds, ['a1']);
-      expect(view.ifTimeAllows.planComplete, isFalse);
-    });
-
-    test('pool tasks never appear in projects or the inbox', () {
-      final view = build(
-        projects: pools(),
-        tasks: [task('a', project: 'p1', planned: '2026-12-02')],
-      );
-      expect(view.projects, isEmpty);
-      expect(view.inbox, isEmpty);
     });
   });
 
-  group('the plan is complete only when every section is closed', () {
-    test(
-      'an open routine, check, project task or inbox task keeps it open',
-      () {
-        expect(build(routines: [routine('r')]).planComplete, isFalse);
-        expect(
-          build(routines: [routine('c', kind: TodayRoutineKind.check)])
-              .planComplete,
-          isFalse,
-        );
-        expect(
-          build(
-            projects: [project('p')],
-            tasks: [task('a', project: 'p')],
-          ).planComplete,
-          isFalse,
-        );
-        expect(
-          build(tasks: [task('a', planned: '2026-12-02')]).planComplete,
-          isFalse,
-        );
-      },
-    );
+  group('the plan is complete', () {
+    test('only when no routine, check or task of today is open', () {
+      expect(build(routines: [routine('r')]).planComplete, isFalse);
+      expect(
+        build(routines: [routine('c', kind: TodayRoutineKind.check)])
+            .planComplete,
+        isFalse,
+      );
+      expect(
+        build(tasks: [task('a', planned: '2026-12-02')]).planComplete,
+        isFalse,
+      );
+    });
 
-    test('faded next tasks do not keep it open', () {
+    test('whatever the projects still hold', () {
       final view = build(
         projects: [project('p')],
-        tasks: [
-          task('a', project: 'p', status: FlowStatus.done),
-          task('b', project: 'p', status: FlowStatus.waiting),
-        ],
+        tasks: [task('a', project: 'p')],
       );
+      expect(view.next, hasLength(1));
       expect(view.planComplete, isTrue);
     });
   });

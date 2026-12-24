@@ -8,7 +8,6 @@ import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/engines/day_boundary/day_boundary.dart';
 import 'package:task_flow/core/engines/day_close/day_close.dart';
-import 'package:task_flow/core/engines/project_flow/project_flow.dart';
 import 'package:task_flow/core/engines/today_builder/today_builder.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/settings/settings.dart';
@@ -81,54 +80,6 @@ Future<List<LogicalDate>> dayClose(Ref ref) async {
   }
 }
 
-/// How far "Başka göster" has moved the pool choice of the current day.
-@Riverpod(keepAlive: true)
-class PoolOffset extends _$PoolOffset {
-  String get _key => 'today_pool_offset:${ref.read(todayProvider).toIso()}';
-
-  @override
-  int build() {
-    // The offset belongs to one day; a new day starts again at 0.
-    ref.watch(todayProvider);
-    unawaited(_load());
-    return 0;
-  }
-
-  Future<void> _load() async {
-    try {
-      final stored = await ref.read(uiStateStoreProvider).get(_key);
-      final value = int.tryParse(stored ?? '');
-      if (value != null && ref.mounted) state = value;
-    } on Object catch (error, stack) {
-      ref
-          .read(appLoggerProvider)
-          .error(
-            'today',
-            'Reading the pool choice failed',
-            error: error,
-            stackTrace: stack,
-          );
-    }
-  }
-
-  /// Shows the next candidate.
-  Future<void> next() async {
-    state = state + 1;
-    try {
-      await ref.read(uiStateStoreProvider).set(_key, '$state');
-    } on Object catch (error, stack) {
-      ref
-          .read(appLoggerProvider)
-          .error(
-            'today',
-            'Saving the pool choice failed',
-            error: error,
-            stackTrace: stack,
-          );
-    }
-  }
-}
-
 /// The days the carry-over screen has already opened by itself on, so it
 /// opens once per day and not on every visit of Bugün.
 @Riverpod(keepAlive: true)
@@ -179,8 +130,6 @@ TodayData todayData(Ref ref, int deviceBit) {
   final outcomes = ref.watch(routineOutcomesProvider);
   final pauses = ref.watch(routinePausesProvider).value ?? const [];
   final locked = ref.watch(lockedDaySetProvider);
-  final upcoming = ref.watch(settingProvider(AppSettings.upcomingMode));
-  final show = ref.watch(settingProvider(AppSettings.ifTimeShow));
 
   final view = buildToday(
     date: today,
@@ -210,8 +159,6 @@ TodayData todayData(Ref ref, int deviceBit) {
               ? null
               : logicalDateOfInstant(t.doneAt!, dayStartMinutes: dayStart),
           doneAtMs: t.doneAt?.millisecondsSinceEpoch,
-          estimateMin: t.estimateMin,
-          repeatable: t.repeatable,
           visibleOn: t.visibleOn,
         ),
     ],
@@ -234,20 +181,6 @@ TodayData todayData(Ref ref, int deviceBit) {
         ),
     ],
     lockedDays: locked,
-    settings: TodaySettings(
-      upcoming: switch (upcoming) {
-        'compact' => UpcomingMode.activeOnly,
-        'all' => UpcomingMode.all,
-        _ => UpcomingMode.faded,
-      },
-      dimmedCount: ref.watch(settingProvider(AppSettings.dimmedCount)),
-      showFirstOfFree: ref.watch(settingProvider(AppSettings.freeFirst)),
-      ifTimeAllowsCount: ref.watch(settingProvider(AppSettings.ifTimeCount)),
-      ifTimeAllowsShow: show == 'afterPlan'
-          ? IfTimeAllowsShow.afterPlan
-          : IfTimeAllowsShow.always,
-      poolOffset: ref.watch(poolOffsetProvider),
-    ),
   );
   return TodayData(
     view: view,

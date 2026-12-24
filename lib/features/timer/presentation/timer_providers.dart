@@ -159,3 +159,8 @@ bool timerResyncEnabled(Ref ref) => Platform.isAndroid;
 @riverpod
 Stream<List<TimerRecord>> daySessions(Ref ref, LogicalDate date) =>
     ref.watch(timerRepositoryProvider).watchDay(date);
+
+/// The finished time of every task over all days, by task id, live.
+@riverpod
+Stream<Map<String, int>> finishedTaskWork(Ref ref) =>
+    ref.watch(timerRepositoryProvider).watchFinishedTaskWork();

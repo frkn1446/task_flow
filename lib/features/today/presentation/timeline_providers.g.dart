@@ -121,7 +121,7 @@ final class TodayTimelineProvider
   }
 }
 
-String _$todayTimelineHash() => r'c4bc768eaf0f446e77dde231f47ef753d4215138';
+String _$todayTimelineHash() => r'90bee8152c1c83a2038208bdd5bd4cd29c9e7f2e';
 
 /// The Bugün timeline: routines with an exact time keep their hour, every
 /// other open item flows from now in the order of the list (ROADMAP 2.5.1).

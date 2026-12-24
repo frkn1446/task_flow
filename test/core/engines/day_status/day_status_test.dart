@@ -6,21 +6,22 @@ import 'package:task_flow/core/engines/today_builder/today_builder.dart';
 TodayView _view({bool open = true, Set<String> overdue = const {}}) =>
     TodayView(
       routines: const [],
-      checks: const [],
-      projects: const [],
-      inbox: open ? const ['t1'] : const [],
+      tasks: open ? const ['t1'] : const [],
+      next: const [TodayNext(projectId: 'p', taskId: 't2')],
+      pools: const [],
       overdue: overdue,
       completed: const [],
-      ifTimeAllows: TodayIfTimeAllows(taskIds: const [], planComplete: !open),
     );
 
 BudgetResult _budget({int work = 60, int time = 120}) => BudgetResult(
-  available: 480,
   routines: 0,
   jobs: work,
-  remainingWork: work,
+  untimed: 0,
+  open: work == 0 ? 0 : 1,
   used: 0,
   remainingTime: time,
+  nowMinute: 600,
+  dayEndMinute: 600 + time,
 );
 
 void main() {

@@ -33,8 +33,7 @@ class SuggestScreen extends ConsumerStatefulWidget {
 }
 
 class _SuggestScreenState extends ConsumerState<SuggestScreen> {
-  /// `null` = the free time left today.
-  int? _minutes;
+  int _minutes = suggestDefaultMinutes;
   int? _energy;
   int _index = 0;
 
@@ -94,9 +93,7 @@ class _SuggestScreenState extends ConsumerState<SuggestScreen> {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     final bit = deviceVisibleBit(context);
-    final free = ref.watch(suggestDefaultMinutesProvider(bit));
-    final minutes = _minutes ?? free;
-    final result = ref.watch(suggestionsProvider(bit, minutes, _energy));
+    final result = ref.watch(suggestionsProvider(bit, _minutes, _energy));
     final ranked = result.ranked;
     final current = _index < ranked.length ? ranked[_index] : null;
     final gutter = tokens.space.pageGutter;
@@ -127,11 +124,6 @@ class _SuggestScreenState extends ConsumerState<SuggestScreen> {
               spacing: tokens.space.xs,
               runSpacing: tokens.space.xs,
               children: [
-                AppChip(
-                  '${l10n.suggestFree}: ${formatMinutes(Minutes(free))}',
-                  accent: _minutes == null,
-                  onTap: () => _set(() => _minutes = null),
-                ),
                 for (final m in suggestChoices)
                   AppChip(
                     formatMinutes(Minutes(m)),
@@ -231,10 +223,11 @@ class _Card extends StatelessWidget {
           if (c.projectName != null)
             Text(c.projectName!, style: tokens.typography.caption),
           Text(c.title, style: tokens.typography.heading),
-          Text(
-            formatMinutes(Minutes(c.durationMin)),
-            style: tokens.typography.meta,
-          ),
+          if (c.durationMin != null)
+            Text(
+              formatMinutes(Minutes(c.durationMin!)),
+              style: tokens.typography.meta,
+            ),
           SizedBox(height: tokens.space.xs),
           Wrap(
             spacing: tokens.space.xs,
@@ -288,7 +281,7 @@ class _SplitHint extends StatelessWidget {
         Text(candidate.title, style: tokens.typography.heading),
         SizedBox(height: tokens.space.xs),
         Text(
-          l10n.suggestSplit(formatMinutes(Minutes(candidate.durationMin))),
+          l10n.suggestSplit(formatMinutes(Minutes(candidate.durationMin!))),
           style: tokens.typography.bodyStrong,
         ),
         SizedBox(height: tokens.space.sm),

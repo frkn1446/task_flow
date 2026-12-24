@@ -24,9 +24,7 @@ final class TodayData {
   /// Nothing to show in any section.
   bool get isEmpty =>
       view.routines.isEmpty &&
-      view.checks.isEmpty &&
-      view.projects.isEmpty &&
-      view.inbox.isEmpty &&
-      view.completed.isEmpty &&
-      view.ifTimeAllows.taskIds.isEmpty;
+      view.tasks.isEmpty &&
+      view.next.isEmpty &&
+      view.completed.isEmpty;
 }

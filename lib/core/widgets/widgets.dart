@@ -20,7 +20,6 @@ export 'kit/app_search_field.dart';
 export 'kit/app_switch.dart';
 export 'kit/app_tab_bar.dart';
 export 'kit/app_text_field.dart';
-export 'kit/budget_meter.dart';
 export 'kit/checklist_item_row.dart';
 export 'kit/choice_row.dart';
 export 'kit/color_swatch_row.dart';

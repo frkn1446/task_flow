@@ -177,9 +177,6 @@ enum TabLayout {
 /// How the timer card looks.
 enum TimerLayout { darkCard, note, bordered, card, tonal }
 
-/// How the day budget is drawn.
-enum BudgetLayout { segmentedBar, properties, strip, barLine, ring }
-
 /// How the title block of the Today screen is laid out.
 enum TodayHeaderLayout {
   /// Date above a large title, the main button on the right.
@@ -204,7 +201,6 @@ class TokenStructure {
     required this.sectionLayout,
     required this.tabLayout,
     required this.timerLayout,
-    required this.budgetLayout,
     required this.buttonHeight,
     required this.buttonSmallHeight,
     required this.tabBarHeight,
@@ -227,7 +223,6 @@ class TokenStructure {
     sectionLayout: sectionLayout,
     tabLayout: tabLayout,
     timerLayout: timerLayout,
-    budgetLayout: budgetLayout,
     buttonHeight: buttonHeight,
     buttonSmallHeight: buttonSmallHeight,
     tabBarHeight: tabBarHeight,
@@ -250,7 +245,6 @@ class TokenStructure {
   final SectionLayout sectionLayout;
   final TabLayout tabLayout;
   final TimerLayout timerLayout;
-  final BudgetLayout budgetLayout;
 
   final double buttonHeight;
   final double buttonSmallHeight;

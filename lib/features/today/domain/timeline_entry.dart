@@ -25,17 +25,10 @@ class TimelineEntry {
   int get durationMin => endMin - startMin;
 }
 
-/// The timeline of the day with the time everything is done.
+/// The timeline of the day.
 class TimelineData {
-  const new({
-    required this.entries,
-    required this.endMin,
-    required this.nowMin,
-  });
+  const new({required this.entries, required this.nowMin});
 
   final List<TimelineEntry> entries;
-
-  /// Minutes (from the day's start) when the last open item ends.
-  final int? endMin;
   final int nowMin;
 }

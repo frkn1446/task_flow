@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// Settings group title.
   ///
   /// In tr, this message translates to:
-  /// **'Zaman ve bütçe'**
+  /// **'Zaman'**
   String get settingsGroupTimeAndBudget;
 
   /// Settings group title.
@@ -401,13 +401,13 @@ abstract class AppLocalizations {
   /// Setting title.
   ///
   /// In tr, this message translates to:
-  /// **'Varsayılan süre'**
+  /// **'Zamanlayıcı süresi'**
   String get settingTasksDefaultDurationTitle;
 
   /// Setting description.
   ///
   /// In tr, this message translates to:
-  /// **'Süresi girilmeyen görevlerde kullanılır'**
+  /// **'Süresi olmayan işte zamanlayıcı bu kadar kurulur'**
   String get settingTasksDefaultDurationDescription;
 
   /// Bottom tab / navigation rail label.
@@ -644,72 +644,6 @@ abstract class AppLocalizations {
   /// **'{time} kaldı'**
   String timerRemaining(String time);
 
-  /// Planned time of the day.
-  ///
-  /// In tr, this message translates to:
-  /// **'{duration} planlandı'**
-  String budgetPlanned(String duration);
-
-  /// Available time of the day.
-  ///
-  /// In tr, this message translates to:
-  /// **'{duration} kullanılabilir'**
-  String budgetAvailable(String duration);
-
-  /// Routine part of the day budget.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rutinler {duration}'**
-  String budgetRoutines(String duration);
-
-  /// Task part of the day budget.
-  ///
-  /// In tr, this message translates to:
-  /// **'İşler {duration}'**
-  String budgetTasks(String duration);
-
-  /// Free part of the day budget.
-  ///
-  /// In tr, this message translates to:
-  /// **'Boşta {duration}'**
-  String budgetFree(String duration);
-
-  /// Label of the planned time.
-  ///
-  /// In tr, this message translates to:
-  /// **'Planlanan'**
-  String get budgetPlannedLabel;
-
-  /// Label of the available time.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kullanılabilir'**
-  String get budgetAvailableLabel;
-
-  /// Label of the free time.
-  ///
-  /// In tr, this message translates to:
-  /// **'Boşta'**
-  String get budgetFreeLabel;
-
-  /// Short planned time (ring card).
-  ///
-  /// In tr, this message translates to:
-  /// **'{duration} planlı'**
-  String budgetPlannedShort(String duration);
-
-  /// Available and free time.
-  ///
-  /// In tr, this message translates to:
-  /// **'{available} kullanılabilir · {free} boşta'**
-  String budgetAvailableFree(String available, String free);
-
-  /// Compact budget line.
-  ///
-  /// In tr, this message translates to:
-  /// **'{planned} / {available} · {free} boşta'**
-  String budgetBarLine(String planned, String available, String free);
-
   /// Accessibility label of a project header that is open.
   ///
   /// In tr, this message translates to:
@@ -859,12 +793,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Zamanlayıcı'**
   String get gallerySectionTimer;
-
-  /// Gallery section title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günlük bütçe'**
-  String get gallerySectionBudget;
 
   /// Gallery section title.
   ///
@@ -1247,48 +1175,6 @@ abstract class AppLocalizations {
   /// Setting title.
   ///
   /// In tr, this message translates to:
-  /// **'Sıradakilerin görünümü'**
-  String get settingTodayUpcomingModeTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sıralı projede aktif işten sonrakiler'**
-  String get settingTodayUpcomingModeDescription;
-
-  /// Setting option.
-  ///
-  /// In tr, this message translates to:
-  /// **'Aktif + soluk + N'**
-  String get settingTodayUpcomingModeOptionFaded;
-
-  /// Setting option.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yalnız aktif + N'**
-  String get settingTodayUpcomingModeOptionCompact;
-
-  /// Setting option.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hepsi soluk'**
-  String get settingTodayUpcomingModeOptionAll;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Soluk iş sayısı'**
-  String get settingTodayDimmedCountTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Aktif işten sonra kaç iş soluk görünür'**
-  String get settingTodayDimmedCountDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
   /// **'Satıra dokunma'**
   String get settingTodayRowTapTitle;
 
@@ -1555,12 +1441,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{done}/{total} görev · {remaining} kalan'**
   String projectFlowFactsLeft(int done, int total, String remaining);
-
-  /// Number of later steps that are not shown.
-  ///
-  /// In tr, this message translates to:
-  /// **'+{count} daha'**
-  String flowMoreCount(int count);
 
   /// Group of tasks put on hold.
   ///
@@ -3629,32 +3509,8 @@ abstract class AppLocalizations {
   /// Today section.
   ///
   /// In tr, this message translates to:
-  /// **'Kontroller'**
-  String get todaySectionChecks;
-
-  /// Today section.
-  ///
-  /// In tr, this message translates to:
-  /// **'Inbox'**
-  String get todaySectionInbox;
-
-  /// Today section.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün tamamlananlar'**
+  /// **'Kapananlar'**
   String get todaySectionDone;
-
-  /// Today section.
-  ///
-  /// In tr, this message translates to:
-  /// **'Vakit kalırsa'**
-  String get todaySectionIfTime;
-
-  /// Today section when the plan is complete.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünlük plan tamam — vaktin varsa:'**
-  String get todaySectionIfTimePlanDone;
 
   /// Today empty state title.
   ///
@@ -3668,22 +3524,10 @@ abstract class AppLocalizations {
   /// **'Rutin, proje ya da Inbox işi eklediğinde burada görünür.'**
   String get todayEmptyMessage;
 
-  /// Moves the if-time-allows choice on.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başka göster'**
-  String get todayAnotherPick;
-
-  /// Remaining time of a project on Today.
-  ///
-  /// In tr, this message translates to:
-  /// **'{duration} kalan'**
-  String todayRemaining(String duration);
-
   /// Task action: plans the task for today.
   ///
   /// In tr, this message translates to:
-  /// **'Bugün\'e ekle'**
+  /// **'Bugüne al'**
   String get taskActionAddToToday;
 
   /// Task action: clears the planned day.
@@ -3695,7 +3539,7 @@ abstract class AppLocalizations {
   /// Undo bar text.
   ///
   /// In tr, this message translates to:
-  /// **'Bugün\'e eklendi'**
+  /// **'Bugüne alındı'**
   String get taskAddedToToday;
 
   /// Undo bar text.
@@ -3775,60 +3619,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{count} iş bugüne devredildi'**
   String carryoverCarriedAll(int count);
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Vakit kalırsa sayısı'**
-  String get settingTodayIfTimeCountTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün\'ün en altında kaç havuz işi görünsün (0 = gizli)'**
-  String get settingTodayIfTimeCountDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Vakit kalırsa ne zaman görünsün'**
-  String get settingTodayIfTimeShowTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Havuz işlerinin görünürlüğü'**
-  String get settingTodayIfTimeShowDescription;
-
-  /// Setting option.
-  ///
-  /// In tr, this message translates to:
-  /// **'Her zaman en altta'**
-  String get settingTodayIfTimeShowOptionAlways;
-
-  /// Setting option.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yalnız plan bitince'**
-  String get settingTodayIfTimeShowOptionAfterPlan;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Serbest projelerin ilk işi'**
-  String get settingTodayFreeFirstTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Serbest projelerin ilk açık işi de Bugün\'de görünsün'**
-  String get settingTodayFreeFirstDescription;
-
-  /// Today section.
-  ///
-  /// In tr, this message translates to:
-  /// **'Projeler'**
-  String get todaySectionProjects;
 
   /// Setting title.
   ///
@@ -3925,18 +3715,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bir oturumdaki çalışma turu'**
   String get settingTimerPomodoroRoundsDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bitince sıradakini öner'**
-  String get settingTimerSuggestNextTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Zamanlayıcı bitince sıradaki işi başlatmayı önerir'**
-  String get settingTimerSuggestNextDescription;
 
   /// Setting title.
   ///
@@ -4811,193 +4589,55 @@ abstract class AppLocalizations {
   /// Setting title.
   ///
   /// In tr, this message translates to:
-  /// **'Pazartesi: kullanılabilir süre'**
-  String get settingBudgetAvailMonTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pazartesi günü işe ve rutine ayırabileceğin süre'**
-  String get settingBudgetAvailMonDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Salı: kullanılabilir süre'**
-  String get settingBudgetAvailTueTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Salı günü işe ve rutine ayırabileceğin süre'**
-  String get settingBudgetAvailTueDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çarşamba: kullanılabilir süre'**
-  String get settingBudgetAvailWedTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çarşamba günü işe ve rutine ayırabileceğin süre'**
-  String get settingBudgetAvailWedDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Perşembe: kullanılabilir süre'**
-  String get settingBudgetAvailThuTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Perşembe günü işe ve rutine ayırabileceğin süre'**
-  String get settingBudgetAvailThuDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cuma: kullanılabilir süre'**
-  String get settingBudgetAvailFriTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cuma günü işe ve rutine ayırabileceğin süre'**
-  String get settingBudgetAvailFriDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cumartesi: kullanılabilir süre'**
-  String get settingBudgetAvailSatTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cumartesi günü işe ve rutine ayırabileceğin süre'**
-  String get settingBudgetAvailSatDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pazar: kullanılabilir süre'**
-  String get settingBudgetAvailSunTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pazar günü işe ve rutine ayırabileceğin süre'**
-  String get settingBudgetAvailSunDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uyanık aralığı modu'**
-  String get settingBudgetWakeModeTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Açıkken kullanılabilir süre, uyanık olduğun saat aralığının uzunluğudur'**
-  String get settingBudgetWakeModeDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uyanma saati'**
-  String get settingBudgetWakeStartTitle;
-
-  /// Setting description.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uyanık aralığının başı'**
-  String get settingBudgetWakeStartDescription;
-
-  /// Setting title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uyku saati'**
+  /// **'Gün sonu'**
   String get settingBudgetWakeEndTitle;
 
   /// Setting description.
   ///
   /// In tr, this message translates to:
-  /// **'Uyanık aralığının sonu'**
+  /// **'İşlerin bu saate kadar bitmesi beklenir'**
   String get settingBudgetWakeEndDescription;
 
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Günlük süre bütçesi'**
+  /// **'Bugünün süresi'**
   String get budgetTitle;
 
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Kalan zaman {time} · Kalan iş {work}'**
-  String budgetRemaining(String time, String work);
-
-  /// Budget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Aşırı planlama: planlanan {over} fazla'**
-  String budgetOverPlanned(String over);
-
-  /// Budget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün yetişmeyebilir'**
-  String get budgetMayNotFinish;
-
-  /// Budget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'İşler'**
+  /// **'İş'**
   String get budgetJobs;
 
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Kullanılan'**
+  /// **'Bugün çalışılan'**
   String get budgetUsed;
 
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Kalan iş'**
-  String get budgetWorkLeft;
-
-  /// Budget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kalan zaman'**
-  String get budgetTimeLeft;
-
-  /// Budget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün sadece … vaktim var'**
+  /// **'Bugün en çok ne kadar?'**
   String get budgetOnlyToday;
 
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Bugün için {time}'**
+  /// **'Bugün en çok {time}'**
   String budgetOverrideSet(String time);
 
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Haftalık ayara dön'**
+  /// **'Sınırı kaldır'**
   String get budgetOverrideClear;
 
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün kalemleri'**
+  /// **'Bugünkü işler'**
   String get budgetItems;
 
   /// Spoken label of the check mark of a finished budget item.
@@ -5009,26 +4649,14 @@ abstract class AppLocalizations {
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Bugün için kalem yok'**
+  /// **'Bugün için iş yok'**
   String get budgetItemsEmpty;
 
   /// Budget text.
   ///
   /// In tr, this message translates to:
-  /// **'Kullanılabilir'**
-  String get budgetAvailableName;
-
-  /// Budget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rutinler'**
+  /// **'Rutin'**
   String get budgetRoutinesName;
-
-  /// Budget text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Boşta'**
-  String get budgetFreeName;
 
   /// Locked days text.
   ///
@@ -5087,7 +4715,7 @@ abstract class AppLocalizations {
   /// Locked days text.
   ///
   /// In tr, this message translates to:
-  /// **'{time} kullanılabilir'**
+  /// **'En çok {time}'**
   String lockedPartialMinutes(String time);
 
   /// Locked days text.
@@ -5117,7 +4745,7 @@ abstract class AppLocalizations {
   /// Locked days text.
   ///
   /// In tr, this message translates to:
-  /// **'Kısmi günde kullanılabilir süre'**
+  /// **'O gün en çok ne kadar?'**
   String get lockedMinutesPrompt;
 
   /// Pace text.
@@ -5312,12 +4940,6 @@ abstract class AppLocalizations {
   /// **' · günde {quota} {unit}'**
   String calendarPerDay(String quota, String unit);
 
-  /// Load summary of a day.
-  ///
-  /// In tr, this message translates to:
-  /// **'Planlanan {planned} / {available}'**
-  String calendarLoad(String planned, String available);
-
   /// Day action.
   ///
   /// In tr, this message translates to:
@@ -5437,18 +5059,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Şimdi {time}'**
   String timelineNow(String time);
-
-  /// End time of the timeline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tüm işler ~{time}\'de biter'**
-  String timelineEnd(String time);
-
-  /// End time past midnight.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tüm işler ~{time}\'de (ertesi gün) biter'**
-  String timelineEndNextDay(String time);
 
   /// Empty timeline text.
   ///
@@ -5681,14 +5291,8 @@ abstract class AppLocalizations {
   /// Summary notification.
   ///
   /// In tr, this message translates to:
-  /// **'Kalan süre'**
+  /// **'Bugün kalan'**
   String get notifSummaryTitle;
-
-  /// Summary notification.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün {free} boş zamanın, {work} işin kaldı'**
-  String notifSummaryText(String free, String work);
 
   /// Weekly notification.
   ///
@@ -5741,13 +5345,13 @@ abstract class AppLocalizations {
   /// Planning section.
   ///
   /// In tr, this message translates to:
-  /// **'Kullanılabilir süre'**
+  /// **'Süre sınırı'**
   String get planAvailableTitle;
 
   /// Planning: back to the weekday setting.
   ///
   /// In tr, this message translates to:
-  /// **'Varsayılan'**
+  /// **'Sınır yok'**
   String get planAvailableReset;
 
   /// Planning section.
@@ -5783,20 +5387,8 @@ abstract class AppLocalizations {
   /// Planning section.
   ///
   /// In tr, this message translates to:
-  /// **'Bütçe'**
+  /// **'Süre'**
   String get planBudgetTitle;
-
-  /// Planning budget line.
-  ///
-  /// In tr, this message translates to:
-  /// **'Planlanan {planned} / {available}'**
-  String planBudgetLine(String planned, String available);
-
-  /// Planning warning.
-  ///
-  /// In tr, this message translates to:
-  /// **'Fazla planladın: {over} fazla'**
-  String planOver(String over);
 
   /// Planning button.
   ///
@@ -5893,12 +5485,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ne kadar vaktin var?'**
   String get suggestHowLong;
-
-  /// Suggestion duration choice.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kalan boşta süre'**
-  String get suggestFree;
 
   /// Suggestion duration choice.
   ///
@@ -6811,6 +6397,102 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{count} rutin atlandı'**
   String routinesSkippedAll(int count);
+
+  /// Bugün: what is left to do and when it ends; {time} has its ending, "21:30'da"
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan {work} · {time} biter'**
+  String budgetLine(String work, String time);
+
+  /// A time of day with its Turkish ending
+  ///
+  /// In tr, this message translates to:
+  /// **'{time}\'{suffix}'**
+  String budgetAtTime(String time, String suffix);
+
+  /// How many open items of the day have no duration
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} işin süresi yok'**
+  String budgetUntimed(int count);
+
+  /// Every open item of the day was already worked as long as planned
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan işlerin süresi doldu'**
+  String get budgetOnlyRest;
+
+  /// Everything planned for today is closed
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün işleri bitti'**
+  String get budgetAllDone;
+
+  /// What is left of the routines
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin {duration}'**
+  String budgetRoutinePart(String duration);
+
+  /// What is left of the planned tasks
+  ///
+  /// In tr, this message translates to:
+  /// **'İş {duration}'**
+  String budgetJobPart(String duration);
+
+  /// Warning: the open work no longer fits in the day
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugüne {duration} fazla'**
+  String budgetExcess(String duration);
+
+  /// Label of the estimated end on the time page
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini bitiş'**
+  String get budgetFinishName;
+
+  /// Label of the remaining time on the time page
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan'**
+  String get budgetLeftName;
+
+  /// Shown beside an item without a duration
+  ///
+  /// In tr, this message translates to:
+  /// **'süresi yok'**
+  String get budgetNoDuration;
+
+  /// How long the planned items of a calendar day take
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam {duration}'**
+  String calendarTotal(String duration);
+
+  /// Daily summary notification when nothing is left
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün işleri bitti.'**
+  String get notifSummaryDone;
+
+  /// Section of the tasks planned for today
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü işler'**
+  String get todaySectionTasks;
+
+  /// Section with the next task of each project; not part of the day
+  ///
+  /// In tr, this message translates to:
+  /// **'Projelerden sıradaki'**
+  String get todaySectionNext;
+
+  /// Button on a next project task: plan it for today
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugüne al'**
+  String get todayTakeIn;
 }
 
 class _AppLocalizationsDelegate

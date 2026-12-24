@@ -63,12 +63,12 @@ void main() {
     expect(ids(l), ['summary:2026-12-01', 'plan-evening:2026-12-02']);
   });
 
-  test('the summary carries free time and work left', () {
+  test('the summary carries the work left and what does not fit', () {
     final l = plan(
-      days: [PlanDay(date: d(1), minutesFree: 130, minutesWork: 200)],
+      days: [PlanDay(date: d(1), minutesOver: 130, minutesWork: 200)],
     );
     final n = l.firstWhere((n) => n.kind == NotifKind.summary);
-    expect(n.minutesFree, 130);
+    expect(n.minutesOver, 130);
     expect(n.minutesWork, 200);
   });
 
@@ -203,7 +203,7 @@ void main() {
       );
       final next = plan(
         days: [
-          PlanDay(date: d(1), minutesFree: 60),
+          PlanDay(date: d(1), minutesOver: 60),
           PlanDay(date: d(2), locked: true),
         ],
       );
@@ -237,7 +237,7 @@ void main() {
       channel: NotifChannel.dailySummary,
       kind: NotifKind.summary,
       title: 'T',
-      minutesFree: 5,
+      minutesOver: 5,
       minutesWork: 6,
       target: '/today',
     );

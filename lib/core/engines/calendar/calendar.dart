@@ -37,24 +37,6 @@ List<List<LogicalDate>> monthGrid(
   return weeks;
 }
 
-/// How full a day is: planned over available minutes. No time at all
-/// counts as full when anything is planned (ENGINES §5 spirit), else empty.
-double fillRatio({required int plannedMin, required int availableMin}) {
-  if (plannedMin <= 0) return 0;
-  if (availableMin <= 0) return 2;
-  return plannedMin / availableMin;
-}
-
-/// The mini bar's state: `ok` up to 80%, `tight` up to 100%, `over` above.
-enum FillLevel { empty, ok, tight, over }
-
-FillLevel fillLevel(double ratio) {
-  if (ratio <= 0) return FillLevel.empty;
-  if (ratio <= 0.8) return FillLevel.ok;
-  if (ratio <= 1) return FillLevel.tight;
-  return FillLevel.over;
-}
-
 /// Whole days from [today] to [deadline] (0 = today, negative = past).
 int daysLeft(LogicalDate today, LogicalDate deadline) =>
     deadline.daysSince(today);
