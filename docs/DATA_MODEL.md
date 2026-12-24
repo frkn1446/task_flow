@@ -177,7 +177,7 @@ Sürüm 10'da (2.3.2) gelir; satır `SyncColumns` taşır, silme yumuşaktır.
 
 ### `reminders` (hatırlatmalar)
 Sürüm 12'de (2.4.4) gelir; satır `SyncColumns` taşır, silme yumuşaktır. Takvimden eklenir; Faz 2.6'da bildirim planlayıcısı bunları zamanlar.
-`date` (mantıksal gün) · `time_min` INT? (gün başından dakika; boşsa gün boyu) · `title` · `task_id` TEXT? (görevle ilişkiliyse; görev silinince hatırlatma yetim kalmaz, başlığı korunur)
+`date` (mantıksal gün) · `time_min` INT? (gün başından dakika; boşsa gün boyu) · `title` · `task_id` TEXT? (doluysa satır o **görevin saatidir**, DNT-34 E: görev başına planlanan günde en çok bir satır; görev açıkken ve planlanan günü `date` iken sayılır, gün değişince satır birlikte taşınır; takvimde ayrı hatırlatma olarak görünmez)
 
 ### `locked_days`
 Sürüm 9'da (2.2.1) gelir; satır `SyncColumns` taşır, silme yumuşaktır. Yalnız `full` aralıklar rutinleri durdurur; `partial` yalnız o günlerin kullanılabilir süresini azaltır.

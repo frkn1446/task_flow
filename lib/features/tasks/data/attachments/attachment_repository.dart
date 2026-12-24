@@ -179,6 +179,23 @@ class AttachmentRepository {
     onlyLive: false,
   );
 
+  /// Gives everything attached to one owner to another one (a task that
+  /// became a routine, or back).
+  Future<void> moveAll(
+    (AttachmentOwnerType, String) from,
+    (AttachmentOwnerType, String) to,
+  ) async {
+    for (final a in await getFor(from.$1, from.$2)) {
+      await _write(
+        a.id,
+        AttachmentsCompanion(
+          ownerType: Value(to.$1.storageName),
+          ownerId: Value(to.$2),
+        ),
+      );
+    }
+  }
+
   /// Removes the row and the file for good (the trash purge, ROADMAP 1.9).
   Future<void> purge(String id) async {
     final row = await (_db.select(

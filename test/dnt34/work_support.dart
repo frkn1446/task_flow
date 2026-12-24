@@ -7,8 +7,10 @@ import 'package:task_flow/core/db/ui_state_store.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/features/routines/data/routine_repository.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
+import 'package:task_flow/features/tasks/data/task_repository.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/timer/data/timer_repository.dart';
 import 'package:task_flow/features/timer/data/work_service.dart';
@@ -65,6 +67,8 @@ class WorkApp {
 
   WorkService get work => container.read(workServiceProvider);
   TimerRepository get sessions => container.read(timerRepositoryProvider);
+  TaskRepository get tasks => container.read(taskRepositoryProvider);
+  RoutineRepository get routines => container.read(routineRepositoryProvider);
   UiStateStore get ui => container.read(uiStateStoreProvider);
 
   void advance(Duration by) =>

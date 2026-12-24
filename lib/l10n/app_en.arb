@@ -60,12 +60,10 @@
   "placeholderComingSoon": "This screen arrives in a later step.",
   "screenTimerTitle": "Timer",
   "screenSuggestTitle": "What now?",
-  "screenTaskTitle": "Task",
   "addButtonLabel": "Add",
   "actionUndo": "Undo",
   "actionCancel": "Cancel",
   "actionConfirm": "OK",
-  "actionClose": "Close",
   "sheetHandleLabel": "Drag down to close the sheet",
   "emptyStateDefaultTitle": "Nothing here yet",
   "settingsSearchHint": "Search settings",
@@ -74,7 +72,6 @@
   "settingsResetDone": "Reset to default",
   "settingsOn": "On",
   "settingsOff": "Off",
-  "quickAddTitle": "Quick add",
   "settingsTitle": "Settings",
   "settingsStepperDecrease": "Decrease",
   "settingsStepperIncrease": "Increase",
@@ -115,12 +112,10 @@
   "gallerySectionTasks": "Task rows",
   "gallerySectionProjects": "Project headers",
   "gallerySectionChecks": "Check items",
-  "gallerySectionTimer": "Timer",
   "gallerySectionButtons": "Buttons and chips",
   "gallerySectionNavigation": "Navigation",
   "gallerySectionIcons": "Icons",
   "gallerySectionEmpty": "Empty state",
-  "galleryThemeLabel": "Theme",
   "galleryDarkLabel": "Dark",
   "projectsNew": "New project",
   "projectsSort": "Reorder",
@@ -235,7 +230,6 @@
   "taskPostponed": "Postponed to {date}",
   "taskDeleted": "Task deleted",
   "tasksDeleted": "{count} tasks deleted",
-  "taskStartSoon": "The timer is coming soon",
   "taskActionOpen": "Open details",
   "taskActionSkip": "Skip",
   "taskActionWait": "Put on hold",
@@ -251,25 +245,16 @@
   "postponePick": "Pick a date…",
   "durationSheetTitle": "Duration",
   "durationClear": "Remove duration",
-  "durationDefault": "Default ({minutes} min)",
   "editDone": "Done",
   "editSelectedCount": "{count} selected",
   "editDuration": "Duration",
   "editDelete": "Delete",
   "taskNotFound": "This task no longer exists",
-  "taskDetailTitle": "Task",
-  "taskMenu": "Task menu",
-  "taskToggleDone": "Mark as done",
-  "taskTitleLabel": "Title",
-  "taskTitleRequired": "The title cannot be empty",
   "taskRepeatable": "After doing it, go to the end of the pool",
   "addFieldTitle": "Add field",
-  "fieldDuration": "Duration",
-  "fieldNotes": "Note",
   "fieldChecklist": "Sub-steps",
   "fieldPriority": "Priority",
   "fieldDeadline": "Deadline",
-  "fieldPlanned": "Planned day",
   "fieldTags": "Tags",
   "fieldEnergy": "Energy",
   "fieldContext": "Context",
@@ -280,7 +265,6 @@
   "fieldClear": "Remove the {field} field",
   "notesHint": "Write a note…",
   "urlHint": "https://…",
-  "linkCopied": "Link copied",
   "checklistAddHint": "Add a sub-step",
   "checklistDeleteStep": "Delete sub-step",
   "tagsAddHint": "Add a tag",
@@ -310,23 +294,6 @@
   "inboxMoveEmpty": "Create a project first.",
   "inboxMoved": "Moved to {project}",
   "inboxBulkAdd": "Add many",
-  "quickAddFieldLabel": "What to do?",
-  "quickAddFieldHint": "Task name",
-  "quickAddNameRequired": "Type a name",
-  "quickAddDuration": "Duration",
-  "quickAddProject": "Project",
-  "quickAddDate": "Date",
-  "quickAddPriority": "Priority",
-  "quickAddMore": "More",
-  "quickAddBulk": "Bulk",
-  "quickAddAction": "Add",
-  "quickAddProjectTitle": "Add to where?",
-  "quickAddDateTitle": "When?",
-  "quickAddDateToday": "Today",
-  "quickAddPriorityTitle": "Priority",
-  "quickAddPriorityNone": "None",
-  "quickAddAddedInbox": "Added to Inbox",
-  "quickAddAddedTo": "Added to {project}",
   "importTitle": "Add many",
   "importPasteLabel": "Paste the plan",
   "importPasteHint": "# Project name\n- Task [25dk]\n  - Sub-step",
@@ -356,27 +323,11 @@
   "importDone": "{tasks} tasks added",
   "projectMenuBulkAdd": "Add many",
   "routinesNew": "New routine",
-  "routineNameLabel": "Name",
-  "routineNameHint": "E.g. Morning routine",
   "routineNameRequired": "The name cannot be empty",
-  "routineKindLabel": "Kind",
-  "routineKindSingle": "Single job",
-  "routineKindChain": "Chain",
-  "routineKindCheck": "Check",
-  "routineKindWorkout": "Workout",
-  "routineKindHintSingle": "One job on every repeat",
-  "routineKindHintChain": "A job done step by step",
-  "routineKindHintCheck": "An item closed with \"Done\" or \"Not needed\"",
-  "routineKindHintWorkout": "A workout with moves and sets",
-  "routineCreate": "Create",
-  "routineEditTitle": "Edit routine",
   "routineNotFound": "Routine not found",
   "routineEmojiLabel": "Emoji",
   "routineColorLabel": "Colour",
   "routineColorOption": "Colour {number}",
-  "routineNotesLabel": "Note",
-  "routineRepeatTitle": "Repeat",
-  "routineRuleLabel": "Rule",
   "ruleDaily": "Every day",
   "ruleWeekdays": "Weekdays",
   "ruleWeekends": "Weekends",
@@ -384,7 +335,6 @@
   "ruleEveryNDays": "Every N days",
   "ruleMonthlyDay": "Day of month",
   "ruleTimesPerWeek": "N times a week",
-  "ruleDaysLabel": "Days",
   "ruleEveryNLabel": "Every how many days?",
   "ruleMonthDayLabel": "Which day of the month? (last day in shorter months)",
   "ruleCountLabel": "How many times a week?",
@@ -397,24 +347,13 @@
   "routineStartLabel": "Start",
   "routineEndLabel": "End",
   "routineEndNone": "No end",
-  "routineTimeLabel": "Time",
-  "timeModeNone": "During the day",
-  "timeModeDayPart": "Part of the day",
-  "timeModeExact": "Exact time",
   "dayPartMorning": "Morning",
   "dayPartNoon": "Noon",
   "dayPartEvening": "Evening",
   "dayPartNight": "Night",
-  "routineExactTimeLabel": "Time (HH:MM)",
-  "routineExactTimeInvalid": "Write the time like 07:30",
-  "routineEstimateLabel": "Length (min)",
-  "routineEstimateInvalid": "Enter a valid length",
-  "routineEstimateFromSteps": "The length is worked out from the steps",
   "routinePriorityLabel": "Priority",
   "routinePriorityNone": "None",
-  "routineProjectLabel": "Project (repeating project job)",
   "routineProjectNone": "No project",
-  "routineBehaviourTitle": "Behaviour",
   "routineAdvanceLabel": "Step change",
   "routineAdvanceManual": "When I say done",
   "routineAdvanceAuto": "Automatically when time is up",
@@ -422,7 +361,6 @@
   "routineContinueOnLocked": "Continue on locked days",
   "routineRemind": "Remind at the start",
   "routineActive": "Active",
-  "routineStepsTitle": "Steps",
   "routineStepAdd": "Add step",
   "routineStepsEmpty": "No steps yet",
   "routineStepTitleLabel": "Step name",
@@ -438,10 +376,6 @@
   "routineStepMoveUp": "Move up",
   "routineStepMoveDown": "Move down",
   "routineStepEdit": "Edit step",
-  "routineSave": "Save",
-  "routineDelete": "Delete routine",
-  "routineDeleteConfirmTitle": "Delete the routine?",
-  "routineDeleteConfirmMessage": "It goes to the trash; you can undo.",
   "routineDeleted": "Routine deleted",
   "settingRoutinesAllowedMissesTitle": "Streak forgiveness",
   "settingRoutinesAllowedMissesDescription": "Missed days per week that do not break a streak",
@@ -456,7 +390,6 @@
   "routinesEmptyTitle": "No routines yet",
   "routinesEmptyMessage": "Add what should come to you every day.",
   "routinesProgress": "Today {done}/{total}",
-  "routinesFilterAll": "All",
   "routineSectionAnytime": "During the day",
   "routineSectionInactive": "Inactive",
   "routineStatusDue": "Today",
@@ -469,7 +402,6 @@
   "routineStatusInactive": "Inactive",
   "routineStatusNext": "Next: {date}",
   "routineStatusNone": "No next day",
-  "routineStartRun": "Start",
   "routineMarkedDone": "\"{name}\" done",
   "routineMarkedSkipped": "\"{name}\" skipped",
   "routinesPause": "Pause",
@@ -562,7 +494,6 @@
   "todayHeaderDate": "{weekday}, {date}",
   "todayGreeting": "{part, select, morning{Good morning} day{Hello} evening{Good evening} other{Good night}}",
   "todayWhatNow": "What now?",
-  "todayWhatNowSoon": "Suggestions are coming soon",
   "todayCarryoverBanner": "Left over ({count})",
   "todaySectionRoutines": "Routines",
   "todaySectionDone": "Closed",
@@ -638,15 +569,6 @@
       }
     }
   },
-  "timerOvertime": "{time} over",
-  "@timerOvertime": {
-    "description": "Timer text.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "timerElapsed": "{time} worked",
   "@timerElapsed": {
     "description": "Timer text.",
@@ -702,21 +624,6 @@
   "timerSessionManual": "by hand",
   "timerSessionAdd": "Add time",
   "timerSessionEdit": "Edit time",
-  "timerSessionStart": "Start",
-  "timerSessionEnd": "End",
-  "timerSessionSave": "Save",
-  "timerSessionDeleted": "Time record deleted",
-  "timerAddedMinutes": "Time added",
-  "timerForTask": "Time",
-  "timerStartedFor": "Started for {title}",
-  "@timerStartedFor": {
-    "description": "Timer text.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
   "timerPomodoroPhaseChange": "Pomodoro: phase changed",
   "settingTasksTrashDaysTitle": "Trash keeps items for",
   "settingTasksTrashDaysDescription": "Deleted items can be restored for this many days, then are removed for good",
@@ -754,7 +661,6 @@
       }
     }
   },
-  "trashRestored": "Restored",
   "trashDeletedAgo": "Deleted {when}",
   "@trashDeletedAgo": {
     "description": "Trash text.",
@@ -955,25 +861,6 @@
   "lockedEmptyMessage": "Lock days like a holiday or exam week: routines stop and streaks stay safe.",
   "lockedAdd": "Lock days",
   "lockedFull": "Whole day",
-  "lockedPartial": "Reduced day",
-  "lockedFrom": "From: {date}",
-  "@lockedFrom": {
-    "description": "Locked days text.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "lockedTo": "To: {date}",
-  "@lockedTo": {
-    "description": "Locked days text.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "lockedRange": "{from} – {to}",
   "@lockedRange": {
     "description": "Locked days text.",
@@ -996,7 +883,6 @@
     }
   },
   "lockedRemove": "Remove lock",
-  "lockedSave": "Lock",
   "lockedTooOld": "A lock can reach back 7 days at most",
   "lockedDeadlineWarning": "The deadline falls on a locked day",
   "lockedMinutesPrompt": "At most how long that day?",
@@ -1068,7 +954,6 @@
   },
   "paceProgressCustom": "Another number",
   "paceProgressSave": "Add",
-  "paceProgressInvalid": "Enter a valid number",
   "fieldTarget": "Target",
   "@fieldTarget": {
     "description": "Title of the task pace target field."
@@ -1219,10 +1104,6 @@
       }
     }
   },
-  "calendarLockedAt": "Locked",
-  "@calendarLockedAt": {
-    "description": "Locked day label."
-  },
   "calendarPlanTask": "Plan a task",
   "@calendarPlanTask": {
     "description": "Day action."
@@ -1257,10 +1138,6 @@
   },
   "calendarReminderHour": "Hour",
   "@calendarReminderHour": {
-    "description": "Reminder time label."
-  },
-  "calendarReminderMinute": "Minute",
-  "@calendarReminderMinute": {
     "description": "Reminder time label."
   },
   "calendarReminderSave": "Add",
@@ -1620,14 +1497,6 @@
   "suggestHowLong": "How much time do you have?",
   "@suggestHowLong": {
     "description": "Suggestion screen."
-  },
-  "suggestCustom": "Custom",
-  "@suggestCustom": {
-    "description": "Suggestion duration choice."
-  },
-  "suggestCustomLabel": "Minutes",
-  "@suggestCustomLabel": {
-    "description": "Suggestion custom minutes field."
   },
   "suggestEnergyTitle": "Your energy?",
   "@suggestEnergyTitle": {
@@ -2368,5 +2237,40 @@
   "todayTakeIn": "Add to today",
   "routineSkipToday": "Skip today",
   "routinesSkipRest": "Skip the rest",
-  "routinesMenu": "Routine options"
+  "routinesMenu": "Routine options",
+  "jobAddTitle": "Add",
+  "jobEditTitle": "Edit",
+  "jobName": "Name",
+  "jobNameHint": "What will you do?",
+  "jobNameRequired": "Write a name",
+  "jobWhen": "When",
+  "jobWhenToday": "Today",
+  "jobWhenLater": "Later",
+  "jobWhenRepeat": "Repeat",
+  "jobPickDays": "Pick days",
+  "jobDuration": "Duration",
+  "jobDurationNone": "None",
+  "jobDurationCustom": "Custom",
+  "jobDurationAsk": "How many minutes?",
+  "jobDurationInvalid": "Write a number from 1 to 720",
+  "jobStepsTotal": "The steps add up to {duration}",
+  "jobDetails": "Details",
+  "jobAdvanced": "Advanced",
+  "jobTime": "Time",
+  "jobTimeHint": "14:30",
+  "jobTimeInvalid": "Write the time like 14:30",
+  "jobProject": "Project",
+  "jobSteps": "Steps",
+  "jobStepsHint": "One step per line",
+  "jobNote": "Note",
+  "jobSave": "Save",
+  "jobAdded": "“{name}” added",
+  "jobNowRepeats": "“{name}” repeats now",
+  "jobNowOnce": "“{name}” no longer repeats",
+  "jobOtherDay": "Another day",
+  "jobSpecialRule": "Special repeat",
+  "jobSpecialRuleNone": "None",
+  "jobDayPart": "Part of the day",
+  "jobDayPartNone": "Any time",
+  "jobMenu": "Menu"
 }

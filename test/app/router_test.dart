@@ -215,7 +215,7 @@ void main() {
       router.go('taskflow://task/0193-abc');
       await tester.pumpAndSettle();
       expect(_location(router), '/task/0193-abc');
-      expect(find.text('Görev'), findsOneWidget);
+      expect(find.text('Düzenle'), findsOneWidget);
     });
 
     testWidgets('an unknown location is logged and goes to Bugün', (

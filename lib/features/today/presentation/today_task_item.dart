@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
+import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
+import 'package:task_flow/features/calendar/presentation/calendar_providers.dart';
 import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/tasks/domain/task.dart';
@@ -166,6 +168,11 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
     final task = widget.task;
     final today = ref.watch(todayProvider);
     final timers = ref.watch(openTaskTimersProvider);
+    final time = ref.watch(taskTimesProvider)[task.id];
+    final subtitle = [
+      if (time != null) timeOfDayText(l10n, time, clock12: context.clock12),
+      ?widget.subtitle,
+    ].join(' · ');
     final tile = TaskTile(
       key: ValueKey('today:${task.id}'),
       task: task,
@@ -174,7 +181,7 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
           : (timers[task.id]?.isRunning ?? false)
           ? TaskRowState.running
           : TaskRowState.open,
-      subtitle: widget.subtitle,
+      subtitle: subtitle.isEmpty ? null : subtitle,
       badge: widget.badge,
       onStart: task.isDone ? null : () => unawaited(_start()),
       swipeRight: settings.swipeRight,

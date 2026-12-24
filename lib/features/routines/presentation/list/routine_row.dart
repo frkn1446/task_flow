@@ -30,8 +30,8 @@ class RoutineRow extends ConsumerWidget {
 
   final RoutineEntry entry;
 
-  /// On the Today screen the section already says the day, the part of the
-  /// day and "check", so the quiet line leaves them out.
+  /// On the Today screen "due" goes without saying, so the quiet line
+  /// leaves it out.
   final bool onToday;
 
   static TaskRowState _rowState(RoutineStatus status) => switch (status) {
@@ -116,10 +116,6 @@ class RoutineRow extends ConsumerWidget {
     final meta = [
       l10n.ruleSummary(routine.rule),
       ?l10n.routineTimeText(routine, clock12: context.clock12),
-      if (routine.kind != RoutineKind.single &&
-          routine.kind != RoutineKind.chain &&
-          !(onToday && routine.kind == RoutineKind.check))
-        l10n.kindTitle(routine.kind),
       // The row itself says "Atlandı".
       if ((!onToday || entry.status != RoutineStatus.due) &&
           _rowState(entry.status) != TaskRowState.skipped)

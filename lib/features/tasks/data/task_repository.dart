@@ -3,6 +3,7 @@ import 'package:task_flow/core/clock/clock.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_database.dart';
 import 'package:task_flow/core/db/session_closer.dart';
+import 'package:task_flow/core/db/task_time.dart';
 import 'package:task_flow/core/engines/fractional_index/fractional_index.dart';
 import 'package:task_flow/core/engines/project_flow/project_flow.dart';
 import 'package:task_flow/core/ids/ids.dart';
@@ -168,11 +169,20 @@ class TaskRepository {
     ),
   );
 
+  /// Changes task [id] as it is right now, so two saves at the same moment
+  /// do not undo each other. A task that is gone is left alone.
+  Future<void> edit(String id, Task Function(Task task) change) =>
+      _db.transaction(() async {
+        final task = await get(id);
+        if (task != null) await update(change(task));
+      });
+
   /// Saves the editable fields of [task] (not its status, order, project
   /// or creation time). Throws for a blank title or an unknown id.
   Future<void> update(Task task) async {
     final trimmed = _validTitle(task.title);
     final current = await _require(task.id);
+    await _moveTime(task.id, current.plannedDate, task.plannedDate);
     await _write(
       task.id,
       TasksCompanion(
@@ -264,6 +274,7 @@ class TaskRepository {
       _db.transaction(() async {
         final before = await _require(id);
         await _sessions.closeTasks([id], _nowMs);
+        await _moveTime(id, before.plannedDate, date);
         await _write(
           id,
           TasksCompanion(
@@ -281,22 +292,39 @@ class TaskRepository {
     final before = await _require(id);
     // Taken out of the plan: it is not being worked on either.
     if (date == null) await _sessions.closeTasks([id], _nowMs);
+    await _moveTime(id, before.plannedDate, date);
     await _write(id, TasksCompanion(plannedDate: Value(date?.toIso())));
     return before;
   });
 
   /// Writes back what [complete], [skip] or [postpone] changed: status,
   /// done time, order, planned date and postpone count of [before].
-  Future<void> restoreState(Task before) => _write(
-    before.id,
-    TasksCompanion(
-      status: Value(before.status.storageName),
-      doneAt: Value(before.doneAt?.toUtc().millisecondsSinceEpoch),
-      sortKey: Value(before.sortKey),
-      plannedDate: Value(before.plannedDate?.toIso()),
-      postponeCount: Value(before.postponeCount),
-    ),
-  );
+  Future<void> restoreState(Task before) => _db.transaction(() async {
+    final now = await get(before.id);
+    if (now != null) {
+      await _moveTime(before.id, now.plannedDate, before.plannedDate);
+    }
+    await _write(
+      before.id,
+      TasksCompanion(
+        status: Value(before.status.storageName),
+        doneAt: Value(before.doneAt?.toUtc().millisecondsSinceEpoch),
+        sortKey: Value(before.sortKey),
+        plannedDate: Value(before.plannedDate?.toIso()),
+        postponeCount: Value(before.postponeCount),
+      ),
+    );
+  });
+
+  Future<void> _moveTime(String id, LogicalDate? from, LogicalDate? to) async =>
+      await moveTaskTime(
+        _db,
+        id,
+        from: from?.toIso(),
+        to: to?.toIso(),
+        now: _nowMs,
+        deviceId: await _deviceId(),
+      );
 
   /// Puts [id] between its new neighbours [afterId] and [beforeId] (either
   /// may be null at the ends). Only the moved key changes; a key that grew

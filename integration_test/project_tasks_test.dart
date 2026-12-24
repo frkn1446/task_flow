@@ -66,15 +66,17 @@ void main() {
     // Write a note on the task page and read it back after reopening.
     await $('İkinci').tap();
     await $.pumpAndSettle();
-    await $('Not').tap();
+    await $('Ayrıntılar').tap();
     await $.pumpAndSettle();
-    await $(EditableText).at(1).enterText('Önemli not');
+    await $(const ValueKey('job-note')).$(EditableText).enterText('Önemli not');
     await $.pump(const Duration(milliseconds: 300));
     // The first icon of a page is its back arrow. (A text cursor keeps
     // blinking, so these steps pump for a fixed time, not until settled.)
     await $(AppIcon).first.tap();
     await $.pump(const Duration(seconds: 1));
     await $('İkinci').tap();
+    await $.pump(const Duration(seconds: 1));
+    await $('Ayrıntılar').tap();
     await $.pump(const Duration(seconds: 1));
     expect($('Önemli not'), findsOneWidget);
     await $(AppIcon).first.tap();

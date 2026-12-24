@@ -7,6 +7,7 @@ import 'package:task_flow/features/pace/data/progress_log_repository.dart';
 import 'package:task_flow/features/pace/presentation/pace_providers.dart';
 
 import '../../support/harness.dart';
+import '../projects/projects_support.dart';
 import '../today/today_support.dart';
 
 void main() {
@@ -148,12 +149,14 @@ void main() {
             .single;
         app.app.router.go('/task/${t.id}');
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Hedef'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('soru'));
+        await unfold(tester, 'Gelişmiş');
+        await unfold(tester, 'Hedef');
+        await unfold(tester, 'soru');
         await tester.pumpAndSettle();
         await tester.enterText(find.byType(EditableText).last, '20');
-        await tester.tap(find.text('Kaydet'));
+        await tester.ensureVisible(find.text('Kaydet').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Kaydet').first);
         await tester.pumpAndSettle();
         final saved = (await repo.get(t.id))!;
         expect(saved.targetUnit, 'soru');
@@ -174,6 +177,7 @@ void main() {
         tester.view.physicalSize = const Size(400, 1400);
         addTearDown(tester.view.resetPhysicalSize);
         await tester.pumpAndSettle();
+        await unfold(tester, 'Gelişmiş');
         await tester.tap(find.text('İlerleme ekle'));
         await tester.pumpAndSettle();
         expect(find.text('Kaç soru yaptın?'), findsOneWidget);

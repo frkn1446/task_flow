@@ -519,7 +519,7 @@ void main() {
       await TasksApp.open(tester, titles: five);
       await tester.tap(find.text('Bir'));
       await tester.pumpAndSettle();
-      expect(find.text('Başlık'), findsOneWidget);
+      expect(find.text('Düzenle'), findsOneWidget);
     });
 
     testWidgets('the setting makes a tap start the timer', (tester) async {
@@ -530,7 +530,7 @@ void main() {
       );
       await tester.tap(find.text('Bir'));
       await tester.pumpAndSettle();
-      expect(find.text('Başlık'), findsNothing);
+      expect(find.text('Düzenle'), findsNothing);
       // The row now offers to pause the timer that runs on it.
       expect(bySpokenLabel('Duraklat'), findsOneWidget);
     });

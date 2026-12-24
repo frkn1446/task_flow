@@ -113,6 +113,7 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
   final tasks = ref.watch(allTasksProvider).value ?? const [];
   final projects = ref.watch(projectsProvider).value ?? const [];
   final reminders = ref.watch(remindersProvider).value ?? const [];
+  final taskTimes = ref.watch(taskTimesProvider);
   final entries = ref.watch(routineEntriesProvider);
 
   final routineStarts = <RoutineStartInput>[];
@@ -175,7 +176,9 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
     days: days,
     reminders: [
       for (final r in reminders)
-        if (!r.date.isBefore(today))
+        // The hour of a task counts while the task is open on that day.
+        if (!r.date.isBefore(today) &&
+            (r.taskId == null || taskTimes.containsKey(r.taskId)))
           ReminderInput(
             id: r.id,
             date: r.date,

@@ -33,6 +33,8 @@ Future<void> _openTaskAttachments(
   await $.pumpAndSettle();
   await $('Seçici görevi').tap();
   await $.pumpAndSettle();
+  await $('Gelişmiş').tap();
+  await $.pumpAndSettle();
   await $('Ek').tap();
   await $.pumpAndSettle();
   await $('Ek ekle').tap();
@@ -60,7 +62,9 @@ void main() {
     await $.pumpAndSettle();
     expect($(AttachmentTile), findsOneWidget);
 
-    final container = ProviderScope.containerOf($.tester.element($(AppCheck)));
+    final container = ProviderScope.containerOf(
+      $.tester.element($(AppIcon).first),
+    );
     final repo = container.read(attachmentRepositoryProvider);
     final taskId =
         (await container.read(taskRepositoryProvider).watchAll().first)
@@ -89,7 +93,9 @@ void main() {
     await $.pumpAndSettle();
     expect($(AttachmentTile), findsOneWidget);
 
-    final container = ProviderScope.containerOf($.tester.element($(AppCheck)));
+    final container = ProviderScope.containerOf(
+      $.tester.element($(AppIcon).first),
+    );
     final repo = container.read(attachmentRepositoryProvider);
     final taskId =
         (await container.read(taskRepositoryProvider).watchAll().first)

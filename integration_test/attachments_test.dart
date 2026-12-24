@@ -88,6 +88,8 @@ void main() {
     // Attach the photo from the "gallery".
     await $('Fotoğraflı görev').tap();
     await $.pumpAndSettle();
+    await $('Gelişmiş').tap();
+    await $.pumpAndSettle();
     await $('Ek').tap();
     await $.pumpAndSettle();
     await $('Ek ekle').tap();
@@ -98,7 +100,9 @@ void main() {
     expect($(AttachmentTile), findsOneWidget);
 
     // The stored file is real and smaller than the original.
-    final container = ProviderScope.containerOf($.tester.element($(AppCheck)));
+    final container = ProviderScope.containerOf(
+      $.tester.element($(AppIcon).first),
+    );
     final repo = container.read(attachmentRepositoryProvider);
     final taskId =
         (await container.read(taskRepositoryProvider).watchAll().first)

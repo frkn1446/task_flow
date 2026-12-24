@@ -39,66 +39,26 @@ Future<void> scrollTo(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-/// The text input under the label [label].
-Finder fieldOf(String label) => find.descendant(
-  of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first,
+/// Scrolls to [finder] and taps it.
+Future<void> tapOn(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// The text input with the key [key].
+Finder field(String key) => find.descendant(
+  of: find.byKey(ValueKey(key)),
   matching: find.byType(EditableText),
 );
 
-Future<void> scrollToTop(WidgetTester tester) async {
-  for (var i = 0; i < 40; i++) {
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, 300));
-    await tester.pump();
-  }
-  await tester.pumpAndSettle();
-}
-
-Future<void> save(WidgetTester tester) async {
-  await scrollTo(tester, find.text('Kaydet'));
-  await tester.tap(find.text('Kaydet'));
-  await tester.pumpAndSettle();
-}
+Future<void> save(WidgetTester tester) =>
+    tapOn(tester, find.byKey(const ValueKey('job-save')));
 
 void main() {
-  group('creating a routine (ROADMAP 1.5.3)', () {
-    testWidgets('a name and a kind create it and open its page', (
-      tester,
-    ) async {
-      final app = await launchRoutines(tester);
-      await tester.tap(find.text('Yeni rutin').first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Zincir'));
-      await tester.pumpAndSettle();
-      expect(find.text('Adım adım yapılan iş'), findsOneWidget);
-      await tester.enterText(find.byType(EditableText), 'Sabah rutini');
-      await tester.tap(find.text('Oluştur'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Rutini düzenle'), findsOneWidget);
-      final routine = (await app.run(() => app.routines.getAll())).single;
-      expect(routine.title, 'Sabah rutini');
-      expect(routine.kind, RoutineKind.chain);
-      expect(routine.startDate, testToday);
-      expect(routine.advanceMode, AdvanceMode.manual);
-    });
-
-    testWidgets('a blank name is refused', (tester) async {
-      final app = await launchRoutines(tester);
-      await tester.tap(find.text('Yeni rutin').first);
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(EditableText), '  ');
-      await tester.tap(find.text('Oluştur'));
-      await tester.pumpAndSettle();
-      expect(find.text('Ad boş olamaz'), findsOneWidget);
-      expect(await app.run(() => app.routines.getAll()), isEmpty);
-      await tester.enterText(find.byType(EditableText), 'X');
-      await tester.pump();
-      expect(find.text('Ad boş olamaz'), findsNothing);
-    });
-  });
-
   group('the edit page', () {
-    testWidgets('shows the saved values', (tester) async {
+    testWidgets('is the add form filled in', (tester) async {
       await openEdit(
         tester,
         (app) => app.routine(
@@ -110,76 +70,66 @@ void main() {
           estimateMin: 5,
         ),
       );
+      expect(find.text('Düzenle'), findsOneWidget);
       expect(find.text('Kira'), findsOneWidget);
-      await scrollTo(tester, find.text('Kesin saat'));
-      expect(find.text('07:30'), findsOneWidget);
-      await scrollTo(
-        tester,
-        find.text('Ayın kaçı? (kısa aylarda ayın son günü)'),
-      );
-      expect(
-        find.text('Ayın kaçı? (kısa aylarda ayın son günü)'),
-        findsOneWidget,
-      );
-      expect(find.text('5'), findsOneWidget);
-      expect(find.text('Süre adımlardan hesaplanır'), findsNothing);
+      // The rule does not go by weekdays: it is said in words, on the page
+      // and in the line of the closed part.
+      expect(find.text('Her ayın 1. günü'), findsNWidgets(2));
+      expect(find.text('5 dk'), findsOneWidget);
+      expect(find.text('07:30'), findsOneWidget); // the closed part says it
+      // Nobody asks for a kind.
+      expect(find.text('Tür'), findsNothing);
+      expect(find.text('Kontrol'), findsNothing);
+      await tapOn(tester, find.text('Gün seç'));
+      expect(find.text('Pzt'), findsOneWidget);
+      expect(find.text('Her ayın 1. günü'), findsNothing);
     });
 
-    testWidgets('every rule type shows the fields it needs', (tester) async {
-      await openEdit(tester, (app) => app.routine('Su iç'));
-      Future<void> pick(String label) async {
-        final chip = find.widgetWithText(GestureDetector, label);
-        await scrollTo(tester, find.text(label).first);
-        await tester.tap(find.text(label).first);
-        await tester.pumpAndSettle();
-        expect(chip, findsWidgets);
-      }
-
-      await pick('Belirli günler');
-      expect(find.text('Günler'), findsWidgets);
-      expect(find.text('Pzt'), findsWidgets);
-      await pick('N günde bir');
-      expect(find.text('Kaç günde bir?'), findsOneWidget);
-      await pick('Ayın günü');
+    testWidgets('a special rule asks for its number', (tester) async {
+      final app = await openEdit(tester, (app) => app.routine('Su iç'));
+      final id = (await app.run(() => app.routines.getAll())).single.id;
+      await tapOn(tester, find.text('Gelişmiş'));
+      await tapOn(tester, find.text('Ayın günü'));
       expect(
         find.text('Ayın kaçı? (kısa aylarda ayın son günü)'),
         findsOneWidget,
       );
-      await pick('Haftada N kez');
+      await tapOn(tester, find.text('Haftada N kez'));
       expect(find.text('Haftada kaç kez?'), findsOneWidget);
-      await pick('Her gün');
-      expect(find.text('Haftada kaç kez?'), findsNothing);
+      await tester.enterText(field('rule-number'), '9');
+      await save(tester);
+      expect(find.text('Düzenle'), findsOneWidget);
+      expect(find.text('Geçerli bir sayı yaz'), findsOneWidget);
+      await tapOn(tester, find.text('N günde bir'));
+      expect(find.text('Kaç günde bir?'), findsOneWidget);
+      await tester.enterText(field('rule-number'), '3');
+      await save(tester);
+      expect(find.text('Düzenle'), findsNothing);
+      expect(
+        (await app.run(() => app.routines.get(id)))!.rule,
+        RecurrenceRule.everyNDays(3),
+      );
     });
 
-    testWidgets('weekly days, dates, time, priority and switches are saved', (
+    testWidgets('days, part of the day, priority and switches are saved', (
       tester,
     ) async {
       final app = await openEdit(tester, (app) => app.routine('Su iç'));
       final id = (await app.run(() => app.routines.getAll())).single.id;
-
       await tester.enterText(find.byType(EditableText).first, 'Su iç ve ara');
-      await scrollTo(tester, find.text('Belirli günler'));
-      await tester.tap(find.text('Belirli günler'));
-      await tester.pumpAndSettle();
-      for (final day in ['Pzt', 'Çar']) {
-        await scrollTo(tester, find.text(day).first);
-        await tester.tap(find.text(day).first);
-        await tester.pumpAndSettle();
+      for (final day in ['Sal', 'Per', 'Cum', 'Cmt', 'Paz']) {
+        await tapOn(tester, find.text(day));
       }
-      await scrollTo(tester, find.text('Gün dilimi').first);
-      await tester.tap(find.text('Gün dilimi').first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Akşam').first);
-      await tester.pumpAndSettle();
-      await scrollTo(tester, find.text('Yüksek'));
-      await tester.tap(find.text('Yüksek'));
-      await tester.pumpAndSettle();
-      await scrollTo(tester, find.text('Yapılmazsa ertesi güne devret'));
-      await tester.tap(bySpokenLabel('Yapılmazsa ertesi güne devret'));
-      await tester.pumpAndSettle();
-      await scrollTo(tester, find.text('Etkin'));
-      await tester.tap(bySpokenLabel('Etkin'));
-      await tester.pumpAndSettle();
+      await tapOn(tester, find.text('Gelişmiş'));
+      await tapOn(tester, find.text('Akşam'));
+      await tapOn(tester, find.text('Yüksek'));
+      await tapOn(tester, bySpokenLabel('Yapılmazsa ertesi güne devret'));
+      await tapOn(tester, bySpokenLabel('Etkin'));
+      await tapOn(tester, find.text('Gelişmiş'));
+      expect(
+        find.text('Pasif · Akşam · Yüksek · Yapılmazsa ertesi güne devret'),
+        findsOneWidget,
+      );
       await save(tester);
 
       final saved = (await app.run(() => app.routines.get(id)))!;
@@ -190,10 +140,12 @@ void main() {
       expect(saved.priority, 1);
       expect(saved.carryOver, isTrue);
       expect(saved.active, isFalse);
-      expect(find.text('Rutini düzenle'), findsNothing); // popped back
+      expect(find.text('Düzenle'), findsNothing); // popped back
     });
 
-    testWidgets('exact time, estimate and project link', (tester) async {
+    testWidgets('hour, duration and project; leaving saves too', (
+      tester,
+    ) async {
       final app = await ProjectsApp.launch(
         tester,
         seed: (repo) async {
@@ -203,36 +155,17 @@ void main() {
       final routine = await app.routine('Hap');
       unawaited(app.router.push('/routines/${routine.id}'));
       await tester.pumpAndSettle();
-      final id = (await app.run(() => app.routines.getAll())).single.id;
-      await scrollTo(tester, find.text('Kesin saat'));
-      await tester.tap(find.text('Kesin saat'));
-      await tester.pumpAndSettle();
-      await tester.enterText(fieldOf('Saat (SS:DD)'), '8:05');
-      await tester.pump();
-      await scrollTo(tester, find.text('Süre (dk)'));
-      await tester.enterText(
-        find.descendant(
-          of: find
-              .ancestor(
-                of: find.text('Süre (dk)'),
-                matching: find.byType(Column),
-              )
-              .first,
-          matching: find.byType(EditableText),
-        ),
-        '15',
-      );
-      await scrollTo(tester, find.text('Proje yok').first);
-      await tester.tap(find.text('Proje yok').first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Ev').last);
-      await tester.pumpAndSettle();
-      await save(tester);
+      await tapOn(tester, find.text('10 dk'));
+      await tapOn(tester, find.text('Ayrıntılar'));
+      await tester.enterText(field('job-time'), '8:05');
+      await tapOn(tester, find.text('Proje yok'));
+      await tapOn(tester, find.text('Ev').last);
+      await tapOn(tester, bySpokenLabel('Geri'));
 
-      final saved = (await app.run(() => app.routines.get(id)))!;
+      final saved = (await app.run(() => app.routines.get(routine.id)))!;
       expect(saved.timeMode, TimeMode.exact);
       expect(saved.exactTime, 8 * 60 + 5);
-      expect(saved.estimateMin, 15);
+      expect(saved.estimateMin, 10);
       expect(saved.projectId, isNotNull);
     });
 
@@ -240,41 +173,46 @@ void main() {
       final app = await openEdit(tester, (app) => app.routine('Su iç'));
       final id = (await app.run(() => app.routines.getAll())).single.id;
       await tester.enterText(find.byType(EditableText).first, '');
-      await scrollTo(tester, find.text('Belirli günler'));
-      await tester.tap(find.text('Belirli günler'));
-      await tester.pumpAndSettle();
-      await scrollTo(tester, find.text('Kesin saat'));
-      await tester.tap(find.text('Kesin saat'));
-      await tester.pumpAndSettle();
+      for (var day = 1; day <= 7; day++) {
+        await tapOn(tester, find.byKey(ValueKey('day:$day')));
+      }
+      await tapOn(tester, find.text('Ayrıntılar'));
+      await tester.enterText(field('job-time'), 'x');
       await save(tester);
 
-      expect(find.text('Rutini düzenle'), findsOneWidget);
-      await scrollTo(tester, find.text('Saati 07:30 gibi yaz'));
-      expect(find.text('Saati 07:30 gibi yaz'), findsOneWidget);
-      await scrollTo(tester, find.text('En az bir gün seç'));
+      expect(find.text('Düzenle'), findsOneWidget);
+      expect(find.text('Saati 14:30 gibi yaz'), findsOneWidget);
       expect(find.text('En az bir gün seç'), findsOneWidget);
-      await scrollToTop(tester);
-      expect(find.text('Ad boş olamaz'), findsOneWidget);
+      expect(find.text('Bir ad yaz'), findsOneWidget);
       expect((await app.run(() => app.routines.get(id)))!.title, 'Su iç');
     });
 
-    testWidgets('an estimate of 0 is refused', (tester) async {
-      final app = await openEdit(tester, (app) => app.routine('Su iç'));
-      await scrollTo(tester, find.text('Süre (dk)'));
-      await tester.enterText(
-        find.descendant(
-          of: find
-              .ancestor(
-                of: find.text('Süre (dk)'),
-                matching: find.byType(Column),
-              )
-              .first,
-          matching: find.byType(EditableText),
-        ),
-        '0',
-      );
+    testWidgets('typed steps make it stepped', (tester) async {
+      final app = await openEdit(tester, (app) => app.routine('Sabah'));
+      final id = (await app.run(() => app.routines.getAll())).single.id;
+      await tapOn(tester, find.text('Ayrıntılar'));
+      await tester.enterText(field('job-steps'), 'Yüz\nDiş');
       await save(tester);
-      expect(find.text('Geçerli bir süre yaz'), findsOneWidget);
+      expect(
+        (await app.run(() => app.routines.get(id)))!.kind,
+        RoutineKind.chain,
+      );
+      expect(
+        (await app.run(() => app.routines.getSteps(id))).map((s) => s.title),
+        ['Yüz', 'Diş'],
+      );
+    });
+
+    testWidgets('Bugün turns it into a task, Geri al turns it back', (
+      tester,
+    ) async {
+      final app = await openEdit(tester, (app) => app.routine('Su iç'));
+      await tapOn(tester, find.text('Bugün'));
+      expect(find.text('Gelişmiş'), findsNothing);
+      await save(tester);
+      expect(find.text('«Su iç» artık tekrarlanmıyor'), findsOneWidget);
+      expect(await app.run(() => app.routines.getAll()), isEmpty);
+      await tapOn(tester, find.text('Geri al'));
       expect(await app.run(() => app.routines.getAll()), hasLength(1));
     });
 
@@ -282,11 +220,8 @@ void main() {
       tester,
     ) async {
       final app = await openEdit(tester, (app) => app.routine('Su iç'));
-      await scrollTo(tester, find.text('Rutini sil'));
-      await tester.tap(find.text('Rutini sil'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Rutini sil').last);
-      await tester.pumpAndSettle();
+      await tapOn(tester, bySpokenLabel('Menü'));
+      await tapOn(tester, find.text('Sil'));
       expect(await app.run(() => app.routines.getAll()), isEmpty);
       expect(find.text('Rutin silindi'), findsOneWidget);
       await tester.tap(find.text('Geri al'));
@@ -303,6 +238,7 @@ void main() {
 
     testWidgets('the Ek section is there for routines', (tester) async {
       await openEdit(tester, (app) => app.routine('Su iç'));
+      await tapOn(tester, find.text('Gelişmiş'));
       await scrollTo(tester, sectionHeader('Ek'));
       expect(sectionHeader('Ek'), findsOneWidget);
       await scrollTo(tester, find.text('Ek ekle'));
@@ -317,9 +253,8 @@ void main() {
         await app.steps(r.id, [('Yüz', 60)]);
         return r;
       });
-      await scrollTo(tester, find.text('Şablon olarak kaydet'));
-      await tester.tap(find.text('Şablon olarak kaydet'));
-      await tester.pumpAndSettle();
+      await tapOn(tester, bySpokenLabel('Menü'));
+      await tapOn(tester, find.text('Şablon olarak kaydet'));
       final all = await app.run(
         () => app.container.read(templateRepositoryProvider).getAll(),
       );
@@ -355,16 +290,17 @@ void main() {
         if (steps.isNotEmpty) await app.steps(routine.id, steps);
         return routine;
       });
+      await tapOn(tester, find.text('Ayrıntılar'));
       return (app, routine);
     }
 
-    testWidgets('a chain shows steps instead of an estimate', (tester) async {
-      await open(tester);
-      await scrollTo(tester, find.text('Süre adımlardan hesaplanır'));
-      expect(find.text('Süre adımlardan hesaplanır'), findsOneWidget);
-      expect(find.text('Henüz adım yok'), findsOneWidget);
+    testWidgets('the steps add up under Süre', (tester) async {
+      await open(tester, steps: [('Yüz', 90), ('Diş', 120)]);
+      expect(find.text('Adımların toplamı 4 dk'), findsOneWidget);
+      await tapOn(tester, find.text('10 dk'));
+      expect(find.text('Adımların toplamı 4 dk'), findsNothing);
+      await tapOn(tester, find.text('Gelişmiş'));
       expect(find.text('Adım geçişi'), findsOneWidget);
-      expect(find.text('Süre (dk)'), findsNothing);
     });
 
     testWidgets('add, edit and delete a step', (tester) async {
@@ -493,7 +429,7 @@ void main() {
         });
         return routine;
       });
-      await tester.pumpAndSettle();
+      await tapOn(tester, find.text('Ayrıntılar'));
       await scrollTo(tester, sectionHeader('Haftalık program'));
       expect(sectionHeader('Haftalık program'), findsOneWidget);
       // Monday has both, Wednesday one; the other five days are rest days.
@@ -529,6 +465,7 @@ void main() {
         );
         return routine;
       });
+      await tapOn(tester, find.text('Ayrıntılar'));
       await scrollTo(tester, find.text('Bench press'));
       await tester.tap(find.text('Bench press').first);
       await tester.pumpAndSettle();

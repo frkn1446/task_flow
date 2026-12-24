@@ -5,172 +5,137 @@ import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/routines/presentation/routine_labels.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
-/// The editable state of a repeat rule: the type, the chosen weekdays and
-/// the three numbers, each in its own text field. [toRule] turns it into a
-/// [RecurrenceRule], or `null` while it is not valid.
-class RuleDraft {
-  new(RecurrenceRule rule)
-    : type = rule.type,
-      days = {...rule.days},
-      every = TextEditingController(
-        text: rule.type == RuleType.everyNDays ? '${rule.n}' : '2',
-      ),
-      monthDay = TextEditingController(
-        text: rule.type == RuleType.monthlyDay ? '${rule.value}' : '1',
-      ),
-      count = TextEditingController(
-        text: rule.type == RuleType.timesPerWeek ? '${rule.value}' : '3',
-      );
+/// The repeat rules that do not go by weekdays.
+const List<RuleType> specialRuleTypes = [
+  RuleType.everyNDays,
+  RuleType.monthlyDay,
+  RuleType.timesPerWeek,
+];
 
-  RuleType type;
-  final Set<int> days;
-  final TextEditingController every;
-  final TextEditingController monthDay;
-  final TextEditingController count;
-
-  /// An empty weekday set stays empty until the user picks one.
-  void dispose() {
-    every.dispose();
-    monthDay.dispose();
-    count.dispose();
-  }
-
-  int? _number(TextEditingController c, int min, int max) {
-    final value = int.tryParse(c.text.trim());
-    return value == null || value < min || value > max ? null : value;
-  }
-
-  bool get everyValid => _number(every, 1, 3650) != null;
-  bool get monthDayValid => _number(monthDay, 1, 31) != null;
-  bool get countValid => _number(count, 1, 7) != null;
-
-  /// Whether the fields the current type needs are valid.
-  bool get isValid => switch (type) {
-    RuleType.weekly => days.isNotEmpty,
-    RuleType.everyNDays => everyValid,
-    RuleType.monthlyDay => monthDayValid,
-    RuleType.timesPerWeek => countValid,
-    _ => true,
-  };
-
-  /// The rule, or `null` when [isValid] is false.
-  RecurrenceRule? toRule() {
-    if (!isValid) return null;
-    return switch (type) {
-      RuleType.daily => const RecurrenceRule.daily(),
-      RuleType.weekdays => const RecurrenceRule.weekdays(),
-      RuleType.weekends => const RecurrenceRule.weekends(),
-      RuleType.weekly => RecurrenceRule.weekly(days),
-      RuleType.everyNDays => RecurrenceRule.everyNDays(
-        _number(every, 1, 3650)!,
-      ),
-      RuleType.monthlyDay => RecurrenceRule.monthlyDay(
-        _number(monthDay, 1, 31)!,
-      ),
-      RuleType.timesPerWeek => RecurrenceRule.timesPerWeek(
-        _number(count, 1, 7)!,
-      ),
-    };
-  }
-}
-
-/// Picks a repeat rule of any type (ROADMAP 1.5.3): the type chips and,
-/// under them, the fields that type needs.
-class RuleEditor extends StatelessWidget {
+/// "Özel tekrar" (DNT-34 E): every N days, a day of the month, N times a
+/// week, or none of them. [onChanged] gets the rule; `null` with `valid`
+/// means none, without it the number is unusable.
+class SpecialRuleEditor extends StatefulWidget {
   const new({
-    required this.draft,
+    required this.rule,
     required this.onChanged,
     required this.showErrors,
     super.key,
   });
 
-  final RuleDraft draft;
-  final VoidCallback onChanged;
+  final RecurrenceRule? rule;
+  final void Function(RecurrenceRule? rule, {required bool valid}) onChanged;
 
-  /// Whether invalid fields show their error text.
+  /// Whether an unusable number shows its error text.
   final bool showErrors;
 
   @override
+  State<SpecialRuleEditor> createState() => _SpecialRuleEditorState();
+}
+
+class _SpecialRuleEditorState extends State<SpecialRuleEditor> {
+  final _number = TextEditingController();
+  RuleType? _type;
+
+  /// The rule last reported, to tell an outside change from our own.
+  RecurrenceRule? _reported;
+
+  @override
+  void initState() {
+    super.initState();
+    _load(widget.rule);
+  }
+
+  @override
+  void didUpdateWidget(SpecialRuleEditor old) {
+    super.didUpdateWidget(old);
+    if (widget.rule != old.rule && widget.rule != _reported) {
+      _load(widget.rule);
+    }
+  }
+
+  @override
+  void dispose() {
+    _number.dispose();
+    super.dispose();
+  }
+
+  void _load(RecurrenceRule? rule) {
+    _reported = rule;
+    _type = rule?.type;
+    _number.text = switch (rule?.type) {
+      null => '',
+      RuleType.everyNDays => '${rule!.n}',
+      _ => '${rule!.value}',
+    };
+  }
+
+  RecurrenceRule? get _rule {
+    final value = int.tryParse(_number.text.trim());
+    if (value == null || value < 1) return null;
+    return switch (_type) {
+      RuleType.everyNDays when value <= 3650 => RecurrenceRule.everyNDays(
+        value,
+      ),
+      RuleType.monthlyDay when value <= 31 => RecurrenceRule.monthlyDay(value),
+      RuleType.timesPerWeek when value <= 7 => RecurrenceRule.timesPerWeek(
+        value,
+      ),
+      _ => null,
+    };
+  }
+
+  void _pick(RuleType? type) {
+    _type = type;
+    _number.text = switch (type) {
+      RuleType.everyNDays => '2',
+      RuleType.monthlyDay => '1',
+      RuleType.timesPerWeek => '3',
+      _ => '',
+    };
+    _report();
+  }
+
+  void _report() {
+    final rule = _rule;
+    setState(() => _reported = rule);
+    widget.onChanged(rule, valid: _type == null || rule != null);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
+    final type = _type;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ChoiceRow<RuleType>(
-          label: l10n.routineRuleLabel,
+        ChoiceRow<RuleType?>(
+          label: l10n.jobSpecialRule,
           choices: [
-            for (final type in RuleType.values)
-              Choice(type, l10n.ruleTypeTitle(type)),
+            Choice(null, l10n.jobSpecialRuleNone),
+            for (final t in specialRuleTypes) Choice(t, l10n.ruleTypeTitle(t)),
           ],
-          selected: draft.type,
-          onChanged: (type) {
-            draft.type = type;
-            onChanged();
-          },
+          selected: type,
+          onChanged: _pick,
         ),
-        if (draft.type == RuleType.weekly) ...[
-          SizedBox(height: tokens.space.sm),
-          Text(l10n.ruleDaysLabel, style: tokens.typography.caption),
-          SizedBox(height: tokens.space.xxs),
-          Wrap(
-            spacing: tokens.space.xs,
-            children: [
-              for (var day = 1; day <= 7; day++)
-                AppChip(
-                  l10n.weekdayName(day),
-                  accent: draft.days.contains(day),
-                  onTap: () {
-                    if (!draft.days.remove(day)) draft.days.add(day);
-                    onChanged();
-                  },
-                ),
-            ],
+        if (type != null) ...[
+          SizedBox(height: context.tokens.space.sm),
+          AppTextField(
+            key: const ValueKey('rule-number'),
+            controller: _number,
+            label: switch (type) {
+              RuleType.everyNDays => l10n.ruleEveryNLabel,
+              RuleType.monthlyDay => l10n.ruleMonthDayLabel,
+              _ => l10n.ruleCountLabel,
+            },
+            keyboardType: TextInputType.number,
+            errorText: widget.showErrors && _rule == null
+                ? l10n.ruleNumberInvalid
+                : null,
+            onChanged: (_) => _report(),
           ),
-          if (showErrors && draft.days.isEmpty)
-            Padding(
-              padding: EdgeInsets.only(top: tokens.space.xxs),
-              child: Text(
-                l10n.ruleWeeklyNeedsDay,
-                style: tokens.typography.caption.copyWith(
-                  color: tokens.colors.danger,
-                ),
-              ),
-            ),
-        ],
-        if (draft.type == RuleType.everyNDays) ...[
-          SizedBox(height: tokens.space.sm),
-          _number(context, draft.every, l10n.ruleEveryNLabel, draft.everyValid),
-        ],
-        if (draft.type == RuleType.monthlyDay) ...[
-          SizedBox(height: tokens.space.sm),
-          _number(
-            context,
-            draft.monthDay,
-            l10n.ruleMonthDayLabel,
-            draft.monthDayValid,
-          ),
-        ],
-        if (draft.type == RuleType.timesPerWeek) ...[
-          SizedBox(height: tokens.space.sm),
-          _number(context, draft.count, l10n.ruleCountLabel, draft.countValid),
         ],
       ],
     );
   }
-
-  Widget _number(
-    BuildContext context,
-    TextEditingController controller,
-    String label,
-    bool valid,
-  ) => AppTextField(
-    controller: controller,
-    label: label,
-    keyboardType: TextInputType.number,
-    errorText: showErrors && !valid
-        ? AppLocalizations.of(context).ruleNumberInvalid
-        : null,
-    onChanged: (_) => onChanged(),
-  );
 }

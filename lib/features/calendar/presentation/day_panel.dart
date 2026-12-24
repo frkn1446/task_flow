@@ -191,9 +191,12 @@ class _PlannedLine extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     return _Line(
-      text: task.estimateMin == null
-          ? task.title
-          : '${task.title} · ${formatMinutes(Minutes(task.estimateMin!))}',
+      text: [
+        if (ref.watch(taskTimesProvider)[task.id] case final time?)
+          timeOfDayText(l10n, time, clock12: context.clock12),
+        task.title,
+        if (task.estimateMin != null) formatMinutes(Minutes(task.estimateMin!)),
+      ].join(' · '),
       onTap: () => context.push('/task/${task.id}'),
       trailing: AppButton(
         label: l10n.calendarUnplan,

@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Size;
 import 'package:task_flow/core/theme/theme.dart';
 
+import '../features/projects/projects_support.dart';
 import '../support/golden.dart';
 import '../support/routine_seed.dart';
 import '../support/screens_harness.dart';
@@ -86,6 +88,34 @@ void main() {
           dark: dark,
           run: true,
           scale: 1.5,
+        );
+      });
+    }
+  });
+
+  group('Rutin düzenleme, every part open', () {
+    for (final dark in [false, true]) {
+      testWidgets('sade ${dark ? 'dark' : 'light'}', (tester) async {
+        enableBlurredShadows();
+        await pumpScreens(
+          tester,
+          theme: 'sade',
+          specs: [ScreenSpec(dark: dark, location: (_) => '/projects')],
+          columns: 1,
+          cellSize: const Size(400, 2100),
+          extraSeed: (db, clock) async {
+            await seedRoutines(db, clock);
+          },
+        );
+        await showRoutineScreens(tester, runCells: {});
+        await tester.tap(find.textContaining('Sabah rutini').first);
+        await tester.pumpAndSettle();
+        await unfold(tester, 'Ayrıntılar');
+        await unfold(tester, 'Gelişmiş');
+        expect(tester.takeException(), isNull);
+        await expectLater(
+          find.byKey(screensKey),
+          matchesGoldenFile('routines/edit_${dark ? 'dark' : 'light'}.png'),
         );
       });
     }

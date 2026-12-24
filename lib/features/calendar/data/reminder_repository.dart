@@ -66,6 +66,47 @@ class ReminderRepository {
     );
   }
 
+  /// The hour (minutes after midnight) task [taskId] has on [date].
+  Future<int?> timeOfTask(String taskId, LogicalDate? date) async {
+    if (date == null) return null;
+    final rows =
+        await (_live()..where(
+              (t) =>
+                  t.taskId.equals(taskId) &
+                  t.date.equals(date.toIso()) &
+                  t.timeMin.isNotNull(),
+            ))
+            .get();
+    return rows.firstOrNull?.timeMin;
+  }
+
+  /// The time of a task: its one reminder, on the day it is planned for.
+  /// Without a [date] or [timeMin] the task has no time (DNT-34 E).
+  Future<void> setForTask(
+    String taskId, {
+    required String title,
+    LogicalDate? date,
+    int? timeMin,
+  }) async {
+    final rows = await (_live()..where((t) => t.taskId.equals(taskId))).get();
+    final timed = date != null && timeMin != null;
+    var kept = false;
+    for (final r in rows) {
+      if (timed &&
+          !kept &&
+          r.date == date.toIso() &&
+          r.timeMin == timeMin &&
+          r.title == title.trim()) {
+        kept = true;
+      } else {
+        await remove(r.id);
+      }
+    }
+    if (timed && !kept) {
+      await add(date: date, title: title, timeMin: timeMin, taskId: taskId);
+    }
+  }
+
   Future<void> remove(String id) async {
     await (_db.update(_db.reminders)..where((t) => t.id.equals(id))).write(
       RemindersCompanion(

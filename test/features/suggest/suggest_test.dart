@@ -166,7 +166,7 @@ void main() {
       await tester.tap(find.text('Alt adımlara böl'));
       await tester.pumpAndSettle();
       expect(app.topLocation, startsWith('/task/'));
-      expect(find.text('Alt adımlar'), findsWidgets);
+      expect(find.byKey(const ValueKey('job-steps')), findsOneWidget);
     });
 
     testWidgets('nothing to do says so', (tester) async {

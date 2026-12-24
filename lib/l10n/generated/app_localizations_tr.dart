@@ -200,9 +200,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get screenSuggestTitle => 'Şimdi ne yapsam?';
 
   @override
-  String get screenTaskTitle => 'Görev';
-
-  @override
   String get addButtonLabel => 'Ekle';
 
   @override
@@ -213,9 +210,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get actionConfirm => 'Tamam';
-
-  @override
-  String get actionClose => 'Kapat';
 
   @override
   String get sheetHandleLabel => 'Sayfayı kapatmak için aşağı kaydır';
@@ -240,9 +234,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsOff => 'Kapalı';
-
-  @override
-  String get quickAddTitle => 'Hızlı ekle';
 
   @override
   String get settingsTitle => 'Ayarlar';
@@ -372,9 +363,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gallerySectionChecks => 'Kontrol maddeleri';
 
   @override
-  String get gallerySectionTimer => 'Zamanlayıcı';
-
-  @override
   String get gallerySectionButtons => 'Düğmeler ve çipler';
 
   @override
@@ -385,9 +373,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gallerySectionEmpty => 'Boş durum';
-
-  @override
-  String get galleryThemeLabel => 'Tema';
 
   @override
   String get galleryDarkLabel => 'Koyu';
@@ -787,9 +772,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get taskStartSoon => 'Zamanlayıcı yakında bağlanacak';
-
-  @override
   String get taskActionOpen => 'Ayrıntıyı aç';
 
   @override
@@ -835,11 +817,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get durationClear => 'Süreyi kaldır';
 
   @override
-  String durationDefault(int minutes) {
-    return 'Varsayılan ($minutes dk)';
-  }
-
-  @override
   String get editDone => 'Bitti';
 
   @override
@@ -857,31 +834,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get taskNotFound => 'Bu görev artık yok';
 
   @override
-  String get taskDetailTitle => 'Görev';
-
-  @override
-  String get taskMenu => 'Görev menüsü';
-
-  @override
-  String get taskToggleDone => 'Tamamlandı olarak işaretle';
-
-  @override
-  String get taskTitleLabel => 'Başlık';
-
-  @override
-  String get taskTitleRequired => 'Başlık boş olamaz';
-
-  @override
   String get taskRepeatable => 'Yapılınca havuzun sonuna git';
 
   @override
   String get addFieldTitle => 'Alan ekle';
-
-  @override
-  String get fieldDuration => 'Süre';
-
-  @override
-  String get fieldNotes => 'Not';
 
   @override
   String get fieldChecklist => 'Alt adımlar';
@@ -891,9 +847,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fieldDeadline => 'Son tarih';
-
-  @override
-  String get fieldPlanned => 'Planlanan gün';
 
   @override
   String get fieldTags => 'Etiket';
@@ -926,9 +879,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get urlHint => 'https://…';
-
-  @override
-  String get linkCopied => 'Bağlantı kopyalandı';
 
   @override
   String get checklistAddHint => 'Alt adım ekle';
@@ -1021,59 +971,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get inboxBulkAdd => 'Toplu ekle';
-
-  @override
-  String get quickAddFieldLabel => 'Ne yapılacak?';
-
-  @override
-  String get quickAddFieldHint => 'Görev adı yaz';
-
-  @override
-  String get quickAddNameRequired => 'Bir ad yaz';
-
-  @override
-  String get quickAddDuration => 'Süre';
-
-  @override
-  String get quickAddProject => 'Proje';
-
-  @override
-  String get quickAddDate => 'Tarih';
-
-  @override
-  String get quickAddPriority => 'Öncelik';
-
-  @override
-  String get quickAddMore => 'Daha fazla';
-
-  @override
-  String get quickAddBulk => 'Toplu';
-
-  @override
-  String get quickAddAction => 'Ekle';
-
-  @override
-  String get quickAddProjectTitle => 'Nereye eklensin?';
-
-  @override
-  String get quickAddDateTitle => 'Ne zaman?';
-
-  @override
-  String get quickAddDateToday => 'Bugün';
-
-  @override
-  String get quickAddPriorityTitle => 'Öncelik';
-
-  @override
-  String get quickAddPriorityNone => 'Yok';
-
-  @override
-  String get quickAddAddedInbox => 'Inbox\'a eklendi';
-
-  @override
-  String quickAddAddedTo(String project) {
-    return '$project projesine eklendi';
-  }
 
   @override
   String get importTitle => 'Toplu ekle';
@@ -1185,47 +1082,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get routinesNew => 'Yeni rutin';
 
   @override
-  String get routineNameLabel => 'Ad';
-
-  @override
-  String get routineNameHint => 'Örn. Sabah rutini';
-
-  @override
   String get routineNameRequired => 'Ad boş olamaz';
-
-  @override
-  String get routineKindLabel => 'Tür';
-
-  @override
-  String get routineKindSingle => 'Tekil iş';
-
-  @override
-  String get routineKindChain => 'Zincir';
-
-  @override
-  String get routineKindCheck => 'Kontrol';
-
-  @override
-  String get routineKindWorkout => 'Spor';
-
-  @override
-  String get routineKindHintSingle => 'Her tekrarda tek bir iş';
-
-  @override
-  String get routineKindHintChain => 'Adım adım yapılan iş';
-
-  @override
-  String get routineKindHintCheck =>
-      '«Yaptım» ya da «Gerek yok» demekle kapanan madde';
-
-  @override
-  String get routineKindHintWorkout => 'Hareketler ve setlerle spor programı';
-
-  @override
-  String get routineCreate => 'Oluştur';
-
-  @override
-  String get routineEditTitle => 'Rutini düzenle';
 
   @override
   String get routineNotFound => 'Rutin bulunamadı';
@@ -1240,15 +1097,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String routineColorOption(int number) {
     return '$number. renk';
   }
-
-  @override
-  String get routineNotesLabel => 'Not';
-
-  @override
-  String get routineRepeatTitle => 'Tekrar';
-
-  @override
-  String get routineRuleLabel => 'Kural';
 
   @override
   String get ruleDaily => 'Her gün';
@@ -1270,9 +1118,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ruleTimesPerWeek => 'Haftada N kez';
-
-  @override
-  String get ruleDaysLabel => 'Günler';
 
   @override
   String get ruleEveryNLabel => 'Kaç günde bir?';
@@ -1317,18 +1162,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get routineEndNone => 'Süresiz';
 
   @override
-  String get routineTimeLabel => 'Zaman';
-
-  @override
-  String get timeModeNone => 'Gün içinde';
-
-  @override
-  String get timeModeDayPart => 'Gün dilimi';
-
-  @override
-  String get timeModeExact => 'Kesin saat';
-
-  @override
   String get dayPartMorning => 'Sabah';
 
   @override
@@ -1341,34 +1174,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dayPartNight => 'Gece';
 
   @override
-  String get routineExactTimeLabel => 'Saat (SS:DD)';
-
-  @override
-  String get routineExactTimeInvalid => 'Saati 07:30 gibi yaz';
-
-  @override
-  String get routineEstimateLabel => 'Süre (dk)';
-
-  @override
-  String get routineEstimateInvalid => 'Geçerli bir süre yaz';
-
-  @override
-  String get routineEstimateFromSteps => 'Süre adımlardan hesaplanır';
-
-  @override
   String get routinePriorityLabel => 'Öncelik';
 
   @override
   String get routinePriorityNone => 'Yok';
 
   @override
-  String get routineProjectLabel => 'Proje (tekrarlı proje işi)';
-
-  @override
   String get routineProjectNone => 'Proje yok';
-
-  @override
-  String get routineBehaviourTitle => 'Davranış';
 
   @override
   String get routineAdvanceLabel => 'Adım geçişi';
@@ -1390,9 +1202,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get routineActive => 'Etkin';
-
-  @override
-  String get routineStepsTitle => 'Adımlar';
 
   @override
   String get routineStepAdd => 'Adım ekle';
@@ -1438,19 +1247,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get routineStepEdit => 'Adımı düzenle';
-
-  @override
-  String get routineSave => 'Kaydet';
-
-  @override
-  String get routineDelete => 'Rutini sil';
-
-  @override
-  String get routineDeleteConfirmTitle => 'Rutin silinsin mi?';
-
-  @override
-  String get routineDeleteConfirmMessage =>
-      'Çöp kutusuna gider; geri alabilirsin.';
 
   @override
   String get routineDeleted => 'Rutin silindi';
@@ -1502,9 +1298,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get routinesFilterAll => 'Tümü';
-
-  @override
   String get routineSectionAnytime => 'Gün içinde';
 
   @override
@@ -1541,9 +1334,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get routineStatusNone => 'Sıradaki gün yok';
-
-  @override
-  String get routineStartRun => 'Başlat';
 
   @override
   String routineMarkedDone(String name) {
@@ -1886,9 +1676,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todayWhatNow => 'Şimdi ne yapsam?';
 
   @override
-  String get todayWhatNowSoon => 'Öneriler yakında geliyor';
-
-  @override
   String todayCarryoverBanner(int count) {
     return 'Dünden kalanlar ($count)';
   }
@@ -2064,11 +1851,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String timerOvertime(String time) {
-    return '$time aştı';
-  }
-
-  @override
   String timerElapsed(String time) {
     return '$time çalışıldı';
   }
@@ -2139,29 +1921,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get timerSessionEdit => 'Süreyi düzenle';
 
   @override
-  String get timerSessionStart => 'Başlangıç';
-
-  @override
-  String get timerSessionEnd => 'Bitiş';
-
-  @override
-  String get timerSessionSave => 'Kaydet';
-
-  @override
-  String get timerSessionDeleted => 'Süre kaydı silindi';
-
-  @override
-  String get timerAddedMinutes => 'Süre eklendi';
-
-  @override
-  String get timerForTask => 'Süre';
-
-  @override
-  String timerStartedFor(String title) {
-    return '$title için başladı';
-  }
-
-  @override
   String get timerPomodoroPhaseChange => 'Pomodoro: faz değişti';
 
   @override
@@ -2206,9 +1965,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String trashPurgeConfirmMessage(String title) {
     return '\"$title\" geri getirilemez.';
   }
-
-  @override
-  String get trashRestored => 'Geri yüklendi';
 
   @override
   String trashDeletedAgo(String when) {
@@ -2568,19 +2324,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lockedFull => 'Tam gün';
 
   @override
-  String get lockedPartial => 'Kısmi gün';
-
-  @override
-  String lockedFrom(String date) {
-    return 'Başlangıç: $date';
-  }
-
-  @override
-  String lockedTo(String date) {
-    return 'Bitiş: $date';
-  }
-
-  @override
   String lockedRange(String from, String to) {
     return '$from – $to';
   }
@@ -2592,9 +2335,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lockedRemove => 'Kilidi kaldır';
-
-  @override
-  String get lockedSave => 'Kilitle';
 
   @override
   String get lockedTooOld => 'En çok 7 gün öncesine kilit konabilir';
@@ -2654,9 +2394,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paceProgressSave => 'Ekle';
-
-  @override
-  String get paceProgressInvalid => 'Geçerli bir sayı yaz';
 
   @override
   String get fieldTarget => 'Hedef';
@@ -2740,9 +2477,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get calendarLockedAt => 'Kilitli';
-
-  @override
   String get calendarPlanTask => 'Görev planla';
 
   @override
@@ -2768,9 +2502,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get calendarReminderHour => 'Saat';
-
-  @override
-  String get calendarReminderMinute => 'Dakika';
 
   @override
   String get calendarReminderSave => 'Ekle';
@@ -3027,12 +2758,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get suggestHowLong => 'Ne kadar vaktin var?';
-
-  @override
-  String get suggestCustom => 'Özel';
-
-  @override
-  String get suggestCustomLabel => 'Dakika';
 
   @override
   String get suggestEnergyTitle => 'Enerjin?';
@@ -3623,4 +3348,117 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get routinesMenu => 'Rutin seçenekleri';
+
+  @override
+  String get jobAddTitle => 'Ekle';
+
+  @override
+  String get jobEditTitle => 'Düzenle';
+
+  @override
+  String get jobName => 'Ad';
+
+  @override
+  String get jobNameHint => 'Ne yapacaksın?';
+
+  @override
+  String get jobNameRequired => 'Bir ad yaz';
+
+  @override
+  String get jobWhen => 'Ne zaman';
+
+  @override
+  String get jobWhenToday => 'Bugün';
+
+  @override
+  String get jobWhenLater => 'Sonra';
+
+  @override
+  String get jobWhenRepeat => 'Tekrarla';
+
+  @override
+  String get jobPickDays => 'Gün seç';
+
+  @override
+  String get jobDuration => 'Süre';
+
+  @override
+  String get jobDurationNone => 'Yok';
+
+  @override
+  String get jobDurationCustom => 'Özel';
+
+  @override
+  String get jobDurationAsk => 'Kaç dakika?';
+
+  @override
+  String get jobDurationInvalid => '1 ile 720 arası bir sayı yaz';
+
+  @override
+  String jobStepsTotal(String duration) {
+    return 'Adımların toplamı $duration';
+  }
+
+  @override
+  String get jobDetails => 'Ayrıntılar';
+
+  @override
+  String get jobAdvanced => 'Gelişmiş';
+
+  @override
+  String get jobTime => 'Saat';
+
+  @override
+  String get jobTimeHint => '14:30';
+
+  @override
+  String get jobTimeInvalid => 'Saati 14:30 gibi yaz';
+
+  @override
+  String get jobProject => 'Proje';
+
+  @override
+  String get jobSteps => 'Adımlar';
+
+  @override
+  String get jobStepsHint => 'Her satıra bir adım';
+
+  @override
+  String get jobNote => 'Not';
+
+  @override
+  String get jobSave => 'Kaydet';
+
+  @override
+  String jobAdded(String name) {
+    return '«$name» eklendi';
+  }
+
+  @override
+  String jobNowRepeats(String name) {
+    return '«$name» artık tekrarlanıyor';
+  }
+
+  @override
+  String jobNowOnce(String name) {
+    return '«$name» artık tekrarlanmıyor';
+  }
+
+  @override
+  String get jobOtherDay => 'Başka gün';
+
+  @override
+  String get jobSpecialRule => 'Özel tekrar';
+
+  @override
+  String get jobSpecialRuleNone => 'Yok';
+
+  @override
+  String get jobDayPart => 'Günün bölümü';
+
+  @override
+  String get jobDayPartNone => 'Fark etmez';
+
+  @override
+  String get jobMenu => 'Menü';
 }

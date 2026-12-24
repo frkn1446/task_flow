@@ -140,7 +140,7 @@ void main() {
       await tester.tap(find.textContaining('Sabah rutini'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Rutini düzenle'), findsOneWidget);
+      expect(find.text('Düzenle'), findsOneWidget);
       final routine = (await app.run(() => app.routines.getAll())).single;
       expect(routine.title, 'Sabah rutini');
       expect(routine.kind, RoutineKind.chain);
@@ -270,16 +270,22 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Tekrarlı iş ekle'));
       await tester.pumpAndSettle();
-      expect(find.text('Yeni rutin'), findsOneWidget);
-      await tester.enterText(find.byType(EditableText).last, 'Kira');
-      await tester.tap(find.text('Oluştur'));
+      expect(find.text('Pzt'), findsOneWidget);
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const ValueKey('job-name')),
+          matching: find.byType(EditableText),
+        ),
+        'Kira',
+      );
+      await tester.tap(find.byKey(const ValueKey('job-save')));
       await tester.pumpAndSettle();
 
       final routine = (await app.run(() => app.routines.getAll())).single;
       expect(routine.title, 'Kira');
       expect(routine.projectId, project.id);
       expect(routine.kind, RoutineKind.single);
-      expect(find.text('Rutini düzenle'), findsOneWidget);
+      expect(find.text('Kira'), findsOneWidget); // on the project page
     });
 
     testWidgets('a project saves as a template and starts new ones', (

@@ -138,3 +138,12 @@ Future<void> seedAllGroups(ProjectRepository repo) async {
   final eski = await repo.create(name: 'Eski');
   await repo.setStatus(eski.id, ProjectStatus.archived);
 }
+
+/// Scrolls to [title] and taps it: opens a part ("Ayrıntılar",
+/// "Gelişmiş") of the edit page.
+Future<void> unfold(WidgetTester tester, String title) async {
+  await tester.ensureVisible(find.text(title));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(title));
+  await tester.pumpAndSettle();
+}

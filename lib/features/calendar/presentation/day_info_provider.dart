@@ -75,7 +75,8 @@ DayInfo dayInfo(Ref ref, LogicalDate day) {
     routines: routines,
     reminders: [
       for (final r in reminders)
-        if (r.date == day) r,
+        // The hour of a task is on the line of the task itself.
+        if (r.date == day && r.taskId == null) r,
     ],
     lock: full
         ? DayLock.full

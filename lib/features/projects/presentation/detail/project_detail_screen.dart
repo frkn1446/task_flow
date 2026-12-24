@@ -12,6 +12,8 @@ import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/inbox/presentation/inbox_view.dart';
+import 'package:task_flow/features/jobs/domain/job_draft.dart';
+import 'package:task_flow/features/jobs/presentation/job_add_sheet.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
 import 'package:task_flow/features/pace/presentation/pace_widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
@@ -22,7 +24,6 @@ import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/projects/presentation/projects_screen.dart';
 import 'package:task_flow/features/routines/presentation/project/project_routines_strip.dart';
-import 'package:task_flow/features/routines/presentation/routine_create_sheet.dart';
 import 'package:task_flow/features/routines/presentation/templates/project_template_actions.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
@@ -98,7 +99,11 @@ class _ProjectDetailScreenState extends ConsumerState<ProjectDetailScreen> {
             onTap: () {
               Navigator.of(sheet).pop();
               unawaited(
-                showRoutineCreateSheet(context, projectId: widget.projectId),
+                showJobAddSheet(
+                  context,
+                  when: JobWhen.repeat,
+                  projectId: widget.projectId,
+                ),
               );
             },
           ),

@@ -56,19 +56,19 @@ final class TodayTimelineSelectedProvider
 String _$todayTimelineSelectedHash() =>
     r'13dd0dfa446d59a4fb33e90979af9b6ead592ec6';
 
-/// The Bugün timeline: routines with an exact time keep their hour, every
+/// The Bugün timeline: items with an exact time keep their hour, every
 /// other open item flows from now in the order of the list (ROADMAP 2.5.1).
 
 @ProviderFor(todayTimeline)
 final todayTimelineProvider = TodayTimelineFamily._();
 
-/// The Bugün timeline: routines with an exact time keep their hour, every
+/// The Bugün timeline: items with an exact time keep their hour, every
 /// other open item flows from now in the order of the list (ROADMAP 2.5.1).
 
 final class TodayTimelineProvider
     extends $FunctionalProvider<TimelineData, TimelineData, TimelineData>
     with $Provider<TimelineData> {
-  /// The Bugün timeline: routines with an exact time keep their hour, every
+  /// The Bugün timeline: items with an exact time keep their hour, every
   /// other open item flows from now in the order of the list (ROADMAP 2.5.1).
   TodayTimelineProvider._({
     required TodayTimelineFamily super.from,
@@ -121,9 +121,9 @@ final class TodayTimelineProvider
   }
 }
 
-String _$todayTimelineHash() => r'90bee8152c1c83a2038208bdd5bd4cd29c9e7f2e';
+String _$todayTimelineHash() => r'11f3ad5612dad738c264a8a0ce07435d7d188a1f';
 
-/// The Bugün timeline: routines with an exact time keep their hour, every
+/// The Bugün timeline: items with an exact time keep their hour, every
 /// other open item flows from now in the order of the list (ROADMAP 2.5.1).
 
 final class TodayTimelineFamily extends $Family
@@ -137,7 +137,7 @@ final class TodayTimelineFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The Bugün timeline: routines with an exact time keep their hour, every
+  /// The Bugün timeline: items with an exact time keep their hour, every
   /// other open item flows from now in the order of the list (ROADMAP 2.5.1).
 
   TodayTimelineProvider call(int deviceBit) =>

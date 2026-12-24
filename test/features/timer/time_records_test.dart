@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
+import '../projects/projects_support.dart';
 import '../today/today_support.dart';
 
 void main() {
@@ -30,6 +31,7 @@ void main() {
   Future<void> openTask(TodayApp app, WidgetTester tester) async {
     app.app.router.go('/task/$taskId');
     await tester.pumpAndSettle();
+    await unfold(tester, 'Gelişmiş');
   }
 
   group('time records of a task (ROADMAP 1.8.9)', () {
@@ -55,7 +57,7 @@ void main() {
       await openTask(app, tester);
       await tester.tap(find.text('Süre ekle'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('25 dk'));
+      await tester.tap(find.text('25 dk').last);
       await tester.pumpAndSettle();
       expect(find.text('Toplam 25 dk'), findsOneWidget);
       expect(find.text('elle'), findsOneWidget);

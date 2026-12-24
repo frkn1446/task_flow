@@ -77,12 +77,12 @@ void main() {
     }
   });
 
-  group('quick add sheet', () {
+  group('add sheet', () {
     for (final (theme, dark, scale, label) in variants) {
       testWidgets(label, (tester) async {
         await show(
           tester,
-          'quick_add_$theme${scale == 1 ? '' : '_1_5x'}',
+          'job_add_$theme${scale == 1 ? '' : '_1_5x'}',
           theme: theme,
           dark: dark,
           scale: scale,
@@ -94,9 +94,28 @@ void main() {
               find.byType(EditableText).first,
               'Rapor yaz',
             );
-            await tester.tap(find.text('Süre'));
+            await tester.tap(find.text('25 dk').last);
             await tester.pumpAndSettle();
-            await tester.tap(find.text('25 dk'));
+          },
+        );
+      });
+      testWidgets('$label repeating with details', (tester) async {
+        await show(
+          tester,
+          'job_add_details_$theme${scale == 1 ? '' : '_1_5x'}',
+          theme: theme,
+          dark: dark,
+          scale: scale,
+          location: '/today',
+          then: () async {
+            await tester.tap(find.byType(AddFab));
+            await tester.pumpAndSettle();
+            await tester.enterText(find.byType(EditableText).first, 'Sabah');
+            await tester.tap(find.text('Tekrarla'));
+            await tester.pumpAndSettle();
+            await tester.ensureVisible(find.text('Ayrıntılar'));
+            await tester.pumpAndSettle();
+            await tester.tap(find.text('Ayrıntılar'));
             await tester.pumpAndSettle();
           },
         );

@@ -17,15 +17,11 @@ import 'package:task_flow/features/tasks/presentation/task_labels.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
-/// The optional fields of a task, each added through a chip of "Alan ekle"
-/// and shown as a card once it has a value (DESIGN §3.9).
+/// The fields of a task under "Gelişmiş", each added through a chip of
+/// "Alan ekle" and shown as a card once it has a value (DESIGN §3.9).
 enum TaskField {
-  duration,
-  notes,
-  checklist,
   priority,
   deadline,
-  planned,
   tags,
   energy,
   context,
@@ -36,12 +32,8 @@ enum TaskField {
   target;
 
   String title(AppLocalizations l10n) => switch (this) {
-    duration => l10n.fieldDuration,
-    notes => l10n.fieldNotes,
-    checklist => l10n.fieldChecklist,
     priority => l10n.fieldPriority,
     deadline => l10n.fieldDeadline,
-    planned => l10n.fieldPlanned,
     tags => l10n.fieldTags,
     energy => l10n.fieldEnergy,
     context => l10n.fieldContext,

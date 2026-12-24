@@ -5,45 +5,31 @@ import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
-import 'package:task_flow/features/routines/domain/routine.dart';
+import 'package:task_flow/features/jobs/domain/job_draft.dart';
+import 'package:task_flow/features/jobs/presentation/job_add_sheet.dart';
 import 'package:task_flow/features/routines/domain/routine_entries.dart';
 import 'package:task_flow/features/routines/presentation/list/routine_row.dart';
 import 'package:task_flow/features/routines/presentation/pause/pause_strip.dart';
 import 'package:task_flow/features/routines/presentation/pause/routine_pause_sheet.dart';
-import 'package:task_flow/features/routines/presentation/routine_create_sheet.dart';
 import 'package:task_flow/features/routines/presentation/routine_entries_provider.dart';
 import 'package:task_flow/features/routines/presentation/routine_labels.dart';
 import 'package:task_flow/features/routines/presentation/templates/routine_template_sheet.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The Rutinler view of the Projeler tab (DESIGN §3.8, ROADMAP 1.5.4): the
-/// routines by part of the day with their state today, a filter by kind,
-/// the pauses in force, and the ways to add one.
-class RoutinesView extends ConsumerStatefulWidget {
+/// routines by part of the day with their state today, the pauses in force,
+/// and the ways to add one.
+class RoutinesView extends ConsumerWidget {
   const new({super.key});
 
   @override
-  ConsumerState<RoutinesView> createState() => _RoutinesViewState();
-}
-
-class _RoutinesViewState extends ConsumerState<RoutinesView> {
-  /// `null` shows every kind.
-  RoutineKind? _kind;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     final all = ref.watch(routineEntriesProvider);
     final progress = ref.watch(routineProgressProvider);
     ref.watch(todayProvider);
-    final shown = _kind == null
-        ? all
-        : [
-            for (final e in all)
-              if (e.routine.kind == _kind) e,
-          ];
-    final groups = groupBySection(shown);
+    final groups = groupBySection(all);
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -67,7 +53,8 @@ class _RoutinesViewState extends ConsumerState<RoutinesView> {
               label: l10n.routinesNew,
               small: true,
               icon: AppIcons.add,
-              onPressed: () => unawaited(showRoutineCreateSheet(context)),
+              onPressed: () =>
+                  unawaited(showJobAddSheet(context, when: JobWhen.repeat)),
             ),
           ],
         ),
@@ -92,26 +79,6 @@ class _RoutinesViewState extends ConsumerState<RoutinesView> {
           ],
         ),
         const PauseStrip(),
-        if (all.isNotEmpty) ...[
-          SizedBox(height: tokens.space.sm),
-          Wrap(
-            spacing: tokens.space.xs,
-            runSpacing: tokens.space.xxs,
-            children: [
-              AppChip(
-                l10n.routinesFilterAll,
-                accent: _kind == null,
-                onTap: () => setState(() => _kind = null),
-              ),
-              for (final kind in RoutineKind.values)
-                AppChip(
-                  l10n.kindTitle(kind),
-                  accent: _kind == kind,
-                  onTap: () => setState(() => _kind = kind),
-                ),
-            ],
-          ),
-        ],
         if (all.isEmpty)
           Padding(
             padding: EdgeInsets.only(top: tokens.space.xxl),
@@ -121,7 +88,8 @@ class _RoutinesViewState extends ConsumerState<RoutinesView> {
               action: AppButton(
                 label: l10n.routinesNew,
                 icon: AppIcons.add,
-                onPressed: () => unawaited(showRoutineCreateSheet(context)),
+                onPressed: () =>
+                    unawaited(showJobAddSheet(context, when: JobWhen.repeat)),
               ),
             ),
           )

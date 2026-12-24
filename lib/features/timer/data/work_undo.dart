@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/db/app_database.dart';
 import 'package:task_flow/core/db/session_closer.dart';
+import 'package:task_flow/core/db/task_time.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/routines/domain/routine_run.dart';
 
@@ -132,6 +133,14 @@ class WorkSnapshot {
     for (final t in tasks.values) {
       final a = after.tasks[t.id];
       if (a == null || a == t) continue;
+      await moveTaskTime(
+        db,
+        t.id,
+        from: a.plannedDate,
+        to: t.plannedDate,
+        now: now,
+        deviceId: deviceId,
+      );
       await (db.update(db.tasks)..where((r) => r.id.equals(t.id))).write(
         TasksCompanion(
           updatedAt: Value(now),

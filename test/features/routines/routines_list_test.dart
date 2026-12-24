@@ -144,7 +144,9 @@ void main() {
       expect(await app.outcomeOf(floss.id, testToday), isNull);
     });
 
-    testWidgets('the kind filter narrows the list', (tester) async {
+    testWidgets('every kind is an ordinary row, without its kind', (
+      tester,
+    ) async {
       await launchRoutines(
         tester,
         seed: (app) async {
@@ -154,13 +156,8 @@ void main() {
       );
       expect(find.text('Su iç'), findsOneWidget);
       expect(find.text('Vitamin'), findsOneWidget);
-      await tester.tap(find.text('Kontrol').last);
-      await tester.pumpAndSettle();
-      expect(find.text('Su iç'), findsNothing);
-      expect(find.text('Vitamin'), findsOneWidget);
-      await tester.tap(find.text('Tümü'));
-      await tester.pumpAndSettle();
-      expect(find.text('Su iç'), findsOneWidget);
+      expect(find.textContaining('Kontrol'), findsNothing);
+      expect(find.text('Tümü'), findsNothing);
     });
 
     testWidgets('an open day carries over with its label', (tester) async {

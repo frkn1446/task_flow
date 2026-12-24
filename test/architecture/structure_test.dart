@@ -25,6 +25,7 @@ void main() {
     'projects',
     'tasks',
     'inbox',
+    'jobs',
     'routines',
     'workout',
     'timer',

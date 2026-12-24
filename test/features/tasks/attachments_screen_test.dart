@@ -52,6 +52,7 @@ Future<(TasksApp, Task, Directory)> _open(WidgetTester tester) async {
   addTearDown(() => _removeDir(dir));
   unawaited(app.app.router.push<void>(taskPage(task)));
   await tester.pumpAndSettle();
+  await unfold(tester, 'Gelişmiş');
   return (app, task, dir);
 }
 
@@ -202,6 +203,8 @@ void main() {
       );
       unawaited(app.app.router.push<void>(taskPage(task)));
       await tester.pumpAndSettle();
+      expect(find.text('Ek'), findsOneWidget); // the line of the closed part
+      await unfold(tester, 'Gelişmiş');
       expect(bySpokenLabel('Ek: not.txt'), findsOneWidget);
       expect(find.text('Ek ekle'), findsOneWidget);
     });

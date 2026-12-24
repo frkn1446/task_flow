@@ -200,9 +200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screenSuggestTitle => 'What now?';
 
   @override
-  String get screenTaskTitle => 'Task';
-
-  @override
   String get addButtonLabel => 'Add';
 
   @override
@@ -213,9 +210,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionConfirm => 'OK';
-
-  @override
-  String get actionClose => 'Close';
 
   @override
   String get sheetHandleLabel => 'Drag down to close the sheet';
@@ -240,9 +234,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsOff => 'Off';
-
-  @override
-  String get quickAddTitle => 'Quick add';
 
   @override
   String get settingsTitle => 'Settings';
@@ -372,9 +363,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gallerySectionChecks => 'Check items';
 
   @override
-  String get gallerySectionTimer => 'Timer';
-
-  @override
   String get gallerySectionButtons => 'Buttons and chips';
 
   @override
@@ -385,9 +373,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallerySectionEmpty => 'Empty state';
-
-  @override
-  String get galleryThemeLabel => 'Theme';
 
   @override
   String get galleryDarkLabel => 'Dark';
@@ -789,9 +774,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get taskStartSoon => 'The timer is coming soon';
-
-  @override
   String get taskActionOpen => 'Open details';
 
   @override
@@ -837,11 +819,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get durationClear => 'Remove duration';
 
   @override
-  String durationDefault(int minutes) {
-    return 'Default ($minutes min)';
-  }
-
-  @override
   String get editDone => 'Done';
 
   @override
@@ -859,31 +836,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskNotFound => 'This task no longer exists';
 
   @override
-  String get taskDetailTitle => 'Task';
-
-  @override
-  String get taskMenu => 'Task menu';
-
-  @override
-  String get taskToggleDone => 'Mark as done';
-
-  @override
-  String get taskTitleLabel => 'Title';
-
-  @override
-  String get taskTitleRequired => 'The title cannot be empty';
-
-  @override
   String get taskRepeatable => 'After doing it, go to the end of the pool';
 
   @override
   String get addFieldTitle => 'Add field';
-
-  @override
-  String get fieldDuration => 'Duration';
-
-  @override
-  String get fieldNotes => 'Note';
 
   @override
   String get fieldChecklist => 'Sub-steps';
@@ -893,9 +849,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldDeadline => 'Deadline';
-
-  @override
-  String get fieldPlanned => 'Planned day';
 
   @override
   String get fieldTags => 'Tags';
@@ -928,9 +881,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get urlHint => 'https://…';
-
-  @override
-  String get linkCopied => 'Link copied';
 
   @override
   String get checklistAddHint => 'Add a sub-step';
@@ -1023,59 +973,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxBulkAdd => 'Add many';
-
-  @override
-  String get quickAddFieldLabel => 'What to do?';
-
-  @override
-  String get quickAddFieldHint => 'Task name';
-
-  @override
-  String get quickAddNameRequired => 'Type a name';
-
-  @override
-  String get quickAddDuration => 'Duration';
-
-  @override
-  String get quickAddProject => 'Project';
-
-  @override
-  String get quickAddDate => 'Date';
-
-  @override
-  String get quickAddPriority => 'Priority';
-
-  @override
-  String get quickAddMore => 'More';
-
-  @override
-  String get quickAddBulk => 'Bulk';
-
-  @override
-  String get quickAddAction => 'Add';
-
-  @override
-  String get quickAddProjectTitle => 'Add to where?';
-
-  @override
-  String get quickAddDateTitle => 'When?';
-
-  @override
-  String get quickAddDateToday => 'Today';
-
-  @override
-  String get quickAddPriorityTitle => 'Priority';
-
-  @override
-  String get quickAddPriorityNone => 'None';
-
-  @override
-  String get quickAddAddedInbox => 'Added to Inbox';
-
-  @override
-  String quickAddAddedTo(String project) {
-    return 'Added to $project';
-  }
 
   @override
   String get importTitle => 'Add many';
@@ -1187,47 +1084,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routinesNew => 'New routine';
 
   @override
-  String get routineNameLabel => 'Name';
-
-  @override
-  String get routineNameHint => 'E.g. Morning routine';
-
-  @override
   String get routineNameRequired => 'The name cannot be empty';
-
-  @override
-  String get routineKindLabel => 'Kind';
-
-  @override
-  String get routineKindSingle => 'Single job';
-
-  @override
-  String get routineKindChain => 'Chain';
-
-  @override
-  String get routineKindCheck => 'Check';
-
-  @override
-  String get routineKindWorkout => 'Workout';
-
-  @override
-  String get routineKindHintSingle => 'One job on every repeat';
-
-  @override
-  String get routineKindHintChain => 'A job done step by step';
-
-  @override
-  String get routineKindHintCheck =>
-      'An item closed with \"Done\" or \"Not needed\"';
-
-  @override
-  String get routineKindHintWorkout => 'A workout with moves and sets';
-
-  @override
-  String get routineCreate => 'Create';
-
-  @override
-  String get routineEditTitle => 'Edit routine';
 
   @override
   String get routineNotFound => 'Routine not found';
@@ -1242,15 +1099,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String routineColorOption(int number) {
     return 'Colour $number';
   }
-
-  @override
-  String get routineNotesLabel => 'Note';
-
-  @override
-  String get routineRepeatTitle => 'Repeat';
-
-  @override
-  String get routineRuleLabel => 'Rule';
 
   @override
   String get ruleDaily => 'Every day';
@@ -1272,9 +1120,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ruleTimesPerWeek => 'N times a week';
-
-  @override
-  String get ruleDaysLabel => 'Days';
 
   @override
   String get ruleEveryNLabel => 'Every how many days?';
@@ -1320,18 +1165,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineEndNone => 'No end';
 
   @override
-  String get routineTimeLabel => 'Time';
-
-  @override
-  String get timeModeNone => 'During the day';
-
-  @override
-  String get timeModeDayPart => 'Part of the day';
-
-  @override
-  String get timeModeExact => 'Exact time';
-
-  @override
   String get dayPartMorning => 'Morning';
 
   @override
@@ -1344,35 +1177,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dayPartNight => 'Night';
 
   @override
-  String get routineExactTimeLabel => 'Time (HH:MM)';
-
-  @override
-  String get routineExactTimeInvalid => 'Write the time like 07:30';
-
-  @override
-  String get routineEstimateLabel => 'Length (min)';
-
-  @override
-  String get routineEstimateInvalid => 'Enter a valid length';
-
-  @override
-  String get routineEstimateFromSteps =>
-      'The length is worked out from the steps';
-
-  @override
   String get routinePriorityLabel => 'Priority';
 
   @override
   String get routinePriorityNone => 'None';
 
   @override
-  String get routineProjectLabel => 'Project (repeating project job)';
-
-  @override
   String get routineProjectNone => 'No project';
-
-  @override
-  String get routineBehaviourTitle => 'Behaviour';
 
   @override
   String get routineAdvanceLabel => 'Step change';
@@ -1394,9 +1205,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineActive => 'Active';
-
-  @override
-  String get routineStepsTitle => 'Steps';
 
   @override
   String get routineStepAdd => 'Add step';
@@ -1442,19 +1250,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineStepEdit => 'Edit step';
-
-  @override
-  String get routineSave => 'Save';
-
-  @override
-  String get routineDelete => 'Delete routine';
-
-  @override
-  String get routineDeleteConfirmTitle => 'Delete the routine?';
-
-  @override
-  String get routineDeleteConfirmMessage =>
-      'It goes to the trash; you can undo.';
 
   @override
   String get routineDeleted => 'Routine deleted';
@@ -1506,9 +1301,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get routinesFilterAll => 'All';
-
-  @override
   String get routineSectionAnytime => 'During the day';
 
   @override
@@ -1545,9 +1337,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineStatusNone => 'No next day';
-
-  @override
-  String get routineStartRun => 'Start';
 
   @override
   String routineMarkedDone(String name) {
@@ -1891,9 +1680,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayWhatNow => 'What now?';
 
   @override
-  String get todayWhatNowSoon => 'Suggestions are coming soon';
-
-  @override
   String todayCarryoverBanner(int count) {
     return 'Left over ($count)';
   }
@@ -2070,11 +1856,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String timerOvertime(String time) {
-    return '$time over';
-  }
-
-  @override
   String timerElapsed(String time) {
     return '$time worked';
   }
@@ -2145,29 +1926,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timerSessionEdit => 'Edit time';
 
   @override
-  String get timerSessionStart => 'Start';
-
-  @override
-  String get timerSessionEnd => 'End';
-
-  @override
-  String get timerSessionSave => 'Save';
-
-  @override
-  String get timerSessionDeleted => 'Time record deleted';
-
-  @override
-  String get timerAddedMinutes => 'Time added';
-
-  @override
-  String get timerForTask => 'Time';
-
-  @override
-  String timerStartedFor(String title) {
-    return 'Started for $title';
-  }
-
-  @override
   String get timerPomodoroPhaseChange => 'Pomodoro: phase changed';
 
   @override
@@ -2212,9 +1970,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String trashPurgeConfirmMessage(String title) {
     return '\"$title\" cannot be brought back.';
   }
-
-  @override
-  String get trashRestored => 'Restored';
 
   @override
   String trashDeletedAgo(String when) {
@@ -2574,19 +2329,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockedFull => 'Whole day';
 
   @override
-  String get lockedPartial => 'Reduced day';
-
-  @override
-  String lockedFrom(String date) {
-    return 'From: $date';
-  }
-
-  @override
-  String lockedTo(String date) {
-    return 'To: $date';
-  }
-
-  @override
   String lockedRange(String from, String to) {
     return '$from – $to';
   }
@@ -2598,9 +2340,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockedRemove => 'Remove lock';
-
-  @override
-  String get lockedSave => 'Lock';
 
   @override
   String get lockedTooOld => 'A lock can reach back 7 days at most';
@@ -2659,9 +2398,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paceProgressSave => 'Add';
-
-  @override
-  String get paceProgressInvalid => 'Enter a valid number';
 
   @override
   String get fieldTarget => 'Target';
@@ -2745,9 +2481,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get calendarLockedAt => 'Locked';
-
-  @override
   String get calendarPlanTask => 'Plan a task';
 
   @override
@@ -2773,9 +2506,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarReminderHour => 'Hour';
-
-  @override
-  String get calendarReminderMinute => 'Minute';
 
   @override
   String get calendarReminderSave => 'Add';
@@ -3033,12 +2763,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suggestHowLong => 'How much time do you have?';
-
-  @override
-  String get suggestCustom => 'Custom';
-
-  @override
-  String get suggestCustomLabel => 'Minutes';
 
   @override
   String get suggestEnergyTitle => 'Your energy?';
@@ -3636,4 +3360,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routinesMenu => 'Routine options';
+
+  @override
+  String get jobAddTitle => 'Add';
+
+  @override
+  String get jobEditTitle => 'Edit';
+
+  @override
+  String get jobName => 'Name';
+
+  @override
+  String get jobNameHint => 'What will you do?';
+
+  @override
+  String get jobNameRequired => 'Write a name';
+
+  @override
+  String get jobWhen => 'When';
+
+  @override
+  String get jobWhenToday => 'Today';
+
+  @override
+  String get jobWhenLater => 'Later';
+
+  @override
+  String get jobWhenRepeat => 'Repeat';
+
+  @override
+  String get jobPickDays => 'Pick days';
+
+  @override
+  String get jobDuration => 'Duration';
+
+  @override
+  String get jobDurationNone => 'None';
+
+  @override
+  String get jobDurationCustom => 'Custom';
+
+  @override
+  String get jobDurationAsk => 'How many minutes?';
+
+  @override
+  String get jobDurationInvalid => 'Write a number from 1 to 720';
+
+  @override
+  String jobStepsTotal(String duration) {
+    return 'The steps add up to $duration';
+  }
+
+  @override
+  String get jobDetails => 'Details';
+
+  @override
+  String get jobAdvanced => 'Advanced';
+
+  @override
+  String get jobTime => 'Time';
+
+  @override
+  String get jobTimeHint => '14:30';
+
+  @override
+  String get jobTimeInvalid => 'Write the time like 14:30';
+
+  @override
+  String get jobProject => 'Project';
+
+  @override
+  String get jobSteps => 'Steps';
+
+  @override
+  String get jobStepsHint => 'One step per line';
+
+  @override
+  String get jobNote => 'Note';
+
+  @override
+  String get jobSave => 'Save';
+
+  @override
+  String jobAdded(String name) {
+    return '“$name” added';
+  }
+
+  @override
+  String jobNowRepeats(String name) {
+    return '“$name” repeats now';
+  }
+
+  @override
+  String jobNowOnce(String name) {
+    return '“$name” no longer repeats';
+  }
+
+  @override
+  String get jobOtherDay => 'Another day';
+
+  @override
+  String get jobSpecialRule => 'Special repeat';
+
+  @override
+  String get jobSpecialRuleNone => 'None';
+
+  @override
+  String get jobDayPart => 'Part of the day';
+
+  @override
+  String get jobDayPartNone => 'Any time';
+
+  @override
+  String get jobMenu => 'Menu';
 }

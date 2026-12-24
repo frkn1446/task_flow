@@ -458,12 +458,6 @@ abstract class AppLocalizations {
   /// **'Şimdi ne yapsam?'**
   String get screenSuggestTitle;
 
-  /// Title of the task detail screen.
-  ///
-  /// In tr, this message translates to:
-  /// **'Görev'**
-  String get screenTaskTitle;
-
   /// Accessibility label of the floating add button.
   ///
   /// In tr, this message translates to:
@@ -487,12 +481,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tamam'**
   String get actionConfirm;
-
-  /// Close button / accessibility label of sheets.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kapat'**
-  String get actionClose;
 
   /// Accessibility label of the sheet drag handle.
   ///
@@ -541,12 +529,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kapalı'**
   String get settingsOff;
-
-  /// Title of the quick-add sheet.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hızlı ekle'**
-  String get quickAddTitle;
 
   /// Title of the settings screen.
   ///
@@ -791,12 +773,6 @@ abstract class AppLocalizations {
   /// Gallery section title.
   ///
   /// In tr, this message translates to:
-  /// **'Zamanlayıcı'**
-  String get gallerySectionTimer;
-
-  /// Gallery section title.
-  ///
-  /// In tr, this message translates to:
   /// **'Düğmeler ve çipler'**
   String get gallerySectionButtons;
 
@@ -817,12 +793,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Boş durum'**
   String get gallerySectionEmpty;
-
-  /// Label of the theme switch in the gallery.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tema'**
-  String get galleryThemeLabel;
 
   /// Label of the dark switch in the gallery.
   ///
@@ -1508,12 +1478,6 @@ abstract class AppLocalizations {
   /// **'{count} görev silindi'**
   String tasksDeleted(int count);
 
-  /// Message of the placeholder start button.
-  ///
-  /// In tr, this message translates to:
-  /// **'Zamanlayıcı yakında bağlanacak'**
-  String get taskStartSoon;
-
   /// Task action.
   ///
   /// In tr, this message translates to:
@@ -1604,12 +1568,6 @@ abstract class AppLocalizations {
   /// **'Süreyi kaldır'**
   String get durationClear;
 
-  /// Shown for a task without its own duration.
-  ///
-  /// In tr, this message translates to:
-  /// **'Varsayılan ({minutes} dk)'**
-  String durationDefault(int minutes);
-
   /// Button that leaves the edit mode.
   ///
   /// In tr, this message translates to:
@@ -1640,36 +1598,6 @@ abstract class AppLocalizations {
   /// **'Bu görev artık yok'**
   String get taskNotFound;
 
-  /// Title of the task page.
-  ///
-  /// In tr, this message translates to:
-  /// **'Görev'**
-  String get taskDetailTitle;
-
-  /// Accessibility label of the task page menu button.
-  ///
-  /// In tr, this message translates to:
-  /// **'Görev menüsü'**
-  String get taskMenu;
-
-  /// Accessibility label of the check on the task page.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tamamlandı olarak işaretle'**
-  String get taskToggleDone;
-
-  /// Label of the task title field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başlık'**
-  String get taskTitleLabel;
-
-  /// Error under the task title.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başlık boş olamaz'**
-  String get taskTitleRequired;
-
   /// Switch for repeatable pool items.
   ///
   /// In tr, this message translates to:
@@ -1681,18 +1609,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Alan ekle'**
   String get addFieldTitle;
-
-  /// Task field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre'**
-  String get fieldDuration;
-
-  /// Task field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Not'**
-  String get fieldNotes;
 
   /// Task field.
   ///
@@ -1711,12 +1627,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Son tarih'**
   String get fieldDeadline;
-
-  /// Task field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Planlanan gün'**
-  String get fieldPlanned;
 
   /// Task field.
   ///
@@ -1777,12 +1687,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'https://…'**
   String get urlHint;
-
-  /// Message after tapping a link.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bağlantı kopyalandı'**
-  String get linkCopied;
 
   /// Label of the add sub-step field.
   ///
@@ -1958,108 +1862,6 @@ abstract class AppLocalizations {
   /// **'Toplu ekle'**
   String get inboxBulkAdd;
 
-  /// Label of the quick-add title field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ne yapılacak?'**
-  String get quickAddFieldLabel;
-
-  /// Hint of the quick-add title field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Görev adı yaz'**
-  String get quickAddFieldHint;
-
-  /// Error when the quick-add title is empty.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir ad yaz'**
-  String get quickAddNameRequired;
-
-  /// Quick-add chip: duration.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre'**
-  String get quickAddDuration;
-
-  /// Quick-add chip: target project.
-  ///
-  /// In tr, this message translates to:
-  /// **'Proje'**
-  String get quickAddProject;
-
-  /// Quick-add chip: planned day.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tarih'**
-  String get quickAddDate;
-
-  /// Quick-add chip: priority.
-  ///
-  /// In tr, this message translates to:
-  /// **'Öncelik'**
-  String get quickAddPriority;
-
-  /// Quick-add chip: add the task and open its page.
-  ///
-  /// In tr, this message translates to:
-  /// **'Daha fazla'**
-  String get quickAddMore;
-
-  /// Quick-add switch to the bulk paste page.
-  ///
-  /// In tr, this message translates to:
-  /// **'Toplu'**
-  String get quickAddBulk;
-
-  /// Quick-add confirm button.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ekle'**
-  String get quickAddAction;
-
-  /// Title of the quick-add project picker.
-  ///
-  /// In tr, this message translates to:
-  /// **'Nereye eklensin?'**
-  String get quickAddProjectTitle;
-
-  /// Title of the quick-add day picker.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ne zaman?'**
-  String get quickAddDateTitle;
-
-  /// Quick-add day choice.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün'**
-  String get quickAddDateToday;
-
-  /// Title of the quick-add priority picker.
-  ///
-  /// In tr, this message translates to:
-  /// **'Öncelik'**
-  String get quickAddPriorityTitle;
-
-  /// Quick-add priority choice: none.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yok'**
-  String get quickAddPriorityNone;
-
-  /// Undo bar after a quick add to the Inbox.
-  ///
-  /// In tr, this message translates to:
-  /// **'Inbox\'a eklendi'**
-  String get quickAddAddedInbox;
-
-  /// Undo bar after a quick add to a project.
-  ///
-  /// In tr, this message translates to:
-  /// **'{project} projesine eklendi'**
-  String quickAddAddedTo(String project);
-
   /// Title of the bulk import page.
   ///
   /// In tr, this message translates to:
@@ -2234,89 +2036,11 @@ abstract class AppLocalizations {
   /// **'Yeni rutin'**
   String get routinesNew;
 
-  /// Label of the routine name field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ad'**
-  String get routineNameLabel;
-
-  /// Hint of the routine name field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Örn. Sabah rutini'**
-  String get routineNameHint;
-
   /// Error when the routine name is empty.
   ///
   /// In tr, this message translates to:
   /// **'Ad boş olamaz'**
   String get routineNameRequired;
-
-  /// Label of the routine kind choice.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tür'**
-  String get routineKindLabel;
-
-  /// Routine kind: one repeating job.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tekil iş'**
-  String get routineKindSingle;
-
-  /// Routine kind: steps one after the other.
-  ///
-  /// In tr, this message translates to:
-  /// **'Zincir'**
-  String get routineKindChain;
-
-  /// Routine kind: a check item.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kontrol'**
-  String get routineKindCheck;
-
-  /// Routine kind: a workout.
-  ///
-  /// In tr, this message translates to:
-  /// **'Spor'**
-  String get routineKindWorkout;
-
-  /// Explains the single routine kind.
-  ///
-  /// In tr, this message translates to:
-  /// **'Her tekrarda tek bir iş'**
-  String get routineKindHintSingle;
-
-  /// Explains the chain routine kind.
-  ///
-  /// In tr, this message translates to:
-  /// **'Adım adım yapılan iş'**
-  String get routineKindHintChain;
-
-  /// Explains the check routine kind.
-  ///
-  /// In tr, this message translates to:
-  /// **'«Yaptım» ya da «Gerek yok» demekle kapanan madde'**
-  String get routineKindHintCheck;
-
-  /// Explains the workout routine kind.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hareketler ve setlerle spor programı'**
-  String get routineKindHintWorkout;
-
-  /// Button that creates the routine.
-  ///
-  /// In tr, this message translates to:
-  /// **'Oluştur'**
-  String get routineCreate;
-
-  /// Title of the edit-routine screen.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rutini düzenle'**
-  String get routineEditTitle;
 
   /// Shown when the routine does not exist.
   ///
@@ -2341,24 +2065,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{number}. renk'**
   String routineColorOption(int number);
-
-  /// Label of the notes field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Not'**
-  String get routineNotesLabel;
-
-  /// Section title: repeat rule and dates.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tekrar'**
-  String get routineRepeatTitle;
-
-  /// Label of the repeat rule choice.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kural'**
-  String get routineRuleLabel;
 
   /// Repeat rule: every day.
   ///
@@ -2401,12 +2107,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Haftada N kez'**
   String get ruleTimesPerWeek;
-
-  /// Label of the weekday toggles.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günler'**
-  String get ruleDaysLabel;
 
   /// Label of the every-N-days field.
   ///
@@ -2480,30 +2180,6 @@ abstract class AppLocalizations {
   /// **'Süresiz'**
   String get routineEndNone;
 
-  /// Label of the time-of-day choice.
-  ///
-  /// In tr, this message translates to:
-  /// **'Zaman'**
-  String get routineTimeLabel;
-
-  /// Time mode: no fixed time.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gün içinde'**
-  String get timeModeNone;
-
-  /// Time mode: a part of the day.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gün dilimi'**
-  String get timeModeDayPart;
-
-  /// Time mode: an exact time.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kesin saat'**
-  String get timeModeExact;
-
   /// Part of the day.
   ///
   /// In tr, this message translates to:
@@ -2528,36 +2204,6 @@ abstract class AppLocalizations {
   /// **'Gece'**
   String get dayPartNight;
 
-  /// Label of the exact time field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Saat (SS:DD)'**
-  String get routineExactTimeLabel;
-
-  /// Error for a bad exact time.
-  ///
-  /// In tr, this message translates to:
-  /// **'Saati 07:30 gibi yaz'**
-  String get routineExactTimeInvalid;
-
-  /// Label of the estimate field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre (dk)'**
-  String get routineEstimateLabel;
-
-  /// Error for a bad estimate.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geçerli bir süre yaz'**
-  String get routineEstimateInvalid;
-
-  /// Shown instead of the estimate for chains and workouts.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre adımlardan hesaplanır'**
-  String get routineEstimateFromSteps;
-
   /// Label of the priority choice.
   ///
   /// In tr, this message translates to:
@@ -2570,23 +2216,11 @@ abstract class AppLocalizations {
   /// **'Yok'**
   String get routinePriorityNone;
 
-  /// Label of the project link.
-  ///
-  /// In tr, this message translates to:
-  /// **'Proje (tekrarlı proje işi)'**
-  String get routineProjectLabel;
-
   /// Shown when no project is linked.
   ///
   /// In tr, this message translates to:
   /// **'Proje yok'**
   String get routineProjectNone;
-
-  /// Section title: switches.
-  ///
-  /// In tr, this message translates to:
-  /// **'Davranış'**
-  String get routineBehaviourTitle;
 
   /// Label of the chain advance choice.
   ///
@@ -2629,12 +2263,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Etkin'**
   String get routineActive;
-
-  /// Section title of the steps.
-  ///
-  /// In tr, this message translates to:
-  /// **'Adımlar'**
-  String get routineStepsTitle;
 
   /// Button that adds a step.
   ///
@@ -2726,30 +2354,6 @@ abstract class AppLocalizations {
   /// **'Adımı düzenle'**
   String get routineStepEdit;
 
-  /// Saves the routine.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydet'**
-  String get routineSave;
-
-  /// Deletes the routine.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rutini sil'**
-  String get routineDelete;
-
-  /// Title of the delete confirmation.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rutin silinsin mi?'**
-  String get routineDeleteConfirmTitle;
-
-  /// Body of the delete confirmation.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çöp kutusuna gider; geri alabilirsin.'**
-  String get routineDeleteConfirmMessage;
-
   /// Undo bar after deleting a routine.
   ///
   /// In tr, this message translates to:
@@ -2834,12 +2438,6 @@ abstract class AppLocalizations {
   /// **'Bugün {done}/{total}'**
   String routinesProgress(int done, int total);
 
-  /// Routine kind filter: all kinds.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tümü'**
-  String get routinesFilterAll;
-
   /// List section of routines without a time of day.
   ///
   /// In tr, this message translates to:
@@ -2911,12 +2509,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sıradaki gün yok'**
   String get routineStatusNone;
-
-  /// Starts the routine executor.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başlat'**
-  String get routineStartRun;
 
   /// Undo bar after marking a routine done.
   ///
@@ -3470,12 +3062,6 @@ abstract class AppLocalizations {
   /// **'Şimdi ne yapsam?'**
   String get todayWhatNow;
 
-  /// Shown when the placeholder button is pressed.
-  ///
-  /// In tr, this message translates to:
-  /// **'Öneriler yakında geliyor'**
-  String get todayWhatNowSoon;
-
   /// Today banner that opens the carry-over screen.
   ///
   /// In tr, this message translates to:
@@ -3785,12 +3371,6 @@ abstract class AppLocalizations {
   /// Timer text.
   ///
   /// In tr, this message translates to:
-  /// **'{time} aştı'**
-  String timerOvertime(String time);
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
   /// **'{time} çalışıldı'**
   String timerElapsed(String time);
 
@@ -3911,48 +3491,6 @@ abstract class AppLocalizations {
   /// Timer text.
   ///
   /// In tr, this message translates to:
-  /// **'Başlangıç'**
-  String get timerSessionStart;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bitiş'**
-  String get timerSessionEnd;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydet'**
-  String get timerSessionSave;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre kaydı silindi'**
-  String get timerSessionDeleted;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre eklendi'**
-  String get timerAddedMinutes;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre'**
-  String get timerForTask;
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
-  /// **'{title} için başladı'**
-  String timerStartedFor(String title);
-
-  /// Timer text.
-  ///
-  /// In tr, this message translates to:
   /// **'Pomodoro: faz değişti'**
   String get timerPomodoroPhaseChange;
 
@@ -4027,12 +3565,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'\"{title}\" geri getirilemez.'**
   String trashPurgeConfirmMessage(String title);
-
-  /// Trash text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geri yüklendi'**
-  String get trashRestored;
 
   /// Trash text.
   ///
@@ -4673,24 +4205,6 @@ abstract class AppLocalizations {
   /// Locked days text.
   ///
   /// In tr, this message translates to:
-  /// **'Kısmi gün'**
-  String get lockedPartial;
-
-  /// Locked days text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başlangıç: {date}'**
-  String lockedFrom(String date);
-
-  /// Locked days text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bitiş: {date}'**
-  String lockedTo(String date);
-
-  /// Locked days text.
-  ///
-  /// In tr, this message translates to:
   /// **'{from} – {to}'**
   String lockedRange(String from, String to);
 
@@ -4705,12 +4219,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kilidi kaldır'**
   String get lockedRemove;
-
-  /// Locked days text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kilitle'**
-  String get lockedSave;
 
   /// Locked days text.
   ///
@@ -4807,12 +4315,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ekle'**
   String get paceProgressSave;
-
-  /// Pace text.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geçerli bir sayı yaz'**
-  String get paceProgressInvalid;
 
   /// Title of the task pace target field.
   ///
@@ -4940,12 +4442,6 @@ abstract class AppLocalizations {
   /// **'Son gün: {date}'**
   String calendarLockUntil(String date);
 
-  /// Locked day label.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kilitli'**
-  String get calendarLockedAt;
-
   /// Day action.
   ///
   /// In tr, this message translates to:
@@ -4999,12 +4495,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Saat'**
   String get calendarReminderHour;
-
-  /// Reminder time label.
-  ///
-  /// In tr, this message translates to:
-  /// **'Dakika'**
-  String get calendarReminderMinute;
 
   /// Reminder sheet button.
   ///
@@ -5467,18 +4957,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ne kadar vaktin var?'**
   String get suggestHowLong;
-
-  /// Suggestion duration choice.
-  ///
-  /// In tr, this message translates to:
-  /// **'Özel'**
-  String get suggestCustom;
-
-  /// Suggestion custom minutes field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Dakika'**
-  String get suggestCustomLabel;
 
   /// Suggestion screen.
   ///
@@ -6493,6 +5971,216 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Rutin seçenekleri'**
   String get routinesMenu;
+
+  /// Title of the sheet behind the plus button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get jobAddTitle;
+
+  /// Title of the edit page of a task or routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get jobEditTitle;
+
+  /// Form field: name of the job.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad'**
+  String get jobName;
+
+  /// Hint of the name field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne yapacaksın?'**
+  String get jobNameHint;
+
+  /// Shown when saving without a name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ad yaz'**
+  String get jobNameRequired;
+
+  /// Form field: when the job is done.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zaman'**
+  String get jobWhen;
+
+  /// Choice of when: a task for today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get jobWhenToday;
+
+  /// Choice of when: a task without a day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get jobWhenLater;
+
+  /// Choice of when: the job repeats.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrarla'**
+  String get jobWhenRepeat;
+
+  /// Goes from a special repeat rule back to weekday buttons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün seç'**
+  String get jobPickDays;
+
+  /// Form field: how long it takes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get jobDuration;
+
+  /// Choice: no duration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get jobDurationNone;
+
+  /// Choice: type the minutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel'**
+  String get jobDurationCustom;
+
+  /// Title and field of the sheet that asks for the minutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç dakika?'**
+  String get jobDurationAsk;
+
+  /// Shown for unusable minutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'1 ile 720 arası bir sayı yaz'**
+  String get jobDurationInvalid;
+
+  /// Under the duration of a stepped routine without a duration of its own.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adımların toplamı {duration}'**
+  String jobStepsTotal(String duration);
+
+  /// Foldable part of the form: time, project, steps, note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıntılar'**
+  String get jobDetails;
+
+  /// Foldable part of the edit page: every other field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelişmiş'**
+  String get jobAdvanced;
+
+  /// Form field: time of day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat'**
+  String get jobTime;
+
+  /// Hint of the time field.
+  ///
+  /// In tr, this message translates to:
+  /// **'14:30'**
+  String get jobTimeHint;
+
+  /// Shown for an unusable time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saati 14:30 gibi yaz'**
+  String get jobTimeInvalid;
+
+  /// Form field: the project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje'**
+  String get jobProject;
+
+  /// Form field: the steps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adımlar'**
+  String get jobSteps;
+
+  /// Hint of the steps field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her satıra bir adım'**
+  String get jobStepsHint;
+
+  /// Form field: a note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not'**
+  String get jobNote;
+
+  /// Saves the form.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get jobSave;
+
+  /// Undo bar after adding a job.
+  ///
+  /// In tr, this message translates to:
+  /// **'«{name}» eklendi'**
+  String jobAdded(String name);
+
+  /// Undo bar: a task became a routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'«{name}» artık tekrarlanıyor'**
+  String jobNowRepeats(String name);
+
+  /// Undo bar: a routine became a task.
+  ///
+  /// In tr, this message translates to:
+  /// **'«{name}» artık tekrarlanmıyor'**
+  String jobNowOnce(String name);
+
+  /// Advanced field of a task: plan it for another day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka gün'**
+  String get jobOtherDay;
+
+  /// Advanced field of a routine: a rule that does not go by weekdays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel tekrar'**
+  String get jobSpecialRule;
+
+  /// No special repeat rule.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get jobSpecialRuleNone;
+
+  /// Advanced field of a routine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün bölümü'**
+  String get jobDayPart;
+
+  /// No part of the day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fark etmez'**
+  String get jobDayPartNone;
+
+  /// Menu button of the edit page.
+  ///
+  /// In tr, this message translates to:
+  /// **'Menü'**
+  String get jobMenu;
 }
 
 class _AppLocalizationsDelegate

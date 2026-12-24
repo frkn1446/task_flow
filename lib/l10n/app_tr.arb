@@ -250,10 +250,6 @@
   "@screenSuggestTitle": {
     "description": "Title of the suggestion screen."
   },
-  "screenTaskTitle": "Görev",
-  "@screenTaskTitle": {
-    "description": "Title of the task detail screen."
-  },
   "addButtonLabel": "Ekle",
   "@addButtonLabel": {
     "description": "Accessibility label of the floating add button."
@@ -269,10 +265,6 @@
   "actionConfirm": "Tamam",
   "@actionConfirm": {
     "description": "Default confirm button of dialogs."
-  },
-  "actionClose": "Kapat",
-  "@actionClose": {
-    "description": "Close button / accessibility label of sheets."
   },
   "sheetHandleLabel": "Sayfayı kapatmak için aşağı kaydır",
   "@sheetHandleLabel": {
@@ -305,10 +297,6 @@
   "settingsOff": "Kapalı",
   "@settingsOff": {
     "description": "Value text of a switched-off setting."
-  },
-  "quickAddTitle": "Hızlı ekle",
-  "@quickAddTitle": {
-    "description": "Title of the quick-add sheet."
   },
   "settingsTitle": "Ayarlar",
   "@settingsTitle": {
@@ -480,10 +468,6 @@
   "@gallerySectionChecks": {
     "description": "Gallery section title."
   },
-  "gallerySectionTimer": "Zamanlayıcı",
-  "@gallerySectionTimer": {
-    "description": "Gallery section title."
-  },
   "gallerySectionButtons": "Düğmeler ve çipler",
   "@gallerySectionButtons": {
     "description": "Gallery section title."
@@ -499,10 +483,6 @@
   "gallerySectionEmpty": "Boş durum",
   "@gallerySectionEmpty": {
     "description": "Gallery section title."
-  },
-  "galleryThemeLabel": "Tema",
-  "@galleryThemeLabel": {
-    "description": "Label of the theme switch in the gallery."
   },
   "galleryDarkLabel": "Koyu",
   "@galleryDarkLabel": {
@@ -1032,10 +1012,6 @@
       }
     }
   },
-  "taskStartSoon": "Zamanlayıcı yakında bağlanacak",
-  "@taskStartSoon": {
-    "description": "Message of the placeholder start button."
-  },
   "taskActionOpen": "Ayrıntıyı aç",
   "@taskActionOpen": {
     "description": "Task action."
@@ -1096,15 +1072,6 @@
   "@durationClear": {
     "description": "Button in the duration sheet."
   },
-  "durationDefault": "Varsayılan ({minutes} dk)",
-  "@durationDefault": {
-    "description": "Shown for a task without its own duration.",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
   "editDone": "Bitti",
   "@editDone": {
     "description": "Button that leaves the edit mode."
@@ -1130,26 +1097,6 @@
   "@taskNotFound": {
     "description": "Shown when the task was deleted."
   },
-  "taskDetailTitle": "Görev",
-  "@taskDetailTitle": {
-    "description": "Title of the task page."
-  },
-  "taskMenu": "Görev menüsü",
-  "@taskMenu": {
-    "description": "Accessibility label of the task page menu button."
-  },
-  "taskToggleDone": "Tamamlandı olarak işaretle",
-  "@taskToggleDone": {
-    "description": "Accessibility label of the check on the task page."
-  },
-  "taskTitleLabel": "Başlık",
-  "@taskTitleLabel": {
-    "description": "Label of the task title field."
-  },
-  "taskTitleRequired": "Başlık boş olamaz",
-  "@taskTitleRequired": {
-    "description": "Error under the task title."
-  },
   "taskRepeatable": "Yapılınca havuzun sonuna git",
   "@taskRepeatable": {
     "description": "Switch for repeatable pool items."
@@ -1157,14 +1104,6 @@
   "addFieldTitle": "Alan ekle",
   "@addFieldTitle": {
     "description": "Caption of the row of field chips."
-  },
-  "fieldDuration": "Süre",
-  "@fieldDuration": {
-    "description": "Task field."
-  },
-  "fieldNotes": "Not",
-  "@fieldNotes": {
-    "description": "Task field."
   },
   "fieldChecklist": "Alt adımlar",
   "@fieldChecklist": {
@@ -1176,10 +1115,6 @@
   },
   "fieldDeadline": "Son tarih",
   "@fieldDeadline": {
-    "description": "Task field."
-  },
-  "fieldPlanned": "Planlanan gün",
-  "@fieldPlanned": {
     "description": "Task field."
   },
   "fieldTags": "Etiket",
@@ -1226,10 +1161,6 @@
   "urlHint": "https://…",
   "@urlHint": {
     "description": "Label of the link field."
-  },
-  "linkCopied": "Bağlantı kopyalandı",
-  "@linkCopied": {
-    "description": "Message after tapping a link."
   },
   "checklistAddHint": "Alt adım ekle",
   "@checklistAddHint": {
@@ -1356,79 +1287,6 @@
   "inboxBulkAdd": "Toplu ekle",
   "@inboxBulkAdd": {
     "description": "Button in the Inbox: paste many tasks at once."
-  },
-  "quickAddFieldLabel": "Ne yapılacak?",
-  "@quickAddFieldLabel": {
-    "description": "Label of the quick-add title field."
-  },
-  "quickAddFieldHint": "Görev adı yaz",
-  "@quickAddFieldHint": {
-    "description": "Hint of the quick-add title field."
-  },
-  "quickAddNameRequired": "Bir ad yaz",
-  "@quickAddNameRequired": {
-    "description": "Error when the quick-add title is empty."
-  },
-  "quickAddDuration": "Süre",
-  "@quickAddDuration": {
-    "description": "Quick-add chip: duration."
-  },
-  "quickAddProject": "Proje",
-  "@quickAddProject": {
-    "description": "Quick-add chip: target project."
-  },
-  "quickAddDate": "Tarih",
-  "@quickAddDate": {
-    "description": "Quick-add chip: planned day."
-  },
-  "quickAddPriority": "Öncelik",
-  "@quickAddPriority": {
-    "description": "Quick-add chip: priority."
-  },
-  "quickAddMore": "Daha fazla",
-  "@quickAddMore": {
-    "description": "Quick-add chip: add the task and open its page."
-  },
-  "quickAddBulk": "Toplu",
-  "@quickAddBulk": {
-    "description": "Quick-add switch to the bulk paste page."
-  },
-  "quickAddAction": "Ekle",
-  "@quickAddAction": {
-    "description": "Quick-add confirm button."
-  },
-  "quickAddProjectTitle": "Nereye eklensin?",
-  "@quickAddProjectTitle": {
-    "description": "Title of the quick-add project picker."
-  },
-  "quickAddDateTitle": "Ne zaman?",
-  "@quickAddDateTitle": {
-    "description": "Title of the quick-add day picker."
-  },
-  "quickAddDateToday": "Bugün",
-  "@quickAddDateToday": {
-    "description": "Quick-add day choice."
-  },
-  "quickAddPriorityTitle": "Öncelik",
-  "@quickAddPriorityTitle": {
-    "description": "Title of the quick-add priority picker."
-  },
-  "quickAddPriorityNone": "Yok",
-  "@quickAddPriorityNone": {
-    "description": "Quick-add priority choice: none."
-  },
-  "quickAddAddedInbox": "Inbox'a eklendi",
-  "@quickAddAddedInbox": {
-    "description": "Undo bar after a quick add to the Inbox."
-  },
-  "quickAddAddedTo": "{project} projesine eklendi",
-  "@quickAddAddedTo": {
-    "description": "Undo bar after a quick add to a project.",
-    "placeholders": {
-      "project": {
-        "type": "String"
-      }
-    }
   },
   "importTitle": "Toplu ekle",
   "@importTitle": {
@@ -1617,61 +1475,9 @@
   "@routinesNew": {
     "description": "Button that starts a new routine."
   },
-  "routineNameLabel": "Ad",
-  "@routineNameLabel": {
-    "description": "Label of the routine name field."
-  },
-  "routineNameHint": "Örn. Sabah rutini",
-  "@routineNameHint": {
-    "description": "Hint of the routine name field."
-  },
   "routineNameRequired": "Ad boş olamaz",
   "@routineNameRequired": {
     "description": "Error when the routine name is empty."
-  },
-  "routineKindLabel": "Tür",
-  "@routineKindLabel": {
-    "description": "Label of the routine kind choice."
-  },
-  "routineKindSingle": "Tekil iş",
-  "@routineKindSingle": {
-    "description": "Routine kind: one repeating job."
-  },
-  "routineKindChain": "Zincir",
-  "@routineKindChain": {
-    "description": "Routine kind: steps one after the other."
-  },
-  "routineKindCheck": "Kontrol",
-  "@routineKindCheck": {
-    "description": "Routine kind: a check item."
-  },
-  "routineKindWorkout": "Spor",
-  "@routineKindWorkout": {
-    "description": "Routine kind: a workout."
-  },
-  "routineKindHintSingle": "Her tekrarda tek bir iş",
-  "@routineKindHintSingle": {
-    "description": "Explains the single routine kind."
-  },
-  "routineKindHintChain": "Adım adım yapılan iş",
-  "@routineKindHintChain": {
-    "description": "Explains the chain routine kind."
-  },
-  "routineKindHintCheck": "«Yaptım» ya da «Gerek yok» demekle kapanan madde",
-  "@routineKindHintCheck": {
-    "description": "Explains the check routine kind."
-  },
-  "routineKindHintWorkout": "Hareketler ve setlerle spor programı",
-  "@routineKindHintWorkout": {
-    "description": "Explains the workout routine kind."
-  },
-  "routineCreate": "Oluştur",
-  "@routineCreate": {
-    "description": "Button that creates the routine."
-  },
-  "routineEditTitle": "Rutini düzenle",
-  "@routineEditTitle": {
-    "description": "Title of the edit-routine screen."
   },
   "routineNotFound": "Rutin bulunamadı",
   "@routineNotFound": {
@@ -1693,18 +1499,6 @@
         "type": "int"
       }
     }
-  },
-  "routineNotesLabel": "Not",
-  "@routineNotesLabel": {
-    "description": "Label of the notes field."
-  },
-  "routineRepeatTitle": "Tekrar",
-  "@routineRepeatTitle": {
-    "description": "Section title: repeat rule and dates."
-  },
-  "routineRuleLabel": "Kural",
-  "@routineRuleLabel": {
-    "description": "Label of the repeat rule choice."
   },
   "ruleDaily": "Her gün",
   "@ruleDaily": {
@@ -1733,10 +1527,6 @@
   "ruleTimesPerWeek": "Haftada N kez",
   "@ruleTimesPerWeek": {
     "description": "Repeat rule: N times a week."
-  },
-  "ruleDaysLabel": "Günler",
-  "@ruleDaysLabel": {
-    "description": "Label of the weekday toggles."
   },
   "ruleEveryNLabel": "Kaç günde bir?",
   "@ruleEveryNLabel": {
@@ -1801,22 +1591,6 @@
   "@routineEndNone": {
     "description": "Shown when a routine has no end date."
   },
-  "routineTimeLabel": "Zaman",
-  "@routineTimeLabel": {
-    "description": "Label of the time-of-day choice."
-  },
-  "timeModeNone": "Gün içinde",
-  "@timeModeNone": {
-    "description": "Time mode: no fixed time."
-  },
-  "timeModeDayPart": "Gün dilimi",
-  "@timeModeDayPart": {
-    "description": "Time mode: a part of the day."
-  },
-  "timeModeExact": "Kesin saat",
-  "@timeModeExact": {
-    "description": "Time mode: an exact time."
-  },
   "dayPartMorning": "Sabah",
   "@dayPartMorning": {
     "description": "Part of the day."
@@ -1833,26 +1607,6 @@
   "@dayPartNight": {
     "description": "Part of the day."
   },
-  "routineExactTimeLabel": "Saat (SS:DD)",
-  "@routineExactTimeLabel": {
-    "description": "Label of the exact time field."
-  },
-  "routineExactTimeInvalid": "Saati 07:30 gibi yaz",
-  "@routineExactTimeInvalid": {
-    "description": "Error for a bad exact time."
-  },
-  "routineEstimateLabel": "Süre (dk)",
-  "@routineEstimateLabel": {
-    "description": "Label of the estimate field."
-  },
-  "routineEstimateInvalid": "Geçerli bir süre yaz",
-  "@routineEstimateInvalid": {
-    "description": "Error for a bad estimate."
-  },
-  "routineEstimateFromSteps": "Süre adımlardan hesaplanır",
-  "@routineEstimateFromSteps": {
-    "description": "Shown instead of the estimate for chains and workouts."
-  },
   "routinePriorityLabel": "Öncelik",
   "@routinePriorityLabel": {
     "description": "Label of the priority choice."
@@ -1861,17 +1615,9 @@
   "@routinePriorityNone": {
     "description": "No priority."
   },
-  "routineProjectLabel": "Proje (tekrarlı proje işi)",
-  "@routineProjectLabel": {
-    "description": "Label of the project link."
-  },
   "routineProjectNone": "Proje yok",
   "@routineProjectNone": {
     "description": "Shown when no project is linked."
-  },
-  "routineBehaviourTitle": "Davranış",
-  "@routineBehaviourTitle": {
-    "description": "Section title: switches."
   },
   "routineAdvanceLabel": "Adım geçişi",
   "@routineAdvanceLabel": {
@@ -1900,10 +1646,6 @@
   "routineActive": "Etkin",
   "@routineActive": {
     "description": "Switch label."
-  },
-  "routineStepsTitle": "Adımlar",
-  "@routineStepsTitle": {
-    "description": "Section title of the steps."
   },
   "routineStepAdd": "Adım ekle",
   "@routineStepAdd": {
@@ -1964,22 +1706,6 @@
   "routineStepEdit": "Adımı düzenle",
   "@routineStepEdit": {
     "description": "Title of the step sheet."
-  },
-  "routineSave": "Kaydet",
-  "@routineSave": {
-    "description": "Saves the routine."
-  },
-  "routineDelete": "Rutini sil",
-  "@routineDelete": {
-    "description": "Deletes the routine."
-  },
-  "routineDeleteConfirmTitle": "Rutin silinsin mi?",
-  "@routineDeleteConfirmTitle": {
-    "description": "Title of the delete confirmation."
-  },
-  "routineDeleteConfirmMessage": "Çöp kutusuna gider; geri alabilirsin.",
-  "@routineDeleteConfirmMessage": {
-    "description": "Body of the delete confirmation."
   },
   "routineDeleted": "Rutin silindi",
   "@routineDeleted": {
@@ -2050,10 +1776,6 @@
       }
     }
   },
-  "routinesFilterAll": "Tümü",
-  "@routinesFilterAll": {
-    "description": "Routine kind filter: all kinds."
-  },
   "routineSectionAnytime": "Gün içinde",
   "@routineSectionAnytime": {
     "description": "List section of routines without a time of day."
@@ -2106,10 +1828,6 @@
   "routineStatusNone": "Sıradaki gün yok",
   "@routineStatusNone": {
     "description": "Status: no next day."
-  },
-  "routineStartRun": "Başlat",
-  "@routineStartRun": {
-    "description": "Starts the routine executor."
   },
   "routineMarkedDone": "«{name}» yapıldı",
   "@routineMarkedDone": {
@@ -2607,10 +2325,6 @@
   "@todayWhatNow": {
     "description": "Today header button."
   },
-  "todayWhatNowSoon": "Öneriler yakında geliyor",
-  "@todayWhatNowSoon": {
-    "description": "Shown when the placeholder button is pressed."
-  },
   "todayCarryoverBanner": "Dünden kalanlar ({count})",
   "@todayCarryoverBanner": {
     "description": "Today banner that opens the carry-over screen.",
@@ -2845,15 +2559,6 @@
       }
     }
   },
-  "timerOvertime": "{time} aştı",
-  "@timerOvertime": {
-    "description": "Timer text.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "timerElapsed": "{time} çalışıldı",
   "@timerElapsed": {
     "description": "Timer text.",
@@ -2957,39 +2662,6 @@
   "@timerSessionEdit": {
     "description": "Timer text."
   },
-  "timerSessionStart": "Başlangıç",
-  "@timerSessionStart": {
-    "description": "Timer text."
-  },
-  "timerSessionEnd": "Bitiş",
-  "@timerSessionEnd": {
-    "description": "Timer text."
-  },
-  "timerSessionSave": "Kaydet",
-  "@timerSessionSave": {
-    "description": "Timer text."
-  },
-  "timerSessionDeleted": "Süre kaydı silindi",
-  "@timerSessionDeleted": {
-    "description": "Timer text."
-  },
-  "timerAddedMinutes": "Süre eklendi",
-  "@timerAddedMinutes": {
-    "description": "Timer text."
-  },
-  "timerForTask": "Süre",
-  "@timerForTask": {
-    "description": "Timer text."
-  },
-  "timerStartedFor": "{title} için başladı",
-  "@timerStartedFor": {
-    "description": "Timer text.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
   "timerPomodoroPhaseChange": "Pomodoro: faz değişti",
   "@timerPomodoroPhaseChange": {
     "description": "Timer text."
@@ -3056,10 +2728,6 @@
         "type": "String"
       }
     }
-  },
-  "trashRestored": "Geri yüklendi",
-  "@trashRestored": {
-    "description": "Trash text."
   },
   "trashDeletedAgo": "{when} silindi",
   "@trashDeletedAgo": {
@@ -3546,28 +3214,6 @@
   "@lockedFull": {
     "description": "Locked days text."
   },
-  "lockedPartial": "Kısmi gün",
-  "@lockedPartial": {
-    "description": "Locked days text."
-  },
-  "lockedFrom": "Başlangıç: {date}",
-  "@lockedFrom": {
-    "description": "Locked days text.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "lockedTo": "Bitiş: {date}",
-  "@lockedTo": {
-    "description": "Locked days text.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "lockedRange": "{from} – {to}",
   "@lockedRange": {
     "description": "Locked days text.",
@@ -3591,10 +3237,6 @@
   },
   "lockedRemove": "Kilidi kaldır",
   "@lockedRemove": {
-    "description": "Locked days text."
-  },
-  "lockedSave": "Kilitle",
-  "@lockedSave": {
     "description": "Locked days text."
   },
   "lockedTooOld": "En çok 7 gün öncesine kilit konabilir",
@@ -3699,10 +3341,6 @@
   },
   "paceProgressSave": "Ekle",
   "@paceProgressSave": {
-    "description": "Pace text."
-  },
-  "paceProgressInvalid": "Geçerli bir sayı yaz",
-  "@paceProgressInvalid": {
     "description": "Pace text."
   },
   "fieldTarget": "Hedef",
@@ -3855,10 +3493,6 @@
       }
     }
   },
-  "calendarLockedAt": "Kilitli",
-  "@calendarLockedAt": {
-    "description": "Locked day label."
-  },
   "calendarPlanTask": "Görev planla",
   "@calendarPlanTask": {
     "description": "Day action."
@@ -3893,10 +3527,6 @@
   },
   "calendarReminderHour": "Saat",
   "@calendarReminderHour": {
-    "description": "Reminder time label."
-  },
-  "calendarReminderMinute": "Dakika",
-  "@calendarReminderMinute": {
     "description": "Reminder time label."
   },
   "calendarReminderSave": "Ekle",
@@ -4256,14 +3886,6 @@
   "suggestHowLong": "Ne kadar vaktin var?",
   "@suggestHowLong": {
     "description": "Suggestion screen."
-  },
-  "suggestCustom": "Özel",
-  "@suggestCustom": {
-    "description": "Suggestion duration choice."
-  },
-  "suggestCustomLabel": "Dakika",
-  "@suggestCustomLabel": {
-    "description": "Suggestion custom minutes field."
   },
   "suggestEnergyTitle": "Enerjin?",
   "@suggestEnergyTitle": {
@@ -5147,5 +4769,165 @@
   "routinesMenu": "Rutin seçenekleri",
   "@routinesMenu": {
     "description": "Spoken label of the menu button of the routines section."
+  },
+  "jobAddTitle": "Ekle",
+  "@jobAddTitle": {
+    "description": "Title of the sheet behind the plus button."
+  },
+  "jobEditTitle": "Düzenle",
+  "@jobEditTitle": {
+    "description": "Title of the edit page of a task or routine."
+  },
+  "jobName": "Ad",
+  "@jobName": {
+    "description": "Form field: name of the job."
+  },
+  "jobNameHint": "Ne yapacaksın?",
+  "@jobNameHint": {
+    "description": "Hint of the name field."
+  },
+  "jobNameRequired": "Bir ad yaz",
+  "@jobNameRequired": {
+    "description": "Shown when saving without a name."
+  },
+  "jobWhen": "Ne zaman",
+  "@jobWhen": {
+    "description": "Form field: when the job is done."
+  },
+  "jobWhenToday": "Bugün",
+  "@jobWhenToday": {
+    "description": "Choice of when: a task for today."
+  },
+  "jobWhenLater": "Sonra",
+  "@jobWhenLater": {
+    "description": "Choice of when: a task without a day."
+  },
+  "jobWhenRepeat": "Tekrarla",
+  "@jobWhenRepeat": {
+    "description": "Choice of when: the job repeats."
+  },
+  "jobPickDays": "Gün seç",
+  "@jobPickDays": {
+    "description": "Goes from a special repeat rule back to weekday buttons."
+  },
+  "jobDuration": "Süre",
+  "@jobDuration": {
+    "description": "Form field: how long it takes."
+  },
+  "jobDurationNone": "Yok",
+  "@jobDurationNone": {
+    "description": "Choice: no duration."
+  },
+  "jobDurationCustom": "Özel",
+  "@jobDurationCustom": {
+    "description": "Choice: type the minutes."
+  },
+  "jobDurationAsk": "Kaç dakika?",
+  "@jobDurationAsk": {
+    "description": "Title and field of the sheet that asks for the minutes."
+  },
+  "jobDurationInvalid": "1 ile 720 arası bir sayı yaz",
+  "@jobDurationInvalid": {
+    "description": "Shown for unusable minutes."
+  },
+  "jobStepsTotal": "Adımların toplamı {duration}",
+  "@jobStepsTotal": {
+    "description": "Under the duration of a stepped routine without a duration of its own.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "jobDetails": "Ayrıntılar",
+  "@jobDetails": {
+    "description": "Foldable part of the form: time, project, steps, note."
+  },
+  "jobAdvanced": "Gelişmiş",
+  "@jobAdvanced": {
+    "description": "Foldable part of the edit page: every other field."
+  },
+  "jobTime": "Saat",
+  "@jobTime": {
+    "description": "Form field: time of day."
+  },
+  "jobTimeHint": "14:30",
+  "@jobTimeHint": {
+    "description": "Hint of the time field."
+  },
+  "jobTimeInvalid": "Saati 14:30 gibi yaz",
+  "@jobTimeInvalid": {
+    "description": "Shown for an unusable time."
+  },
+  "jobProject": "Proje",
+  "@jobProject": {
+    "description": "Form field: the project."
+  },
+  "jobSteps": "Adımlar",
+  "@jobSteps": {
+    "description": "Form field: the steps."
+  },
+  "jobStepsHint": "Her satıra bir adım",
+  "@jobStepsHint": {
+    "description": "Hint of the steps field."
+  },
+  "jobNote": "Not",
+  "@jobNote": {
+    "description": "Form field: a note."
+  },
+  "jobSave": "Kaydet",
+  "@jobSave": {
+    "description": "Saves the form."
+  },
+  "jobAdded": "«{name}» eklendi",
+  "@jobAdded": {
+    "description": "Undo bar after adding a job.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jobNowRepeats": "«{name}» artık tekrarlanıyor",
+  "@jobNowRepeats": {
+    "description": "Undo bar: a task became a routine.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jobNowOnce": "«{name}» artık tekrarlanmıyor",
+  "@jobNowOnce": {
+    "description": "Undo bar: a routine became a task.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jobOtherDay": "Başka gün",
+  "@jobOtherDay": {
+    "description": "Advanced field of a task: plan it for another day."
+  },
+  "jobSpecialRule": "Özel tekrar",
+  "@jobSpecialRule": {
+    "description": "Advanced field of a routine: a rule that does not go by weekdays."
+  },
+  "jobSpecialRuleNone": "Yok",
+  "@jobSpecialRuleNone": {
+    "description": "No special repeat rule."
+  },
+  "jobDayPart": "Günün bölümü",
+  "@jobDayPart": {
+    "description": "Advanced field of a routine."
+  },
+  "jobDayPartNone": "Fark etmez",
+  "@jobDayPartNone": {
+    "description": "No part of the day."
+  },
+  "jobMenu": "Menü",
+  "@jobMenu": {
+    "description": "Menu button of the edit page."
   }
 }

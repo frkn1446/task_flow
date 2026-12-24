@@ -12,7 +12,6 @@ import 'package:task_flow/features/routines/data/routine_repository.dart';
 import 'package:task_flow/features/routines/domain/project_payload.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_payload.dart';
-import 'package:task_flow/features/routines/presentation/form/routine_rule_editor.dart';
 import 'package:task_flow/features/routines/presentation/routine_labels.dart';
 import 'package:task_flow/features/routines/presentation/run/run_clock.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
@@ -79,15 +78,8 @@ void main() {
     });
 
     test('every enum has a text', () {
-      for (final kind in RoutineKind.values) {
-        expect(l10n.kindTitle(kind), isNotEmpty);
-        expect(l10n.kindHint(kind), isNotEmpty);
-      }
       for (final part in DayPart.values) {
         expect(l10n.dayPartTitle(part), isNotEmpty);
-      }
-      for (final mode in TimeMode.values) {
-        expect(l10n.timeModeTitle(mode), isNotEmpty);
       }
       for (final mode in AdvanceMode.values) {
         expect(l10n.advanceTitle(mode), isNotEmpty);
@@ -123,49 +115,6 @@ void main() {
         '07:30',
       );
       expect(l10n.routineTimeText(r(mode: TimeMode.exact)), isNull);
-    });
-  });
-
-  group('RuleDraft', () {
-    test('starts from a rule and turns back into one', () {
-      for (final rule in [
-        const RecurrenceRule.daily(),
-        const RecurrenceRule.weekdays(),
-        const RecurrenceRule.weekends(),
-        RecurrenceRule.weekly([2, 4]),
-        RecurrenceRule.everyNDays(5),
-        RecurrenceRule.monthlyDay(12),
-        RecurrenceRule.timesPerWeek(4),
-      ]) {
-        final draft = RuleDraft(rule);
-        expect(draft.isValid, isTrue);
-        expect(draft.toRule(), rule);
-        draft.dispose();
-      }
-    });
-
-    test('invalid numbers and an empty weekday set give no rule', () {
-      final draft = RuleDraft(const RecurrenceRule.daily());
-      addTearDown(draft.dispose);
-      draft
-        ..type = RuleType.everyNDays
-        ..every.text = '0';
-      expect(draft.everyValid, isFalse);
-      expect(draft.toRule(), isNull);
-      draft
-        ..type = RuleType.monthlyDay
-        ..monthDay.text = '32';
-      expect(draft.monthDayValid, isFalse);
-      expect(draft.toRule(), isNull);
-      draft
-        ..type = RuleType.timesPerWeek
-        ..count.text = '8';
-      expect(draft.countValid, isFalse);
-      expect(draft.toRule(), isNull);
-      draft.type = RuleType.weekly;
-      expect(draft.toRule(), isNull);
-      draft.days.add(3);
-      expect(draft.toRule(), RecurrenceRule.weekly([3]));
     });
   });
 

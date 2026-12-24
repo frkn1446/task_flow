@@ -24,31 +24,11 @@ int? parseClock(String text) {
 
 /// Turkish texts for the routine domain enums and rules.
 extension RoutineLabels on AppLocalizations {
-  String kindTitle(RoutineKind kind) => switch (kind) {
-    RoutineKind.single => routineKindSingle,
-    RoutineKind.chain => routineKindChain,
-    RoutineKind.check => routineKindCheck,
-    RoutineKind.workout => routineKindWorkout,
-  };
-
-  String kindHint(RoutineKind kind) => switch (kind) {
-    RoutineKind.single => routineKindHintSingle,
-    RoutineKind.chain => routineKindHintChain,
-    RoutineKind.check => routineKindHintCheck,
-    RoutineKind.workout => routineKindHintWorkout,
-  };
-
   String dayPartTitle(DayPart part) => switch (part) {
     DayPart.morning => dayPartMorning,
     DayPart.noon => dayPartNoon,
     DayPart.evening => dayPartEvening,
     DayPart.night => dayPartNight,
-  };
-
-  String timeModeTitle(TimeMode mode) => switch (mode) {
-    TimeMode.none => timeModeNone,
-    TimeMode.dayPart => timeModeDayPart,
-    TimeMode.exact => timeModeExact,
   };
 
   String advanceTitle(AdvanceMode mode) => switch (mode) {

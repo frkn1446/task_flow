@@ -100,3 +100,57 @@ final class RemindersProvider
 }
 
 String _$remindersHash() => r'8355908c043003304ae9fdb8f8b1206464ca75e0';
+
+/// The hour (minutes after midnight) of every open task that has one on its
+/// planned day.
+
+@ProviderFor(taskTimes)
+final taskTimesProvider = TaskTimesProvider._();
+
+/// The hour (minutes after midnight) of every open task that has one on its
+/// planned day.
+
+final class TaskTimesProvider
+    extends
+        $FunctionalProvider<
+          Map<String, int>,
+          Map<String, int>,
+          Map<String, int>
+        >
+    with $Provider<Map<String, int>> {
+  /// The hour (minutes after midnight) of every open task that has one on its
+  /// planned day.
+  TaskTimesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'taskTimesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$taskTimesHash();
+
+  @$internal
+  @override
+  $ProviderElement<Map<String, int>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  Map<String, int> create(Ref ref) {
+    return taskTimes(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Map<String, int> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Map<String, int>>(value),
+    );
+  }
+}
+
+String _$taskTimesHash() => r'5a533451d75f2071d9d9ab86e2011a0875bf521a';

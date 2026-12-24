@@ -137,7 +137,7 @@ void main() {
 
       await tester.tap(find.text('Süt al'));
       await tester.pumpAndSettle();
-      expect(find.text('Başlık'), findsOneWidget);
+      expect(find.text('Düzenle'), findsOneWidget);
     });
 
     testWidgets('the reorder and new-project buttons belong to projects', (

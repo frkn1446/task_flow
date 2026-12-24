@@ -7,6 +7,7 @@ import 'package:task_flow/core/widgets/kit/app_text_field.dart';
 import 'package:task_flow/core/widgets/kit/headers.dart';
 
 import '../../support/kit_harness.dart';
+import '../projects/projects_support.dart';
 import 'tasks_support.dart';
 
 /// Regression tests of the 1.2 visual audit (DNT-21).
@@ -87,8 +88,7 @@ void main() {
       final task = (await app.all()).single;
       unawaited(app.app.router.push<void>(taskPage(task)));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Not'));
-      await tester.pumpAndSettle();
+      await unfold(tester, 'Ayrıntılar');
 
       // Empty: the hint is the field's own hint (visible), not a label.
       double hintOpacity() => tester
@@ -101,11 +101,12 @@ void main() {
                 .first,
           )
           .opacity;
-      final field = find.byType(TextField).at(1);
+      final note = find.byKey(const ValueKey('job-note'));
+      final field = find.descendant(of: note, matching: find.byType(TextField));
       expect(tester.widget<TextField>(field).decoration?.hintText, 'Not yaz…');
       expect(hintOpacity(), 1);
 
-      await tester.enterText(find.byType(EditableText).at(1), 'merhaba');
+      await tester.enterText(field, 'merhaba');
       await tester.pumpAndSettle();
       expect(hintOpacity(), 0);
       expect(find.text('merhaba'), findsOneWidget);

@@ -114,6 +114,28 @@ void main() {
       });
     }
   });
+  group('task page with every part open', () {
+    for (final dark in [false, true]) {
+      testWidgets('sade ${dark ? 'dark' : 'light'}', (tester) async {
+        enableBlurredShadows();
+        await pumpScreens(
+          tester,
+          theme: 'sade',
+          specs: [ScreenSpec(dark: dark, location: task)],
+          columns: 1,
+          cellSize: const Size(400, 1900),
+        );
+        await unfold(tester, 'Ayrıntılar');
+        await unfold(tester, 'Gelişmiş');
+        expect(tester.takeException(), isNull);
+        await expectLater(
+          find.byKey(screensKey),
+          matchesGoldenFile('tasks/task_open_${dark ? 'dark' : 'light'}.png'),
+        );
+      });
+    }
+  });
+
   group('task page with attachments', () {
     for (final dark in [false, true]) {
       testWidgets('sade ${dark ? 'dark' : 'light'}', (tester) async {
@@ -140,6 +162,9 @@ void main() {
             dir.deleteSync(recursive: true);
           },
         );
+        await unfold(tester, 'Gelişmiş');
+        await tester.ensureVisible(find.text('Ek ekle'));
+        await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         await expectLater(
           find.byKey(screensKey),
