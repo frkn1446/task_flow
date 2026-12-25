@@ -136,8 +136,10 @@ class Node:
 
 def nodes() -> list[Node]:
     for _ in range(5):
-        raw = shell("uiautomator dump /sdcard/tf_ui.xml >/dev/null && cat /sdcard/tf_ui.xml",
-                    check=False)
+        # A failed dump leaves the file of the last one behind.
+        raw = shell("rm -f /sdcard/tf_ui.xml; "
+                    "uiautomator dump /sdcard/tf_ui.xml >/dev/null; "
+                    "cat /sdcard/tf_ui.xml", check=False)
         start = raw.find("<?xml")
         if start >= 0:
             try:
@@ -285,6 +287,10 @@ def restore_old_backup() -> None:
 
 
 def fresh_install(apk: Path) -> None:
+    # What an earlier look at the device left open would cover the app; Do Not
+    # Disturb would hide the notification.
+    shell("cmd statusbar collapse")
+    shell("cmd notification set_dnd off")
     adb("uninstall", PACKAGE, check=False)
     adb("install", str(apk), timeout=300)
     shell(f"pm grant {PACKAGE} android.permission.POST_NOTIFICATIONS", check=False)
@@ -309,6 +315,7 @@ def settle_carry_over() -> None:
     if find(r"^Hepsini devret$", wait=3) is not None:
         tap(r"^Hepsini devret$")
         time.sleep(2)
+        tap(r"^Kapat$")
 
 
 def share_text(text: str) -> None:
@@ -416,7 +423,7 @@ def choose_theme(name: str) -> None:
         time.sleep(2)
 
 
-CHAIN = r"^Sabah"
+CHAIN = r"^Sabah(?!\w)"
 PLANNED = 25 * 60  # the free timer's default length
 
 
@@ -568,27 +575,36 @@ def until(ok, limit: float = 15) -> float | None:
     return None
 
 
-def in_shade(label: str, wait: float = 20) -> Node | None:
-    """A button of the timer notification; the shade is opened (again) until
-    it is there, because a busy emulator is slow to draw it."""
-    end = time.time() + wait
-    while time.time() < end:
-        shell("cmd statusbar expand-notifications")
-        time.sleep(2)
-        node = find(rf"(?i)^{label}$", wait=1)
-        if node is not None:
-            return node
+def timer_buttons() -> list[str]:
+    """The buttons of the timer notification as the system keeps them.
+    `uiautomator` cannot read the shade while the countdown ticks in it."""
+    raw = shell("dumpsys notification --noredact")
+    for record in raw.split("NotificationRecord(")[1:]:
+        if f"pkg={PACKAGE}" in record[:200] and "channel=timer" in record[:600]:
+            return re.findall(r'\[\d\] "([^"]+)" ->', record)
+    return []
+
+
+# Where the buttons are in the open shade of task_flow_telefon (1080×2400),
+# with the timer as the only notification.
+BUTTONS = {"Duraklat": (246, 1101), "Devam": (230, 1101), "Bitir": (420, 1101)}
+
+
+def buttons_become(expected: list[str], limit: float = 20) -> float | None:
+    begin = time.time()
+    while time.time() - begin < limit:
+        if timer_buttons()[:len(expected) or 1] == expected:
+            return time.time() - begin
+        time.sleep(0.2)
     return None
 
 
-def shade_tap(label: str) -> bool:
-    node = in_shade(label)
-    if node is None:
-        return False
-    x, y = node.centre
+def shade_tap(label: str) -> None:
+    """A real touch on a button of the notification."""
+    shell("cmd statusbar expand-notifications")
+    time.sleep(2.5)
+    x, y = BUTTONS[label]
     shell(f"input tap {x} {y}")
-    time.sleep(1.5)
-    return True
 
 
 def outside(skip_build: bool) -> None:
@@ -602,28 +618,24 @@ def outside(skip_build: bool) -> None:
     started = time.time()
     time.sleep(3)
 
-    for button, next_button in (("Duraklat", "Devam"), ("Devam", "Duraklat")):
+    for button, then in (("Duraklat", "Devam"), ("Devam", "Duraklat"),
+                         ("Bitir", None)):
+        before = timer_buttons()
         dead = kill_app()
-        tapped = shade_tap(button)
-        shown = in_shade(next_button) is not None
+        shade_tap(button)
+        took = buttons_become([then] if then else [])
         check(f"{button} in the notification with the app dead",
-              dead and tapped and shown,
-              f"process dead {dead}, button {tapped}, then «{next_button}» {shown}")
+              dead and button in before and took is not None,
+              f"process dead {dead}, buttons {before} -> {timer_buttons()}, "
+              f"{took or 0:.1f} s")
+        screenshot(f"shade-after-{button}")
         shell("cmd statusbar collapse")
         # The headless engine writes the database.
         time.sleep(6)
-    open_route("timer")
-    check("the app shows the timer running again",
-          find(r"^Duraklat$", wait=5) is not None)
-    kill_app()
-    check("Bitir is there to be tapped", shade_tap("Bitir"))
-    time.sleep(6)
-    check("Bitir in the notification ends it", in_shade("Bitir", 6) is None)
-    shell("cmd statusbar collapse")
-    open_route("timer")
-    check("the app has no timer any more",
-          find(r"^Serbest zamanlayıcı başlat$", wait=5) is not None,
-          f"{time.time() - started:.0f} s after the start")
+        open_route("timer")
+        shown = {None: r"^Serbest zamanlayıcı başlat$", "Devam": r"^Devam$",
+                 "Duraklat": r"^Duraklat$"}[then]
+        check(f"the app agrees after {button}", find(shown, wait=8) is not None)
 
     # The old backup, then its stepped routine through a reboot.
     restore_old_backup()

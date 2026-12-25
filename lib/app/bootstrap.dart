@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:task_flow/app/app.dart';
+import 'package:task_flow/app/early_link.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/core/backup/backup.dart';
 import 'package:task_flow/core/clock/clock.dart';
@@ -33,6 +34,7 @@ Future<Widget> bootstrapApp({
   bool showOnboarding = false,
 }) async {
   const clock = SystemClock();
+  final earlyLink = EarlyLink();
 
   final support = await getApplicationSupportDirectory();
   final logger = FileLogger(
@@ -86,7 +88,7 @@ Future<Widget> bootstrapApp({
       onboardingEnabledProvider.overrideWithValue(showOnboarding),
       ...overrides,
     ],
-    child: const TaskFlowApp(),
+    child: TaskFlowApp(earlyLink: earlyLink),
   );
 }
 

@@ -5,8 +5,11 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/backup/backup.dart';
+import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/backup/presentation/backup_providers.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 
+import '../../support/fake_timer_port.dart';
 import '../today/today_support.dart';
 
 class _FakeFiles implements BackupFiles {
@@ -52,6 +55,7 @@ void main() {
     WidgetTester tester, {
     String location = '/backup',
     Future<void> Function(TodayApp app)? seed,
+    FakeTimerNotificationPort? port,
   }) => TodayApp.open(
     tester,
     location: location,
@@ -60,6 +64,7 @@ void main() {
       backupFilesProvider.overrideWithValue(files),
       defaultBackupDirProvider.overrideWithValue(() async => defaultDir),
       logDirectoryProvider.overrideWithValue(() async => logs),
+      if (port != null) timerNotificationPortProvider.overrideWithValue(port),
     ],
   );
 
@@ -154,6 +159,37 @@ void main() {
       final titles = (await tester.runAsync(() => app.tasks.watchAll().first))!
           .map((t) => t.title);
       expect(titles, ['Yedekteki']);
+    });
+
+    testWidgets('timers of an old backup do not run on, the old one is gone', (
+      tester,
+    ) async {
+      final port = FakeTimerNotificationPort();
+      final app = await open(tester, port: port);
+      files.toPick = File('test/fixtures/backup/backup_schema_v14.zip')
+          .readAsBytesSync();
+      final sessions = app.app.container.read(timerRepositoryProvider);
+      await app.app.run(
+        () => app.app.container
+            .read(timerServiceProvider)
+            .start(TimerTargetType.free, plannedMin: 10),
+      );
+      final clears = port.clears;
+      await tester.tap(find.text('Yedekten geri yükle').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tam değiştir'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tam değiştir').last);
+      await tester.pumpAndSettle();
+      // The restore goes on in the database after the last frame.
+      for (var i = 0; i < 40 && port.clears == clears; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump();
+      }
+      expect(await app.app.run(sessions.open), isEmpty);
+      expect(port.clears, greaterThan(clears));
     });
 
     testWidgets('declining the replace keeps the data', (tester) async {

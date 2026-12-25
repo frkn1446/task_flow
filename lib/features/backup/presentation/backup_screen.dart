@@ -7,11 +7,13 @@ import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/backup/backup.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
+import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/backup/presentation/backup_providers.dart';
 import 'package:task_flow/features/backup/presentation/logs_screen.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/today/presentation/today_header.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -129,8 +131,29 @@ class BackupScreen extends ConsumerWidget {
       _say(ref, l10n.backupInvalid);
       return;
     }
+    await _settleTimers(ref);
     ref.invalidate(backupStatusProvider);
     _say(ref, l10n.backupImported(result.rows, result.files));
+  }
+
+  /// The timers are other ones now: leftovers of an old version end as they
+  /// do at the start of the app, and the notification shows what runs.
+  Future<void> _settleTimers(WidgetRef ref) async {
+    final work = ref.read(workServiceProvider);
+    try {
+      await work.cleanUp();
+      await work.closeStale(ref.read(todayProvider));
+      await work.timer.sync();
+    } on Object catch (error, stack) {
+      ref
+          .read(appLoggerProvider)
+          .error(
+            'backup',
+            'Settling the timers after a restore failed',
+            error: error,
+            stackTrace: stack,
+          );
+    }
   }
 
   @override

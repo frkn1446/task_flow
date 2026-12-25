@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:task_flow/app/early_link.dart';
 import 'package:task_flow/app/locale.dart';
 import 'package:task_flow/app/router.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
@@ -33,7 +34,10 @@ import 'package:task_flow/l10n/generated/app_localizations.dart';
 /// (DESIGN §1.1). The theme (chosen theme, light/dark/system) comes from the
 /// settings through the theme providers.
 class TaskFlowApp extends ConsumerStatefulWidget {
-  const new({super.key});
+  const new({this.earlyLink, super.key});
+
+  /// Holds a link that came before the router was there.
+  final EarlyLink? earlyLink;
 
   @override
   ConsumerState<TaskFlowApp> createState() => _TaskFlowAppState();
@@ -71,12 +75,19 @@ class _TaskFlowAppState extends ConsumerState<TaskFlowApp>
     _housekeeping();
     unawaited(_firstStart());
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _openEarlyLink();
       _measureDevice();
       _syncPlan();
       _syncGame();
       _syncWidgets();
       _takeShare();
     });
+  }
+
+  void _openEarlyLink() {
+    final uri = widget.earlyLink?.take();
+    if (uri == null || !mounted) return;
+    ref.read(appRouterProvider).go(deepLinkLocation(uri) ?? '$uri');
   }
 
   @override
