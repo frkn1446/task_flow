@@ -4,8 +4,8 @@
 
 ## Şu an
 - **Faz:** 4 — Görünüm, widget, tablet (bitti)
-- **Alt faz:** 4.8.G DNT-34 baştan sona kontrol — sürüyor (A–F bitti)
-- **Sıradaki adım:** 4.8.G'nin kalanı: bildirim paneli ve yeniden başlatma kontrolü, ekran görüntüleri, `check -Full`, release APK, rapor
+- **Alt faz:** 4.8 DNT-34 bitti (A–G), denetçi onayı bekleniyor
+- **Sıradaki adım:** 5.1 (onaydan sonra)
 - **Genel ilerleme:** `dart run tool/progress.dart`
 - **Son güncelleme:** 2026-12-26
 
@@ -68,9 +68,13 @@
 
 ## Rapor geçmişi
 
-### 2026-12-25 — DNT-34 Sadeleştirme ve dinamik onarımı (4.8.A–G) — G SÜRÜYOR
+### 2026-12-25 — DNT-34 Sadeleştirme ve dinamik onarımı (4.8.A–G) — TAMAM
 **A** `docs/DINAMIK_DENETIM.md`: 240 hücre + 21 olay/ek hata; emirdeki teşhislerin hepsi doğrulandı (eski kodda 11/11 başarısız test). **B** Tek servis (`WorkService`): Bitir/Bırak/Baştan + Geri al, kapanan işin oturumu aynı işlemde kapanır, adımlı rutinde tek oturum, gün kapanışı ve açılış temizliği. **C** Bütçe motoru baştan: kalan = tahmin − çalışılan, bitiş saati, tek gün sonu; tüm ekranlar, bildirim ve widget aynı sonuçtan. **D** «Bugün atla», «Kalanları atla». **E** Tek ekleme/düzenleme sayfası. **F** Dört sekme, sade Bugün ve Ayarlar, 3 widget (anında tepki, geri dönüş, uygulama kapalıyken doğru saat). **G** aşağıda.
-G'de şimdiye dek: tablo testleri (240 + 21), tam gün Patrol, bütün Patrol dosyaları (sistem fotoğraf seçici hariç), 1.0.0 üzerine 1.1.0 kurulumu ve eski yedek.
+**G sonuçları.** Tablo testleri 240 + 21. Patrol: bütün dosyalar, tam gün dahil. Cihaz betiği (`tool/device_checks.py`): 1.0.0 üzerine 1.1.0 kurulumu (her tablonun satırları aynı), eski yedek, uygulama ölüyken bildirimden Duraklat/Devam/Bitir (0,3–0,4 sn), adımlı rutin ve sayaç yeniden başlatmadan sonra doğru, 33/33 alarm. Elle (adb ile): uygulama ölüyken widget'tan başlat/bitir/işaretle ve 04:00'te gün dönümü. Görüntüler `docs/screenshots/dnt34/` (açık + koyu), tek tek bakıldı.
+**G'de bulunup düzeltilen hatalar:** iş ileri güne alınınca sayaç açık kalıyordu; ayar araması örnek veri satırını bulmuyordu; uygulama ölüyken gelen bağlantı kayboluyor, Bugün açılıyordu; eski yedekteki bayat sayaçlar yüklemeden sonra çalışır görünüyordu; widget önizlemesinde yinelenen kimlik release lint'ini düşürüyordu.
+**Test tarafı:** bildirim paneli kontrolü sakin emülatörde üç kez düştü, betik onarılınca dördüncü ve beşinci koşuda geçti. Nedenler uygulama dışıydı: betikteki `\b` kontrol karakterine dönmüştü, emülatörde Rahatsız Etme açıktı, `uiautomator` geri sayım sürerken paneli okuyamıyor (düğmeler artık `dumpsys notification`'dan okunup gerçek dokunuşla basılıyor), açık kalan panel uygulamayı örtüyordu. `widget_snapshot_test` son kontrolde iki testte düştü: yardımcı `settle()` sabit 120 ms bekliyordu, yüklü bilgisayarda sorgulara sıra gelmiyordu (işlemci yükü altında eski yardımcı 6/6 düştü, yenisi 6/6 geçti).
+**Bilinen davranış:** ekleme sayfası açıkken gelen sekme bağlantısı sayfayı kapatmaz (yazılan kaybolmasın diye dokunulmadı); gün dönümünde çalışan sayaç sürer, duraklatılmış olan kapanır. Son düzeltmelerden sonra Patrol'un tamamı değil, ilgili dosyaları yeniden koşuldu (app_smoke, widgets, durability, full_day, system_picker).
+**Doğrulanamayan:** Samsung ana ekranı ve gerçek telefonda canlı bildirim; widget'ın süreç ölüyken ilk tepki süresi release'te ölçülmedi (debug'da ~0,5–1 sn).
 
 ### 2026-12-09 — DNT-33 Uygulama simgesi + dayanıklılık testi (+ kapsam değişikliği) — TAMAM
 Simge: çember + geometrik tik (parametrik `tool/icon_gen.py`; #D9B44A/siyah kontrast 10,58:1), uyarlanabilir + monochrome + yuvarlak + eski mipmap, siyah açılış ekranı; «Durum simgesi» widget'ı (sarı/yalnız tik/kırmızı #C85A4B, 5,02:1; durum `day_status` motorunda; uygulama kapalıyken gün sonunda başsız yenileme) — C38, C39. Görüntüler `docs/design/icon/`, `docs/screenshots/dnt33/`.

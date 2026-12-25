@@ -78,9 +78,15 @@ class WorkApp {
 
   int get now => harness.clock.now().toUtc().millisecondsSinceEpoch;
 
-  /// Lets the live queries answer.
-  Future<void> settle() =>
-      Future<void>.delayed(const Duration(milliseconds: 120));
+  /// Lets the live queries answer. After the wait come many turns of the
+  /// event loop: on a busy machine the timer is due before the queries had
+  /// theirs.
+  Future<void> settle() async {
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    for (var i = 0; i < 200; i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+  }
 
   /// A job of [kind] that is open today, 30 minutes long; returns its id. A
   /// project task has a second one behind it.

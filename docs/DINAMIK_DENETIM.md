@@ -302,6 +302,8 @@ Hepsi bu koşuda düzeltildi.
 | `ek-devreden-kapanan` | Devreden (dünden kalan) rutin bugün yapılsa ya da atlansa da yarın yine geliyor |
 | `ek-haftalik-kapanan` | «Haftada N kez» rutin bugün kapanınca Bugün'den tamamen kayboluyor, geri açılamıyor |
 
-**Baştan sona kontrolde (G) bulunanlar**, ikisi de düzeltildi:
+**Baştan sona kontrolde (G) bulunanlar**, hepsi düzeltildi:
 - Düzenleme sayfasında iş ileri bir güne alınınca çalışan sayacı açık kalıyordu (`ek-devir-oturum` bunu da sınar).
 - Gelişmiş ayarlardaki arama «Örnek verileri sil» satırını bulmuyordu (`onboarding_test.dart`).
+- Uygulama süreci ölüyken bildirime ya da bağlantıya dokununca istenen sayfa yerine Bugün açılıyordu: bağlantı, uygulama daha açılırken geliyor ve kayboluyordu (`early_link_test.dart`; cihazda önce 3/3 yanlış, sonra 3/3 doğru).
+- Eski yedek yüklenince yedekteki bayat sayaçlar uygulama yeniden açılana kadar çalışır görünüyordu (`backup_screen_test.dart`).

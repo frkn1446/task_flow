@@ -75,7 +75,7 @@ test/  integration_test/  tool/
 Alt sekme çubuğu (4): **Bugün · Rutinler · Projeler · Diğer**. Yüzen **+** Bugün, Rutinler, Projeler ve Gelen kutusu'nda.
 - Sekmeler kendi gezinme yığınlarını korur (StatefulShellRoute.indexedStack).
 - **Projeler:** en üstte Gelen kutusu satırı. **Diğer:** Takvim · Günü planla · Haftalık değerlendirme · İstatistik · Ayarlar · Yedekleme · Çöp kutusu; bunlar sekmenin üstüne açılan sayfalardır, eski adresleri (`/calendar`, `/stats`, `/settings`…) aynen çalışır.
-- Derin bağlantılar: `taskflow://timer`, `taskflow://suggest`, `taskflow://today`, `taskflow://task/<id>` (bildirim, widget ve kutucuklar için). Bağlantıyla açılan sayfada geri/kapat Bugün'e gider.
+- Derin bağlantılar: `taskflow://timer`, `taskflow://suggest`, `taskflow://today`, `taskflow://task/<id>` (bildirim, widget ve kutucuklar için). Bağlantıyla açılan sayfada geri/kapat Bugün'e gider. Uygulama açılırken gelen bağlantı saklanır, ilk karede açılır (`EarlyLink`).
 
 ### 2.2 Tablet (≥ 600 dp) ve masaüstü
 - Alt çubuk yerine sol **NavigationRail**.
