@@ -87,7 +87,7 @@ Alt sekme çubuğu (4): **Bugün · Rutinler · Projeler · Diğer**. Yüzen **+
 ### 3.1 Bugün — DNT-34 F2/F3
 Yukarıdan aşağı: tarih ve ⋯ menüsü (Ara, Zaman çizelgesi…) · **«Şimdi ne yapsam?»** · **tek süre satırı** · çalışan iş kartı · rutinler · bugünkü işler · projelerden sıradaki · kapananlar (kapalı). Boş bölüm görünmez.
 - **Süre satırı:** «Kalan 1 sa 40 dk · 21:30'da biter»; altında küçük «Rutin 40 dk · İş 1 sa», gerekirse «2 işin süresi yok». Bitiş gün sonunu geçerse tek uyarı: «Bugüne 40 dk fazla» (ENGINES §5).
-- **Çalışan iş kartı:** ad, kalan/aşım, Duraklat/Devam · Bitir · Bırak · Baştan · +5 dk.
+- **Çalışan iş kartı:** ad, kalan/aşım, Duraklat/Devam; dokununca sayaç ekranı (§3.5), adımlı rutinde rutin ekranı (§3.6) açılır.
 - **Rutinler:** başlık menüsünde «Kalanları atla» (tek «Geri al» hepsini döndürür). Kontroller aynı satırı kullanır.
 - **Projelerden sıradaki:** proje başına bir iş; süreye katılmaz; satırda «Bugüne al».
 - **Kapananlar:** bitenler üstü çizili, atlananlar soluk; ikisi de ○'ye dokununca geri açılır.

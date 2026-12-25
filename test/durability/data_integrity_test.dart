@@ -13,7 +13,7 @@ import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/core/logging/logging.dart';
 import 'package:task_flow/core/settings/settings.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
-import 'package:task_flow/features/settings/presentation/settings_screen.dart';
+import 'package:task_flow/features/settings/presentation/advanced_settings_screen.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachment_providers.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 import 'package:task_flow/features/weekly_review/presentation/weekly_screen.dart';
@@ -124,6 +124,9 @@ void main() {
       '/projects',
       '/stats',
       '/settings',
+      '/settings/advanced',
+      '/routines',
+      '/more',
       '/projects/${project.id}',
       '/task/${task.id}',
       weeklyLocation,

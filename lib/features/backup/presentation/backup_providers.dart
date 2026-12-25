@@ -13,7 +13,7 @@ import 'package:task_flow/features/tasks/presentation/attachments/attachment_pro
 part 'backup_providers.g.dart';
 
 /// The version written into every backup.
-const appVersion = '1.0.0';
+const appVersion = '1.1.0';
 
 /// The system save/choose dialogs; tests override it with a fake.
 @Riverpod(keepAlive: true)

@@ -3,11 +3,11 @@
 > Uygulayıcı her alt faz sonunda günceller. En yeni rapor en üstte.
 
 ## Şu an
-- **Faz:** 4 — Görünüm, widget, tablet (bitti); uzun koşu (DNT-26/27/28/29)
-- **Alt faz:** DNT-33 simge + dayanıklılık testi — bitti (denetçi onayı bekliyor: C38, C39)
-- **Sıradaki adım:** Faz 6.0 (senkron yöntemi — denetçi kararı bekleniyor)
-- **Genel ilerleme:** %89,7 (226/252 adım; `tool/progress.dart`)
-- **Son güncelleme:** 2026-12-09
+- **Faz:** 4 — Görünüm, widget, tablet (bitti)
+- **Alt faz:** 4.8.G DNT-34 baştan sona kontrol — sürüyor (A–F bitti)
+- **Sıradaki adım:** 4.8.G'nin kalanı: bildirim paneli ve yeniden başlatma kontrolü, ekran görüntüleri, `check -Full`, release APK, rapor
+- **Genel ilerleme:** `dart run tool/progress.dart`
+- **Son güncelleme:** 2026-12-26
 
 ### 1.7 Patrol teşhisi (2026-12-03)
 - Belirti: `today_test` «Gerek yok»tan sonra zaman aşımı. Ölçüm (logcat, `logs/diag-logcat.log`): `transientCallbackCount=0`, `hasScheduledFrame=false`; sonsuz/tekrarlayan animasyon yok. Kök neden: testin görev dokunuşu `find.bySemanticsLabel(taskName)` animasyonlu listede iki widget'a (liste öğesi + onay düğmesi) eşleşti; `tap()` istisna fırlattı, düzeltilince de ilk dokunuş satır ortasına gitti ve `isDone` iddiası düştü. Bu Patrol düzeninde başarısız her `expect`/istisna `flutter_test` işleyici hatasına dönüp koşuyu zaman aşımı gibi gösteriyor. Düzeltme: `.last` (onay düğmesi). Üretim kodu değişmedi.
@@ -67,6 +67,10 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-25 — DNT-34 Sadeleştirme ve dinamik onarımı (4.8.A–G) — G SÜRÜYOR
+**A** `docs/DINAMIK_DENETIM.md`: 240 hücre + 21 olay/ek hata; emirdeki teşhislerin hepsi doğrulandı (eski kodda 11/11 başarısız test). **B** Tek servis (`WorkService`): Bitir/Bırak/Baştan + Geri al, kapanan işin oturumu aynı işlemde kapanır, adımlı rutinde tek oturum, gün kapanışı ve açılış temizliği. **C** Bütçe motoru baştan: kalan = tahmin − çalışılan, bitiş saati, tek gün sonu; tüm ekranlar, bildirim ve widget aynı sonuçtan. **D** «Bugün atla», «Kalanları atla». **E** Tek ekleme/düzenleme sayfası. **F** Dört sekme, sade Bugün ve Ayarlar, 3 widget (anında tepki, geri dönüş, uygulama kapalıyken doğru saat). **G** aşağıda.
+G'de şimdiye dek: tablo testleri (240 + 21), tam gün Patrol, bütün Patrol dosyaları (sistem fotoğraf seçici hariç), 1.0.0 üzerine 1.1.0 kurulumu ve eski yedek.
 
 ### 2026-12-09 — DNT-33 Uygulama simgesi + dayanıklılık testi (+ kapsam değişikliği) — TAMAM
 Simge: çember + geometrik tik (parametrik `tool/icon_gen.py`; #D9B44A/siyah kontrast 10,58:1), uyarlanabilir + monochrome + yuvarlak + eski mipmap, siyah açılış ekranı; «Durum simgesi» widget'ı (sarı/yalnız tik/kırmızı #C85A4B, 5,02:1; durum `day_status` motorunda; uygulama kapalıyken gün sonunda başsız yenileme) — C38, C39. Görüntüler `docs/design/icon/`, `docs/screenshots/dnt33/`.

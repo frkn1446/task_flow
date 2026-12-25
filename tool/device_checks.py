@@ -1,15 +1,16 @@
-"""Device durability checks on the release build (DNT-33, 3c and 3d).
+"""Device durability checks on the release build (DNT-33; DNT-34 G).
 
 These checks need a real app process, an `adb install -r`, a killed process
 and a rebooted device, which no in-process test (widget or Patrol) can do.
 They drive the release APK through adb: deep links (`taskflow://<route>`),
 the share intent and taps on what `uiautomator dump` reports.
 
-  python tool/device_checks.py upgrade        # 3c: install -r keeps data
-  python tool/device_checks.py process-death  # 3d: am kill, recents, reboot
+  python tool/device_checks.py upgrade        # the new version over the old
+  python tool/device_checks.py process-death  # am kill, recents, reboot
+  python tool/device_checks.py outside        # taps with the app dead
   python tool/device_checks.py all
 
-Options: --device emulator-5554, --skip-build (reuse build/dnt33/*.apk).
+Options: --device emulator-5554, --skip-build (reuse build/dnt34/*.apk).
 Every step prints one line; the exit code is 0 only when all checks pass.
 Results go to logs/device-checks-<stamp>.md as well.
 """
@@ -17,19 +18,22 @@ Results go to logs/device-checks-<stamp>.md as well.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = "com.furkan.task_flow"
 ACTIVITY = f"{PACKAGE}/.MainActivity"
-OUT = ROOT / "build" / "dnt33"
+OUT = ROOT / "build" / "dnt34"
+OLD_APK = ROOT / "build" / "dnt33" / "task_flow-1.apk"
 LOGS = ROOT / "logs"
 
 DEVICE = "emulator-5554"
@@ -96,6 +100,18 @@ def wait_boot(limit: int = 300) -> None:
     raise RuntimeError("the device did not finish booting")
 
 
+def wait_calm(limit: int = 420) -> None:
+    """An emulator that is busy (after a boot) drops taps and shows "System
+    UI isn't responding"; the checks start once it has calmed down."""
+    end = time.time() + limit
+    while time.time() < end:
+        load = re.search(r"load average: ([\d.]+)", shell("uptime"))
+        if load and float(load.group(1)) < 3:
+            return
+        time.sleep(5)
+    say("     (the device is still busy; going on)")
+
+
 # ------------------------------------------------------------ screen ----
 
 
@@ -126,7 +142,16 @@ def nodes() -> list[Node]:
         if start >= 0:
             try:
                 root = ET.fromstring(raw[start:])
-                return [Node(el) for el in root.iter("node")]
+                found = [Node(el) for el in root.iter("node")]
+                wait = [n for n in found if n.label == "Wait"]
+                if wait and any("isn't responding" in n.label for n in found):
+                    x, y = wait[0].centre
+                    shell(f"input tap {x} {y}")
+                    say("     (the system asked to wait: "
+                        f"{next(n.label for n in found if n.label)})")
+                    time.sleep(5)
+                    continue
+                return found
             except ET.ParseError:
                 pass
         time.sleep(1)
@@ -172,24 +197,91 @@ def screenshot(name: str) -> None:
 # ---------------------------------------------------------------- app ----
 
 
+def pubspec_version() -> tuple[str, str]:
+    text = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
+    m = re.search(r"^version: ([\d.]+)\+(\d+)", text, re.M)
+    if m is None:
+        raise RuntimeError("no version in pubspec.yaml")
+    return m.group(1), m.group(2)
+
+
 def build(skip: bool) -> tuple[Path, Path]:
-    """Two release APKs, signed with the same key: 1.0.0+1 and 1.0.1+2."""
-    OUT.mkdir(parents=True, exist_ok=True)
-    old, new = OUT / "task_flow-1.apk", OUT / "task_flow-2.apk"
-    if skip and old.exists() and new.exists():
+    """The release before DNT-34 (1.0.0+1, kept from the DNT-33 checks; to make
+    it again run `flutter build apk --release` at commit 70ad284) and this
+    version, both signed with the permanent key."""
+    old, new = OLD_APK, OUT / "task_flow-new.apk"
+    if not old.exists():
+        raise RuntimeError(f"{old.name} is missing; build commit 70ad284 first")
+    if skip and new.exists():
         return old, new
+    OUT.mkdir(parents=True, exist_ok=True)
     flutter = shutil.which("flutter.bat") or shutil.which("flutter") or "flutter"
     apk = ROOT / "build" / "app" / "outputs" / "flutter-apk" / "app-release.apk"
-    for target, name, number in ((old, "1.0.0", "1"), (new, "1.0.1", "2")):
-        say(f"     building release {name}+{number}")
-        with open(LOGS / f"device-build-{number}.log", "w", encoding="utf-8") as log:
-            subprocess.run(
-                [flutter, "build", "apk", "--release", "--build-name", name,
-                 "--build-number", number],
-                cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True,
-            )
-        shutil.copyfile(apk, target)
+    say(f"     building release {'+'.join(pubspec_version())}")
+    with open(LOGS / "device-build.log", "w", encoding="utf-8") as log:
+        subprocess.run(
+            [flutter, "build", "apk", "--release"],
+            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True,
+        )
+    shutil.copyfile(apk, new)
     return old, new
+
+
+def downloads() -> list[str]:
+    return shell("ls /sdcard/Download").splitlines()
+
+
+def database(name: str) -> dict[str, dict[str, dict[str, object]]]:
+    """Every table row by row, out of a backup the app itself saves through
+    the system's file dialog (the emulator image gives no root)."""
+    # The Download folder may hold other people's files: only the file this
+    # step adds is ever touched.
+    there = set(downloads())
+    open_route("backup")
+    tap(r"^Yedek al$")
+    time.sleep(2)
+    tap(r"(?i)^(kaydet|save)$")
+    time.sleep(3)
+    added = [f for f in downloads() if f not in there]
+    if len(added) != 1 or not added[0].endswith(".zip"):
+        raise RuntimeError(f"expected one new backup, found {added}")
+    path = f"/sdcard/Download/{added[0]}"
+    local = LOGS / f"device-backup-{name}.zip"
+    adb("pull", path, str(local))
+    shell(f"rm '{path}'")
+    out: dict[str, dict[str, dict[str, object]]] = {}
+    with zipfile.ZipFile(local) as z:
+        for entry in z.namelist():
+            if not re.fullmatch(r"data/\w+\.json", entry):
+                continue
+            out[Path(entry).stem] = {
+                str(r.get("id") or r.get("key")
+                    or json.dumps(r, sort_keys=True)): r
+                for r in json.loads(z.read(entry))
+            }
+    return out
+
+
+def restore_old_backup() -> None:
+    """The backup of the version before DNT-34, through the app's screen."""
+    source = ROOT / "test" / "fixtures" / "backup" / "backup_schema_v14.zip"
+    adb("push", str(source), "/sdcard/Download/eski_yedek.zip")
+    shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE "
+          "-d file:///sdcard/Download/eski_yedek.zip")
+    open_route("backup")
+    tap(r"^Yedekten geri yükle$")
+    time.sleep(2)
+    if find(r"^eski_yedek\.zip", wait=4) is None:
+        # The dialog may open on another folder.
+        tap(r"(?i)(kökleri göster|show roots)")
+        tap(r"^(İndirilenler|Downloads?|İndirme)$")
+    tap(r"^eski_yedek\.zip")
+    time.sleep(2)
+    tap(r"^Tam değiştir")
+    # The dialog's button, not its title.
+    tap(r"^Tam değiştir(\nTam değiştir)?$", wait=4)
+    time.sleep(4)
+    shell("rm /sdcard/Download/eski_yedek.zip")
 
 
 def fresh_install(apk: Path) -> None:
@@ -202,12 +294,21 @@ def first_start() -> None:
     """Through the introduction with the sample data."""
     launch()
     for _ in range(6):
-        if find(r"^Örnek verilerle başla$", wait=2):
+        if find(r"^(Örnek verilerle başla|İleri)$", wait=12) and find(
+            r"^Örnek verilerle başla$", wait=1
+        ):
             tap(r"^Örnek verilerle başla$")
             break
         if not tap(r"^(Atla|İleri)$", wait=4):
             break
     time.sleep(3)
+
+
+def settle_carry_over() -> None:
+    """"Dünden kalanlar" covers Bugün on the first start of a day."""
+    if find(r"^Hepsini devret$", wait=3) is not None:
+        tap(r"^Hepsini devret$")
+        time.sleep(2)
 
 
 def share_text(text: str) -> None:
@@ -227,76 +328,76 @@ def package_info() -> dict[str, str]:
     return info
 
 
-def snapshot(routes: list[str]) -> dict[str, list[str]]:
-    """The labels of each route; `projects:<Tab>` opens a tab of Projeler."""
-    out = {}
-    for route in routes:
-        path, _, tab = route.partition(":")
-        open_route(path)
-        if tab:
-            tap(rf"^{tab}")
-        out[route] = app_labels()
-    return out
-
-
 # -------------------------------------------------------------- checks ----
 
 
-# Screens whose text does not move with the clock.
-STABLE_ROUTES = [
-    "projects",
-    "projects:Rutinler",
-    "projects:Inbox",
-    "settings",
-    "calendar",
-    "locked-days",
-    "trash",
-]
+# Device bookkeeping, not the user's data.
+BOOKKEEPING = {"ui_state"}
 
 
 def upgrade(skip_build: bool) -> None:
-    say("== 3c: update with adb install -r ==")
+    say("== the new version over the old one with adb install -r ==")
     old, new = build(skip_build)
     fresh_install(old)
     first_start()
-    stamp = datetime.now().strftime("%H%M%S")
-    title = f"Guncelleme testi {stamp}"
+    # Real data in every kind of table, also two old timers left open.
+    restore_old_backup()
+    title = f"Guncelleme testi {datetime.now():%H%M%S}"
     share_text(title)
-    # Settings the update must keep: the theme (Gece) in dark mode.
-    open_route("themes")
-    choose_theme("Gece")
-    open_route("settings")
-    tap(r"^Açık / koyu")
-    tap(r"^Koyu$")
-    before = snapshot(STABLE_ROUTES)
     info_before = package_info()
-    check("1.0.0+1 installed", info_before["versionCode"].startswith("1"),
-          str(info_before))
-    check("the shared task is in Inbox before the update",
-          title in before["projects:Inbox"])
-    check("the theme and the mode are set",
-          "Tema, Gece" in before["settings"]
-          and "Açık / koyu, Koyu" in before["settings"])
+    check("the version before DNT-34 is installed",
+          info_before["versionName"].startswith("1.0.0"), str(info_before))
     screenshot("upgrade-before")
+    before = database("before")
+    check("the old version holds data",
+          any(r["title"] == title for r in before["tasks"].values())
+          and len(before["routines"]) > 0 and len(before["timer_sessions"]) > 0,
+          ", ".join(f"{k} {len(v)}" for k, v in before.items() if v))
 
     adb("install", "-r", str(new), timeout=300)
+    name, number = pubspec_version()
     info_after = package_info()
-    check("1.0.1+2 installed over it", info_after["versionCode"].startswith("2"),
-          str(info_after))
+    check(f"{name}+{number} installed over it",
+          info_after["versionName"].startswith(name)
+          and info_after["versionCode"].startswith(number), str(info_after))
     check("same installation (first install time kept)",
           info_after["firstInstallTime"] == info_before["firstInstallTime"])
     launch()
+    time.sleep(5)
     check("no introduction after the update", find(r"^Atla$", wait=3) is None)
-    after = snapshot(STABLE_ROUTES)
+    # "Dünden kalanlar" covers the tabs; closed, so that it changes nothing.
+    if find(r"^Hepsini devret$", wait=3) is not None:
+        tap(r"^Kapat$")
+    check("the four tabs of the new version",
+          all(find(rf"^{tab}", wait=5) for tab in
+              ("Bugün", "Rutinler", "Projeler", "Diğer")))
     screenshot("upgrade-after")
-    for route in STABLE_ROUTES:
-        same = before[route] == after[route]
-        detail = "" if same else f"before {before[route]} after {after[route]}"
-        check(f"screen {route} identical after the update", same, detail)
-    check("the shared task survived", title in after["projects:Inbox"])
-    check("the theme and the mode survived",
-          "Tema, Gece" in after["settings"]
-          and "Açık / koyu, Koyu" in after["settings"])
+    after = database("after")
+    for table, rows in before.items():
+        if table in BOOKKEEPING:
+            continue
+        if table == "timer_sessions":
+            # The start-up clean-up ends timers the old version left open on
+            # closed jobs (DNT-34 B4); nothing else about them changes.
+            stale = [k for k, r in rows.items()
+                     if r["state"] in ("paused", "running")]
+            lengths = [
+                (after[table][k]["ended_at"] - rows[k]["started_at"]) // 60000
+                for k in stale if after[table][k]["state"] == "finished"]
+            check("old open timers are ended with a sane length, not lost",
+                  len(stale) == len(lengths) == 2
+                  and all(0 < m < 60 for m in lengths),
+                  f"{len(stale)} were open, now {lengths} min")
+            rows = {k: r for k, r in rows.items() if k not in stale}
+        lost = [k for k in rows if k not in after.get(table, {})]
+        changed = [
+            f"{k}: {c} {v!r} -> {after[table][k].get(c)!r}"
+            for k, row in rows.items() if k not in lost
+            for c, v in row.items() if after[table][k].get(c) != v
+        ]
+        check(f"table {table}: {len(rows)} rows unchanged",
+              not lost and not changed, f"lost {lost}, changed {changed}"
+              if lost or changed else "")
 
 
 def choose_theme(name: str) -> None:
@@ -315,6 +416,7 @@ def choose_theme(name: str) -> None:
         time.sleep(2)
 
 
+CHAIN = r"^Sabah"
 PLANNED = 25 * 60  # the free timer's default length
 
 
@@ -444,22 +546,148 @@ def process_death(skip_build: bool) -> None:
     screenshot("process-death-end")
 
 
+def kill_app() -> bool:
+    shell("input keyevent KEYCODE_HOME")
+    time.sleep(2)
+    # The headless engine keeps a finished process around for a moment.
+    for _ in range(10):
+        shell(f"am kill {PACKAGE}")
+        time.sleep(1)
+        if pid() == "":
+            return True
+    return False
+
+
+def until(ok, limit: float = 15) -> float | None:
+    """Seconds until [ok] holds, or None."""
+    begin = time.time()
+    while time.time() - begin < limit:
+        if ok():
+            return time.time() - begin
+        time.sleep(0.1)
+    return None
+
+
+def in_shade(label: str, wait: float = 20) -> Node | None:
+    """A button of the timer notification; the shade is opened (again) until
+    it is there, because a busy emulator is slow to draw it."""
+    end = time.time() + wait
+    while time.time() < end:
+        shell("cmd statusbar expand-notifications")
+        time.sleep(2)
+        node = find(rf"(?i)^{label}$", wait=1)
+        if node is not None:
+            return node
+    return None
+
+
+def shade_tap(label: str) -> bool:
+    node = in_shade(label)
+    if node is None:
+        return False
+    x, y = node.centre
+    shell(f"input tap {x} {y}")
+    time.sleep(1.5)
+    return True
+
+
+def outside(skip_build: bool) -> None:
+    say("== notification buttons with the app dead; stepped routine over a reboot ==")
+    _, new = build(skip_build)
+    fresh_install(new)
+    first_start()
+    wait_calm()
+    open_route("timer")
+    tap(r"^Serbest zamanlayıcı başlat$")
+    started = time.time()
+    time.sleep(3)
+
+    for button, next_button in (("Duraklat", "Devam"), ("Devam", "Duraklat")):
+        dead = kill_app()
+        tapped = shade_tap(button)
+        shown = in_shade(next_button) is not None
+        check(f"{button} in the notification with the app dead",
+              dead and tapped and shown,
+              f"process dead {dead}, button {tapped}, then «{next_button}» {shown}")
+        shell("cmd statusbar collapse")
+        # The headless engine writes the database.
+        time.sleep(6)
+    open_route("timer")
+    check("the app shows the timer running again",
+          find(r"^Duraklat$", wait=5) is not None)
+    kill_app()
+    check("Bitir is there to be tapped", shade_tap("Bitir"))
+    time.sleep(6)
+    check("Bitir in the notification ends it", in_shade("Bitir", 6) is None)
+    shell("cmd statusbar collapse")
+    open_route("timer")
+    check("the app has no timer any more",
+          find(r"^Serbest zamanlayıcı başlat$", wait=5) is not None,
+          f"{time.time() - started:.0f} s after the start")
+
+    # The old backup, then its stepped routine through a reboot.
+    restore_old_backup()
+    open_route("projects")
+    check("the old backup is loaded", find("Tez yazımı", wait=8) is not None)
+    screenshot("old-backup")
+    open_route("today")
+    settle_carry_over()
+    node = find(CHAIN, wait=8)
+    if not check("its stepped routine is on Bugün", node is not None):
+        return
+    starts = [n for n in nodes() if n.package == PACKAGE and n.label == "Başlat"
+              and abs(n.centre[1] - node.centre[1]) < 60]
+    x, y = starts[0].centre
+    shell(f"input tap {x} {y}")
+    started = time.time()
+    time.sleep(3)
+    first = step_left()
+    kill_app()
+    adb("reboot")
+    wait_boot()
+    time.sleep(25)
+    wait_calm()
+    open_route("today")
+    tap(CHAIN)
+    time.sleep(2)
+    left = step_left()
+    real = int(time.time() - started)
+    check("the step shows the right time after the reboot",
+          first is not None and left is not None
+          and abs((first + 3 - left) - real) <= 10,
+          f"{first} s at the start, {left} s now, {real} s passed")
+    screenshot("stepped-after-reboot")
+
+
+def step_left() -> int | None:
+    """The time of the step on the run page; negative when it is over."""
+    for label in app_labels():
+        m = re.search(r"([-−]?)(\d{1,3}):(\d{2})(?!\d)", label)
+        if m:
+            value = int(m.group(2)) * 60 + int(m.group(3))
+            return -value if m.group(1) else value
+    return None
+
+
 def main() -> int:
     global DEVICE
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
-    parser.add_argument("check", choices=["upgrade", "process-death", "all"])
+    parser.add_argument("check", choices=["upgrade", "process-death", "outside", "all"])
     parser.add_argument("--device", default=DEVICE)
     parser.add_argument("--skip-build", action="store_true")
     args = parser.parse_args()
     DEVICE = args.device
     LOGS.mkdir(exist_ok=True)
     started = datetime.now()
+    wait_calm()
     try:
         if args.check in ("upgrade", "all"):
             upgrade(args.skip_build)
         if args.check in ("process-death", "all"):
             process_death(args.skip_build or args.check == "all")
+        if args.check in ("outside", "all"):
+            outside(args.skip_build or args.check == "all")
     except Exception as error:  # noqa: BLE001 - report and fail
         check("no unexpected error", False, repr(error))
     say(f"RESULT: {'PASS' if not FAILED else 'FAIL ' + ', '.join(FAILED)}")

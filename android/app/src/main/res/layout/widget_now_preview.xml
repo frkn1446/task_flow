@@ -12,14 +12,12 @@
     android:paddingEnd="4dp"
     android:theme="@android:style/Theme.DeviceDefault.DayNight">
     <LinearLayout
-        android:id="@+id/text"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:orientation="vertical">
         <TextView
-            android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
@@ -29,7 +27,6 @@
             android:text="@string/widget_preview_second"
             android:textStyle="bold" />
         <TextView
-            android:id="@+id/detail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
@@ -39,14 +36,12 @@
             android:textSize="13sp" />
     </LinearLayout>
     <ImageView
-        android:id="@+id/toggle"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
         android:scaleType="center"
         android:src="@drawable/ic_widget_play" />
     <ImageView
-        android:id="@+id/finish"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"

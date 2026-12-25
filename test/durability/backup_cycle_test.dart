@@ -174,6 +174,55 @@ void main() {
     });
   });
 
+  group('a backup of the last version before DNT-34 (schema 14)', () {
+    // Made by the app at commit 70ad284 itself (test/fixtures/backup/README.md).
+    final fixture = File('test/fixtures/backup/backup_schema_v14.zip');
+
+    test('nothing is lost, also after the start-up clean-up', () async {
+      final b = _Device();
+      final bytes = fixture.readAsBytesSync();
+      expect(b.service.validate(bytes).schemaVersion, 14);
+      final result = await b.service.restore(bytes, ImportMode.replace);
+      expect(result.files, 1);
+      final restored = await databaseDigest(b.h.db);
+      expect(restored.rows('tasks'), 8);
+      expect(restored.rows('routines'), 4);
+      expect(restored.rows('timer_sessions'), 5);
+
+      // The next start: old open timers end, everything else stays.
+      final sessions = b.c.read(timerRepositoryProvider);
+      expect(await sessions.open(), hasLength(2));
+      await b.c.read(workServiceProvider).cleanUp();
+      expect(await sessions.open(), isEmpty);
+      final cleaned = await databaseDigest(b.h.db);
+      expect(restored.differences(cleaned), ['timer_sessions']);
+      expect(cleaned.rows('timer_sessions'), 5);
+      final left = (await b.c.read(taskRepositoryProvider).watchAll().first)
+          .singleWhere((t) => t.title == 'Bitti ama sayacı açık');
+      expect(left.isDone, isTrue);
+      expect(
+        await sessions.workedMs(TimerTargetType.task, left.id),
+        12 * minuteMs,
+      );
+
+      // Choices made on purpose are kept, those of settings that are gone
+      // stay stored too.
+      final store = b.c.read(settingsStoreProvider);
+      expect(await store.read(AppSettings.theme), 'gece');
+      expect(await store.read(AppSettings.gamificationLevel), 'medium');
+      final keys = await b.h.db
+          .customSelect('SELECT key FROM settings')
+          .map((row) => row.read<String>('key'))
+          .get();
+      expect(keys, containsAll(['budget.availableMon', 'today.rowTap']));
+
+      // And it goes round again unchanged.
+      final again = _Device();
+      await again.service.restore(await b.service.create(), ImportMode.replace);
+      expect(await again.data(), await b.data());
+    });
+  });
+
   group('a damaged or wrong file', () {
     late _Device a;
     late Uint8List good;

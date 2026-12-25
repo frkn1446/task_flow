@@ -1,7 +1,8 @@
 # DİNAMİK DENETİMİ (DNT-34)
 
 > 2026-12-24. Her işin her eylemde, her yüzeyde ne yapması gerektiği, DNT-34 öncesinde ne yaptığı ve bunu koruyan test.
-> «Şu an» sütunu DNT-34 **öncesini** (commit `70ad284`) anlatır; teşhis kod okunarak ve başarısız testlerle yapıldı. `!` = düzeltilecek, `=` = zaten doğru ya da o yüzeyde yok.
+> «Şu an» sütunu DNT-34 **öncesini** (commit `70ad284`) anlatır; teşhis kod okunarak ve başarısız testlerle yapıldı. `!` = DNT-34'te düzeltildi, `=` = zaten doğruydu ya da o yüzeyde yok.
+> **Sonuç (2026-12-25):** 240 hücrenin ve aşağıdaki 21 satırın hepsinin testi var ve yeşil.
 > Hücre testleri `test/dnt34/matrix_test.dart` içindedir ve adı **Test** sütunundaki koddur. `test/dnt34/audit_doc_test.dart` tablodaki her kodun gerçekten bir testi olduğunu denetler.
 
 ## 1. Teşhis: emirdeki maddeler
@@ -267,7 +268,7 @@ Yüzeyler: Uygulama (satır, sayaç kartı, sayaç ekranı) · Bildirim (Live Up
 | `spor-sil-wid` | Spor | Sil | Widget | Yok: yüzeyde bu düğme yok, bilinmeyen eylem hiçbir şeyi değiştirmez | Yok | = |
 | `spor-sil-kut` | Spor | Sil | Kutucuk | Yok: yüzeyde bu düğme yok, bilinmeyen eylem hiçbir şeyi değiştirmez | Yok | = |
 
-Toplam 240 hücre, 74 tanesi düzeltilecek.
+Toplam 240 hücre, 74 tanesi düzeltildi.
 
 ## 3. Zaman ve süreç olayları
 
@@ -288,7 +289,7 @@ Toplam 240 hücre, 74 tanesi düzeltilecek.
 | `acilis-temizlik` | Hedefi kapalı ya da silinmiş eski açık oturum | Açılışta bir kez temizlenir, süresi kaydedilir | Sonsuza dek açık | ! |
 
 ## 4. Denetimde bulunan ek hatalar
-Hepsi bu koşuda düzeltilir.
+Hepsi bu koşuda düzeltildi.
 
 | Test | Hata |
 |---|---|
@@ -300,3 +301,7 @@ Hepsi bu koşuda düzeltilir.
 | `ek-proje-sil` | Proje silinince görevlerinin açık oturumu kalıyor |
 | `ek-devreden-kapanan` | Devreden (dünden kalan) rutin bugün yapılsa ya da atlansa da yarın yine geliyor |
 | `ek-haftalik-kapanan` | «Haftada N kez» rutin bugün kapanınca Bugün'den tamamen kayboluyor, geri açılamıyor |
+
+**Baştan sona kontrolde (G) bulunanlar**, ikisi de düzeltildi:
+- Düzenleme sayfasında iş ileri bir güne alınınca çalışan sayacı açık kalıyordu (`ek-devir-oturum` bunu da sınar).
+- Gelişmiş ayarlardaki arama «Örnek verileri sil» satırını bulmuyordu (`onboarding_test.dart`).
