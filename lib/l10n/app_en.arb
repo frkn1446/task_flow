@@ -540,6 +540,7 @@
   },
   "timerChimeText": "Still going",
   "timerFreeTitle": "Free work",
+  "timerRunning": "Running",
   "timerCaptionRunning": "Running · {where}",
   "@timerCaptionRunning": {
     "description": "Timer text.",
@@ -814,6 +815,7 @@
       }
     }
   },
+  "backupAutoOwnFolder": "the app's own folder",
   "backupAutoNow": "Back up now",
   "backupAutoChoose": "Choose folder",
   "backupAutoDefault": "Back to the default folder",
@@ -2157,6 +2159,7 @@
   "budgetExcess": "{duration} too much for the day",
   "budgetFinishName": "Ends at",
   "budgetLeftName": "Left",
+  "budgetTimeUsedUp": "time used up",
   "budgetNoDuration": "no duration",
   "calendarTotal": "{duration} in total",
   "notifSummaryDone": "Done for today.",
