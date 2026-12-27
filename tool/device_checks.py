@@ -594,8 +594,9 @@ def timer_buttons() -> list[str]:
 
 
 # Where the buttons are in the open shade of task_flow_telefon (1080×2400),
-# with the timer as the only notification.
-BUTTONS = {"Duraklat": (246, 1101), "Devam": (230, 1101), "Bitir": (420, 1101)}
+# with a free timer as the only notification. "Duraklatıldı" adds a line, so
+# the buttons of a paused timer are lower; Bitir is pressed while it runs.
+BUTTONS = {"Duraklat": (246, 1032), "Devam": (230, 1101), "Bitir": (420, 1032)}
 
 
 def buttons_become(expected: list[str], limit: float = 20) -> float | None:

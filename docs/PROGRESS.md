@@ -4,7 +4,7 @@
 
 ## Şu an
 - **Faz:** 4 — Görünüm, widget, tablet (bitti)
-- **Alt faz:** 4.8 DNT-34 bitti ve onaylandı; DNT-35 (son düzeltme) bitti, denetçi onayı bekleniyor
+- **Alt faz:** 4.8 DNT-34 bitti ve onaylandı; DNT-35 onaylandı; DNT-36 (kalan düzeltmeler, 1.1.2 APK) bitti, denetçi onayı bekleniyor
 - **Sıradaki adım:** 6.0 (onaydan sonra; DNT-27'ye göre Faz 6, Faz 5'ten önce)
 - **Genel ilerleme:** `dart run tool/progress.dart`
 - **Son güncelleme:** 2026-12-27
@@ -67,6 +67,24 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-27 — DNT-36 Kalan düzeltmeler ve telefon APK'sı — TAMAM
+**Widget:** süre satırı rengini «geciken iş var» durumundan da alıyordu; artık yalnız iş güne sığmayınca kırmızı. Önce başarısız Patrol testi (`summaryRed`), sonra düzeltme.
+**Adımlı rutin ve spor:** görünen üç düğme Tamam, Duraklat/Devam, Atla; kalanı ⋯ menüsünde. **Sayaç:** aşım 5 temada uyarı renginde, kartta da; sayı bir kez. **Bekleyen proje:** «Bugünkü N iş gizlendi · Geri al», formda not. Testler `test/dnt36/`.
+**Durability (önceki koşudaki belirsiz düşüş):** temiz açılmış emülatörde art arda 3 koşu, 3'ü de geçti (388, 428, 404 sn; her birinde 2/2 test). Düşüş yeniden üretilemedi. Eski günlükte test hiçbir iddia hatası bildirmeden sonlanmış; o sıradaki logcat yok, bu yüzden kesin neden **bilinmiyor**. Uygulamada bir hata bulunmadı.
+**Son tur** (release yapı, emülatör; boş veri, sonra eski yedekten dolu veri): ekle, düzenle, başlat, duraklat, baştan, bırak, bitir, atla, kalanları atla, geri al, adımlı rutin, spor, proje, geri yükleme, widget, bildirim. Bulunup düzeltilenler, her biri testli:
+- Projesiz işin bildiriminde «Serbest çalışma», kartında «Çalışıyor · Zamanlayıcı» yazıyordu; artık yalnız durum.
+- Rutin ekranında +5 dk görünen adımı uzatmıyordu; adım aşımı «-0:16» yazıyordu, sayaç gibi «+0:16 · süre aştı» oldu.
+- Projede iş ekleyince klavye kapanıyor, ikinci işin yazısı boşa gidiyordu.
+- Yedekleme sayfası uygulamanın iç klasör yolunu gösteriyor, zaten oradayken «Varsayılan klasöre dön» sunuyordu.
+- Zaman çizelgesi, tahmini dolmuş işe «süresi yok» diyordu; artık «süresi doldu».
+**Görüntüler** `docs/screenshots/dnt36/` (28 dosya, açık + koyu), hepsine bakıldı.
+**Sürüm** 1.1.2 (kod 4). `tool/device_checks.py upgrade --old 1.0.0` ve `--old 1.1.1`: 23 tablonun satırları aynı, bugünkü duraklatılmış sayaç dahil. 1.0.0'dan kalma, önceki günlerde açık unutulmuş sayaçlar güncellemede kapanır; süreleri değişmez (DNT-34 B).
+**Patrol koşusu:** 15 dosyanın hepsi son uygulama koduyla geçti, tek turda değil: ilk turda 13'ü geçti, `routines` düştü, `widgets` başlayamadan bilgisayarda bellek azaldığı için koşu durduruldu (aynı anda başka bir projenin emülatörü ve testleri çalışıyordu); ikisi sonra tek tek koşuldu. `routines`: ▶ önce sayacı veritabanına yazar, sonra sayfayı açar; o arada çizim olmadığından `pumpAndSettle` erken dönüyordu (ölçüm: sayfa 540 ms sonra geliyor). Test artık sayfanın gelişini bekliyor, üst üste 2 koşuda geçti; uygulama kodu değişmedi.
+**Cihaz denetimi** (`device_checks.py outside`): uygulama ölüyken bildirimden Duraklat, Devam, Bitir 0,4–0,6 sn; adımlı rutin yeniden başlatmadan sonra doğru sürede. İlk koşuda düğme kontrolleri düştü: bildirimden «Serbest çalışma» satırı kalkınca düğmeler yukarı kaymıştı, betiğin sabit koordinatı ıskalıyordu; yerler ölçülüp düzeltildi.
+**APK:** `..\task_flow-1.1.2.apk` (depo dışında, 72 MB); kopyada sürüm 1.1.2 (4) ve v2 imza (CN=task_flow, RSA 4096) doğrulandı, `INTERNET` izni yok.
+**Açık gözlemler (değiştirilmedi):** +5 dk işin tahminini değiştirmez, bu yüzden Bugün'deki «Kalan» sayaçtan az görünebilir (ENGINES §5). Adım satırına yazılan «5 dk» okunmaz, adın parçası olur (IDEAS).
+**Testler:** birim 1081 · widget 1161 · golden 277 · patrol 15/15 dosya; `check -Full` yeşil; analyze 0; motor kapsamı 1438/1438.
 
 ### 2026-12-27 — DNT-35 DNT-34 sonrası son düzeltme — TAMAM
 **Hata:** `buildToday` gecikenleri projenin durumuna bakmadan topluyordu. Önce başarısız test: beklemede, bir gün, arşiv ve silinmiş proje × altı yüzey (Bugün, widget ve durum simgesi, öneri, bildirim planı, takvim, istatistik) = 24 test, ayrıca bilinmeyen projeli motor testi; eski kodda hepsi düştü. Aynı eksik öneride (motorun kendisinde değil, Bugün'den aldığı listede), bildirim planında, takvimde ve istatistikte de **vardı**; ortak `activeTasks` süzgeciyle düzeltildi. Aynı süzgeç dünden kalanlar ve haftalık değerlendirmede de eksikti (C46). `test/dnt35/held_projects_test.dart`.

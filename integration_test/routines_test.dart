@@ -40,10 +40,12 @@ void main() {
     await $.pumpAndSettle();
     expect($(name), findsOneWidget);
     await $.tester.tap(find.bySemanticsLabel('Başlat'));
-    await $.pumpAndSettle();
+    // The timer is written to the database before the page opens, and nothing
+    // draws meanwhile: pumpAndSettle comes back too early (measured: 540 ms).
+    await $('Birinci adım').waitUntilVisible();
     expect($('Birinci adım'), findsOneWidget);
     await $('Tamam').tap();
-    await $.pumpAndSettle();
+    await $('İkinci adım').waitUntilVisible();
     expect($('İkinci adım'), findsOneWidget);
 
     await $.platform.mobile.pressHome();
@@ -52,7 +54,7 @@ void main() {
     expect($('İkinci adım'), findsOneWidget);
 
     await $('Tamam').tap();
-    await $.pumpAndSettle();
+    await $('Rutin tamamlandı').waitUntilVisible();
     expect($('Rutin tamamlandı'), findsOneWidget);
     final log = await container
         .read(routineLogRepositoryProvider)
