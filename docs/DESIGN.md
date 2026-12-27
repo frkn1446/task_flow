@@ -87,7 +87,7 @@ Alt sekme çubuğu (4): **Bugün · Rutinler · Projeler · Diğer**. Yüzen **+
 ### 3.1 Bugün — DNT-34 F2/F3
 Yukarıdan aşağı: tarih ve ⋯ menüsü (Ara, Zaman çizelgesi…) · **«Şimdi ne yapsam?»** · **tek süre satırı** · çalışan iş kartı · rutinler · bugünkü işler · projelerden sıradaki · kapananlar (kapalı). Boş bölüm görünmez.
 - **Süre satırı:** «Kalan 1 sa 40 dk · 21:30'da biter»; altında küçük «Rutin 40 dk · İş 1 sa», gerekirse «2 işin süresi yok». Bitiş gün sonunu geçerse tek uyarı: «Bugüne 40 dk fazla» (ENGINES §5).
-- **Çalışan iş kartı:** önce durum («Çalışıyor · proje»), ad (en çok 3 satır), kalan/aşım, Duraklat/Devam; dokununca sayaç ekranı (§3.5), adımlı rutinde rutin ekranı (§3.6) açılır.
+- **Çalışan iş kartı:** önce durum («Çalışıyor · proje»), ad (en çok 3 satır), kalan süre, Duraklat/Devam; süre aşılınca sayı ve «süre aştı» yazısı uyarı rengindedir (DNT-36); dokununca sayaç ekranı (§3.5), adımlı rutinde rutin ekranı (§3.6) açılır.
 - **Rutinler:** başlık menüsünde «Kalanları atla» (tek «Geri al» hepsini döndürür). Kontroller aynı satırı kullanır. Seri rozeti burada değil, Rutinler sekmesindedir.
 - **Projelerden sıradaki:** aktif proje başına bir iş, ayrıca aktif projelerin ve Gelen kutusu'nun gecikenleri; süreye katılmaz; satırda «Bugüne al».
 - **Kapananlar:** bitenler üstü çizili, atlananlar soluk; ikisi de ○'ye dokununca geri açılır.
@@ -108,16 +108,16 @@ Kart listesi: her görev için Devret / Ertele / Bırak; üstte "Hepsini devret"
 Alttan sayfa: **Ne kadar vaktin var?** (15 · 30 · 45 · 60 · 90 · özel; varsayılan 30 dk) → **Enerjin?** (atlanabilir) → tek **öneri kartı**: emoji + proje + başlık + süre + 1-2 "neden" etiketi · **▶ Başla** · **↻ Başka öner** · **✕ Bugün değil**. Sığmayan iş varsa "alt adımlara böl" önerisi.
 
 ### 3.5 Zamanlayıcı ekranı — DNT-34 B
-Büyük halka sayaç (geri sayım → aşımda renk değişir ve ileri sayar), iş adı, alt adımlar (işaretlenebilir), Duraklat/Devam · Bitir · Bırak · Baştan · +5 dk; Pomodoro modunda tur göstergesi. **Bitir** oturumu kapatır ve işi tamamlar, soru sormaz; yalnız miktar hedefi olan işte «Kaç [birim]?» gelir. Bitir, Bırak ve Baştan için «Geri al» vardır.
+Büyük halka sayaç (geri sayım, altında yalnız «kaldı» → aşımda ileri sayar, halka ve «süre aştı» yazısı 5 temada da uyarı rengine döner), iş adı, alt adımlar (işaretlenebilir), Duraklat/Devam · Bitir · Bırak · Baştan · +5 dk; Pomodoro modunda tur göstergesi. **Bitir** oturumu kapatır ve işi tamamlar, soru sormaz; yalnız miktar hedefi olan işte «Kaç [birim]?» gelir. Bitir, Bırak ve Baştan için «Geri al» vardır.
 
 ### 3.6 Rutin yürütücü (adımlı rutin ve spor)
-Tam ekran adım adım: şu anki adım (görsel varsa büyük), süre sayacı, sıradaki adım; Tamam / Atla / Süre değiştir / Adım ekle; altta rutinin tek oturumu için Başlat/Duraklat · Bırak · Baştan. Süre kalıcı zaman damgasından gelir: ekrandan çıkmak, uygulamanın ölmesi ve yeniden başlatma bozmaz. `advance_mode = auto` ise süre bitince kendiliğinden geçer. Biten rutin aynı ekrandan **Geri aç** ya da **Baştan** ile sürer. **Spor:** adım = hareket; set satırları, dinlenme sayacı; o güne ait program (`weekday_mask`); geçen seferin değerleri gri.
+Tam ekran adım adım: şu anki adım (görsel varsa büyük), süre sayacı, sıradaki adım. **Görünen düğmeler yalnız üç** (DNT-36): büyük **Tamam** (adımı bitirir), **Duraklat/Devam** (başlamadıysa Başlat), **Atla**. Üstteki **⋯** menüsü: Rutini bitir (bütün rutin) · Rutini bırak · Baştan başla · +5 dk · Süre değiştir · Adım ekle; sporda ayrıca Set ekle · Geçmiş. Bitir, Bırak ve Baştan için «Geri al» vardır; sayaç açık değilken Bırak ve +5 dk görünmez. Adımın süresi aşılınca halka uyarı rengine döner. Süre kalıcı zaman damgasından gelir: ekrandan çıkmak, uygulamanın ölmesi ve yeniden başlatma bozmaz. `advance_mode = auto` ise süre bitince kendiliğinden geçer. Biten rutin aynı ekrandan **Geri aç** ya da **Baştan** ile sürer. **Spor:** adım = hareket; set satırları, dinlenme sayacı; o güne ait program (`weekday_mask`); geçen seferin değerleri gri.
 
 ### 3.7 Takvim
 Ay görünümü (varsayılan) + hafta görünümü. Gün hücresinde: proje bitiş noktaları (renkli), kilitli gün tarama deseni, hatırlatma işaretleri. Günün toplam süresi seçili gün panelinde yazıyla. Seçili gün alt panelde: o günün bitişleri ("Fizik — 4 gün kaldı · günde 3 sayfa"), planlanan görevler, rutin özeti. Uzun basma → **Günü kilitle** (tam/kısmi, aralık seç, not). Geriye dönük kilit en fazla 7 gün.
 
 ### 3.8 Projeler, Gelen kutusu, Rutinler
-- **Projeler sekmesi:** en üstte Gelen kutusu (sayısıyla), sonra durum grupları (Aktif / Beklemede / Bir gün / Arşiv katlı); kart: renk, emoji, ad, ilerleme, bitiş tarihi. Arama ve filtreler. Basılı tut → proje düzenleme.
+- **Projeler sekmesi:** en üstte Gelen kutusu (sayısıyla), sonra durum grupları (Aktif / Beklemede / Bir gün / Arşiv katlı); kart: renk, emoji, ad, ilerleme, bitiş tarihi. Arama ve filtreler. Basılı tut → proje düzenleme. Durumu Beklemede, Bir gün ya da Arşiv yapılınca bugünkü işleri Bugün'den gizlenir, açık sayacı kapanır (süresi kalır): «Bugünkü N iş gizlendi · Geri al» (DNT-36). Yeniden Aktif olunca işler geri görünür.
 - **Proje detayı:** görev listesi (sıralı/serbest), «Beklemede» grubu, «✓ N tamamlandı» satırı, üst menü: düzenle, toplu ekle (yapıştır), şablon olarak kaydet, arşivle, sil. Düzenleme modunda ☰ ile sürükle, çoklu seçim, toplu süre.
 - **Gelen kutusu:** projesiz, günü olmayan işler.
 - **Rutinler sekmesi:** gün dilimine göre liste; seri; duraklat; menüde «Şablondan ekle» (spor yalnız buradan).
@@ -125,7 +125,7 @@ Ay görünümü (varsayılan) + hafta görünümü. Gün hücresinde: proje biti
 ### 3.9 Ekleme ve düzenleme — DNT-34 E
 Tek sayfa; görev mi rutin mi diye sorulmaz (tekrar varsa rutin, adımı da varsa adımlı rutin).
 - **Görünen alanlar:** Ad · Ne zaman (Bugün | Sonra | Tekrarla; Tekrarla'da Pzt–Paz) · Süre (Yok, 10, 25, 45, 60, Özel; tekrarlı işte adımların süresi varsa «Yok» yerine **«Adımlardan (N dk)»**, elle seçilen süre önceliklidir). **Kaydet** ekler ve kapatır.
-- **Ayrıntılar** (kapalı): saat, proje, adımlar (her satır bir adım), not. Sonra = Gelen kutusu ya da seçilen proje.
+- **Ayrıntılar** (kapalı): saat, proje, adımlar (her satır bir adım), not. Sonra = Gelen kutusu ya da seçilen proje. Seçilen proje aktif değilse altında «Proje beklemede: Bugün'de görünmez» (bir gün ve arşiv için de duruma göre) yazar; rutinde yazmaz (DNT-36).
 - **Düzenleme** aynı sayfanın dolu hâlidir. Kalan alanlar **Gelişmiş** altında (kapalı): başka gün, son tarih, öncelik, etiket, enerji, bağlam, renk/emoji, bağlantı, ek, miktar hedefi, cihazlar, süre kayıtları; rutinde özel tekrar, seri, duraklatma. Dolu gelişmiş alan varsa kısa özet satırı bunu söyler.
 - «Ne zaman» Tekrarla'ya (ya da tersine) çevrilirse iş türü değişir: eski kayıt çöpe gider, «Geri al» döndürür, ekler taşınır.
 
@@ -171,6 +171,7 @@ Ana sayfada 10 satır: tema, açık/koyu, metin boyutu, gün sonu, hatırlatmala
 - **Dokunuş:** Kotlin görünümü hemen değiştirir (saklı gerçek + yoldaki dokunuşlar), işi sıraya koyar; tek başsız motor (`surfaceActionMain`) `WorkService` ile veritabanını yazar ve yeni gerçeği yollar. Hata ya da 9 sn sessizlikte görünüm geri döner. Aynı işe 500 ms içinde ikinci dokunuş sayılmaz.
 - **Zaman:** bitiş saati, kırmızı durum ve gün değişimi uygulama kapalıyken de doğru kalır (`WidgetClock`: sıradaki ana tek alarm + `TextClock`/`Chronometer`; saat ve saat dilimi değişince yeniden hesaplanır).
 - **Görünüm:** sistemin açık/koyu modu ve köşe yarıçapı; dokunma alanı ≥ 48 dp; duraklatılınca gerçek kalan süre. «Şimdi» 230 dp'den genişse Bitir de görünür.
+- **Süre satırı** yalnız açık iş güne sığmayınca kırmızıdır; geciken iş kendi satırında kırmızıdır (DNT-36).
 - **Durum simgesi:** sarı çember = açık iş var; yalnız tik = bitti; kırmızı = son tarihi geçmiş iş var ya da tahmini bitiş gün sonunu aşıyor.
 - **Kutucuklar ve bildirim** aynı sıradan geçer.
 

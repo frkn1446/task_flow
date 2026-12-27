@@ -1,4 +1,4 @@
-"""Device durability checks on the release build (DNT-33; DNT-34 G; DNT-35).
+"""Device durability checks on the release build (DNT-33 to DNT-36).
 
 These checks need a real app process, an `adb install -r`, a killed process
 and a rebooted device, which no in-process test (widget or Patrol) can do.
@@ -10,7 +10,8 @@ the share intent and taps on what `uiautomator dump` reports.
   python tool/device_checks.py outside        # taps with the app dead
   python tool/device_checks.py all
 
-Options: --device emulator-5554, --skip-build (reuse build/dnt35/*.apk).
+Options: --device emulator-5554, --skip-build (reuse build/dnt36/*.apk),
+--old 1.0.0 (the version the upgrade starts from).
 Every step prints one line; the exit code is 0 only when all checks pass.
 Results go to logs/device-checks-<stamp>.md as well.
 """
@@ -32,10 +33,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = "com.furkan.task_flow"
 ACTIVITY = f"{PACKAGE}/.MainActivity"
-OUT = ROOT / "build" / "dnt35"
-# The release before this one, kept from the last run of these checks.
-OLD_VERSION = "1.1.0"
-OLD_APK = ROOT / "build" / "dnt34" / "task_flow-new.apk"
+OUT = ROOT / "build" / "dnt36"
+# Earlier releases, kept from the runs of these checks.
+OLD_APKS = {
+    "1.0.0": ROOT / "build" / "dnt33" / "task_flow-1.apk",
+    "1.1.0": ROOT / "build" / "dnt34" / "task_flow-new.apk",
+    "1.1.1": ROOT / "build" / "dnt35" / "task_flow-new.apk",
+}
+OLD_VERSION = "1.1.1"
 LOGS = ROOT / "logs"
 
 DEVICE = "emulator-5554"
@@ -210,12 +215,12 @@ def pubspec_version() -> tuple[str, str]:
 
 
 def build(skip: bool) -> tuple[Path, Path]:
-    """The release before this one (OLD_VERSION; to make it again run `flutter
-    build apk --release` at commit 434aec5) and this version, both signed with
-    the permanent key."""
-    old, new = OLD_APK, OUT / "task_flow-new.apk"
+    """An earlier release (OLD_VERSION; to make one again run `flutter build
+    apk --release` at its commit) and this version, both signed with the
+    permanent key."""
+    old, new = OLD_APKS[OLD_VERSION], OUT / "task_flow-new.apk"
     if not old.exists():
-        raise RuntimeError(f"{old.name} is missing; build commit 434aec5 first")
+        raise RuntimeError(f"the APK of {OLD_VERSION} is missing: {old}")
     if skip and new.exists():
         return old, new
     OUT.mkdir(parents=True, exist_ok=True)
@@ -678,14 +683,17 @@ def step_left() -> int | None:
 
 
 def main() -> int:
-    global DEVICE
+    global DEVICE, OLD_VERSION
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("check", choices=["upgrade", "process-death", "outside", "all"])
     parser.add_argument("--device", default=DEVICE)
     parser.add_argument("--skip-build", action="store_true")
+    parser.add_argument("--old", choices=sorted(OLD_APKS), default=OLD_VERSION,
+                        help="the version the upgrade starts from")
     args = parser.parse_args()
     DEVICE = args.device
+    OLD_VERSION = args.old
     LOGS.mkdir(exist_ok=True)
     started = datetime.now()
     wait_calm()
