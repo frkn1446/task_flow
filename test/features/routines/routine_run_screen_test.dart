@@ -133,36 +133,39 @@ void main() {
       expect(log.progress.done, hasLength(1));
     });
 
-    testWidgets('the countdown follows the session and turns negative', (
-      tester,
-    ) async {
-      final (app, routine) = await openRun(tester, steps: [('Yüz', 60)]);
-      // Nothing counts before the routine is started.
-      await tester.pump(const Duration(seconds: 10));
-      expect(find.text('1:00'), findsOneWidget);
-      await tester.tap(find.text('Başlat'));
-      await settleRun(tester);
-      await wait(app, tester, 10);
-      expect(find.text('0:50'), findsOneWidget);
-      await tester.tap(find.text('Duraklat'));
-      await settleRun(tester);
-      await wait(app, tester, 30);
-      expect(find.text('0:50'), findsOneWidget);
-      await tester.tap(find.text('Devam'));
-      await settleRun(tester);
-      await wait(app, tester, 55);
-      expect(find.text('-0:05'), findsOneWidget);
-      // Manual advance: nothing moved on by itself.
-      expect(find.text('Yüz'), findsOneWidget);
-      expect(find.text('Rutin tamamlandı'), findsNothing);
-      // One session, on the routine itself (DNT-34 B5).
-      final sub = app.container.listen(openTimersProvider, (_, _) {});
-      await settleRun(tester);
-      final open = sub.read().value!;
-      sub.close();
-      expect(open.single.targetType, TimerTargetType.routine);
-      expect(open.single.targetId, routine.id);
-    });
+    testWidgets(
+      'the countdown follows the session and counts up after the time',
+      (tester) async {
+        final (app, routine) = await openRun(tester, steps: [('Yüz', 60)]);
+        // Nothing counts before the routine is started.
+        await tester.pump(const Duration(seconds: 10));
+        expect(find.text('1:00'), findsOneWidget);
+        await tester.tap(find.text('Başlat'));
+        await settleRun(tester);
+        await wait(app, tester, 10);
+        expect(find.text('0:50'), findsOneWidget);
+        await tester.tap(find.text('Duraklat'));
+        await settleRun(tester);
+        await wait(app, tester, 30);
+        expect(find.text('0:50'), findsOneWidget);
+        await tester.tap(find.text('Devam'));
+        await settleRun(tester);
+        await wait(app, tester, 55);
+        // Written like the timer page writes it (DNT-36).
+        expect(find.text('+0:05'), findsOneWidget);
+        expect(find.text('süre aştı'), findsOneWidget);
+        // Manual advance: nothing moved on by itself.
+        expect(find.text('Yüz'), findsOneWidget);
+        expect(find.text('Rutin tamamlandı'), findsNothing);
+        // One session, on the routine itself (DNT-34 B5).
+        final sub = app.container.listen(openTimersProvider, (_, _) {});
+        await settleRun(tester);
+        final open = sub.read().value!;
+        sub.close();
+        expect(open.single.targetType, TimerTargetType.routine);
+        expect(open.single.targetId, routine.id);
+      },
+    );
 
     testWidgets('oldur-adimli: leaving the screen does not lose step time', (
       tester,

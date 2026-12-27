@@ -35,12 +35,12 @@ void main() {
       expect(parseClock('abc'), isNull);
     });
 
-    test('the run clock goes negative after the time', () {
+    test('the run clock counts up with a plus after the time', () {
       expect(formatRunClock(300), '5:00');
       expect(formatRunClock(65), '1:05');
       expect(formatRunClock(0), '0:00');
-      expect(formatRunClock(-5), '-0:05');
-      expect(formatRunClock(-125), '-2:05');
+      expect(formatRunClock(-5), '+0:05');
+      expect(formatRunClock(-125), '+2:05');
     });
   });
 

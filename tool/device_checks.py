@@ -675,7 +675,7 @@ def outside(skip_build: bool) -> None:
 def step_left() -> int | None:
     """The time of the step on the run page; negative when it is over."""
     for label in app_labels():
-        m = re.search(r"([-−]?)(\d{1,3}):(\d{2})(?!\d)", label)
+        m = re.search(r"(\+?)(\d{1,3}):(\d{2})(?!\d)", label)
         if m:
             value = int(m.group(2)) * 60 + int(m.group(3))
             return -value if m.group(1) else value

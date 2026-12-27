@@ -105,14 +105,22 @@ class RunStepView extends ConsumerWidget {
                         ? tokens.colors.danger
                         : null,
                   ),
-                  Semantics(
-                    label: left == null
-                        ? l10n.runNoLimit
-                        : formatRunClock(left),
-                    child: Text(
-                      left == null ? '—' : formatRunClock(left),
-                      style: tokens.typography.display,
-                    ),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        left == null ? '—' : formatRunClock(left),
+                        semanticsLabel: left == null ? l10n.runNoLimit : null,
+                        style: tokens.typography.display,
+                      ),
+                      if (left != null && left < 0)
+                        Text(
+                          l10n.timerNotifOvertime,
+                          style: tokens.typography.caption.copyWith(
+                            color: tokens.colors.danger,
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),
