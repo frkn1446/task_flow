@@ -357,6 +357,13 @@ def upgrade(skip_build: bool) -> None:
     # Real data in every kind of table, and a paused timer.
     restore_old_backup()
     open_route("timer")
+    # The backup brings timers of its own; 1.0.0 offers a new one only when
+    # they are over.
+    for _ in range(4):
+        if find(r"^Serbest zamanlayıcı başlat$", wait=3) is not None:
+            break
+        tap(r"^Bitir$")
+        time.sleep(2)
     tap(r"^Serbest zamanlayıcı başlat$")
     time.sleep(3)
     tap(r"^Duraklat$")
