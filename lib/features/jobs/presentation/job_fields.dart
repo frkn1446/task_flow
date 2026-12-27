@@ -135,7 +135,8 @@ class JobFields extends ChangeNotifier {
   JobDraft _draft() {
     final text = note.text.trim();
     return JobDraft(
-      title: title.text.trim(),
+      // A pasted name may bring line breaks.
+      title: title.text.trim().replaceAll(RegExp(r'\s*\n\s*'), ' '),
       when: _when,
       date: _date,
       rule: _special ?? ruleOfDays(_days),

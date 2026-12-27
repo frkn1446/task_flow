@@ -33,8 +33,13 @@ Future<T?> showAppBottomSheet<T>(
       maxHeight: MediaQuery.sizeOf(context).height * 0.9,
       maxWidth: 640,
     ),
-    builder: (context) =>
-        AppBottomSheetScaffold(title: title, child: builder(context)),
+    clipBehavior: Clip.antiAlias,
+    // The colour of the route is fixed when it opens; this one follows when
+    // the system goes dark while the sheet is open (DNT-35).
+    builder: (context) => Material(
+      color: context.tokens.colors.surface,
+      child: AppBottomSheetScaffold(title: title, child: builder(context)),
+    ),
   );
 }
 

@@ -124,7 +124,7 @@ void main() {
           t,
           TimerCard(
             title: 'Görev',
-            caption: 'Tez · çalışıyor',
+            caption: 'Çalışıyor · Tez',
             remaining: '18:42',
             running: true,
             taskId: 'TEZ-12',

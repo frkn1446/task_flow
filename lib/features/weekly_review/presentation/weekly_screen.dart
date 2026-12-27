@@ -58,7 +58,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
     if (!_loaded) unawaited(_loadNote(week.start));
     final until = week.end.addDays(7);
     final projects = ref.watch(projectsProvider).value ?? const <Project>[];
-    final tasks = ref.watch(allTasksProvider).value ?? const [];
+    final tasks = ref.watch(activeTasksProvider);
     final upcoming = <({LogicalDate date, String title, String path})>[
       for (final p in projects)
         if (p.status == ProjectStatus.active &&

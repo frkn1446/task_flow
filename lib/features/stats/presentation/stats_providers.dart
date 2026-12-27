@@ -132,11 +132,14 @@ List<RoutineRate> statsRoutineRates(Ref ref) => routineRates(
   ],
 );
 
-/// Projects that have a pace target, for the pace charts.
+/// Active projects that have a pace target, for the pace charts.
 @riverpod
 List<String> statsPaceProjects(Ref ref) => [
   for (final p in ref.watch(projectsProvider).value ?? const <Project>[])
-    if (p.targetTotal != null && p.deadline != null) p.id,
+    if (p.status == ProjectStatus.active &&
+        p.targetTotal != null &&
+        p.deadline != null)
+      p.id,
 ];
 
 @riverpod
@@ -156,7 +159,7 @@ List<List<int>> statsHeat(Ref ref) => hourHeat(
 
 @riverpod
 List<Postponed> statsPostponed(Ref ref) => topPostponed([
-  for (final t in ref.watch(allTasksProvider).value ?? const <Task>[])
+  for (final t in ref.watch(activeTasksProvider))
     if (t.isOpen) (id: t.id, title: t.title, count: t.postponeCount),
 ]);
 

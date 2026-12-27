@@ -70,7 +70,7 @@ final class DayInfoProvider
   }
 }
 
-String _$dayInfoHash() => r'59185258b9f37ac971a49e44a4e6c77a3f053030';
+String _$dayInfoHash() => r'133206a9a2fa33d8571442eccde6158c51bc4d01';
 
 /// What the calendar shows about [day] (ROADMAP 2.4.1–2.4.3).
 

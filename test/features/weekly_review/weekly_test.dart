@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
+import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/weekly_review/presentation/weekly_providers.dart';
@@ -54,6 +55,12 @@ Future<TodayApp> _open(WidgetTester tester) => TodayApp.open(
         );
     clock.jumpTo(now);
     await a.tasks.create(title: 'Yaklaşan', deadline: testDay.addDays(5));
+    final p = await a.project('Rafta', status: ProjectStatus.onHold);
+    await a.tasks.create(
+      title: 'Raftaki',
+      projectId: p.id,
+      deadline: testDay.addDays(5),
+    );
   },
 );
 
@@ -75,6 +82,8 @@ void main() {
     await _open(tester);
     await _settle(tester);
     expect(find.textContaining('Yaklaşan'), findsOneWidget);
+    // A project on hold asks for nothing (DNT-35).
+    expect(find.textContaining('Raftaki'), findsNothing);
   });
 
   testWidgets('the note is kept for the week', (tester) async {

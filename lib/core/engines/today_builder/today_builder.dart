@@ -59,8 +59,9 @@ final class TodayTask {
   bool get isOpen => status == FlowStatus.open;
 }
 
-/// A project as the builder needs it. Only projects that are `active` are
-/// passed; held, someday and archived ones are filtered out before.
+/// A project as the builder needs it. The tasks of one that is not [active],
+/// or that is not passed at all, are left out of everything but
+/// [TodayView.completed].
 final class TodayProject {
   const new({
     required this.id,
@@ -138,8 +139,8 @@ final class TodayRoutineItem {
 }
 
 /// A task offered under "Sıradaki": the next one of an active project, or
-/// one whose deadline has passed. It is not part of the day's plan until it
-/// is taken into today (DNT-34 C1).
+/// one of an active project or the Inbox whose deadline has passed. It is not
+/// part of the day's plan until it is taken into today (DNT-34 C1).
 final class TodayNext {
   const new({required this.taskId, this.projectId});
 
@@ -183,7 +184,7 @@ final class TodayView {
   /// suggestion draws on them.
   final List<List<String>> pools;
 
-  /// Open tasks whose deadline has passed.
+  /// Open tasks of active projects and the Inbox whose deadline has passed.
   final Set<String> overdue;
   final List<TodayCompleted> completed;
 
@@ -297,8 +298,9 @@ TodayView buildToday({
 
   // --- overdue, completed ----------------------------------------
   final late = [
-    for (final t in shownTasks)
-      if (t.isOpen && t.deadline != null && t.deadline!.isBefore(date)) t,
+    for (final id in {null, for (final p in projectList) p.id})
+      for (final t in openOf(id))
+        if (t.deadline != null && t.deadline!.isBefore(date)) t,
   ]..sort((a, b) => compareOrder(a.sortKey, a.id, b.sortKey, b.id));
   final shown = {...planned, for (final n in next) n.taskId};
   next.addAll([

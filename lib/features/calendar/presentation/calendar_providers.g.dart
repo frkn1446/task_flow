@@ -153,4 +153,4 @@ final class TaskTimesProvider
   }
 }
 
-String _$taskTimesHash() => r'5a533451d75f2071d9d9ab86e2011a0875bf521a';
+String _$taskTimesHash() => r'a4418fa357d21a7ec40cb88dd013acf2a205c634';

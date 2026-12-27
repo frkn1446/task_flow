@@ -593,7 +593,7 @@ void main() {
           tokens,
           TimerCard(
             title: 'Yaz',
-            caption: 'Tez · çalışıyor',
+            caption: 'Çalışıyor · Tez',
             remaining: '18:42',
             running: true,
             taskId: 'TEZ-12',
@@ -658,7 +658,7 @@ void main() {
         ),
       );
       expect(find.text('Duraklat'), findsOneWidget);
-      expect(find.text('Tez · 18:42 kaldı'), findsOneWidget);
+      expect(find.text('18:42 kaldı · Tez'), findsOneWidget);
     });
 
     testWidgets('TimerRing clamps progress', (tester) async {

@@ -130,9 +130,17 @@ Future<void> showProgressSheetFor(
 /// "Bugün: 3 sayfa (1/3)" with the status badge (ROADMAP 2.3.4). Draws
 /// nothing for a project without target and deadline.
 class PaceLine extends ConsumerWidget {
-  const new({required this.project, this.withActions = false, super.key});
+  const new({
+    required this.project,
+    this.withActions = false,
+    this.underRow = false,
+    super.key,
+  });
 
   final Project project;
+
+  /// Belongs to the task row above it (Bugün): quiet, under its title.
+  final bool underRow;
 
   /// The detail page adds the left-over line and the "İlerleme ekle" button.
   final bool withActions;
@@ -142,6 +150,7 @@ class PaceLine extends ConsumerWidget {
     pace: ref.watch(projectPaceProvider(project)),
     unit: project.targetUnit ?? '',
     withActions: withActions,
+    underRow: underRow,
     onAdd: () => unawaited(
       showProgressSheet(
         context,
@@ -155,9 +164,17 @@ class PaceLine extends ConsumerWidget {
 
 /// The pace line of a task with target and deadline (DNT-29).
 class TaskPaceLine extends ConsumerWidget {
-  const new({required this.task, this.withActions = false, super.key});
+  const new({
+    required this.task,
+    this.withActions = false,
+    this.underRow = false,
+    super.key,
+  });
 
   final Task task;
+
+  /// Belongs to the task row above it (Bugün): quiet, under its title.
+  final bool underRow;
   final bool withActions;
 
   @override
@@ -180,12 +197,7 @@ class TaskPaceLine extends ConsumerWidget {
       final tokens = context.tokens;
       final l10n = AppLocalizations.of(context);
       return Padding(
-        padding: EdgeInsets.fromLTRB(
-          tokens.space.pageGutter + tokens.space.xs,
-          0,
-          tokens.space.pageGutter,
-          tokens.space.xs,
-        ),
+        padding: _padding(tokens, underRow: underRow),
         child: Row(
           children: [
             Flexible(
@@ -196,7 +208,7 @@ class TaskPaceLine extends ConsumerWidget {
                   task.targetUnit ?? '',
                 ),
                 key: const ValueKey('pace-progress-only'),
-                style: tokens.typography.bodyStrong,
+                style: _mainStyle(tokens, underRow: underRow),
               ),
             ),
             if (withActions) ...[
@@ -216,10 +228,30 @@ class TaskPaceLine extends ConsumerWidget {
       pace: pace,
       unit: task.targetUnit ?? '',
       withActions: withActions,
+      underRow: underRow,
       onAdd: add,
     );
   }
 }
+
+/// Under a row the line starts where the title of the row does.
+EdgeInsets _padding(ThemeTokens tokens, {required bool underRow}) => underRow
+    ? EdgeInsets.fromLTRB(
+        tokens.space.minTouch + tokens.space.xxs,
+        tokens.space.xs,
+        0,
+        tokens.space.xs,
+      )
+    : EdgeInsets.fromLTRB(
+        tokens.space.pageGutter + tokens.space.xs,
+        0,
+        tokens.space.pageGutter,
+        tokens.space.xs,
+      );
+
+TextStyle _mainStyle(ThemeTokens tokens, {required bool underRow}) => underRow
+    ? tokens.typography.caption.copyWith(color: tokens.colors.text)
+    : tokens.typography.bodyStrong;
 
 /// What both lines draw; nothing while [pace] is `null`.
 class PaceView extends StatelessWidget {
@@ -228,6 +260,7 @@ class PaceView extends StatelessWidget {
     required this.unit,
     required this.withActions,
     required this.onAdd,
+    this.underRow = false,
     super.key,
   });
 
@@ -235,6 +268,7 @@ class PaceView extends StatelessWidget {
   final String unit;
   final bool withActions;
   final VoidCallback onAdd;
+  final bool underRow;
 
   @override
   Widget build(BuildContext context) {
@@ -259,18 +293,18 @@ class PaceView extends StatelessWidget {
               ? l10n.paceTodayMet(done, unit)
               : l10n.paceToday(quota, unit, done));
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        tokens.space.pageGutter + tokens.space.xs,
-        0,
-        tokens.space.pageGutter,
-        tokens.space.xs,
-      ),
+      padding: _padding(tokens, underRow: underRow),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Flexible(child: Text(main, style: tokens.typography.bodyStrong)),
+              Flexible(
+                child: Text(
+                  main,
+                  style: _mainStyle(tokens, underRow: underRow),
+                ),
+              ),
               SizedBox(width: tokens.space.xs),
               Text(
                 status,

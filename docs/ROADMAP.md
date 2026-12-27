@@ -1,6 +1,6 @@
 # task_flow — Yol Haritası (ROADMAP)
 
-> **Yürütme sırası (DNT-27):** Faz 1 → 2 → 3 → 4 (tek cihazda tam uygulama; Faz 4 sonunda nihai release APK + `nihai.md`, DUR) → Faz 6 (senkron) → Faz 5 (Windows) → Faz 7 (web). Numaralar değişmez.
+> **Yürütme sırası (DNT-27):** Faz 1 → 2 → 3 → 4 (tek cihazda tam uygulama; Faz 4 sonunda nihai release APK + `nihai.md`, DUR) → Faz 6 (senkron) → Faz 5 (Windows) → Faz 7 (web). Numaralar değişmez. **Sıradaki alt faz: 6.0** (Faz 5 belgede önce yazılı olsa da Faz 6'dan sonra yapılır).
 > **İş listesi budur.** uygulayıcı adımları sırayla yapar, bitince `- [ ]` → `- [x]` işaretler.
 > İlerleme % = işaretli adım / toplam adım (`dart run tool/progress.dart`).
 > Her **alt faz** sonunda RAPOR + DUR (çalışma yönergesi §4, §6). Her **faz** sonunda `docs/manual_checks/faz-N.md`.
@@ -402,6 +402,7 @@ Ref: `docs/DINAMIK_DENETIM.md`, K DNT-34
 ---
 
 ## Faz 5 — Windows
+> Faz 6'dan **sonra** (DNT-27).
 
 ### 5.1 Masaüstü temel
 - [ ] 5.1.1 Windows derlemesi; pencere boyutu/konumu hatırlama; minimum boyut

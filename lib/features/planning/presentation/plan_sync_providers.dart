@@ -189,7 +189,7 @@ List<PlannedNotification> plannedNotifications(Ref ref) {
           ),
     ],
     deadlines: [
-      for (final t in tasks)
+      for (final t in ref.watch(activeTasksProvider))
         if (t.isOpen && t.deadline != null && !t.deadline!.isBefore(today))
           DeadlineInput(
             id: 't-${t.id}',

@@ -108,7 +108,7 @@
   "gallerySampleProject1": "Thesis",
   "gallerySampleProject2": "Gold AI",
   "gallerySampleProjectMeta": "Today 3 / 10 pages · 12 days",
-  "gallerySampleRunning": "{project} · running",
+  "gallerySampleRunning": "Running · {project}",
   "gallerySectionTasks": "Task rows",
   "gallerySectionProjects": "Project headers",
   "gallerySectionChecks": "Check items",
@@ -540,7 +540,7 @@
   },
   "timerChimeText": "Still going",
   "timerFreeTitle": "Free work",
-  "timerCaptionRunning": "{where} · running",
+  "timerCaptionRunning": "Running · {where}",
   "@timerCaptionRunning": {
     "description": "Timer text.",
     "placeholders": {
@@ -549,7 +549,7 @@
       }
     }
   },
-  "timerCaptionPaused": "{where} · paused",
+  "timerCaptionPaused": "Paused · {where}",
   "@timerCaptionPaused": {
     "description": "Timer text.",
     "placeholders": {
@@ -2181,7 +2181,7 @@
   "jobDurationCustom": "Custom",
   "jobDurationAsk": "How many minutes?",
   "jobDurationInvalid": "Write a number from 1 to 720",
-  "jobStepsTotal": "The steps add up to {duration}",
+  "jobDurationFromSteps": "From steps ({duration})",
   "jobDetails": "Details",
   "jobAdvanced": "Advanced",
   "jobTime": "Time",

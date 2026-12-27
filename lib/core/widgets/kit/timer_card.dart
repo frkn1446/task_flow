@@ -105,7 +105,7 @@ class TimerCard extends StatelessWidget {
 
   final String title;
 
-  /// `Tez · çalışıyor`.
+  /// `Çalışıyor · Tez`, on one line: what matters stands first.
   final String caption;
 
   /// `18:42`.
@@ -153,11 +153,15 @@ class TimerCard extends StatelessWidget {
                   children: [
                     Text(
                       caption,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: type.caption.copyWith(color: colors.timerCaption),
                     ),
                     SizedBox(height: tokens.space.xxs),
                     Text(
                       title,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
                       style: type.bodyStrong.copyWith(
                         color: colors.onTimerCard,
                       ),
@@ -165,6 +169,7 @@ class TimerCard extends StatelessWidget {
                   ],
                 ),
               ),
+              SizedBox(width: tokens.space.xs),
               Text(
                 remaining,
                 style: type.timerDigits.copyWith(color: colors.onTimerCard),
@@ -186,8 +191,18 @@ class TimerCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: type.bodyStrong),
-                    Text('$caption · $remainingText', style: type.meta),
+                    Text(
+                      title,
+                      style: type.bodyStrong,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      '$remainingText · $caption',
+                      style: type.meta,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ],
                 ),
               ),
@@ -210,7 +225,12 @@ class TimerCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: type.bodyStrong),
+                    Text(
+                      title,
+                      style: type.bodyStrong,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     Row(
                       children: [
                         if (taskId != null) ...[
@@ -242,12 +262,19 @@ class TimerCard extends StatelessWidget {
                   children: [
                     Text(
                       caption,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: type.caption.copyWith(
                         color: colors.timerCaption,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    Text(title, style: type.bodyStrong),
+                    Text(
+                      title,
+                      style: type.bodyStrong,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     Text(remainingText, style: type.caption),
                   ],
                 ),
@@ -270,6 +297,8 @@ class TimerCard extends StatelessWidget {
                   children: [
                     Text(
                       caption,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: type.caption.copyWith(
                         color: colors.timerCaption,
                         fontWeight: FontWeight.w700,
@@ -278,6 +307,8 @@ class TimerCard extends StatelessWidget {
                     SizedBox(height: tokens.space.xxs / 2),
                     Text(
                       title,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
                       style: type.bodyStrong.copyWith(
                         color: colors.onTimerCard,
                       ),
@@ -285,6 +316,7 @@ class TimerCard extends StatelessWidget {
                   ],
                 ),
               ),
+              SizedBox(width: tokens.space.xs),
               Text(
                 remaining,
                 style: type.timerDigits.copyWith(color: colors.timerCaption),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence_rule.dart';
+import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_template.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
@@ -294,11 +295,40 @@ void main() {
       return (app, routine);
     }
 
-    testWidgets('the steps add up under Süre', (tester) async {
-      await open(tester, steps: [('Yüz', 90), ('Diş', 120)]);
-      expect(find.text('Adımların toplamı 4 dk'), findsOneWidget);
+    testWidgets('Süre comes from the steps until one is chosen', (
+      tester,
+    ) async {
+      final (app, routine) = await open(
+        tester,
+        steps: [('Yüz', 90), ('Diş', 120)],
+      );
+      bool chosen(String label) =>
+          tester.widget<AppChip>(find.widgetWithText(AppChip, label)).accent;
+      expect(chosen('Adımlardan (4 dk)'), isTrue);
+      expect(find.widgetWithText(AppChip, 'Yok'), findsNothing);
       await tapOn(tester, find.text('10 dk'));
-      expect(find.text('Adımların toplamı 4 dk'), findsNothing);
+      expect(chosen('Adımlardan (4 dk)'), isFalse);
+      expect(chosen('10 dk'), isTrue);
+      // Back to the steps.
+      await tapOn(tester, find.text('Adımlardan (4 dk)'));
+      expect(chosen('Adımlardan (4 dk)'), isTrue);
+      // The steps of a task have no lengths.
+      await tapOn(tester, find.text('Bugün'));
+      expect(chosen('Yok'), isTrue);
+      expect(find.text('Adımlardan (4 dk)'), findsNothing);
+      await tapOn(tester, find.text('Tekrarla'));
+      // A duration of its own wins, as before.
+      await tapOn(tester, find.text('10 dk'));
+      await tapOn(tester, find.byKey(const ValueKey('job-save')));
+      final saved = await app.run(() => app.routines.get(routine.id));
+      expect(saved!.estimateMin, 10);
+    });
+
+    testWidgets('steps without lengths leave "Yok"', (tester) async {
+      await open(tester, steps: [('Yüz', null), ('Diş', null)]);
+      final none = find.widgetWithText(AppChip, 'Yok');
+      expect(tester.widget<AppChip>(none).accent, isTrue);
+      expect(find.textContaining('Adımlardan'), findsNothing);
       await tapOn(tester, find.text('Gelişmiş'));
       expect(find.text('Adım geçişi'), findsOneWidget);
     });

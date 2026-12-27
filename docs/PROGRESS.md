@@ -4,10 +4,10 @@
 
 ## Şu an
 - **Faz:** 4 — Görünüm, widget, tablet (bitti)
-- **Alt faz:** 4.8 DNT-34 bitti (A–G), denetçi onayı bekleniyor
-- **Sıradaki adım:** 5.1 (onaydan sonra)
+- **Alt faz:** 4.8 DNT-34 bitti ve onaylandı; DNT-35 (son düzeltme) bitti, denetçi onayı bekleniyor
+- **Sıradaki adım:** 6.0 (onaydan sonra; DNT-27'ye göre Faz 6, Faz 5'ten önce)
 - **Genel ilerleme:** `dart run tool/progress.dart`
-- **Son güncelleme:** 2026-12-26
+- **Son güncelleme:** 2026-12-27
 
 ### 1.7 Patrol teşhisi (2026-12-03)
 - Belirti: `today_test` «Gerek yok»tan sonra zaman aşımı. Ölçüm (logcat, `logs/diag-logcat.log`): `transientCallbackCount=0`, `hasScheduledFrame=false`; sonsuz/tekrarlayan animasyon yok. Kök neden: testin görev dokunuşu `find.bySemanticsLabel(taskName)` animasyonlu listede iki widget'a (liste öğesi + onay düğmesi) eşleşti; `tap()` istisna fırlattı, düzeltilince de ilk dokunuş satır ortasına gitti ve `isDone` iddiası düştü. Bu Patrol düzeninde başarısız her `expect`/istisna `flutter_test` işleyici hatasına dönüp koşuyu zaman aşımı gibi gösteriyor. Düzeltme: `.last` (onay düğmesi). Üretim kodu değişmedi.
@@ -67,6 +67,16 @@
 **Kaldırılan:** `flutter_lints` (yerine very_good_analysis), `cupertino_icons` (kullanılmıyor).
 
 ## Rapor geçmişi
+
+### 2026-12-27 — DNT-35 DNT-34 sonrası son düzeltme — TAMAM
+**Hata:** `buildToday` gecikenleri projenin durumuna bakmadan topluyordu. Önce başarısız test: beklemede, bir gün, arşiv ve silinmiş proje × altı yüzey (Bugün, widget ve durum simgesi, öneri, bildirim planı, takvim, istatistik) = 24 test, ayrıca bilinmeyen projeli motor testi; eski kodda hepsi düştü. Aynı eksik öneride (motorun kendisinde değil, Bugün'den aldığı listede), bildirim planında, takvimde ve istatistikte de **vardı**; ortak `activeTasks` süzgeciyle düzeltildi. Aynı süzgeç dünden kalanlar ve haftalık değerlendirmede de eksikti (C46). `test/dnt35/held_projects_test.dart`.
+**Süre:** adımların toplamı kullanılıyorsa «Adımlardan (N dk)» çipi seçili; elle seçilen süre önceliğini korur.
+**Görüntüler** `docs/screenshots/dnt35/` (36 dosya, açık + koyu, release yapı, gerçek emülatör), hepsine bakıldı. Bulunup düzeltilenler: seri rozeti Bugün'de uzun adı sıkıştırıyordu; tempo satırı adın altına hizalı değildi; sayaç kartında durum ve ad kesiliyordu; adımlı rutinin başlığı ve düzenlemedeki ad tek satırda kesiliyordu; öncelik ve enerji başlığı iki kez yazıyordu; «Bugün» widget'ında uzun adlar kesiliyordu; açık alt sayfa tema koyuya dönünce beyaz kalıyordu (önce başarısız testle). `test/dnt35/long_names_test.dart`.
+**Sıra:** `tool/progress.dart` ve ROADMAP artık DNT-27 sırasını izler (sıradaki 6.0, 5.1 değil).
+**Sürüm** 1.1.1 (kod 3), kalıcı anahtarla imzalı. `tool/device_checks.py upgrade`: 1.1.0 üzerine kurulumda bütün tabloların satırları aynı, duraklatılmış sayaç dahil.
+**Testler:** birim 1074 · widget 1125 · golden 277 · patrol 15/15 dosya; `check -Full` yeşil; analyze 0; motor kapsamı 1438/1438.
+**Patrol koşusu:** ilk turda 12/15 geçti; düşen üç dosya incelenip aynı uygulama koduyla yeniden koşuldu, hepsi geçti. (1) `attachments`: 11 saattir açık emülatörde Android'in bekçisi `system_server`'ı öldürdü (logcat: pencere yöneticisi 73 sn kilitli). (2) `durability`: çöküşten hemen sonra, aynı emülatörü başka bir proje de kullanırken koştu; test bir sonuç bildirmeden sonlandı, tam nedeni kayıtta yok; emülatör boşken geçti. (3) `system_picker`: belge seçici en son kalınan klasörde (İndirilenler) açılıyordu, test dosyası yalnız Resimler'deydi; `tool/picker_fixtures.ps1` artık ikisine de koyuyor.
+**Açık gözlemler (değiştirilmedi):** Sade temada sayaç halkası aşımda belirgin renk değiştirmiyor (DESIGN §3.5 «renk değişir» der; «+11:50 · süre aştı» yazısı var). Beklemedeki projenin bugüne alınmış işi hiçbir listede görünmez (eskiden de böyle).
 
 ### 2026-12-25 — DNT-34 Sadeleştirme ve dinamik onarımı (4.8.A–G) — TAMAM
 **A** `docs/DINAMIK_DENETIM.md`: 240 hücre + 21 olay/ek hata; emirdeki teşhislerin hepsi doğrulandı (eski kodda 11/11 başarısız test). **B** Tek servis (`WorkService`): Bitir/Bırak/Baştan + Geri al, kapanan işin oturumu aynı işlemde kapanır, adımlı rutinde tek oturum, gün kapanışı ve açılış temizliği. **C** Bütçe motoru baştan: kalan = tahmin − çalışılan, bitiş saati, tek gün sonu; tüm ekranlar, bildirim ve widget aynı sonuçtan. **D** «Bugün atla», «Kalanları atla». **E** Tek ekleme/düzenleme sayfası. **F** Dört sekme, sade Bugün ve Ayarlar, 3 widget (anında tepki, geri dönüş, uygulama kapalıyken doğru saat). **G** aşağıda.

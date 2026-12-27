@@ -31,7 +31,8 @@ class RoutineRow extends ConsumerWidget {
   final RoutineEntry entry;
 
   /// On the Today screen "due" goes without saying, so the quiet line
-  /// leaves it out.
+  /// leaves it out; the streak stays on the Rutinler tab, where it does not
+  /// cut long names (DNT-35).
   final bool onToday;
 
   static TaskRowState _rowState(RoutineStatus status) => switch (status) {
@@ -166,7 +167,7 @@ class RoutineRow extends ConsumerWidget {
               : null,
           tonalIndex: (routine.color ?? 0) % 4,
           subtitle: meta,
-          badge: StreakBadge(routineId: routine.id),
+          badge: onToday ? null : StreakBadge(routineId: routine.id),
           onToggle: onToggle,
           onStart: open ? () => unawaited(_start(context, ref)) : null,
           onTap: () => unawaited(context.push(routineEditLocation(routine.id))),

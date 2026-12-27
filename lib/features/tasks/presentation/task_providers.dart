@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:task_flow/core/clock/clock_providers.dart';
 import 'package:task_flow/core/db/app_meta_store.dart';
 import 'package:task_flow/core/db/db_providers.dart';
+import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
 import 'package:task_flow/features/tasks/data/checklist_repository.dart';
 import 'package:task_flow/features/tasks/data/tag_repository.dart';
@@ -50,6 +51,22 @@ TagRepository tagRepository(Ref ref) {
 @riverpod
 Stream<List<Task>> allTasks(Ref ref) =>
     ref.watch(taskRepositoryProvider).watchAll();
+
+/// The live tasks somebody is asked to work on: those of active projects and
+/// of the Inbox. A project that is on hold, for someday, archived or deleted
+/// asks for nothing, so whatever plans, reminds or calls something late
+/// takes this list and not [allTasks] (DNT-35).
+@riverpod
+List<Task> activeTasks(Ref ref) {
+  final active = {
+    for (final p in ref.watch(projectsProvider).value ?? const <Project>[])
+      if (p.status == ProjectStatus.active) p.id,
+  };
+  return [
+    for (final t in ref.watch(allTasksProvider).value ?? const <Task>[])
+      if (t.projectId == null || active.contains(t.projectId)) t,
+  ];
+}
 
 /// The live tasks of one project in order, done ones included.
 @riverpod

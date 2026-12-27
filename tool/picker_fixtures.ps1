@@ -15,6 +15,11 @@ $g.Clear([System.Drawing.Color]::SteelBlue)
 $g.FillEllipse([System.Drawing.Brushes]::Orange, 400, 200, 600, 600)
 $bmp.Save($jpg, [System.Drawing.Imaging.ImageFormat]::Jpeg)
 $g.Dispose(); $bmp.Dispose()
-& adb -s $Device push $jpg /sdcard/Pictures/tf_secici_test.jpg | Out-Null
-& adb -s $Device shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/tf_secici_test.jpg | Out-Null
-Write-Host 'picker fixtures pushed: /sdcard/Pictures/tf_secici_test.jpg'
+# The document picker opens in the folder it was last left in (DNT-35: a restore
+# by hand leaves it in Downloads), so the file is in both places.
+foreach ($folder in 'Pictures', 'Download') {
+  $target = "/sdcard/$folder/tf_secici_test.jpg"
+  & adb -s $Device push $jpg $target | Out-Null
+  & adb -s $Device shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$target" | Out-Null
+  Write-Host "picker fixture pushed: $target"
+}

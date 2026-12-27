@@ -191,12 +191,12 @@ TodayData todayData(Ref ref, int deviceBit) {
   );
 }
 
-/// The ids of the open tasks planned for a day before today, oldest plan
-/// first ("dünden kalanlar", ENGINES §11).
+/// The open tasks of active projects and the Inbox planned for a day before
+/// today, oldest plan first ("dünden kalanlar", ENGINES §11).
 @riverpod
 List<Task> carryOverTasks(Ref ref) {
   final today = ref.watch(todayProvider);
-  final tasks = ref.watch(allTasksProvider).value ?? const <Task>[];
+  final tasks = ref.watch(activeTasksProvider);
   final byId = {for (final t in tasks) t.id: t};
   final ids = carryOverTaskIds([
     for (final t in tasks)

@@ -170,7 +170,11 @@ class _Running extends ConsumerWidget {
             textAlign: TextAlign.center,
           ),
           if (info?.subtitle != null)
-            Text(info!.subtitle!, style: tokens.typography.meta),
+            Text(
+              info!.subtitle!,
+              style: tokens.typography.meta,
+              textAlign: TextAlign.center,
+            ),
           SizedBox(height: tokens.space.lg),
           Stack(
             alignment: Alignment.center,

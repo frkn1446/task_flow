@@ -187,12 +187,14 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
                     child: Text(
                       routine?.title ?? '',
                       style: tokens.typography.heading,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  if (position != null)
+                  if (position != null) ...[
+                    SizedBox(width: tokens.space.xs),
                     Text(position, style: tokens.typography.meta),
+                  ],
                 ],
               ),
             ),

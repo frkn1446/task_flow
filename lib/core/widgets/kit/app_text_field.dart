@@ -28,7 +28,8 @@ class AppTextField extends StatelessWidget {
   final String? hint;
   final String? errorText;
 
-  /// 1 = single line; more lines grow the box up to this many.
+  /// 1 = single line; more lines grow the box up to this many. Enter starts
+  /// a new line then, unless [keyboardType] says otherwise.
   final int maxLines;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
@@ -91,9 +92,9 @@ class AppTextField extends StatelessWidget {
               focusNode: focusNode,
               minLines: 1,
               maxLines: maxLines,
-              keyboardType: maxLines > 1
-                  ? TextInputType.multiline
-                  : keyboardType,
+              keyboardType:
+                  keyboardType ??
+                  (maxLines > 1 ? TextInputType.multiline : null),
               textInputAction: textInputAction,
               textCapitalization: textCapitalization,
               onChanged: onChanged,

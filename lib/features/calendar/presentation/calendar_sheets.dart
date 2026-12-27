@@ -143,7 +143,7 @@ Future<void> showPlanTaskSheet(
 ) async {
   final l10n = AppLocalizations.of(context);
   final open = [
-    for (final t in ref.read(allTasksProvider).value ?? const <Task>[])
+    for (final t in ref.read(activeTasksProvider))
       if (t.isOpen && t.plannedDate != day) t,
   ];
   final chosen = await showAppBottomSheet<Task>(

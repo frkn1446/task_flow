@@ -453,6 +453,7 @@ class PriorityCard extends StatelessWidget {
       onClear: onClear,
       child: ChoiceRow<int>(
         label: l10n.fieldPriority,
+        showLabel: false,
         choices: [
           for (final level in system.levels)
             Choice(level, l10n.priorityTitle(system, level)),
@@ -509,6 +510,7 @@ class EnergyCard extends StatelessWidget {
       onClear: onClear,
       child: ChoiceRow<TaskEnergy?>(
         label: l10n.fieldEnergy,
+        showLabel: false,
         choices: [
           for (final energy in TaskEnergy.values)
             Choice<TaskEnergy?>(energy, l10n.energyTitle(energy)),

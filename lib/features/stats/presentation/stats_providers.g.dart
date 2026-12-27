@@ -444,17 +444,17 @@ final class StatsRoutineRatesProvider
 
 String _$statsRoutineRatesHash() => r'd59d7b72a84a2d3ab53518b222393b36253311c3';
 
-/// Projects that have a pace target, for the pace charts.
+/// Active projects that have a pace target, for the pace charts.
 
 @ProviderFor(statsPaceProjects)
 final statsPaceProjectsProvider = StatsPaceProjectsProvider._();
 
-/// Projects that have a pace target, for the pace charts.
+/// Active projects that have a pace target, for the pace charts.
 
 final class StatsPaceProjectsProvider
     extends $FunctionalProvider<List<String>, List<String>, List<String>>
     with $Provider<List<String>> {
-  /// Projects that have a pace target, for the pace charts.
+  /// Active projects that have a pace target, for the pace charts.
   StatsPaceProjectsProvider._()
     : super(
         from: null,
@@ -488,7 +488,7 @@ final class StatsPaceProjectsProvider
   }
 }
 
-String _$statsPaceProjectsHash() => r'7cd1b629cbd715103bddcdfaf235db496a0bd21b';
+String _$statsPaceProjectsHash() => r'92780f072e1932ee3fa8c2243941a59f3c159dd7';
 
 @ProviderFor(statsHeat)
 final statsHeatProvider = StatsHeatProvider._();
@@ -620,7 +620,7 @@ final class StatsPostponedProvider
   }
 }
 
-String _$statsPostponedHash() => r'8b3b41ab9c686d75fd8a2ddb414a53c99ad83652';
+String _$statsPostponedHash() => r'de4f210f64f315b17dc6938dc0fd0316114bbe0f';
 
 /// "About every N days" of each check item, by routine id (ROADMAP 3.4.4).
 

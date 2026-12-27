@@ -121,7 +121,7 @@ class _TodayTaskItemState extends ConsumerState<TodayTaskItem> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         tile,
-        TaskPaceLine(task: task),
+        TaskPaceLine(task: task, underRow: true),
       ],
     );
   }

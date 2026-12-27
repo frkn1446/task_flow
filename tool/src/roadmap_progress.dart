@@ -34,9 +34,14 @@ class RoadmapProgress {
 
   int get total => steps.length;
 
-  /// First unchecked step in document order, or null when all are done.
+  /// First unchecked step in the order the phases are done (Faz 6 before
+  /// Faz 5, DNT-27), or null when all are done.
   RoadmapStep? get next {
-    for (final step in steps) {
+    final five = phases.indexWhere((p) => p.title.startsWith('Faz 5'));
+    final six = phases.indexWhere((p) => p.title.startsWith('Faz 6'));
+    final order = [...phases];
+    if (five >= 0 && six > five) order.insert(six, order.removeAt(five));
+    for (final step in order.expand((p) => p.steps)) {
       if (!step.done) return step;
     }
     return null;

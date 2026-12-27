@@ -25,7 +25,7 @@ part 'day_info_provider.g.dart';
 @riverpod
 DayInfo dayInfo(Ref ref, LogicalDate day) {
   final projects = ref.watch(projectsProvider).value ?? const [];
-  final tasks = ref.watch(allTasksProvider).value ?? const [];
+  final tasks = ref.watch(activeTasksProvider);
   final entries = ref.watch(routineEntriesProvider);
   final steps = ref.watch(allRoutineStepsProvider).value ?? const {};
   final today = ref.watch(todayProvider);

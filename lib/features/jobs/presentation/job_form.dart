@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:task_flow/core/format/format.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/inbox/presentation/move_to_project_sheet.dart';
@@ -93,6 +92,9 @@ class _JobFormState extends ConsumerState<JobForm> {
             label: l10n.jobName,
             hint: l10n.jobNameHint,
             autofocus: widget.autofocus,
+            // A long name wraps instead of running out of the box.
+            maxLines: 3,
+            keyboardType: TextInputType.text,
             textInputAction: TextInputAction.done,
             errorText: f.showErrors && f.titleMissing
                 ? l10n.jobNameRequired
@@ -137,17 +139,12 @@ class _JobFormState extends ConsumerState<JobForm> {
               ),
           ],
           gap,
-          DurationChoice(minutes: f.minutes, onChanged: (v) => f.minutes = v),
-          if (f.minutes == null && widget.stepsMinutes != null)
-            Padding(
-              padding: EdgeInsets.only(top: tokens.space.xxs),
-              child: Text(
-                l10n.jobStepsTotal(
-                  formatMinutes(Minutes(widget.stepsMinutes!)),
-                ),
-                style: tokens.typography.meta,
-              ),
-            ),
+          DurationChoice(
+            minutes: f.minutes,
+            // The steps of a task have no lengths.
+            stepsMinutes: f.when == JobWhen.repeat ? widget.stepsMinutes : null,
+            onChanged: (v) => f.minutes = v,
+          ),
           SizedBox(height: tokens.space.sm),
           FoldHeader(
             key: const ValueKey('job-details'),

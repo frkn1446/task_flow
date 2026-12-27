@@ -7,6 +7,7 @@ import 'package:task_flow/features/calendar/presentation/calendar_grid.dart';
 import 'package:task_flow/features/calendar/presentation/calendar_providers.dart';
 import 'package:task_flow/features/calendar/presentation/day_panel.dart';
 import 'package:task_flow/features/locked_days/presentation/locked_day_providers.dart';
+import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 
 import '../../support/harness.dart';
@@ -34,6 +35,8 @@ Future<TodayApp> _open(
       plannedDate: testDay.addDays(1),
     );
     await a.tasks.create(title: 'Düzelt', deadline: testDay.addDays(2));
+    final held = await a.project('Rafta', status: ProjectStatus.onHold);
+    await a.tasks.create(title: 'Raftaki', projectId: held.id);
   },
 );
 
@@ -151,6 +154,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Görev planla'));
       await tester.pumpAndSettle();
+      // It would not show on the day: its project is on hold (DNT-35).
+      expect(find.text('Raftaki'), findsNothing);
       await tester.tap(find.text('Düzelt'));
       await _settle(tester);
       expect(find.text('PLANLANAN GÖREVLER'), findsOneWidget);

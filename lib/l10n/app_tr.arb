@@ -447,7 +447,7 @@
   "@gallerySampleProjectMeta": {
     "description": "Sample project meta line in the gallery."
   },
-  "gallerySampleRunning": "{project} · çalışıyor",
+  "gallerySampleRunning": "Çalışıyor · {project}",
   "@gallerySampleRunning": {
     "description": "Caption of the running timer in the gallery.",
     "placeholders": {
@@ -2487,7 +2487,7 @@
   "@timerFreeTitle": {
     "description": "Timer text."
   },
-  "timerCaptionRunning": "{where} · çalışıyor",
+  "timerCaptionRunning": "Çalışıyor · {where}",
   "@timerCaptionRunning": {
     "description": "Timer text.",
     "placeholders": {
@@ -2496,7 +2496,7 @@
       }
     }
   },
-  "timerCaptionPaused": "{where} · duraklatıldı",
+  "timerCaptionPaused": "Duraklatıldı · {where}",
   "@timerCaptionPaused": {
     "description": "Timer text.",
     "placeholders": {
@@ -4712,9 +4712,9 @@
   "@jobDurationInvalid": {
     "description": "Shown for unusable minutes."
   },
-  "jobStepsTotal": "Adımların toplamı {duration}",
-  "@jobStepsTotal": {
-    "description": "Under the duration of a stepped routine without a duration of its own.",
+  "jobDurationFromSteps": "Adımlardan ({duration})",
+  "@jobDurationFromSteps": {
+    "description": "Choice: the duration is the sum of the steps.",
     "placeholders": {
       "duration": {
         "type": "String"

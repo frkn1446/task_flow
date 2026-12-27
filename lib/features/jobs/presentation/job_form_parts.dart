@@ -80,11 +80,21 @@ class DayButtons extends StatelessWidget {
 /// The durations offered in one tap.
 const quickDurations = [10, 25, 45, 60];
 
-/// "Süre": none, four quick ones, or typed minutes.
+/// "Süre": none, four quick ones, or typed minutes. When the steps have
+/// lengths, no duration of its own means their sum: the first choice says so
+/// instead of "Yok" (DNT-35).
 class DurationChoice extends StatelessWidget {
-  const new({required this.minutes, required this.onChanged, super.key});
+  const new({
+    required this.minutes,
+    required this.onChanged,
+    this.stepsMinutes,
+    super.key,
+  });
 
   final int? minutes;
+
+  /// What the steps add up to; `null` when they have no lengths.
+  final int? stepsMinutes;
   final ValueChanged<int?> onChanged;
 
   Future<void> _custom(BuildContext context) async {
@@ -110,7 +120,11 @@ class DurationChoice extends StatelessWidget {
           spacing: tokens.space.xs,
           children: [
             AppChip(
-              l10n.jobDurationNone,
+              stepsMinutes == null
+                  ? l10n.jobDurationNone
+                  : l10n.jobDurationFromSteps(
+                      formatMinutes(Minutes(stepsMinutes!)),
+                    ),
               accent: minutes == null,
               onTap: () => onChanged(null),
             ),

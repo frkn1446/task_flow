@@ -182,6 +182,61 @@ final class AllTasksProvider
 
 String _$allTasksHash() => r'd88bba62b0b7070462c4a2ee2fa06e9a024c9ad7';
 
+/// The live tasks somebody is asked to work on: those of active projects and
+/// of the Inbox. A project that is on hold, for someday, archived or deleted
+/// asks for nothing, so whatever plans, reminds or calls something late
+/// takes this list and not [allTasks] (DNT-35).
+
+@ProviderFor(activeTasks)
+final activeTasksProvider = ActiveTasksProvider._();
+
+/// The live tasks somebody is asked to work on: those of active projects and
+/// of the Inbox. A project that is on hold, for someday, archived or deleted
+/// asks for nothing, so whatever plans, reminds or calls something late
+/// takes this list and not [allTasks] (DNT-35).
+
+final class ActiveTasksProvider
+    extends $FunctionalProvider<List<Task>, List<Task>, List<Task>>
+    with $Provider<List<Task>> {
+  /// The live tasks somebody is asked to work on: those of active projects and
+  /// of the Inbox. A project that is on hold, for someday, archived or deleted
+  /// asks for nothing, so whatever plans, reminds or calls something late
+  /// takes this list and not [allTasks] (DNT-35).
+  ActiveTasksProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'activeTasksProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$activeTasksHash();
+
+  @$internal
+  @override
+  $ProviderElement<List<Task>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  List<Task> create(Ref ref) {
+    return activeTasks(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<Task> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<Task>>(value),
+    );
+  }
+}
+
+String _$activeTasksHash() => r'c1496ac2489d5067266bc86199174b47600a48e4';
+
 /// The live tasks of one project in order, done ones included.
 
 @ProviderFor(projectTasks)

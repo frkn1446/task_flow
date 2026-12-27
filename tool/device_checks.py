@@ -1,4 +1,4 @@
-"""Device durability checks on the release build (DNT-33; DNT-34 G).
+"""Device durability checks on the release build (DNT-33; DNT-34 G; DNT-35).
 
 These checks need a real app process, an `adb install -r`, a killed process
 and a rebooted device, which no in-process test (widget or Patrol) can do.
@@ -10,7 +10,7 @@ the share intent and taps on what `uiautomator dump` reports.
   python tool/device_checks.py outside        # taps with the app dead
   python tool/device_checks.py all
 
-Options: --device emulator-5554, --skip-build (reuse build/dnt34/*.apk).
+Options: --device emulator-5554, --skip-build (reuse build/dnt35/*.apk).
 Every step prints one line; the exit code is 0 only when all checks pass.
 Results go to logs/device-checks-<stamp>.md as well.
 """
@@ -32,8 +32,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = "com.furkan.task_flow"
 ACTIVITY = f"{PACKAGE}/.MainActivity"
-OUT = ROOT / "build" / "dnt34"
-OLD_APK = ROOT / "build" / "dnt33" / "task_flow-1.apk"
+OUT = ROOT / "build" / "dnt35"
+# The release before this one, kept from the last run of these checks.
+OLD_VERSION = "1.1.0"
+OLD_APK = ROOT / "build" / "dnt34" / "task_flow-new.apk"
 LOGS = ROOT / "logs"
 
 DEVICE = "emulator-5554"
@@ -208,12 +210,12 @@ def pubspec_version() -> tuple[str, str]:
 
 
 def build(skip: bool) -> tuple[Path, Path]:
-    """The release before DNT-34 (1.0.0+1, kept from the DNT-33 checks; to make
-    it again run `flutter build apk --release` at commit 70ad284) and this
-    version, both signed with the permanent key."""
+    """The release before this one (OLD_VERSION; to make it again run `flutter
+    build apk --release` at commit 434aec5) and this version, both signed with
+    the permanent key."""
     old, new = OLD_APK, OUT / "task_flow-new.apk"
     if not old.exists():
-        raise RuntimeError(f"{old.name} is missing; build commit 70ad284 first")
+        raise RuntimeError(f"{old.name} is missing; build commit 434aec5 first")
     if skip and new.exists():
         return old, new
     OUT.mkdir(parents=True, exist_ok=True)
@@ -347,13 +349,17 @@ def upgrade(skip_build: bool) -> None:
     old, new = build(skip_build)
     fresh_install(old)
     first_start()
-    # Real data in every kind of table, also two old timers left open.
+    # Real data in every kind of table, and a paused timer.
     restore_old_backup()
+    open_route("timer")
+    tap(r"^Serbest zamanlayıcı başlat$")
+    time.sleep(3)
+    tap(r"^Duraklat$")
     title = f"Guncelleme testi {datetime.now():%H%M%S}"
     share_text(title)
     info_before = package_info()
-    check("the version before DNT-34 is installed",
-          info_before["versionName"].startswith("1.0.0"), str(info_before))
+    check(f"the old version {OLD_VERSION} is installed",
+          info_before["versionName"].startswith(OLD_VERSION), str(info_before))
     screenshot("upgrade-before")
     before = database("before")
     check("the old version holds data",
@@ -384,18 +390,8 @@ def upgrade(skip_build: bool) -> None:
         if table in BOOKKEEPING:
             continue
         if table == "timer_sessions":
-            # The start-up clean-up ends timers the old version left open on
-            # closed jobs (DNT-34 B4); nothing else about them changes.
-            stale = [k for k, r in rows.items()
-                     if r["state"] in ("paused", "running")]
-            lengths = [
-                (after[table][k]["ended_at"] - rows[k]["started_at"]) // 60000
-                for k in stale if after[table][k]["state"] == "finished"]
-            check("old open timers are ended with a sane length, not lost",
-                  len(stale) == len(lengths) == 2
-                  and all(0 < m < 60 for m in lengths),
-                  f"{len(stale)} were open, now {lengths} min")
-            rows = {k: r for k, r in rows.items() if k not in stale}
+            check("a paused timer is among them",
+                  any(r["state"] == "paused" for r in rows.values()))
         lost = [k for k in rows if k not in after.get(table, {})]
         changed = [
             f"{k}: {c} {v!r} -> {after[table][k].get(c)!r}"

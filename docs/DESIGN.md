@@ -87,9 +87,9 @@ Alt sekme çubuğu (4): **Bugün · Rutinler · Projeler · Diğer**. Yüzen **+
 ### 3.1 Bugün — DNT-34 F2/F3
 Yukarıdan aşağı: tarih ve ⋯ menüsü (Ara, Zaman çizelgesi…) · **«Şimdi ne yapsam?»** · **tek süre satırı** · çalışan iş kartı · rutinler · bugünkü işler · projelerden sıradaki · kapananlar (kapalı). Boş bölüm görünmez.
 - **Süre satırı:** «Kalan 1 sa 40 dk · 21:30'da biter»; altında küçük «Rutin 40 dk · İş 1 sa», gerekirse «2 işin süresi yok». Bitiş gün sonunu geçerse tek uyarı: «Bugüne 40 dk fazla» (ENGINES §5).
-- **Çalışan iş kartı:** ad, kalan/aşım, Duraklat/Devam; dokununca sayaç ekranı (§3.5), adımlı rutinde rutin ekranı (§3.6) açılır.
-- **Rutinler:** başlık menüsünde «Kalanları atla» (tek «Geri al» hepsini döndürür). Kontroller aynı satırı kullanır.
-- **Projelerden sıradaki:** proje başına bir iş; süreye katılmaz; satırda «Bugüne al».
+- **Çalışan iş kartı:** önce durum («Çalışıyor · proje»), ad (en çok 3 satır), kalan/aşım, Duraklat/Devam; dokununca sayaç ekranı (§3.5), adımlı rutinde rutin ekranı (§3.6) açılır.
+- **Rutinler:** başlık menüsünde «Kalanları atla» (tek «Geri al» hepsini döndürür). Kontroller aynı satırı kullanır. Seri rozeti burada değil, Rutinler sekmesindedir.
+- **Projelerden sıradaki:** aktif proje başına bir iş, ayrıca aktif projelerin ve Gelen kutusu'nun gecikenleri; süreye katılmaz; satırda «Bugüne al».
 - **Kapananlar:** bitenler üstü çizili, atlananlar soluk; ikisi de ○'ye dokununca geri açılır.
 **Satır (görev ve rutinde aynı):** ○ tamamla · ▶ başlat/duraklat · dokun = düzenle · uzun bas = Baştan, Atla ya da Ertele, Sil · sağa kaydır = tamamla · sola kaydır = görevde ertele, rutinde «Bugün atla». Tek görevin «Atla»sı yoktur (yerine ertelenir); proje görevinde sıradakine geçilir.
 **Tamamlama animasyonu (D3):** hafif titreşim → üstü çizili + bulanıklaşma → kapananlara kayma → «Geri al» çubuğu.
@@ -124,7 +124,7 @@ Ay görünümü (varsayılan) + hafta görünümü. Gün hücresinde: proje biti
 
 ### 3.9 Ekleme ve düzenleme — DNT-34 E
 Tek sayfa; görev mi rutin mi diye sorulmaz (tekrar varsa rutin, adımı da varsa adımlı rutin).
-- **Görünen alanlar:** Ad · Ne zaman (Bugün | Sonra | Tekrarla; Tekrarla'da Pzt–Paz) · Süre (Yok, 10, 25, 45, 60, Özel). **Kaydet** ekler ve kapatır.
+- **Görünen alanlar:** Ad · Ne zaman (Bugün | Sonra | Tekrarla; Tekrarla'da Pzt–Paz) · Süre (Yok, 10, 25, 45, 60, Özel; tekrarlı işte adımların süresi varsa «Yok» yerine **«Adımlardan (N dk)»**, elle seçilen süre önceliklidir). **Kaydet** ekler ve kapatır.
 - **Ayrıntılar** (kapalı): saat, proje, adımlar (her satır bir adım), not. Sonra = Gelen kutusu ya da seçilen proje.
 - **Düzenleme** aynı sayfanın dolu hâlidir. Kalan alanlar **Gelişmiş** altında (kapalı): başka gün, son tarih, öncelik, etiket, enerji, bağlam, renk/emoji, bağlantı, ek, miktar hedefi, cihazlar, süre kayıtları; rutinde özel tekrar, seri, duraklatma. Dolu gelişmiş alan varsa kısa özet satırı bunu söyler.
 - «Ne zaman» Tekrarla'ya (ya da tersine) çevrilirse iş türü değişir: eski kayıt çöpe gider, «Geri al» döndürür, ekler taşınır.

@@ -749,7 +749,7 @@ abstract class AppLocalizations {
   /// Caption of the running timer in the gallery.
   ///
   /// In tr, this message translates to:
-  /// **'{project} · çalışıyor'**
+  /// **'Çalışıyor · {project}'**
   String gallerySampleRunning(String project);
 
   /// Gallery section title.
@@ -3293,13 +3293,13 @@ abstract class AppLocalizations {
   /// Timer text.
   ///
   /// In tr, this message translates to:
-  /// **'{where} · çalışıyor'**
+  /// **'Çalışıyor · {where}'**
   String timerCaptionRunning(String where);
 
   /// Timer text.
   ///
   /// In tr, this message translates to:
-  /// **'{where} · duraklatıldı'**
+  /// **'Duraklatıldı · {where}'**
   String timerCaptionPaused(String where);
 
   /// Timer text.
@@ -5924,11 +5924,11 @@ abstract class AppLocalizations {
   /// **'1 ile 720 arası bir sayı yaz'**
   String get jobDurationInvalid;
 
-  /// Under the duration of a stepped routine without a duration of its own.
+  /// Choice: the duration is the sum of the steps.
   ///
   /// In tr, this message translates to:
-  /// **'Adımların toplamı {duration}'**
-  String jobStepsTotal(String duration);
+  /// **'Adımlardan ({duration})'**
+  String jobDurationFromSteps(String duration);
 
   /// Foldable part of the form: time, project, steps, note.
   ///

@@ -350,7 +350,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String gallerySampleRunning(String project) {
-    return '$project · running';
+    return 'Running · $project';
   }
 
   @override
@@ -1809,12 +1809,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String timerCaptionRunning(String where) {
-    return '$where · running';
+    return 'Running · $where';
   }
 
   @override
   String timerCaptionPaused(String where) {
-    return '$where · paused';
+    return 'Paused · $where';
   }
 
   @override
@@ -3329,8 +3329,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jobDurationInvalid => 'Write a number from 1 to 720';
 
   @override
-  String jobStepsTotal(String duration) {
-    return 'The steps add up to $duration';
+  String jobDurationFromSteps(String duration) {
+    return 'From steps ($duration)';
   }
 
   @override

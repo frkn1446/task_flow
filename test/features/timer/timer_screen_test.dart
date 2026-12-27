@@ -193,7 +193,7 @@ void main() {
       expect(find.text('25:00'), findsNothing);
       await startFree(app, tester);
       expect(find.text('25:00'), findsOneWidget);
-      expect(find.textContaining('çalışıyor'), findsOneWidget);
+      expect(find.textContaining('Çalışıyor'), findsOneWidget);
       await tester.tap(find.text('Serbest çalışma'));
       await settle(tester);
       expect(app.topLocation, '/timer');
@@ -204,10 +204,10 @@ void main() {
       await startFree(app, tester);
       await tester.tap(find.bySemanticsLabel('Duraklat'));
       await settle(tester);
-      expect(find.textContaining('duraklatıldı'), findsOneWidget);
+      expect(find.textContaining('Duraklatıldı'), findsOneWidget);
       await tester.tap(find.bySemanticsLabel('Devam'));
       await settle(tester);
-      expect(find.textContaining('çalışıyor'), findsOneWidget);
+      expect(find.textContaining('Çalışıyor'), findsOneWidget);
     });
   });
 

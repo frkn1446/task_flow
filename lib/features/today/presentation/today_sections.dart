@@ -104,7 +104,8 @@ List<Widget> todayTaskWidgets(AppLocalizations l10n, TodayData data) {
         ),
         // The day's quota of a project, once.
         if (data.projects[task.projectId] case final Project project)
-          if (withPace.add(project.id)) PaceLine(project: project),
+          if (withPace.add(project.id))
+            PaceLine(project: project, underRow: true),
       ],
   ];
 }
@@ -144,7 +145,7 @@ class TodayNextTasks extends ConsumerWidget {
               ),
             ),
             if (data.projects[n.projectId] case final Project project)
-              PaceLine(project: project),
+              PaceLine(project: project, underRow: true),
           ],
       ],
     );

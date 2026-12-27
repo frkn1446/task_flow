@@ -350,7 +350,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String gallerySampleRunning(String project) {
-    return '$project · çalışıyor';
+    return 'Çalışıyor · $project';
   }
 
   @override
@@ -1805,12 +1805,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String timerCaptionRunning(String where) {
-    return '$where · çalışıyor';
+    return 'Çalışıyor · $where';
   }
 
   @override
   String timerCaptionPaused(String where) {
-    return '$where · duraklatıldı';
+    return 'Duraklatıldı · $where';
   }
 
   @override
@@ -3318,8 +3318,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get jobDurationInvalid => '1 ile 720 arası bir sayı yaz';
 
   @override
-  String jobStepsTotal(String duration) {
-    return 'Adımların toplamı $duration';
+  String jobDurationFromSteps(String duration) {
+    return 'Adımlardan ($duration)';
   }
 
   @override

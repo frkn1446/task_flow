@@ -403,6 +403,20 @@ void main() {
       expect(next(view), isEmpty);
     });
 
+    test('a late task of a held, deleted or unknown project is not late', () {
+      final view = build(
+        projects: [project('held', active: false), project('p')],
+        tasks: [
+          task('h', project: 'held', deadline: '2026-12-01'),
+          task('g', project: 'gone', deadline: '2026-12-01'),
+          task('p', project: 'p', deadline: '2026-12-01'),
+          task('i', deadline: '2026-12-01'),
+        ],
+      );
+      expect(next(view), ['p', 'i']);
+      expect(view.overdue, {'p', 'i'});
+    });
+
     test('an overdue task nobody planned is offered as well', () {
       final view = build(
         projects: [project('p')],

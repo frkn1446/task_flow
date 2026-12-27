@@ -5,7 +5,6 @@ import 'package:task_flow/core/db/db_providers.dart';
 import 'package:task_flow/features/calendar/data/reminder_repository.dart';
 import 'package:task_flow/features/calendar/domain/reminder.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
-import 'package:task_flow/features/tasks/domain/task.dart';
 import 'package:task_flow/features/tasks/presentation/task_providers.dart';
 
 part 'calendar_providers.g.dart';
@@ -32,7 +31,7 @@ Stream<List<Reminder>> reminders(Ref ref) =>
 @riverpod
 Map<String, int> taskTimes(Ref ref) {
   final planned = {
-    for (final t in ref.watch(allTasksProvider).value ?? const <Task>[])
+    for (final t in ref.watch(activeTasksProvider))
       if (t.isOpen) t.id: t.plannedDate,
   };
   return {

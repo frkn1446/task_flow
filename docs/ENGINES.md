@@ -57,9 +57,9 @@ Girdi: projenin görevleri (sort_key sırasıyla), proje tipi.
 Girdi: mantıksal gün, projeler, görevler, rutinler, loglar, kilitler, cihaz sınıfı. Çıktı (`TodayView`):
 1. `routines` — bugünün açık rutinleri ve kontrolleri tek liste: gün dilimi (sabah, öğle, akşam, gece, saatsiz), sonra kesin saat, sonra sıra anahtarı. Kesin saat gün dilimini belirler.
 2. `tasks` — `planned_date ≤ bugün` olan açık işler; proje sırasıyla, Inbox en sonda. Havuz işi de bugüne alındıysa buradadır.
-3. `next` — "Projelerden sıradaki": her aktif sıralı/serbest projenin ilk açık işi ve son tarihi geçmiş işler; `tasks` içinde olanlar hariç. **Bugünün planı değildir, süreye katılmaz.** Proje içinden biri bugüne alınmışsa o projenin sıradaki işi gösterilmez.
+3. `next` — "Projelerden sıradaki": her aktif sıralı/serbest projenin ilk açık işi ile aktif projelerdeki ve Gelen kutusu'ndaki son tarihi geçmiş işler (DNT-35; beklemede, bir gün, arşiv, silinmiş ya da bilinmeyen projeden iş gelmez); `tasks` içinde olanlar hariç. **Bugünün planı değildir, süreye katılmaz.** Proje içinden biri bugüne alınmışsa o projenin sıradaki işi gösterilmez.
 4. `pools` — havuzların açık işleri (yalnız öneri motoru kullanır). `random` havuzda başlangıç = hash(tarih, havuz id) tohumlu.
-5. `overdue` — `deadline < bugün` olan açık işlerin kimlikleri.
+5. `overdue` — aktif projelerde ve Gelen kutusu'nda `deadline < bugün` olan açık işlerin kimlikleri.
 6. `completed` — bugün kapananlar: biten görevler + `done/not_needed/skipped` rutinler.
 - `planComplete` = `routines` ve `tasks` boş.
 - **Filtreler:** silinenler, `visible_on` cihaz sınıfını içermeyenler, `on_hold/someday/archived` projeler çıkarılır.

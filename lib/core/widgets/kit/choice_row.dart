@@ -18,6 +18,7 @@ class ChoiceRow<T> extends StatelessWidget {
     required this.choices,
     required this.selected,
     required this.onChanged,
+    this.showLabel = true,
     super.key,
   });
 
@@ -26,6 +27,10 @@ class ChoiceRow<T> extends StatelessWidget {
   final List<Choice<T>> choices;
   final T selected;
   final ValueChanged<T> onChanged;
+
+  /// Off when the box around it already carries the same title; screen
+  /// readers still hear [label].
+  final bool showLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +41,10 @@ class ChoiceRow<T> extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: tokens.typography.caption),
-          SizedBox(height: tokens.space.xxs),
+          if (showLabel) ...[
+            Text(label, style: tokens.typography.caption),
+            SizedBox(height: tokens.space.xxs),
+          ],
           Wrap(
             spacing: tokens.space.xs,
             children: [

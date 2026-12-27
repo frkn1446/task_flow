@@ -13,7 +13,7 @@ import 'app_support.dart';
 // DNT-22: the REAL system pickers. No fake picker: the system photo picker
 // (Galeri) and the document picker (SAF, Dosya) are driven on the emulator.
 // Before the run, tool/patrol.ps1 runs tool/picker_fixtures.ps1, which pushes
-// tf_secici_test.jpg to /sdcard/Pictures and triggers a media scan.
+// tf_secici_test.jpg to Pictures and Download and triggers a media scan.
 Future<void> _openTaskAttachments(
   PatrolIntegrationTester $,
   String name,
@@ -84,7 +84,7 @@ void main() {
     await _openTaskAttachments($, name);
     await $('Dosya seç').tap();
     await Future<void>.delayed(const Duration(seconds: 4));
-    // The document picker lists the pushed file under "Recent".
+    // The pushed file is in "Recent" and in Downloads, whichever opens.
     await $.platform.android.tap(
       const AndroidSelector(text: 'tf_secici_test.jpg'),
       timeout: const Duration(seconds: 20),

@@ -57,6 +57,15 @@ void main() {
       expect(progress.next?.id, '0.1.3');
     });
 
+    test('Faz 6 comes before Faz 5 (DNT-27)', () {
+      const text =
+          '## Faz 4 — A\n- [x] 4.1\n## Faz 5 — B\n- [ ] 5.1\n'
+          '## Faz 6 — C\n- [ ] 6.0\n## Faz 7 — D\n- [ ] 7.1\n';
+      expect(parseRoadmap(text).next?.id, '6.0');
+      final sixDone = text.replaceFirst('[ ] 6.0', '[x] 6.0');
+      expect(parseRoadmap(sixDone).next?.id, '5.1');
+    });
+
     test('handles CRLF line endings', () {
       final crlf = parseRoadmap(_sample.replaceAll('\n', '\r\n'));
       expect((crlf.done, crlf.total), (3, 5));
