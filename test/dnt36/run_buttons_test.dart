@@ -124,7 +124,10 @@ void main() {
     final sub = app.container.listen(openTimersProvider, (_, _) {});
     await settleRun(tester);
     final before = sub.read().value!.single.session.plannedMs;
+    expect(clock(RegExp(r'^0:\d\d$|^1:00$')), findsOneWidget);
     await pickFromRunMenu(tester, '+5 dk');
+    // The step in sight gets them too, not only the plan of the timer.
+    expect(clock(RegExp(r'^(5:\d\d|6:00)$')), findsOneWidget);
     expect(sub.read().value!.single.session.plannedMs, before + 5 * minuteMs);
     await wait(app, tester, 70);
     await tester.tap(find.text('Tamam'));

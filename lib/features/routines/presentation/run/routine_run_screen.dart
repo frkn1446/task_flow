@@ -16,6 +16,7 @@ import 'package:task_flow/features/routines/domain/routine_run.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/routines/presentation/run/run_closed_view.dart';
+import 'package:task_flow/features/routines/presentation/run/run_header.dart';
 import 'package:task_flow/features/routines/presentation/run/run_menu.dart';
 import 'package:task_flow/features/routines/presentation/run/run_providers.dart';
 import 'package:task_flow/features/routines/presentation/run/run_sheets.dart';
@@ -178,44 +179,10 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                tokens.space.xs,
-                tokens.space.xs,
-                tokens.space.pageGutter,
-                tokens.space.xs,
-              ),
-              child: Row(
-                children: [
-                  Tappable(
-                    onTap: context.closeScreen,
-                    semanticLabel: l10n.runClose,
-                    child: AppIcon(AppIcons.close, color: tokens.colors.text),
-                  ),
-                  Expanded(
-                    child: Text(
-                      routine?.title ?? '',
-                      style: tokens.typography.heading,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  if (position != null) ...[
-                    SizedBox(width: tokens.space.xs),
-                    Text(position, style: tokens.typography.meta),
-                  ],
-                  if (menu != null) ...[
-                    SizedBox(width: tokens.space.xs),
-                    AppIconButton(
-                      icon: AppIcons.more,
-                      onPressed: menu,
-                      semanticLabel: l10n.runMenu,
-                      size: 40,
-                      style: IconButtonStyle.soft,
-                    ),
-                  ],
-                ],
-              ),
+            RunHeader(
+              title: routine?.title ?? '',
+              position: position,
+              onMenu: menu,
             ),
             Expanded(child: body),
           ],
@@ -299,6 +266,7 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
         onDuration: step == null
             ? null
             : () => unawaited(_changeDuration(routine, steps, step)),
+        onPlusFive: () => unawaited(_plusFive(routine, steps, open!, step)),
         onExtra: () => unawaited(_addExtra(routine, steps)),
       ),
     );
@@ -354,6 +322,22 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
   StepProgress get _stored =>
       ref.read(routineRunProgressProvider(widget.routineId, _day!)).value ??
       StepProgress.empty;
+
+  /// "+5 dk": for the timer and for the step whose countdown is in sight.
+  Future<void> _plusFive(
+    Routine routine,
+    List<RoutineStep> steps,
+    TimerRecord open,
+    RunStep? step,
+  ) async {
+    await _guard(
+      'Adding five minutes failed',
+      () => ref.read(timerServiceProvider).plusFive(open.id),
+    );
+    final length = step?.durationSec;
+    if (length == null || !mounted) return;
+    await _save(routine, steps, withDuration(_stored, step!.id, length + 300));
+  }
 
   Future<void> _changeDuration(
     Routine routine,

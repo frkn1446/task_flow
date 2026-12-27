@@ -11,7 +11,6 @@ import 'package:task_flow/features/routines/presentation/run/workout_history_she
 import 'package:task_flow/features/tasks/presentation/task_sheets.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
-import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The ⋯ menu of the page of a stepped routine (DNT-36): everything that is
@@ -26,6 +25,7 @@ Future<void> showRunMenu(
   required LogicalDate day,
   required TimerRecord? open,
   required bool started,
+  required VoidCallback onPlusFive,
   required VoidCallback onExtra,
   VoidCallback? onDuration,
   RoutineStep? exercise,
@@ -69,11 +69,7 @@ Future<void> showRunMenu(
             timer.restart(context, TimerTargetType.routine, routine.id),
           ),
         ),
-      if (open != null)
-        item(
-          l10n.actionPlusFive,
-          () => unawaited(ref.read(timerServiceProvider).plusFive(open.id)),
-        ),
+      if (open != null) item(l10n.actionPlusFive, onPlusFive),
       if (onDuration != null) item(l10n.runChangeDuration, onDuration),
       item(l10n.runAddStep, onExtra),
     ],
