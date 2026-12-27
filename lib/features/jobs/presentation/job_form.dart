@@ -153,7 +153,7 @@ class _JobFormState extends ConsumerState<JobForm> {
             summary: _summary(l10n),
             onTap: () => setState(() => _details = !_details),
           ),
-          if (_details) ..._detailFields(context, l10n),
+          if (_details) ..._detailFields(context, l10n) else ?_restNote(l10n),
         ],
       );
     },
@@ -166,6 +166,20 @@ class _JobFormState extends ConsumerState<JobForm> {
             .value
             ?.where((p) => p.id == _fields.projectId)
             .firstOrNull;
+
+  /// "Proje beklemede: Bugün'de görünmez" for a task; a routine keeps its
+  /// own days whatever its project does.
+  Widget? _restNote(AppLocalizations l10n) {
+    final project = _project();
+    if (project == null || _fields.when == JobWhen.repeat) return null;
+    final note = l10n.restingNote(project.status);
+    if (note == null) return null;
+    final tokens = context.tokens;
+    return Padding(
+      padding: EdgeInsets.only(top: tokens.space.xs),
+      child: Text(note, style: tokens.typography.meta),
+    );
+  }
 
   /// What is filled in under the closed "Ayrıntılar".
   String _summary(AppLocalizations l10n) {
@@ -206,6 +220,7 @@ class _JobFormState extends ConsumerState<JobForm> {
         },
         onTap: () => unawaited(_pickProject()),
       ),
+      ?_restNote(l10n),
       gap,
       widget.stepsEditor ??
           AppTextField(

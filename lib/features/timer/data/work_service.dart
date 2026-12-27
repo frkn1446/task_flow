@@ -5,12 +5,14 @@ import 'package:task_flow/core/db/ui_state_store.dart';
 import 'package:task_flow/core/engines/recurrence/recurrence.dart';
 import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/projects/data/project_repository.dart';
+import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/routines/data/routine_log_repository.dart';
 import 'package:task_flow/features/routines/data/routine_repository.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_log.dart';
 import 'package:task_flow/features/routines/domain/routine_run.dart';
 import 'package:task_flow/features/tasks/data/task_repository.dart';
+import 'package:task_flow/features/timer/data/leftover_sessions.dart';
 import 'package:task_flow/features/timer/data/timer_repository.dart';
 import 'package:task_flow/features/timer/data/timer_service.dart';
 import 'package:task_flow/features/timer/data/work_undo.dart';
@@ -134,6 +136,42 @@ class WorkService {
 
   Future<WorkChange> deleteProject(String id) =>
       _track(WorkScope(projectIds: {id}), () => _projects.softDelete(id));
+
+  /// Saves [project]. One that comes to rest (on hold, someday, archived)
+  /// takes its jobs off Bugün: their days stay, so they are back when it is
+  /// active again, and their open timers end with the time kept. `hidden` is
+  /// how many jobs of today went, those with a timer included (DNT-36).
+  Future<({WorkChange change, int hidden})> saveProject(
+    Project project, {
+    required int deviceBit,
+  }) async {
+    var hidden = 0;
+    final change = await _track(WorkScope(projectIds: {project.id}), () async {
+      final before = await _projects.get(project.id);
+      await _projects.update(project);
+      if (before?.status != ProjectStatus.active ||
+          project.status == ProjectStatus.active) {
+        return;
+      }
+      final timed = {
+        for (final r in await _sessions.open())
+          if (r.targetType == TimerTargetType.task) r.targetId: r.id,
+      };
+      final today = await timer.today();
+      for (final t in await _tasks.getForProject(project.id)) {
+        final session = timed[t.id];
+        if (session != null) await _sessions.leave(session);
+        final planned = t.plannedDate;
+        final onToday =
+            t.isOpen &&
+            t.visibleOn & deviceBit != 0 &&
+            planned != null &&
+            !planned.isAfter(today);
+        if (onToday || session != null) hidden++;
+      }
+    });
+    return (change: change, hidden: hidden);
+  }
 
   // ---- routines -------------------------------------------------------
 
@@ -334,68 +372,16 @@ class WorkService {
 
   // ---- clean-up -------------------------------------------------------
 
+  LeftoverSessions get _leftovers => LeftoverSessions(_db, _sessions, _logs);
+
   /// Ends the paused sessions left from the days before [today]; their time
   /// is kept. A running one goes on over the day boundary.
   Future<void> closeStale(LogicalDate today) async {
-    final stale = [
-      for (final r in await _sessions.open())
-        if (!r.isRunning && r.date.isBefore(today)) r,
-    ];
-    if (stale.isEmpty) return;
-    await _db.transaction(() async {
-      for (final r in stale) {
-        await _sessions.leave(r.id);
-      }
-    });
-    await timer.sync();
+    if (await _leftovers.closeStale(today)) await timer.sync();
   }
 
-  /// Ends open sessions whose job is closed or gone, and the ones on single
-  /// steps: leftovers of versions before DNT-34 (also in an old backup).
-  /// Such a session ends when its job did, not now.
+  /// Ends open sessions whose job is closed or gone.
   Future<void> cleanUp() async {
-    var changed = false;
-    await _db.transaction(() async {
-      for (final r in await _sessions.open()) {
-        final end = await _orphanSince(r);
-        if (end == null) continue;
-        changed = true;
-        final late = _now - end;
-        await _sessions.leave(r.id, earlierMs: late > 0 ? late : 0);
-      }
-    });
-    if (changed) await timer.sync();
-  }
-
-  /// When the job of [r] closed (UTC epoch ms), or `null` while it is open.
-  Future<int?> _orphanSince(TimerRecord r) async {
-    final id = r.targetId;
-    if (r.targetType == TimerTargetType.free) return null;
-    if (id == null) return r.session.startedAt;
-    switch (r.targetType) {
-      case TimerTargetType.task:
-        final row = await (_db.select(
-          _db.tasks,
-        )..where((t) => t.id.equals(id))).getSingleOrNull();
-        if (row != null && row.deletedAt == null && row.status != 'done') {
-          return null;
-        }
-        return row?.deletedAt ?? row?.doneAt ?? r.session.startedAt;
-      case TimerTargetType.routine:
-        final row = await (_db.select(
-          _db.routines,
-        )..where((t) => t.id.equals(id))).getSingleOrNull();
-        if (row == null) return r.session.startedAt;
-        if (row.deletedAt != null) return row.deletedAt;
-        final log = await _logs.get(id, r.date);
-        if (log == null || log.outcome == RoutineOutcome.missed) return null;
-        return log.completedAt?.millisecondsSinceEpoch ?? r.session.startedAt;
-      case TimerTargetType.routineStep:
-        // How long such a session really ran is unknown: its plan at most.
-        final planned = r.session.startedAt + r.session.plannedMs;
-        return planned < _now ? planned : _now;
-      case TimerTargetType.free:
-        return null;
-    }
+    if (await _leftovers.closeOrphans(_now)) await timer.sync();
   }
 }

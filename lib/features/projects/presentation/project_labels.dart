@@ -23,6 +23,15 @@ extension ProjectLabels on AppLocalizations {
     ProjectStatus.archived => projectGroupArchived,
   };
 
+  /// Why a task of a project with [status] is not on Bugün, or `null` when
+  /// it is (DNT-36).
+  String? restingNote(ProjectStatus status) => switch (status) {
+    ProjectStatus.active => null,
+    ProjectStatus.onHold => projectRestingOnHold,
+    ProjectStatus.someday => projectRestingSomeday,
+    ProjectStatus.archived => projectRestingArchived,
+  };
+
   String typeTitle(ProjectType type) => switch (type) {
     ProjectType.sequential => projectTypeSequential,
     ProjectType.parallel => projectTypeParallel,

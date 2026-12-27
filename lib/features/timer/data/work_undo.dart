@@ -160,6 +160,7 @@ class WorkSnapshot {
         ProjectsCompanion(
           updatedAt: Value(now),
           deviceId: Value(deviceId),
+          status: Value(p.status),
           deletedAt: Value(p.deletedAt),
         ),
       );

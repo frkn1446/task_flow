@@ -6,11 +6,13 @@ import 'package:task_flow/app/close_screen.dart';
 import 'package:task_flow/core/clock/logical_date.dart';
 import 'package:task_flow/core/clock/today_provider.dart';
 import 'package:task_flow/core/logging/logging.dart';
+import 'package:task_flow/core/platform/device_bit_provider.dart';
 import 'package:task_flow/core/theme/tokens/theme_tokens.dart';
 import 'package:task_flow/core/widgets/widgets.dart';
 import 'package:task_flow/features/projects/domain/project.dart';
 import 'package:task_flow/features/projects/presentation/project_labels.dart';
 import 'package:task_flow/features/projects/presentation/project_providers.dart';
+import 'package:task_flow/features/routines/presentation/form/routine_form_parts.dart';
 import 'package:task_flow/features/tasks/domain/attachment.dart';
 import 'package:task_flow/features/tasks/presentation/attachments/attachments_section.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
@@ -111,13 +113,13 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
   bool get _totalInvalid => _parseTotal()?.isNaN ?? false;
 
   Future<void> _guard(String what, Future<void> Function() action) async {
+    // Read first: with "Geri al" the page may be gone by then.
+    final logger = ref.read(appLoggerProvider);
     setState(() => _busy = true);
     try {
       await action();
     } on Object catch (error, stack) {
-      ref
-          .read(appLoggerProvider)
-          .error('projects', what, error: error, stackTrace: stack);
+      logger.error('projects', what, error: error, stackTrace: stack);
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -141,9 +143,18 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
       color: _color,
       deadline: _deadline,
     );
+    final l10n = AppLocalizations.of(context);
+    final work = ref.read(workServiceProvider);
+    final undo = ref.read(undoSnackbarServiceProvider);
+    final deviceBit = ref.read(deviceBitProvider);
     await _guard('Saving project ${project.id} failed', () async {
-      await ref.read(projectRepositoryProvider).update(updated);
+      final (:change, :hidden) = await work.saveProject(
+        updated,
+        deviceBit: deviceBit,
+      );
       if (mounted) context.closeScreen();
+      if (hidden == 0) return;
+      await undo.show(l10n.projectHidden(hidden), onUndo: change.undo);
     });
   }
 
@@ -307,7 +318,7 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
           onChanged: (status) => setState(() => _status = status),
         ),
         gap,
-        _DeadlineRow(
+        FieldRow(
           label: l10n.projectDeadlineLabel,
           value: _deadline == null
               ? l10n.projectDeadlineNone
@@ -350,47 +361,6 @@ class _ProjectEditScreenState extends ConsumerState<ProjectEditScreen> {
           onPressed: _busy ? null : _delete,
         ),
       ],
-    );
-  }
-}
-
-/// A tappable row showing the chosen deadline.
-class _DeadlineRow extends StatelessWidget {
-  const new({required this.label, required this.value, required this.onTap});
-
-  final String label;
-  final String value;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    return Tappable(
-      onTap: onTap,
-      semanticLabel: '$label: $value',
-      minSize: 1,
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.only(bottom: tokens.space.xxs),
-              child: Text(label, style: tokens.typography.caption),
-            ),
-            Container(
-              constraints: BoxConstraints(minHeight: tokens.space.minTouch),
-              padding: EdgeInsets.symmetric(horizontal: tokens.space.sm),
-              alignment: Alignment.centerLeft,
-              decoration: BoxDecoration(
-                color: tokens.colors.surfaceMuted,
-                borderRadius: BorderRadius.circular(tokens.radii.control),
-              ),
-              child: Text(value, style: tokens.typography.body),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
