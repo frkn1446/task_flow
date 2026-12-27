@@ -183,7 +183,7 @@ class _Running extends ConsumerWidget {
                 progress: progress,
                 size: 220,
                 strokeWidth: 8,
-                color: over ? tokens.colors.accentText : null,
+                color: over ? tokens.colors.danger : null,
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
@@ -194,16 +194,10 @@ class _Running extends ConsumerWidget {
                     style: tokens.typography.timerDigits.copyWith(fontSize: 44),
                   ),
                   Text(
-                    over
-                        ? l10n.timerNotifOvertime
-                        : l10n.timerRemaining(
-                            formatMinutes(
-                              Minutes(
-                                (remainingMs(session, now) / minuteMs).ceil(),
-                              ),
-                            ),
-                          ),
-                    style: tokens.typography.caption,
+                    over ? l10n.timerNotifOvertime : l10n.timerLeftLabel,
+                    style: tokens.typography.caption.copyWith(
+                      color: over ? tokens.colors.danger : null,
+                    ),
                   ),
                 ],
               ),

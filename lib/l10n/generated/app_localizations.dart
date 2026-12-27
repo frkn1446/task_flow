@@ -6103,6 +6103,66 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sırada iş yok'**
   String get widgetNothing;
+
+  /// Under the big digits of the timer page; the number itself is above it
+  ///
+  /// In tr, this message translates to:
+  /// **'kaldı'**
+  String get timerLeftLabel;
+
+  /// Timer card of Bugün once the plan is used up
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} · süre aştı'**
+  String timerOvertimeOf(String time);
+
+  /// Spoken label of the ⋯ button on the page of a stepped routine
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutin menüsü'**
+  String get runMenu;
+
+  /// Menu of the run page: closes the whole routine as done
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutini bitir'**
+  String get runMenuFinish;
+
+  /// Menu of the run page: ends the timer, the routine stays open
+  ///
+  /// In tr, this message translates to:
+  /// **'Rutini bırak'**
+  String get runMenuLeave;
+
+  /// Menu of the run page: back to the first step with a new timer
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan başla'**
+  String get runMenuRestart;
+
+  /// Snackbar after a project came to rest; with Geri al
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü {count} iş gizlendi'**
+  String projectHidden(int count);
+
+  /// Under the project of a task while adding or editing
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje beklemede: Bugün\'de görünmez'**
+  String get projectRestingOnHold;
+
+  /// Under the project of a task while adding or editing
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje «Bir gün»de: Bugün\'de görünmez'**
+  String get projectRestingSomeday;
+
+  /// Under the project of a task while adding or editing
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje arşivde: Bugün\'de görünmez'**
+  String get projectRestingArchived;
 }
 
 class _AppLocalizationsDelegate

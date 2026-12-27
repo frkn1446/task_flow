@@ -65,6 +65,7 @@ class ActiveTimerCard extends ConsumerWidget {
               : l10n.timerCaptionPaused(where),
           remaining: over ? '+$digits' : digits,
           running: record.isRunning,
+          overtime: over,
           progress: session.plannedMs <= 0
               ? 1
               : elapsedMs(session, now) / session.plannedMs,

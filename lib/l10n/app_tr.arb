@@ -4866,5 +4866,55 @@
   "widgetNothing": "Sırada iş yok",
   "@widgetNothing": {
     "description": "Şimdi widget: nothing left to do"
+  },
+  "timerLeftLabel": "kaldı",
+  "@timerLeftLabel": {
+    "description": "Under the big digits of the timer page; the number itself is above it"
+  },
+  "timerOvertimeOf": "{time} · süre aştı",
+  "@timerOvertimeOf": {
+    "description": "Timer card of Bugün once the plan is used up",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "runMenu": "Rutin menüsü",
+  "@runMenu": {
+    "description": "Spoken label of the ⋯ button on the page of a stepped routine"
+  },
+  "runMenuFinish": "Rutini bitir",
+  "@runMenuFinish": {
+    "description": "Menu of the run page: closes the whole routine as done"
+  },
+  "runMenuLeave": "Rutini bırak",
+  "@runMenuLeave": {
+    "description": "Menu of the run page: ends the timer, the routine stays open"
+  },
+  "runMenuRestart": "Baştan başla",
+  "@runMenuRestart": {
+    "description": "Menu of the run page: back to the first step with a new timer"
+  },
+  "projectHidden": "Bugünkü {count} iş gizlendi",
+  "@projectHidden": {
+    "description": "Snackbar after a project came to rest; with Geri al",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectRestingOnHold": "Proje beklemede: Bugün'de görünmez",
+  "@projectRestingOnHold": {
+    "description": "Under the project of a task while adding or editing"
+  },
+  "projectRestingSomeday": "Proje «Bir gün»de: Bugün'de görünmez",
+  "@projectRestingSomeday": {
+    "description": "Under the project of a task while adding or editing"
+  },
+  "projectRestingArchived": "Proje arşivde: Bugün'de görünmez",
+  "@projectRestingArchived": {
+    "description": "Under the project of a task while adding or editing"
   }
 }

@@ -277,6 +277,12 @@ class TokenColors {
       ? accent
       : accentStrong;
 
+  /// [danger] made readable on [timerCard], which is dark in some light
+  /// themes: the overtime of a timer (DNT-36).
+  Color get timerAlert => ensureContrast(danger, [
+    timerCard,
+  ], darken: timerCard.computeLuminance() >= 0.5);
+
   /// The same colours with one of the theme's four accents.
   TokenColors withAccentIndex(int index) {
     final choice = accentOptions[index.clamp(0, accentOptions.length - 1)];

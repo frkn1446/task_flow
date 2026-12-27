@@ -100,6 +100,7 @@ class TimerCard extends StatelessWidget {
     required this.onToggle,
     this.taskId,
     this.progress = 0.75,
+    this.overtime = false,
     super.key,
   });
 
@@ -121,14 +122,37 @@ class TimerCard extends StatelessWidget {
   /// 0–1, drawn by the ring (Gece).
   final double progress;
 
+  /// The plan is used up: said in words and in the warning colour.
+  final bool overtime;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final colors = tokens.colors;
+    final alert = overtime ? colors.timerAlert : null;
     final type = tokens.typography;
     final l10n = AppLocalizations.of(context);
     final toggleLabel = running ? l10n.actionPause : l10n.actionResume;
-    final remainingText = l10n.timerRemaining(remaining);
+    final remainingText = overtime
+        ? l10n.timerOvertimeOf(remaining)
+        : l10n.timerRemaining(remaining);
+
+    /// The big number, with what it means under it once it is overtime.
+    Widget digits(Color color) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Text(
+          remaining,
+          style: type.timerDigits.copyWith(color: alert ?? color),
+        ),
+        if (overtime)
+          Text(
+            l10n.timerNotifOvertime,
+            style: type.caption.copyWith(color: alert),
+          ),
+      ],
+    );
 
     Widget iconButton(double size) => AppIconButton(
       icon: running ? AppIcons.pause : AppIcons.play,
@@ -170,10 +194,7 @@ class TimerCard extends StatelessWidget {
                 ),
               ),
               SizedBox(width: tokens.space.xs),
-              Text(
-                remaining,
-                style: type.timerDigits.copyWith(color: colors.onTimerCard),
-              ),
+              digits(colors.onTimerCard),
               SizedBox(width: tokens.space.sm + 2),
               iconButton(40),
             ],
@@ -199,7 +220,7 @@ class TimerCard extends StatelessWidget {
                     ),
                     Text(
                       '$remainingText · $caption',
-                      style: type.meta,
+                      style: type.meta.copyWith(color: alert),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -219,7 +240,7 @@ class TimerCard extends StatelessWidget {
           border: colors.timerBorder,
           child: Row(
             children: [
-              TimerRing(progress: progress),
+              TimerRing(progress: progress, color: alert),
               SizedBox(width: tokens.space.sm),
               Expanded(
                 child: Column(
@@ -237,7 +258,12 @@ class TimerCard extends StatelessWidget {
                           Text(taskId!, style: type.mono),
                           Text(' · ', style: type.caption),
                         ],
-                        Text(remainingText, style: type.caption),
+                        Flexible(
+                          child: Text(
+                            remainingText,
+                            style: type.caption.copyWith(color: alert),
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -275,7 +301,10 @@ class TimerCard extends StatelessWidget {
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    Text(remainingText, style: type.caption),
+                    Text(
+                      remainingText,
+                      style: type.caption.copyWith(color: alert),
+                    ),
                   ],
                 ),
               ),
@@ -317,10 +346,7 @@ class TimerCard extends StatelessWidget {
                 ),
               ),
               SizedBox(width: tokens.space.xs),
-              Text(
-                remaining,
-                style: type.timerDigits.copyWith(color: colors.timerCaption),
-              ),
+              digits(colors.timerCaption),
               SizedBox(width: tokens.space.sm),
               iconButton(40),
             ],

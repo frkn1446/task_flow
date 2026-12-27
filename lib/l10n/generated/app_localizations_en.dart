@@ -3431,4 +3431,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetNothing => 'Nothing next';
+
+  @override
+  String get timerLeftLabel => 'left';
+
+  @override
+  String timerOvertimeOf(String time) {
+    return '$time · over time';
+  }
+
+  @override
+  String get runMenu => 'Routine menu';
+
+  @override
+  String get runMenuFinish => 'Finish the routine';
+
+  @override
+  String get runMenuLeave => 'Leave the routine';
+
+  @override
+  String get runMenuRestart => 'Start over';
+
+  @override
+  String projectHidden(int count) {
+    return '$count of today\'s jobs hidden';
+  }
+
+  @override
+  String get projectRestingOnHold =>
+      'The project is on hold: not shown in Today';
+
+  @override
+  String get projectRestingSomeday =>
+      'The project is for someday: not shown in Today';
+
+  @override
+  String get projectRestingArchived =>
+      'The project is archived: not shown in Today';
 }

@@ -3420,4 +3420,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get widgetNothing => 'Sırada iş yok';
+
+  @override
+  String get timerLeftLabel => 'kaldı';
+
+  @override
+  String timerOvertimeOf(String time) {
+    return '$time · süre aştı';
+  }
+
+  @override
+  String get runMenu => 'Rutin menüsü';
+
+  @override
+  String get runMenuFinish => 'Rutini bitir';
+
+  @override
+  String get runMenuLeave => 'Rutini bırak';
+
+  @override
+  String get runMenuRestart => 'Baştan başla';
+
+  @override
+  String projectHidden(int count) {
+    return 'Bugünkü $count iş gizlendi';
+  }
+
+  @override
+  String get projectRestingOnHold => 'Proje beklemede: Bugün\'de görünmez';
+
+  @override
+  String get projectRestingSomeday => 'Proje «Bir gün»de: Bugün\'de görünmez';
+
+  @override
+  String get projectRestingArchived => 'Proje arşivde: Bugün\'de görünmez';
 }
