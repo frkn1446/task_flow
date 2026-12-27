@@ -14,20 +14,22 @@ import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/domain/routine_log.dart';
 import 'package:task_flow/features/routines/domain/routine_run.dart';
 import 'package:task_flow/features/routines/domain/routine_step.dart';
-import 'package:task_flow/features/routines/presentation/routine_actions.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
+import 'package:task_flow/features/routines/presentation/run/run_closed_view.dart';
+import 'package:task_flow/features/routines/presentation/run/run_menu.dart';
 import 'package:task_flow/features/routines/presentation/run/run_providers.dart';
 import 'package:task_flow/features/routines/presentation/run/run_sheets.dart';
 import 'package:task_flow/features/routines/presentation/run/run_step_view.dart';
+import 'package:task_flow/features/routines/presentation/run/workout_sets_panel.dart';
 import 'package:task_flow/features/timer/domain/timer_record.dart';
 import 'package:task_flow/features/timer/presentation/timer_actions.dart';
-import 'package:task_flow/features/timer/presentation/timer_controls.dart';
 import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
 /// The page of a chain or workout while it is done (ROADMAP 1.5.5, DESIGN
 /// §3.6): the current step big with its picture and a countdown, the next
-/// step, and Tamam / Atla / Süre değiştir / Adım ekle.
+/// step, and Tamam, Duraklat/Devam and Atla; the rest is in the ⋯ menu
+/// (DNT-36).
 ///
 /// The routine runs on ONE timer session (DNT-34 B5): the time of the step
 /// is what that session worked since the step began, read from the stored
@@ -50,6 +52,9 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
 
   /// A progress the clock has reached and that is being saved.
   StepProgress? _catchingUp;
+
+  /// The sets of each exercise, reached by "Set ekle" in the menu.
+  final _sets = <String, GlobalKey<WorkoutSetsPanelState>>{};
 
   @override
   void initState() {
@@ -146,6 +151,7 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
 
     Widget body = const SizedBox.shrink();
     String? position;
+    VoidCallback? menu;
     if (routineValue.hasValue && !(routine?.kind.hasSteps ?? false)) {
       body = EmptyState(title: l10n.routineNotFound);
     } else if (routine != null && steps != null && day != null) {
@@ -156,11 +162,14 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
       if (progress.hasValue && log.hasValue) {
         final outcome = log.value?.outcome;
         if (outcome != null && outcome != RoutineOutcome.missed) {
-          body = _closedView(routine, day, outcome);
+          body = RunClosedView(routine: routine, day: day, outcome: outcome);
         } else {
-          final (view, at) = _openView(routine, steps, progress.value!, day);
-          body = view;
-          position = at;
+          (body, position, menu) = _openView(
+            routine,
+            steps,
+            progress.value!,
+            day,
+          );
         }
       }
     }
@@ -195,6 +204,16 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
                     SizedBox(width: tokens.space.xs),
                     Text(position, style: tokens.typography.meta),
                   ],
+                  if (menu != null) ...[
+                    SizedBox(width: tokens.space.xs),
+                    AppIconButton(
+                      icon: AppIcons.more,
+                      onPressed: menu,
+                      semanticLabel: l10n.runMenu,
+                      size: 40,
+                      style: IconButtonStyle.soft,
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -205,44 +224,8 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
     );
   }
 
-  /// Done or skipped today: open it again or start over (DNT-34 B6).
-  Widget _closedView(Routine routine, LogicalDate day, RoutineOutcome outcome) {
-    final l10n = AppLocalizations.of(context);
-    final tokens = context.tokens;
-    final skipped = outcome == RoutineOutcome.skipped;
-    return EmptyState(
-      title: skipped ? l10n.runSkippedTitle : l10n.runFinishedTitle,
-      message: skipped ? routine.title : l10n.runFinishedMessage(routine.title),
-      action: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: tokens.space.xs,
-        runSpacing: tokens.space.xs,
-        children: [
-          AppButton(
-            label: l10n.runClose,
-            icon: AppIcons.check,
-            onPressed: context.closeScreen,
-          ),
-          AppButton(
-            label: l10n.actionReopen,
-            kind: ButtonKind.soft,
-            onPressed: () => unawaited(reopenRoutine(ref, routine, day)),
-          ),
-          AppButton(
-            label: l10n.actionRestart,
-            kind: ButtonKind.soft,
-            onPressed: () => unawaited(_restart()),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _restart() => ref
-      .read(timerActionsProvider)
-      .restart(context, TimerTargetType.routine, widget.routineId);
-
-  (Widget, String?) _openView(
+  /// The page while the routine is open, "3/6" and what ⋯ opens.
+  (Widget, String?, VoidCallback) _openView(
     Routine routine,
     List<RoutineStep> steps,
     StepProgress stored,
@@ -274,59 +257,83 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
       }
     }
     final remaining = remainingSteps(run, progress);
-    final controls = open == null
-        ? AppButton(
-            label: l10n.actionStart,
-            icon: AppIcons.play,
-            onPressed: () => unawaited(
-              ref
+    final running = open?.isRunning ?? false;
+    final toggle = AppButton(
+      label: open == null
+          ? l10n.actionStart
+          : running
+          ? l10n.actionPause
+          : l10n.actionResume,
+      icon: running ? AppIcons.pause : AppIcons.play,
+      kind: ButtonKind.soft,
+      expand: true,
+      onPressed: () => unawaited(
+        open == null
+            ? ref
                   .read(timerActionsProvider)
                   .start(
                     context,
                     TimerTargetType.routine,
                     targetId: widget.routineId,
-                  ),
-            ),
-          )
-        : TimerControls(record: open);
-    if (remaining.isEmpty) {
+                  )
+            : ref.read(timerServiceProvider).toggle(open.id),
+      ),
+    );
+    final step = remaining.firstOrNull;
+    final exercise = routine.kind == RoutineKind.workout
+        ? steps.where((s) => s.id == step?.id).firstOrNull
+        : null;
+    final sets = exercise == null
+        ? null
+        : _sets[exercise.id] ??= GlobalKey<WorkoutSetsPanelState>();
+    void menu() => unawaited(
+      showRunMenu(
+        context,
+        ref,
+        routine: routine,
+        day: day,
+        open: open,
+        started: !stored.isEmpty,
+        exercise: exercise,
+        onAddSet: () => sets?.currentState?.addSet(),
+        onDuration: step == null
+            ? null
+            : () => unawaited(_changeDuration(routine, steps, step)),
+        onExtra: () => unawaited(_addExtra(routine, steps)),
+      ),
+    );
+    if (step == null) {
       return (
         EmptyState(
           title: routine.title,
           message: run.isEmpty ? l10n.runNoStepsToday : l10n.runAllStepsDone,
           action: run.isEmpty
               ? AppButton(label: l10n.runClose, onPressed: context.closeScreen)
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (open == null)
-                      AppButton(
-                        label: l10n.actionFinish,
-                        icon: AppIcons.check,
-                        onPressed: () =>
-                            unawaited(_save(routine, steps, progress)),
-                      )
-                    else
-                      controls,
-                  ],
+              : AppButton(
+                  label: l10n.runMenuFinish,
+                  icon: AppIcons.check,
+                  onPressed: () => unawaited(
+                    open == null
+                        ? _save(routine, steps, progress)
+                        : ref.read(timerActionsProvider).finish(context, open),
+                  ),
                 ),
         ),
         null,
+        menu,
       );
     }
-    final step = remaining.first;
     final at = runPosition(run, step);
     return (
       RunStepView(
         step: step,
         next: remaining.length > 1 ? remaining[1] : null,
         elapsedSec: stepElapsedMs(progress, worked) ~/ 1000,
-        workoutStep: routine.kind == RoutineKind.workout && !step.isExtra
-            ? steps.where((s) => s.id == step.id).firstOrNull
-            : null,
+        workoutStep: exercise,
+        setsKey: sets,
         routineId: widget.routineId,
         day: day,
-        controls: controls,
+        toggle: toggle,
         onDone: () => unawaited(
           _save(routine, steps, withDone(progress, step.id, workedMs: worked)),
         ),
@@ -337,10 +344,9 @@ class _RoutineRunScreenState extends ConsumerState<RoutineRunScreen> {
             withSkipped(progress, step.id, workedMs: worked),
           ),
         ),
-        onDuration: () => unawaited(_changeDuration(routine, steps, step)),
-        onExtra: () => unawaited(_addExtra(routine, steps)),
       ),
       l10n.runPosition(at.position, at.total),
+      menu,
     );
   }
 

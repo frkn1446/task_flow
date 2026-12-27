@@ -7,6 +7,7 @@ import 'package:task_flow/features/routines/domain/routine.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 
 import '../projects/projects_support.dart';
+import 'routine_run_screen_test.dart' show pickFromRunMenu;
 import 'routines_support.dart';
 
 /// A workout with one exercise (3 × 10, 20 kg, 90 s rest) opened in the
@@ -227,8 +228,7 @@ void main() {
 
     testWidgets('Set ekle adds one more set', (tester) async {
       await openWorkout(tester);
-      await tester.tap(find.text('Set ekle'));
-      await tester.pumpAndSettle();
+      await pickFromRunMenu(tester, 'Set ekle');
       expect(find.text('Set 4'), findsOneWidget);
     });
 
@@ -255,8 +255,7 @@ void main() {
           await app.seedSet(routineId, stepId, '2026-11-30', 2, 7, 20);
         },
       );
-      await tester.tap(find.text('Geçmiş'));
-      await tester.pumpAndSettle();
+      await pickFromRunMenu(tester, 'Geçmiş');
       expect(find.text('Geçmiş: Bench press'), findsOneWidget);
       expect(find.text('Set 1: 8 × 17,5 kg'), findsOneWidget);
       expect(find.text('Set 2: 7 × 20 kg'), findsOneWidget);
@@ -269,8 +268,7 @@ void main() {
 
     testWidgets('the history of a new exercise is empty', (tester) async {
       await openWorkout(tester);
-      await tester.tap(find.text('Geçmiş'));
-      await tester.pumpAndSettle();
+      await pickFromRunMenu(tester, 'Geçmiş');
       expect(find.text('Henüz kayıtlı set yok'), findsOneWidget);
     });
 

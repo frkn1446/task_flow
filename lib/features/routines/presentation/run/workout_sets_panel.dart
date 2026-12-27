@@ -12,7 +12,6 @@ import 'package:task_flow/features/routines/domain/workout_set_log.dart';
 import 'package:task_flow/features/routines/presentation/routine_providers.dart';
 import 'package:task_flow/features/routines/presentation/run/run_clock.dart';
 import 'package:task_flow/features/routines/presentation/run/workout_format.dart';
-import 'package:task_flow/features/routines/presentation/run/workout_history_sheet.dart';
 import 'package:task_flow/features/routines/presentation/run/workout_set_sheet.dart';
 import 'package:task_flow/l10n/generated/app_localizations.dart';
 
@@ -33,10 +32,11 @@ class WorkoutSetsPanel extends ConsumerStatefulWidget {
   final LogicalDate day;
 
   @override
-  ConsumerState<WorkoutSetsPanel> createState() => _WorkoutSetsPanelState();
+  ConsumerState<WorkoutSetsPanel> createState() => WorkoutSetsPanelState();
 }
 
-class _WorkoutSetsPanelState extends ConsumerState<WorkoutSetsPanel> {
+/// Public for "Set ekle" in the menu of the run page.
+class WorkoutSetsPanelState extends ConsumerState<WorkoutSetsPanel> {
   List<WorkoutSetLog> _done = const [];
   List<WorkoutSetLog> _last = const [];
   late int _count = math.max(1, widget.step.sets ?? 1);
@@ -54,6 +54,9 @@ class _WorkoutSetsPanelState extends ConsumerState<WorkoutSetsPanel> {
     _timer?.cancel();
     super.dispose();
   }
+
+  /// "Set ekle": one more row for today.
+  void addSet() => setState(() => _count++);
 
   Future<void> _guard(String what, Future<void> Function() action) async {
     try {
@@ -154,32 +157,13 @@ class _WorkoutSetsPanelState extends ConsumerState<WorkoutSetsPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeader(
-          l10n.workoutSetsTitle,
-          trailing: AppChip(
-            l10n.workoutHistory,
-            onTap: () => unawaited(
-              showWorkoutHistorySheet(
-                context,
-                stepId: step.id,
-                name: step.title,
-              ),
-            ),
-          ),
-        ),
+        SectionHeader(l10n.workoutSetsTitle),
         if (target.isNotEmpty)
           Padding(
             padding: EdgeInsets.only(bottom: tokens.space.xs),
             child: Text(target, style: tokens.typography.meta),
           ),
         for (var i = 1; i <= _count; i++) _row(tokens, l10n, i),
-        SizedBox(height: tokens.space.xxs),
-        AppButton(
-          label: l10n.workoutAddSet,
-          kind: ButtonKind.soft,
-          icon: AppIcons.add,
-          onPressed: () => setState(() => _count++),
-        ),
         if (_restLeft != null) ...[
           SizedBox(height: tokens.space.sm),
           _rest(tokens, l10n, _restLeft!),

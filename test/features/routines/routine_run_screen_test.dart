@@ -28,6 +28,18 @@ Future<(ProjectsApp, Routine)> openRun(
   return (app, routine);
 }
 
+/// Opens the ⋯ menu of the run page. Works while a timer ticks.
+Future<void> openRunMenu(WidgetTester tester) async {
+  await tester.tap(bySpokenLabel('Rutin menüsü'));
+  await settleRun(tester);
+}
+
+Future<void> pickFromRunMenu(WidgetTester tester, String label) async {
+  await openRunMenu(tester);
+  await tester.tap(find.text(label));
+  await settleRun(tester);
+}
+
 /// The countdown text, whose seconds move while sheets animate.
 Finder clock(RegExp pattern) => find.byWidgetPredicate(
   (w) => w is Text && pattern.hasMatch(w.data ?? ''),
@@ -65,8 +77,6 @@ void main() {
       expect(find.text('1:00'), findsOneWidget);
       expect(find.text('Tamam'), findsOneWidget);
       expect(find.text('Atla'), findsOneWidget);
-      expect(find.text('Süre değiştir'), findsOneWidget);
-      expect(find.text('Adım ekle'), findsOneWidget);
     });
 
     testWidgets('Tamam moves on; finishing records the day as done', (
@@ -215,15 +225,14 @@ void main() {
       await tester.tap(find.text('Geri aç'));
       await tester.pumpAndSettle();
       expect(find.text('Bütün adımlar bitti.'), findsOneWidget);
-      await tester.tap(find.text('Bitir'));
+      await tester.tap(find.text('Rutini bitir'));
       await tester.pumpAndSettle();
       expect(find.text('Rutin tamamlandı'), findsOneWidget);
       await tester.tap(find.text('Baştan'));
       await settleRun(tester);
       expect(find.text('Yüz'), findsOneWidget);
       expect(find.text('Duraklat'), findsOneWidget);
-      await tester.tap(find.text('Bırak'));
-      await settleRun(tester);
+      await pickFromRunMenu(tester, 'Rutini bırak');
       expect(find.text('Yüz'), findsOneWidget);
       expect(find.text('Başlat'), findsOneWidget);
       await tester.pumpAndSettle();
@@ -234,8 +243,7 @@ void main() {
       tester,
     ) async {
       final (app, routine) = await openRun(tester);
-      await tester.tap(find.text('Süre değiştir'));
-      await tester.pumpAndSettle();
+      await pickFromRunMenu(tester, 'Süre değiştir');
       await tester.enterText(find.byType(EditableText).last, '2,5');
       await tester.tap(find.text('Kaydet'));
       await tester.pumpAndSettle();
@@ -248,8 +256,7 @@ void main() {
 
     testWidgets('a bad length is refused', (tester) async {
       await openRun(tester);
-      await tester.tap(find.text('Süre değiştir'));
-      await tester.pumpAndSettle();
+      await pickFromRunMenu(tester, 'Süre değiştir');
       await tester.enterText(find.byType(EditableText).last, '0');
       await tester.tap(find.text('Kaydet'));
       await tester.pumpAndSettle();
@@ -259,8 +266,7 @@ void main() {
 
     testWidgets('Adım ekle adds a one-off step at the end', (tester) async {
       final (app, routine) = await openRun(tester, steps: [('Yüz', 60)]);
-      await tester.tap(find.text('Adım ekle'));
-      await tester.pumpAndSettle();
+      await pickFromRunMenu(tester, 'Adım ekle');
       await tester.enterText(find.byType(EditableText).first, 'Su iç');
       await tester.enterText(find.byType(EditableText).last, '1');
       await tester.tap(find.text('Ekle'));
@@ -288,8 +294,7 @@ void main() {
 
     testWidgets('a blank one-off step is refused', (tester) async {
       await openRun(tester);
-      await tester.tap(find.text('Adım ekle'));
-      await tester.pumpAndSettle();
+      await pickFromRunMenu(tester, 'Adım ekle');
       await tester.tap(find.text('Ekle'));
       await tester.pumpAndSettle();
       expect(find.text('Ad boş olamaz'), findsOneWidget);
