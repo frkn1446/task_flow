@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:task_flow/core/engines/timer/timer.dart';
 import 'package:task_flow/features/routines/domain/routine.dart';
+import 'package:task_flow/features/timer/presentation/timer_providers.dart';
 import 'package:task_flow/features/today/presentation/timeline_view.dart';
 
 import 'today_support.dart';
@@ -78,6 +80,30 @@ void main() {
       await _openTimeline(tester);
       expect(find.text('11:00–11:20 · 20 dk'), findsOneWidget);
       expect(find.text('süresi yok'), findsOneWidget);
+    });
+
+    testWidgets('a task whose time is used up is not one without a time', (
+      tester,
+    ) async {
+      final app = await _open(tester, withRoutine: false);
+      final task = await app.tasks.create(
+        title: 'Delta',
+        plannedDate: testDay,
+        estimateMin: 10,
+      );
+      final now = app.app.harness.clock.now();
+      await app.app.container
+          .read(timerRepositoryProvider)
+          .addManual(
+            targetType: TimerTargetType.task,
+            targetId: task.id,
+            startedAt: now.subtract(const Duration(minutes: 20)),
+            endedAt: now,
+            dayStartMinutes: 4 * 60,
+          );
+      await _openTimeline(tester);
+      expect(find.text('süresi doldu'), findsOneWidget);
+      expect(find.text('süresi yok'), findsNothing);
     });
 
     testWidgets('a task block opens the task', (tester) async {

@@ -396,20 +396,20 @@ final class TodayDataFamily extends $Family
   String toString() => r'todayDataProvider';
 }
 
-/// The open tasks of active projects and the Inbox planned for a day before today, oldest plan
-/// first ("dünden kalanlar", ENGINES §11).
+/// The open tasks of active projects and the Inbox planned for a day before
+/// today, oldest plan first ("dünden kalanlar", ENGINES §11).
 
 @ProviderFor(carryOverTasks)
 final carryOverTasksProvider = CarryOverTasksProvider._();
 
-/// The open tasks of active projects and the Inbox planned for a day before today, oldest plan
-/// first ("dünden kalanlar", ENGINES §11).
+/// The open tasks of active projects and the Inbox planned for a day before
+/// today, oldest plan first ("dünden kalanlar", ENGINES §11).
 
 final class CarryOverTasksProvider
     extends $FunctionalProvider<List<Task>, List<Task>, List<Task>>
     with $Provider<List<Task>> {
-  /// The open tasks of active projects and the Inbox planned for a day before today, oldest plan
-  /// first ("dünden kalanlar", ENGINES §11).
+  /// The open tasks of active projects and the Inbox planned for a day before
+  /// today, oldest plan first ("dünden kalanlar", ENGINES §11).
   CarryOverTasksProvider._()
     : super(
         from: null,

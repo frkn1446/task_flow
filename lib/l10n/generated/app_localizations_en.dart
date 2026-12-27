@@ -1808,6 +1808,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timerFreeTitle => 'Free work';
 
   @override
+  String get timerRunning => 'Çalışıyor';
+
+  @override
   String timerCaptionRunning(String where) {
     return 'Running · $where';
   }
@@ -2200,6 +2203,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String backupAutoFolder(String path) {
     return 'Folder: $path';
   }
+
+  @override
+  String get backupAutoOwnFolder => 'uygulamanın kendi klasörü';
 
   @override
   String get backupAutoNow => 'Back up now';
@@ -3253,6 +3259,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetLeftName => 'Left';
+
+  @override
+  String get budgetTimeUsedUp => 'süresi doldu';
 
   @override
   String get budgetNoDuration => 'no duration';

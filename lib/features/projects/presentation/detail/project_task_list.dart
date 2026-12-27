@@ -43,6 +43,7 @@ class ProjectTaskList extends ConsumerStatefulWidget {
 
 class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
   final _add = TextEditingController();
+  final _addFocus = FocusNode();
   final _completing = <String>{};
   Set<String> _highlight = {};
   bool _showDone = false;
@@ -50,6 +51,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
   @override
   void dispose() {
     _add.dispose();
+    _addFocus.dispose();
     super.dispose();
   }
 
@@ -147,6 +149,11 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
     final title = _add.text.trim();
     if (title.isEmpty) return;
     _add.clear();
+    // Several jobs in a row: the keyboard stays. After this frame, as the
+    // keyboard's own "done" gives the focus away first.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _addFocus.requestFocus();
+    });
     try {
       await ref
           .read(taskRepositoryProvider)
@@ -286,6 +293,7 @@ class _ProjectTaskListState extends ConsumerState<ProjectTaskList> {
       padding: EdgeInsets.only(top: tokens.space.md),
       child: AppTextField(
         controller: _add,
+        focusNode: _addFocus,
         label: l10n.taskAddLabel,
         hint: l10n.taskAddHint,
         textInputAction: TextInputAction.done,

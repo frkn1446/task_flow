@@ -247,7 +247,13 @@ void main() {
     testWidgets('the daily backup: status, now, folder', (tester) async {
       await open(tester);
       expect(find.textContaining('Henüz yedek alınmadı'), findsOneWidget);
-      expect(find.textContaining(defaultDir.path), findsOneWidget);
+      // The app's own folder has no path worth reading, nor a way back to it.
+      expect(find.textContaining(defaultDir.path), findsNothing);
+      expect(
+        find.textContaining('Klasör: uygulamanın kendi klasörü'),
+        findsOneWidget,
+      );
+      expect(find.text('Varsayılan klasöre dön'), findsNothing);
       await tester.tap(find.text('Şimdi yedekle'));
       // The zip is written with real file access: let real time pass and the
       // widgets catch up, twice (write, then the status read).
@@ -267,7 +273,8 @@ void main() {
       expect(find.textContaining(other.path), findsOneWidget);
       await tester.tap(find.text('Varsayılan klasöre dön'));
       await tester.pumpAndSettle();
-      expect(find.textContaining(defaultDir.path), findsOneWidget);
+      expect(find.textContaining('uygulamanın kendi klasörü'), findsOneWidget);
+      expect(find.text('Varsayılan klasöre dön'), findsNothing);
     });
 
     testWidgets('CSV export saves a zip', (tester) async {

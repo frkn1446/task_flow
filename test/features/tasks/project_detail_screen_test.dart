@@ -69,6 +69,24 @@ void main() {
       expect(await app.titles(), ['Bir', 'Yeni iş', 'Üçüncü']);
     });
 
+    testWidgets('the keyboard stays for the next job (DNT-36)', (tester) async {
+      final app = await TasksApp.open(tester, titles: const []);
+      bool typing() => tester
+          .state<EditableTextState>(find.byType(EditableText).last)
+          .widget
+          .focusNode
+          .hasFocus;
+      await tester.enterText(find.byType(EditableText).last, 'Bir');
+      await tester.tap(find.text('Ekle'));
+      await tester.pumpAndSettle();
+      expect(typing(), isTrue);
+      await tester.enterText(find.byType(EditableText).last, 'İki');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(typing(), isTrue);
+      expect(await app.titles(), ['Bir', 'İki']);
+    });
+
     testWidgets('a missing project shows a message', (tester) async {
       final app = await TasksApp.open(tester, openPage: false);
       app.app.router.go('/projects/yok');

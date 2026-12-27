@@ -73,6 +73,10 @@ object TimerNotifications {
     private fun actionIntent(c: Context, action: String, spec: TimerSpec): PendingIntent =
         SurfaceActions.pending(c, "notification", action, spec.sessionId)
 
+    /** "Tez · Duraklatıldı"; only the state for a job without a project. */
+    private fun line(spec: TimerSpec, state: String) =
+        listOf(spec.text, state).filter { it.isNotEmpty() }.joinToString(" · ")
+
     private fun openIntent(c: Context): PendingIntent =
         PendingIntent.getActivity(
             c,
@@ -115,13 +119,13 @@ object TimerNotifications {
             )
         if (spec.running) {
             builder
-                .setContentText(if (overtime) "${spec.text} · ${spec.overtimeText}" else spec.text)
+                .setContentText(if (overtime) line(spec, spec.overtimeText) else spec.text)
                 .setShowWhen(true)
                 .setWhen(spec.endAtMs)
                 .setUsesChronometer(true)
                 .setChronometerCountDown(!overtime)
         } else {
-            builder.setContentText("${spec.text} · ${spec.pausedText}").setShowWhen(false)
+            builder.setContentText(line(spec, spec.pausedText)).setShowWhen(false)
         }
         val max = spec.plannedMs.coerceAtLeast(1).toInt()
         val progress = (if (spec.running) (spec.plannedMs - (spec.endAtMs - now)) else spec.elapsedMs)

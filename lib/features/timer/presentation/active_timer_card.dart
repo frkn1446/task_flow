@@ -40,7 +40,7 @@ class ActiveTimerCard extends ConsumerWidget {
                 .hasSteps ??
             false);
     final title = info?.title ?? l10n.timerFreeTitle;
-    final where = info?.subtitle ?? l10n.screenTimerTitle;
+    final where = info?.subtitle;
     final over = isOvertime(session, now);
     final digits = formatClock(displayMs(session, now));
     return Padding(
@@ -61,8 +61,12 @@ class ActiveTimerCard extends ConsumerWidget {
         child: TimerCard(
           title: title,
           caption: record.isRunning
-              ? l10n.timerCaptionRunning(where)
-              : l10n.timerCaptionPaused(where),
+              ? (where == null
+                    ? l10n.timerRunning
+                    : l10n.timerCaptionRunning(where))
+              : (where == null
+                    ? l10n.timerNotifPaused
+                    : l10n.timerCaptionPaused(where)),
           remaining: over ? '+$digits' : digits,
           running: record.isRunning,
           overtime: over,

@@ -239,7 +239,10 @@ class BackupScreen extends ConsumerWidget {
                         l10n.backupAutoLast(todayDateText(l10n, day))
                       else
                         l10n.backupAutoNever,
-                      if (status != null) l10n.backupAutoFolder(status.$2),
+                      if (status != null)
+                        l10n.backupAutoFolder(
+                          status.$2 ?? l10n.backupAutoOwnFolder,
+                        ),
                     ].join('\n'),
                     [
                       AppButton(
@@ -265,15 +268,16 @@ class BackupScreen extends ConsumerWidget {
                           ref.invalidate(backupStatusProvider);
                         }()),
                       ),
-                      AppButton(
-                        label: l10n.backupAutoDefault,
-                        small: true,
-                        kind: ButtonKind.soft,
-                        onPressed: () => unawaited(() async {
-                          await auto.chooseFolder(null);
-                          ref.invalidate(backupStatusProvider);
-                        }()),
-                      ),
+                      if (status?.$2 != null)
+                        AppButton(
+                          label: l10n.backupAutoDefault,
+                          small: true,
+                          kind: ButtonKind.soft,
+                          onPressed: () => unawaited(() async {
+                            await auto.chooseFolder(null);
+                            ref.invalidate(backupStatusProvider);
+                          }()),
+                        ),
                     ],
                   ),
                   block(l10n.backupCsv, l10n.backupCsvHint, [

@@ -26,6 +26,10 @@ TimelineData todayTimeline(Ref ref, int deviceBit) {
     for (final l in ref.watch(dayBudgetProvider(deviceBit)).lines)
       l.id: l.item.remainingMin ?? 0,
   };
+  final usedUp = {
+    for (final l in ref.watch(dayBudgetProvider(deviceBit)).lines)
+      if (l.item.isOpen && l.item.remainingMin == 0) l.id,
+  };
   final dayStart = ref.watch(settingProvider(AppSettings.dayStart));
   final today = ref.watch(todayProvider);
   final times = ref.watch(taskTimesProvider);
@@ -96,6 +100,7 @@ TimelineData todayTimeline(Ref ref, int deviceBit) {
           endMin: b.endMin,
           fixed: b.fixed,
           past: b.past,
+          usedUp: usedUp.contains(b.id),
           taskId: taskIds[b.id],
           colorIndex: colors[b.id],
         ),

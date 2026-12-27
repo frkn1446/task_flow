@@ -28,10 +28,14 @@ class AutoBackup {
   static final _name = RegExp(r'^task_flow_backup_\d{8}_\d{4}\.zip$');
 
   Future<Directory> folder() async {
+    final chosen = await chosenFolder();
+    return chosen == null ? await _defaultDir() : Directory(chosen);
+  }
+
+  /// The path of the folder the user chose, or `null` for the app's own.
+  Future<String?> chosenFolder() async {
     final chosen = await _meta.get(backupDirKey);
-    return chosen == null || chosen.isEmpty
-        ? await _defaultDir()
-        : Directory(chosen);
+    return chosen == null || chosen.isEmpty ? null : chosen;
   }
 
   /// Remembers the folder the user chose (`null` goes back to the default).

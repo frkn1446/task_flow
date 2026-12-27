@@ -3290,6 +3290,12 @@ abstract class AppLocalizations {
   /// **'Serbest çalışma'**
   String get timerFreeTitle;
 
+  /// Card of a running timer whose job has no project.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışıyor'**
+  String get timerRunning;
+
   /// Timer text.
   ///
   /// In tr, this message translates to:
@@ -3967,6 +3973,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Klasör: {path}'**
   String backupAutoFolder(String path);
+
+  /// Stands in backupAutoFolder while no folder was chosen.
+  ///
+  /// In tr, this message translates to:
+  /// **'uygulamanın kendi klasörü'**
+  String get backupAutoOwnFolder;
 
   /// Backup text.
   ///
@@ -5779,6 +5791,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kalan'**
   String get budgetLeftName;
+
+  /// An open job on the timeline that was worked on for as long as planned
+  ///
+  /// In tr, this message translates to:
+  /// **'süresi doldu'**
+  String get budgetTimeUsedUp;
 
   /// Shown beside an item without a duration
   ///

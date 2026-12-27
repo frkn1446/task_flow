@@ -229,24 +229,27 @@ final class CsvExportProvider
 
 String _$csvExportHash() => r'ed33a151f4fbd1adcac00c9d1e06108d214ca723';
 
-/// The day of the last backup and the folder of the next one.
+/// The day of the last backup and the folder the user chose for the next one
+/// (`null`: the app's own).
 
 @ProviderFor(backupStatus)
 final backupStatusProvider = BackupStatusProvider._();
 
-/// The day of the last backup and the folder of the next one.
+/// The day of the last backup and the folder the user chose for the next one
+/// (`null`: the app's own).
 
 final class BackupStatusProvider
     extends
         $FunctionalProvider<
-          AsyncValue<(LogicalDate?, String)>,
-          (LogicalDate?, String),
-          FutureOr<(LogicalDate?, String)>
+          AsyncValue<(LogicalDate?, String?)>,
+          (LogicalDate?, String?),
+          FutureOr<(LogicalDate?, String?)>
         >
     with
-        $FutureModifier<(LogicalDate?, String)>,
-        $FutureProvider<(LogicalDate?, String)> {
-  /// The day of the last backup and the folder of the next one.
+        $FutureModifier<(LogicalDate?, String?)>,
+        $FutureProvider<(LogicalDate?, String?)> {
+  /// The day of the last backup and the folder the user chose for the next one
+  /// (`null`: the app's own).
   BackupStatusProvider._()
     : super(
         from: null,
@@ -263,17 +266,17 @@ final class BackupStatusProvider
 
   @$internal
   @override
-  $FutureProviderElement<(LogicalDate?, String)> $createElement(
+  $FutureProviderElement<(LogicalDate?, String?)> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<(LogicalDate?, String)> create(Ref ref) {
+  FutureOr<(LogicalDate?, String?)> create(Ref ref) {
     return backupStatus(ref);
   }
 }
 
-String _$backupStatusHash() => r'aa8c8ee8b817c580833c96382c21c73ddfda3932';
+String _$backupStatusHash() => r'4a27e4d775a72de572dae530e7b0984e2c822701';
 
 /// Where the log files are (`<support>/logs`); tests override it.
 

@@ -77,6 +77,14 @@ void main() {
       final defaultMin = await settings.read(AppSettings.defaultDuration);
       expect(r.session.plannedMs, defaultMin * _min);
       expect(port.last!.title, 'Serbest çalışma');
+      expect(port.last!.text, isEmpty);
+    });
+
+    test('a job without a project is not called free work', () async {
+      final task = await tasks.create(title: 'Rapor yaz');
+      await service.start(TimerTargetType.task, targetId: task.id);
+      expect(port.last!.title, 'Rapor yaz');
+      expect(port.last!.text, isEmpty);
     });
 
     test('an explicit plan wins over the estimate', () async {

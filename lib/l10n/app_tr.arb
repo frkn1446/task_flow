@@ -2487,6 +2487,10 @@
   "@timerFreeTitle": {
     "description": "Timer text."
   },
+  "timerRunning": "Çalışıyor",
+  "@timerRunning": {
+    "description": "Card of a running timer whose job has no project."
+  },
   "timerCaptionRunning": "Çalışıyor · {where}",
   "@timerCaptionRunning": {
     "description": "Timer text.",
@@ -3042,6 +3046,10 @@
         "type": "String"
       }
     }
+  },
+  "backupAutoOwnFolder": "uygulamanın kendi klasörü",
+  "@backupAutoOwnFolder": {
+    "description": "Stands in backupAutoFolder while no folder was chosen."
   },
   "backupAutoNow": "Şimdi yedekle",
   "@backupAutoNow": {
@@ -4610,6 +4618,10 @@
   "budgetLeftName": "Kalan",
   "@budgetLeftName": {
     "description": "Label of the remaining time on the time page"
+  },
+  "budgetTimeUsedUp": "süresi doldu",
+  "@budgetTimeUsedUp": {
+    "description": "An open job on the timeline that was worked on for as long as planned"
   },
   "budgetNoDuration": "süresi yok",
   "@budgetNoDuration": {

@@ -183,7 +183,7 @@ class TimerService {
     return TimerNotificationSpec(
       sessionId: record.id,
       title: info.title,
-      text: info.subtitle ?? _l10n.timerFreeTitle,
+      text: info.subtitle ?? '',
       running: record.isRunning,
       endAtMs: endAt(session) ?? now,
       plannedMs: session.plannedMs,

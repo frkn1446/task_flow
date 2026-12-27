@@ -124,4 +124,15 @@ void main() {
     expect(find.textContaining('Duraklatıldı'), findsOneWidget);
     expect(find.textContaining('süre aştı'), findsOneWidget);
   });
+
+  testWidgets('the card of a job without a project says only its state', (
+    tester,
+  ) async {
+    await open(tester, '/today', 5);
+    expect(find.text('Çalışıyor'), findsOneWidget);
+    expect(find.text('Zamanlayıcı'), findsNothing);
+    await tester.tap(find.bySemanticsLabel('Duraklat').first);
+    await settle(tester);
+    expect(find.text('Duraklatıldı'), findsOneWidget);
+  });
 }

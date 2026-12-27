@@ -7,6 +7,7 @@ class TimelineEntry {
     required this.endMin,
     required this.fixed,
     required this.past,
+    this.usedUp = false,
     this.taskId,
     this.colorIndex,
   });
@@ -17,6 +18,10 @@ class TimelineEntry {
   final int endMin;
   final bool fixed;
   final bool past;
+
+  /// Worked on for as long as planned, and still open: no time is left,
+  /// which is not the same as having none.
+  final bool usedUp;
 
   /// Opens this task when tapped; `null` for routines.
   final String? taskId;

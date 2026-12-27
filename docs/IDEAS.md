@@ -21,3 +21,4 @@ _(uygulayıcı buraya ekler: tarih — fikir — kaynak adım)_
 
 - Dinamik renk (Android 12 duvar kâğıdı) seçeneği: `dynamic_color` paketi ile vurgu rengi (2026-12-04, C32).
 - DESIGN §5'te listelenip yapılmayan görünüm ayarları: yazı tipi, yoğunluk, köşe yuvarlaklığı, liste stili, hafta başlangıcı, saat biçimi (2026-12-04, C32).
+- 2026-12-27 — Adım satırının sonundaki süreyi okuma («Esneme 5 dk» → 5 dk süreli adım); şimdi yazı olduğu gibi adımın adı olur, süre çalıştırma sayfasındaki «Süre değiştir»den verilir — 4.8 DNT-36 son tur

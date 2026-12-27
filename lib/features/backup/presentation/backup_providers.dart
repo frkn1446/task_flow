@@ -48,11 +48,12 @@ AutoBackup autoBackup(Ref ref) => AutoBackup(
 CsvExport csvExport(Ref ref) =>
     CsvExport(ref.watch(appDatabaseProvider), ref.watch(clockProvider));
 
-/// The day of the last backup and the folder of the next one.
+/// The day of the last backup and the folder the user chose for the next one
+/// (`null`: the app's own).
 @riverpod
-Future<(LogicalDate?, String)> backupStatus(Ref ref) async {
+Future<(LogicalDate?, String?)> backupStatus(Ref ref) async {
   final auto = ref.watch(autoBackupProvider);
-  return (await auto.lastBackupDay(), (await auto.folder()).path);
+  return (await auto.lastBackupDay(), await auto.chosenFolder());
 }
 
 /// Where the log files are (`<support>/logs`); tests override it.

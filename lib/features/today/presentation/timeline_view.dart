@@ -158,7 +158,9 @@ class _Block extends StatelessWidget {
                                 ),
                                 Text(
                                   entry.durationMin == 0
-                                      ? l10n.budgetNoDuration
+                                      ? (entry.usedUp
+                                            ? l10n.budgetTimeUsedUp
+                                            : l10n.budgetNoDuration)
                                       : '$range · $span',
                                   style: tokens.typography.caption,
                                 ),

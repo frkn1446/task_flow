@@ -119,7 +119,7 @@ Ay görünümü (varsayılan) + hafta görünümü. Gün hücresinde: proje biti
 ### 3.8 Projeler, Gelen kutusu, Rutinler
 - **Projeler sekmesi:** en üstte Gelen kutusu (sayısıyla), sonra durum grupları (Aktif / Beklemede / Bir gün / Arşiv katlı); kart: renk, emoji, ad, ilerleme, bitiş tarihi. Arama ve filtreler. Basılı tut → proje düzenleme. Durumu Beklemede, Bir gün ya da Arşiv yapılınca bugünkü işleri Bugün'den gizlenir, açık sayacı kapanır (süresi kalır): «Bugünkü N iş gizlendi · Geri al» (DNT-36). Yeniden Aktif olunca işler geri görünür.
 - **Proje detayı:** görev listesi (sıralı/serbest), «Beklemede» grubu, «✓ N tamamlandı» satırı, üst menü: düzenle, toplu ekle (yapıştır), şablon olarak kaydet, arşivle, sil. Düzenleme modunda ☰ ile sürükle, çoklu seçim, toplu süre.
-- **Gelen kutusu:** projesiz, günü olmayan işler.
+- **Gelen kutusu:** projesiz açık işler; günü olanlar da burada durur (kaybolmasın).
 - **Rutinler sekmesi:** gün dilimine göre liste; seri; duraklat; menüde «Şablondan ekle» (spor yalnız buradan).
 
 ### 3.9 Ekleme ve düzenleme — DNT-34 E
