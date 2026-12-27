@@ -53,7 +53,7 @@ class WidgetJob {
 /// up, when the day turns tight), never "now": the Android side works the
 /// hour of the end and the colour out at any moment, also with the app
 /// closed. `WidgetState.kt` follows the same rules as [finishAt],
-/// [remainingAt] and [statusAt].
+/// [remainingAt], [tooFullAt] and [statusAt].
 class WidgetSnapshot {
   const new({
     required this.jobs,
@@ -106,10 +106,15 @@ class WidgetSnapshot {
       (runEndAt > nowMs ? _ceil(runEndAt) : _floor(nowMs)) +
       restMin * _minuteMs;
 
+  /// Whether the open work no longer fits today at [nowMs]. The time line of
+  /// "Bugün" is red then and only then; a late job is red in its own row
+  /// (DNT-36).
+  bool tooFullAt(int nowMs) => tightAt > 0 && nowMs >= tightAt;
+
   /// `tight` | `open` | `done`: the state of the status widget at [nowMs].
   String statusAt(int nowMs) {
     if (overdueElsewhere || jobs.any((j) => j.overdue)) return 'tight';
-    if (tightAt > 0 && nowMs >= tightAt) return 'tight';
+    if (tooFullAt(nowMs)) return 'tight';
     return jobs.isEmpty ? 'done' : 'open';
   }
 

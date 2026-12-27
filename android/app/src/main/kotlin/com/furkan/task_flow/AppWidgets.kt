@@ -169,7 +169,7 @@ object AppWidgets {
             v.setCharSequence(R.id.finish_clock, "setFormat12Hour", pattern)
             v.setString(R.id.finish_clock, "setTimeZone", zoneAhead(now, left))
         }
-        val color = if (today?.statusAt(now) == "tight") R.color.widget_alert else R.color.widget_quiet
+        val color = if (today?.tooFullAt(now) == true) R.color.widget_alert else R.color.widget_quiet
         v.setColor(R.id.summary, "setTextColor", color)
         v.setColor(R.id.finish_clock, "setTextColor", color)
     }

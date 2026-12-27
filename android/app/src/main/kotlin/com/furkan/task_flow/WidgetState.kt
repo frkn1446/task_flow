@@ -58,9 +58,12 @@ data class WidgetSnapshot(
     /** When everything is done while the timer runs; it stands still. */
     fun runningFinish(): Long = (runEndAt + MINUTE - 1) / MINUTE * MINUTE + restMin * MINUTE
 
+    /** The open work no longer fits today: only then the time line is red. */
+    fun tooFullAt(now: Long): Boolean = tightAt in 1..now
+
     fun statusAt(now: Long): String = when {
         overdueElsewhere || jobs.any { it.overdue } -> "tight"
-        tightAt in 1..now -> "tight"
+        tooFullAt(now) -> "tight"
         jobs.isEmpty() -> "done"
         else -> "open"
     }

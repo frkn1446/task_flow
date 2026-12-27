@@ -1,6 +1,8 @@
 package com.furkan.task_flow
 
 import android.content.Context
+import android.widget.FrameLayout
+import android.widget.TextView
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
@@ -55,6 +57,14 @@ object WidgetChannel {
             "leftMs" to view.timer?.leftAt(now),
             "status" to view.today?.statusAt(now),
             "remaining" to view.today?.remainingAt(now),
+            "summaryRed" to summaryRed(app, view),
         )
+    }
+
+    /** Whether "Bugün" as really drawn has its time line in red. */
+    private fun summaryRed(app: Context, view: SurfaceView): Boolean {
+        val drawn = TodayWidget.views(app, view).apply(app, FrameLayout(app))
+        val red = app.getColor(R.color.widget_alert)
+        return drawn.findViewById<TextView>(R.id.summary).currentTextColor == red
     }
 }

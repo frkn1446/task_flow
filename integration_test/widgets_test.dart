@@ -82,6 +82,39 @@ void main() {
     await waitForShown($, (s) => s['status'] == 'done', 'done');
   });
 
+  // DNT-36 (1): the time line is red for a day that is too full, and only
+  // for that; a late job is red in its own row and in the status icon.
+  patrolTest('the time line is red only when the day is too full', ($) async {
+    await $.pumpWidgetAndSettle(await bootstrapForTest());
+    final container = ProviderScope.containerOf(
+      $.tester.element(find.byType(Scaffold).first),
+    );
+    final today = container.read(todayProvider);
+    final tasks = container.read(taskRepositoryProvider);
+    await waitForShown($, (s) => s['status'] == 'done', 'done');
+    // Without a duration it cannot make the day too long at any hour.
+    await tasks.create(
+      title: 'Geciken',
+      plannedDate: today,
+      deadline: today.addDays(-1),
+    );
+    final late = await waitForShown($, (s) => s['status'] == 'tight', 'late');
+    expect(late['summaryRed'], isFalse);
+
+    await tasks.create(
+      title: 'Çok uzun',
+      plannedDate: today,
+      estimateMin: 25 * 60,
+    );
+    final full = await waitForShown(
+      $,
+      (s) => (s['jobs']! as List).length == 2,
+      'the long job',
+    );
+    expect(full['status'], 'tight');
+    expect(full['summaryRed'], isTrue);
+  });
+
   patrolTest('a tap shows at once, counts once, and can fail', ($) async {
     await $.pumpWidgetAndSettle(await bootstrapForTest());
     final container = ProviderScope.containerOf(
